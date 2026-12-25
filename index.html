@@ -540,6 +540,13 @@ footer button{min-height:28px;padding:3px 10px}
 .twCvW{aspect-ratio:4/3;min-height:215px}
 .modal>div.twD{padding:14px 10px}
 }
+/* ── gọn gàng giao diện chính: ẩn Truyền âm ngoài Claude, nút Hôm nay thoáng không bị cắt ── */
+.chatW[hidden]{display:none!important}
+header .ttlW span{display:none}
+#todo>.fhd{flex-wrap:wrap;gap:6px;justify-content:center}
+#todo>.fhd>.lbl{display:none}
+#todo .tkcB{flex:1 1 auto;justify-content:center;padding:4px 8px;min-height:32px}
+#frg:empty,#tq:empty,#rwT:empty,#gfT:empty{display:none}
 </style></head><body>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span>Cảnh giới không giới hạn</span></div><div class="hr"><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <main>
@@ -561,7 +568,7 @@ footer button{min-height:28px;padding:3px 10px}
 <div class="frz" id="frz" hidden><b>Treo máy</b><span id="frzT"></span></div><div class="slu" id="slu" role="button" tabindex="0" aria-label="Đạo lữ · bấm vào khung để chọn hiện hoặc ẩn"></div>
 <div class="slp" id="slp" hidden aria-label="Chọn đạo lữ hiện hoặc ẩn"></div><button class="bc" id="bc" hidden>✦ Bí cảnh</button><button class="calmB" id="calmB" type="button" aria-pressed="false" title="Tĩnh tâm: chỉ để lại khung tu luyện, phóng to cả màn hình (Esc để thoát)" aria-label="Chế độ Tĩnh tâm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-4.5 0-8-2.2-9-5 3.2 0 6 1.4 9 5 3-3.6 5.8-5 9-5-1 2.8-4.5 5-9 5z"/><path d="M12 14c-2.2-2.4-2.2-6.6 0-10 2.2 3.4 2.2 7.6 0 10z"/></svg></button><div class="trS" id="trS" hidden></div>
 </section>
-<p class="lu0" id="lu0">Đạo lữ: chưa có · Xuất hiện khi vượt qua Luyện Khí tầng 1/13 <button class="ttB" data-tt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h10a2 2 0 0 1 0 4h-2"/><path d="M8 4a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2h11a2 2 0 0 0 2-2V8"/><path d="M10 11h4M10 15h4"/></svg>Tam Thập Đại Đạo Lữ</button></p>
+<p class="lu0" id="lu0">Đạo lữ mở sau Luyện Khí tầng 1 <button class="ttB" data-tt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h10a2 2 0 0 1 0 4h-2"/><path d="M8 4a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2h11a2 2 0 0 0 2-2V8"/><path d="M10 11h4M10 15h4"/></svg>Tam Thập Đại Đạo Lữ</button></p>
 <section class="lu orn" id="lu" hidden aria-label="Đạo lữ">
 <div class="luHead"><span><b>Đạo lữ</b> <span class="lbl" id="luC"></span></span><span><span class="hx" id="luH"></span> <button class="fold" data-fold="lu"></button></span></div>
 <div class="luSt"><span id="stuT"></span><button id="stu">Song tu</button></div>
@@ -575,7 +582,7 @@ footer button{min-height:28px;padding:3px 10px}
 <div>
 <div class="row qRow"><span><span class="lbl">Linh khí</span> <span class="big" id="qp">0,00%</span> <span class="lbl">(<span id="qi">0</span> / <span id="qc">0</span>)</span></span><span class="lbl">Kế tiếp: <span id="next"></span></span></div>
 <div class="barW"><div class="bar" id="bar"><i id="barI"></i></div></div>
-<div class="lbl">Mỗi lần hấp thu 0,01% · chu kỳ 10 giây · <b id="cdw">lần kế tiếp sau 10 giây</b></div>
+<div class="lbl">Hấp thu +0,01% / 10s · <b id="cdw">kế tiếp 10s</b></div>
 </div>
 <div class="brkW"><button id="brk" disabled>Đột phá</button></div>
 <p class="note" id="note"></p>
@@ -590,7 +597,7 @@ footer button{min-height:28px;padding:3px 10px}
 </section>
 </main>
 <section class="chatW" aria-label="Truyền âm"><div class="gift orn" id="chat"><div class="row fhd"><span class="lbl">Truyền âm <i class="chInfo" tabindex="0" title="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ." aria-label="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ.">ⓘ</i></span><span class="chTabs"><button type="button" class="chT on" id="chTR" aria-pressed="true">Phòng chung</button><button type="button" class="chT" id="chTP" aria-pressed="false">Tin riêng</button></span><button class="fold" data-fold="chat"></button></div><ul class="chL" id="chL" aria-live="polite" aria-label="Tin nhắn giữa các đạo hữu"></ul><p class="lbl" id="chS" role="status"></p><div class="stS" id="stS" hidden aria-label="Gợi ý sticker"></div><div class="stP" id="stP" hidden aria-label="Bảng sticker"></div><form class="chF" id="chF"><input id="chI" maxlength="200" placeholder="Nhắn cho các đạo hữu…" autocomplete="off" disabled aria-label="Nội dung tin nhắn"><button type="button" class="stB" id="stB" disabled aria-label="Mở bảng sticker" aria-expanded="false" title="Sticker tu tiên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button id="chB" disabled>Gửi</button></form></div></section>
-<footer><span class="ftx">Rời đi bao lâu cũng vẫn được tính là bế quan. <span id="cloudS">Tiến độ chỉ lưu trên trình duyệt này; đổi máy cần mã sao lưu, không có mã là chơi lại từ đầu.</span></span><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
+<footer><span class="ftx">Tự bế quan khi rời đi · <span id="cloudS">Nhớ Sao lưu khi đổi máy</span></span><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
 <div id="toast" role="status"></div>
 <div class="modal" id="pop" hidden><div role="dialog" aria-modal="true" aria-labelledby="popH"><h2 id="popH">Đăng nhập</h2><p id="popT"></p><button class="yes" id="popY">Đăng nhập · +0,1%</button><button id="popN">Để sau</button></div></div>
 <div class="modal" id="allM" hidden><div role="dialog" aria-modal="true" aria-labelledby="allH"><button type="button" class="mClose" data-close="allX" aria-label="Đóng">✕</button><h2 id="allH">Đạo lữ</h2><button id="allX">Đóng</button></div></div>
@@ -639,7 +646,7 @@ footer button{min-height:28px;padding:3px 10px}
   <div class="twSub"><span id="twRec"></span><span id="twDaoTip"></span></div>
 </div>
 <div id="twPaneGear" hidden>
-  <div class="twEnhOpt"><span id="twSetInfo">Bộ Trang Bị: mặc đủ 4 ô từ Linh phẩm trở lên kích hoạt Phi Kiếm 3D</span><label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="twUseProt" checked> 🔰 Dùng Hộ Thạch (+11+)</label></div>
+  <div class="twEnhOpt"><span id="twSetInfo">Bộ Trang Bị: mặc đủ 4 ô từ Linh phẩm trở lên kích hoạt Phi Kiếm 3D</span><label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="twUseProt" checked> 🔰 Hộ Thạch (+11+)</label></div>
   <div class="twEqGrid" id="twEqGrid"></div>
   <div class="twSub"><span>Túi Trang Bị (<b id="twBagCnt">0</b>) · Thay đồ tự giữ nguyên cấp +Cường hóa</span><button type="button" id="twSalvAll" style="min-height:28px;padding:2px 9px;font-size:11.5px">♻ Rã nhanh đồ yếu</button></div>
   <div class="twBag" id="twBag"></div>
@@ -1286,7 +1293,7 @@ function offline(sec){const s0=S.s,q0=pct(),now=NOW();
 // ── render
 let lastS=-1;
 function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),kiep=maj&&stg(S.s+1).m>=KIEP;
-  $('hn').textContent=S.name||'Đặt đạo hiệu';$('hn').classList.toggle('unset',!S.name);$('realm').textContent=st.n;$('stageTag').textContent=GIOI(st.m)+' · '+(st.m===0?'Luyện Khí · tầng '+(st.k+1)+'/'+LK:'Đại cảnh giới '+(st.m+1)+' · '+SUB[st.k]);
+  $('hn').textContent=S.name||'Đặt đạo hiệu';$('hn').classList.toggle('unset',!S.name);$('realm').textContent=st.n;$('stageTag').textContent=GIOI(st.m)+' · '+(st.m===0?(st.k+1)+'/'+LK:SUB[st.k]);
   $('qp').textContent=pct().toFixed(2).replace('.',',')+'%';$('qi').textContent=fmt(S.qi);$('qc').textContent=fmt(c);
   $('barI').style.width=Math.min(100,S.qi/c*100)+'%';$('bar').classList.toggle('full',full);
   $('next').textContent=stg(S.s+1).n;
@@ -1297,14 +1304,13 @@ function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),
   else{b.textContent=!full?'Đột phá (cần đủ 100% linh khí)':kiep?`Độ thiên kiếp · ${Math.round(chance()*100)}%`:maj?`Đột phá đại cảnh giới · ${Math.round(chance()*100)}%`:'Đột phá tiểu cảnh giới';
   $('note').textContent=full&&maj?(kiep?'Thiên kiếp đang tụ trước '+stg(S.s+1).n+'.':'Bình cảnh: cần đột phá lên '+stg(S.s+1).n+'.'):full&&!S.auto?'Đủ linh khí, có thể đột phá tiểu cảnh giới.':''}
   $('auto').checked=S.auto;
-  const left=Math.max(0,(S.day||NOW())+DAY-NOW()),hm=`${Math.floor(left/36e5)} giờ ${Math.floor(left%36e5/6e4)} phút`;
-  // short lines (the box sits under the character frame); the full rule is in the box's tooltip
-  $('dailyT').textContent=fz?`Hôm nay treo máy, không nhận quà. Ngày mới (7:00) sau ${hm}.`:S.checked?`Đã đăng nhập hôm nay (+0,1% linh khí). Ngày mới (7:00) sau ${hm}.`
-    :`Chưa đăng nhập hôm nay. Ngày mới (7:00) sau ${hm}.`;
-  $('daily').title='Mỗi ngày (từ 7:00 sáng) phải tự bấm Đăng nhập mới nhận 0,1% linh khí, 1 đan dược hoặc linh quả, 1 tàn trang bí tịch, 1 Thiên cơ lệnh (ngày 7 của chuỗi được 2; mỗi 10 lần đăng nhập thêm 1 Thiên cơ phù) và quà của đạo lữ đang hiện. Không bấm thì hết ngày chỉ được 0,01%.';
-  $('rwT').textContent=fz&&!(S.rw&&S.rw.day===S.day)?'':S.rw&&S.rw.day===S.day?(S.rw.lost?'Phần thưởng đăng nhập hôm nay đã bị thu lại.':'Phần thưởng hôm nay: '+rwTxt(S.rw)):'Bấm để nhận 0,1% linh khí, đan dược, tàn trang và quà đạo lữ.';
-  $('tv').textContent=tvAll();$('tvB').textContent='· +'+Math.round(tvB()*100)+'% đột phá đại cảnh giới';
-  $('tc').textContent=tcAll();$('tcB').textContent='· +'+Math.round(tcB()*100)+'% độ thiên kiếp';
+  const left=Math.max(0,(S.day||NOW())+DAY-NOW()),hm=`${Math.floor(left/36e5)}g ${Math.floor(left%36e5/6e4)}p`;
+  $('dailyT').textContent=fz?`Treo máy hôm nay · Reset sau ${hm}`:S.checked?`✓ Đã điểm danh · Reset sau ${hm}`:`Chưa điểm danh · Reset sau ${hm}`;
+  const rwFull=S.rw&&S.rw.day===S.day?(S.rw.lost?'Phần thưởng hôm nay đã bị thu lại.':'Quà hôm nay: '+rwTxt(S.rw)):'';
+  $('daily').title=(rwFull?rwFull+'\n\n':'')+'Mỗi ngày (từ 7:00 sáng) bấm Đăng nhập nhận +0,1% linh khí, đan dược, tàn trang, Thiên cơ lệnh và quà đạo lữ.';
+  $('rwT').textContent=fz&&!(S.rw&&S.rw.day===S.day)?'':S.rw&&S.rw.day===S.day?(S.rw.lost?'Quà hôm nay đã bị thu lại':'Quà hôm nay: đã nhận (chạm xem)'):'Bấm nhận +0,1% linh khí & quà ngày';
+  $('tv').textContent=tvAll();$('tvB').textContent='· +'+Math.round(tvB()*100)+'% đột phá';
+  $('tc').textContent=tcAll();$('tcB').textContent='· +'+Math.round(tcB()*100)+'% độ kiếp';
   {const cp=Math.round(bacCap()*100),t1='Bậc '+(stg(S.s).m<MAJ.length?MAJ[stg(S.s).m]:'Hồng Mông')+': mỗi 1% cần ';
    {const F=bvFx();$('tvB').title=t1+tvPer()+' tu vi · tối đa +'+cp+'% (đủ ở '+tvPer()*cp+' tu vi)'+(F.tv?' · gồm +'+F.tv+' từ bảo vật':'')+(F.brk?' · bảo vật +'+Math.round(F.brk*100)+'% đột phá':'');
     $('tcB').title=t1+tcPer()+' thể chất · tối đa +'+cp+'% (đủ ở '+tcPer()*cp+' thể chất)'+(F.tc?' · gồm +'+F.tc+' từ bảo vật':'')+(F.kiep?' · bảo vật +'+Math.round(F.kiep*100)+'% độ thiên kiếp':'')}
@@ -1329,12 +1335,12 @@ function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),
        L.name+': “'+TSK[T.k]+'”'+(T.done?' ✓':T.k==='onl'?' · '+Math.floor((T.sec||0)/60)+'/15 phút':'');
      if(el.textContent!==s){el.textContent=s;el.className=T&&T.done&&T.day===S.day?'ok':''}
      el.title='Làm xong: thiện cảm +'+TSK_FAV+'% (đạo lữ đã 100%: tu vi +2, thể chất +2).'}}
-  $('books').textContent=(S.books||[]).length?'Bí tịch đã học ('+S.books.length+'/'+BOOKS.length+'): '+S.books.map(i=>BOOKS[i].n).join(' · '):'Chưa học bí tịch nào.';$('books').textContent+=' Thần thông đã lĩnh ngộ: '+(S.sk||[]).length+'/'+SK.length+'.';if(!$('tkc').hidden)tkcDraw();if(!$('dpM').hidden)dpDraw();
+  $('books').textContent='Bí tịch '+(S.books||[]).length+'/'+BOOKS.length+' · Thần thông '+(S.sk||[]).length+'/'+SK.length+' · Tàn trang '+(S.frag||0)+'/?';$('books').title=(S.books||[]).length?'Bí tịch đã học: '+S.books.map(i=>BOOKS[i].n).join(', '):'Mở Tàng Kinh Các để xem bí tịch & thần thông';if(!$('tkc').hidden)tkcDraw();if(!$('dpM').hidden)dpDraw();
   $('frz').hidden=!fz;if(fz){const l=Math.max(0,Math.ceil(((S.frozenUntil||0)-NOW())/1000)),p=n=>String(n).padStart(2,'0');
     $('frzT').textContent='Mở lại sau '+p(Math.floor(l/3600))+':'+p(Math.floor(l%3600/60))+':'+p(l%60)+' (7:00 sáng)'}
   $('chk').disabled=!!S.checked||fz;$('chk').textContent=fz?'Bị treo máy hôm nay':S.checked?'Đã đăng nhập hôm nay':'Đăng nhập · +0,1%';
   primeCheck();const P=S.prime;
-    $('frg').textContent='Tàn trang bí tịch: '+(S.frag||0)+'/?'+((S.nk||0)?' · Nguyên khí hộ thể ×'+S.nk:'');
+    $('frg').textContent=(S.nk||0)?'Nguyên khí hộ thể ×'+S.nk:'';
     $('frg').title=(S.nk||0)?'Nguyên khí hộ thể: lần đột phá thất bại kế tiếp không bị phạt theo giới (không mất 30% linh khí, không lùi kỳ). Vẫn bị treo máy.':'';
   $('tq').textContent=(S.fMaj||S.fKiep)?'Tàn quyển đã ghép: Phá Cảnh ×'+(S.fMaj||0)+' (+'+(S.fMaj||0)+'% đột phá đại cảnh giới) · Độ Kiếp ×'+(S.fKiep||0)+' (+'+(S.fKiep||0)+'% độ thiên kiếp)':'';
   $('scene').classList.toggle('gold',!!P.hh);
@@ -1382,7 +1388,7 @@ function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),
     $('luH').textContent='Phá chướng hương '+(S.inc||0)+'/'+INC_MAX}
   const cnt={};if(on&&today)S.gifts.forEach(g=>{if(!g)return;const t={fruit:'Linh quả',full:'Linh quả',inc:'Phá chướng hương',word:'Lời nhắn',lost:'bị thu lại'}[g.k];cnt[t]=(cnt[t]||0)+1});
   $('gfT').textContent=!on?'':fz?'Quà đạo lữ: hôm nay bị treo máy.':today?'Quà đạo lữ hôm nay: '+Object.entries(cnt).map(([t,n])=>n+' '+t).join(' · '):'';
-  $('cdw').textContent=fz?'đang bị treo máy':'lần kế tiếp sau '+Math.ceil(EVERY-(S.acc||0))+' giây';
+  $('cdw').textContent=fz?'treo máy':'kế tiếp '+Math.ceil(EVERY-(S.acc||0))+'s';
   if(lastS!==S.s){lastS=S.s;const m=st.m,col=AURA[Math.min(AURA.length-1,m)];['a0','a1','a2'].forEach(i=>$(i).setAttribute('stop-color',col));
     $('halo').setAttribute('stroke',col);$('halo').setAttribute('opacity',m>=3?.7:0);
     $('dan').setAttribute('opacity',m>=2?Math.min(1,.55+m*.06):0);$('dan').setAttribute('r',m>=3?30:22);$('auraC').setAttribute('r',Math.min(640,400+S.s*6))}}
@@ -1934,7 +1940,7 @@ function pmThreads(){const th={},add=(p,m)=>{(th[p]=th[p]||[]).push(m)};if(!chMe
 const pmUnread=(th,p)=>(th[p]||[]).filter(m=>m.id===p&&m.t>(pmRead()[p]||0)).length;
 async function chInit(){chStat('Đang kết nối ô truyền âm…');
   const to=setTimeout(()=>chStat('Chưa kết nối được ô truyền âm, thử mở lại trang sau.'),10000);
-  try{if(!(window.claude&&typeof claude.use==='function')){clearTimeout(to);chStat('Ô truyền âm chỉ chạy khi mở game trên Claude.');return}
+  try{if(!(window.claude&&typeof claude.use==='function')){clearTimeout(to);const cw=document.querySelector('.chatW');if(cw)cw.hidden=true;return}
     const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);
     if(!db||!u){clearTimeout(to);chStat('Cần đăng nhập Claude để dùng ô truyền âm.');return}
     chDb=db;chU=u;chMe=await u.id();const can=await u.can('data.write');chCan=can;try{chOwner=!!(await u.isOwner())}catch(e){}await pkLoad();
