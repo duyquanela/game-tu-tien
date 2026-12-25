@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151024">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="icon" type="image/png" href="app-icon.png">
 <title>Trường Sinh Tu Đạo</title>
 <meta name="claude:search" content="Game treo máy tu tiên: tu sĩ áo trắng ngồi thiền giữa ngân hà, tích góp linh khí, đột phá cảnh giới không giới hạn từ Luyện Khí, Trúc Cơ, Kết Đan, Nguyên Anh, Độ Kiếp lên các cảnh tiên và mãi về sau. Mỗi lần hấp thu đúng 0,01% linh khí cần thiết, 0,1 lần mỗi giây; mỗi ngày mới bắt đầu lúc 7:00 sáng, tự bấm đăng nhập nhận 0,1% linh khí, không bấm chỉ nhận 0,01%. Rời đi bao lâu cũng được tính là bế quan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -575,7 +581,7 @@ header .ttlW span{display:none}
 .aiF{display:flex;gap:6px;align-items:center}
 .aiF input{flex:1;min-width:0;min-height:38px;padding:6px 10px;border-radius:10px;background:#0a1318;border:1px solid rgba(110,232,196,.35);color:#ebfff8;font-size:13px}
 .aiF button{min-height:38px;padding:4px 14px;border-radius:10px;font-size:12.5px;flex:none}
-.aiFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:#7da69c}
+.aiFoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px;color:#7da69c}
 /* ── Thanh nhắc thông minh 1 dòng của Khí Linh Mặc Ngọc ── */
 .aiTip{display:flex;align-items:center;gap:8px;padding:7px 9px;margin-bottom:8px;border-radius:11px;background:linear-gradient(90deg,rgba(32,110,96,.24),rgba(18,42,54,.3));border:1px solid rgba(110,232,196,.42);font-size:12px;line-height:1.35;color:#dffef4}
 .aiTip[hidden]{display:none}
@@ -587,6 +593,27 @@ header .ttlW span{display:none}
 .aiTip .aiTipX:hover{color:#fff}
 #aiB .aiDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6ef7c8;box-shadow:0 0 8px #6ef7c8;margin-left:5px;vertical-align:1px}
 #aiB .aiDot[hidden]{display:none}
+/* ── Bảng Xếp Hạng Thiên Kiêu + Lưu Đám Mây 1 chạm ── */
+#rkM{grid-template-columns:minmax(0,1fr);padding:8px}
+.modal>div.rkD{max-width:min(540px,100%);width:100%;box-sizing:border-box;padding:15px 12px;text-align:left;position:relative;justify-self:center;background:linear-gradient(180deg,#1a1428,#100c1a)}
+.rkHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:36px;margin-bottom:8px}
+.rkHead h2{margin:0;font-size:18px;color:var(--gold)}
+.rkTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.rkTabs button{min-height:34px;border-radius:9px;font-size:12.5px;background:#ffffff08;border:1px solid #ffffff1a;color:var(--dim)}
+.rkTabs button.on{background:rgba(240,207,125,.18);border-color:var(--gold);color:var(--gold);font-weight:700}
+.rkList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto}
+.rkRow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:#ffffff07;border:1px solid #ffffff12;font-size:12.5px}
+.rkRow.me{border-color:rgba(110,232,196,.65);background:rgba(40,120,104,.16)}
+.rkNum{width:28px;text-align:center;font-weight:700;font-size:13.5px;color:var(--gold);flex:none}
+.rkInfo{flex:1;min-width:0}.rkInfo b{display:block;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkInfo small{color:var(--dim);font-size:11px}
+.rkVal{text-align:right;flex:none}.rkVal b{display:block;color:var(--gold);font-size:12.5px}.rkVal small{color:#8be8ff;font-size:11px}
+.clBox{background:linear-gradient(135deg,rgba(40,110,130,.16),rgba(24,18,40,.55));border:1px solid rgba(109,224,255,.4);border-radius:12px;padding:10px;margin:8px 0 12px;text-align:left}
+.clBox h3{margin:0 0 4px;font-size:14px;color:#9ceaff}
+.clGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.clGrid input{width:100%;padding:6px 8px;border-radius:8px;background:#0b0914;border:1px solid rgba(109,224,255,.35);color:var(--ink);font-size:13px}
+.clRow{display:flex;gap:6px;flex-wrap:wrap}
+.clRow button{flex:1;min-height:34px;font-size:12px}
+#sfxB{min-width:34px;padding:3px 8px}
 </style></head><body>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span>Cảnh giới không giới hạn</span></div><div class="hr"><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <main>
@@ -638,7 +665,7 @@ header .ttlW span{display:none}
 </section>
 </main>
 <section class="chatW" aria-label="Truyền âm"><div class="gift orn" id="chat"><div class="row fhd"><span class="lbl">Truyền âm <i class="chInfo" tabindex="0" title="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ." aria-label="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ.">ⓘ</i></span><span class="chTabs"><button type="button" class="chT on" id="chTR" aria-pressed="true">Phòng chung</button><button type="button" class="chT" id="chTP" aria-pressed="false">Tin riêng</button></span><button class="fold" data-fold="chat"></button></div><ul class="chL" id="chL" aria-live="polite" aria-label="Tin nhắn giữa các đạo hữu"></ul><p class="lbl" id="chS" role="status"></p><div class="stS" id="stS" hidden aria-label="Gợi ý sticker"></div><div class="stP" id="stP" hidden aria-label="Bảng sticker"></div><form class="chF" id="chF"><input id="chI" maxlength="200" placeholder="Nhắn cho các đạo hữu…" autocomplete="off" disabled aria-label="Nội dung tin nhắn"><button type="button" class="stB" id="stB" disabled aria-label="Mở bảng sticker" aria-expanded="false" title="Sticker tu tiên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button id="chB" disabled>Gửi</button></form></div></section>
-<footer><span class="ftx">Tự bế quan khi rời đi · <span id="cloudS">Nhớ Sao lưu khi đổi máy</span></span><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
+<footer><span class="ftx">Tự bế quan khi rời đi · <span id="cloudS">Hỗ trợ lưu Đám Mây</span></span><button id="rkB" title="Bảng Xếp Hạng Thiên Kiêu">🏆 Xếp hạng</button><button id="sfxB" title="Bật / Tắt âm thanh tu tiên">🔊</button><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
 <div id="toast" role="status"></div>
 <div class="modal" id="pop" hidden><div role="dialog" aria-modal="true" aria-labelledby="popH"><h2 id="popH">Đăng nhập</h2><p id="popT"></p><button class="yes" id="popY">Đăng nhập · +0,1%</button><button id="popN">Để sau</button></div></div>
 <div class="modal" id="allM" hidden><div role="dialog" aria-modal="true" aria-labelledby="allH"><button type="button" class="mClose" data-close="allX" aria-label="Đóng">✕</button><h2 id="allH">Đạo lữ</h2><button id="allX">Đóng</button></div></div>
@@ -649,7 +676,15 @@ header .ttlW span{display:none}
 <div class="modal" id="tkc" hidden><div role="dialog" aria-modal="true" aria-labelledby="tkcH"><button type="button" class="mClose" data-close="tkcX" aria-label="Đóng">✕</button><h2 id="tkcH">Tàng Kinh Các</h2><div class="tkT" id="tkcT" role="tablist"><button data-tab="b" role="tab">Bí tịch</button><button data-tab="s" role="tab">Thần thông</button></div><p class="lbl" id="tkcS"></p><div class="tkF" id="tkcF" role="group" aria-label="Lọc danh sách"></div><div class="tkG" id="tkcG" role="group" aria-label="Bí tịch"></div><div class="tkD" id="tkcD"></div><button id="tkcX">Đóng</button></div></div>
 <div class="modal" id="dpM" hidden><div role="dialog" aria-modal="true" aria-labelledby="dpH"><button type="button" class="mClose" data-close="dpX" aria-label="Đóng">✕</button><h2 id="dpH">Động phủ</h2><p class="lbl">Dùng linh khí của cảnh giới hiện tại để xây. Hiệu quả vĩnh viễn.</p><div class="dpL" id="dpL"></div><h3 class="ttSub" id="trH">Trận pháp</h3><p class="lbl" id="trSum"></p><div class="ldL" id="trL"></div><h3 class="ttSub" id="ldH">Luyện đan · Túi đan</h3><p class="lbl" id="ldS"></p><div class="ldL" id="ldL"></div><button id="dpX">Đóng</button></div></div>
 <div class="modal" id="tcbM" hidden><div role="dialog" aria-modal="true" aria-labelledby="tcbH" class="tcbD"><button type="button" class="mClose" data-close="tcbX" aria-label="Đóng">✕</button><h2 id="tcbH">Thiên Cơ Bàn</h2><div class="tcbTop" id="tcbTop"></div><div class="tcbWh" id="tcbW"></div><div class="tcbBt"><button class="yes" id="tcb1" type="button">Quay x1</button><button class="yes tcbX" id="tcb10" type="button">Quay hiếm x10</button></div><p class="lbl" id="tcbS"></p><div class="chTabs tcbTabs" role="tablist"><button type="button" class="chT on" data-tab="h" aria-pressed="true">Lịch sử</button><button type="button" class="chT" data-tab="b" aria-pressed="false">Bảo vật</button><button type="button" class="chT" data-tab="r" aria-pressed="false">ⓘ Tỉ lệ</button></div><div id="tcbC"></div><button id="tcbX" type="button">Đóng</button><div class="tcbRes" id="tcbR" hidden aria-live="polite"></div></div></div>
-<div class="modal" id="bak" hidden><div role="dialog" aria-modal="true" aria-labelledby="bakH"><button type="button" class="mClose" data-close="bakX" aria-label="Đóng">✕</button><h2 id="bakH">Sao lưu tiến độ</h2><p class="lbl">Chép mã này cất đi (Ghi chú, Google Keep, email cho chính mình; tránh gửi qua app nhắn tin vì mã dài dễ bị cắt). Khi đổi máy hoặc lỡ xóa dữ liệu trình duyệt, dán mã vào đây rồi bấm Khôi phục.</p><p class="bakW">⚠ Mã sao lưu chứa khóa riêng tin riêng — không chia sẻ cho người khác.</p><p class="bakSec">1. Mã của máy này</p><textarea id="bakT" rows="3" readonly spellcheck="false" autocomplete="off" aria-label="Mã sao lưu của máy này"></textarea><p class="lbl" id="bakL"></p><div class="bakRow"><button class="yes" id="bakC">Chép mã</button></div><p class="bakSec">2. Khôi phục từ mã của máy khác</p><textarea id="bakP" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Bấm giữ vào đây rồi chọn Dán mã TSTD…" aria-label="Dán mã sao lưu để khôi phục"></textarea><div class="bakRow"><button id="bakI">Khôi phục từ mã</button><button id="bakE">Xóa ô</button></div><p class="lbl" id="bakS" role="status"></p><button id="bakX">Đóng</button></div></div>
+<div class="modal" id="bak" hidden><div role="dialog" aria-modal="true" aria-labelledby="bakH"><button type="button" class="mClose" data-close="bakX" aria-label="Đóng">✕</button><h2 id="bakH">Sao lưu tiến độ</h2>
+<div class="clBox">
+  <h3>☁ Đồng bộ Đám Mây 1 chạm (Đổi máy nhanh)</h3>
+  <p class="lbl" style="margin:0 0 4px">Đặt Tên tài khoản + Mã PIN (4–8 ký tự) để lưu/tải sang điện thoại hoặc máy tính khác. Dữ liệu mã hóa AES-256 trên máy bạn.</p>
+  <div class="clGrid"><input id="clAcc" maxlength="24" placeholder="Tên tài khoản (vd: duyquan)" autocomplete="username"><input id="clPin" type="password" maxlength="12" placeholder="Mã PIN (4–8 số)" autocomplete="current-password"></div>
+  <div class="clRow"><button type="button" class="yes" id="clSave">☁ Lưu lên Mây</button><button type="button" id="clLoad">⬇ Tải từ Mây</button></div>
+  <p class="lbl" id="clSt" role="status" style="margin:5px 0 0"></p>
+</div>
+<p class="lbl">Hoặc chép mã sao lưu thủ công bên dưới:</p><p class="bakW">⚠ Mã sao lưu chứa khóa riêng tin riêng — không chia sẻ cho người khác.</p><p class="bakSec">1. Mã của máy này</p><textarea id="bakT" rows="3" readonly spellcheck="false" autocomplete="off" aria-label="Mã sao lưu của máy này"></textarea><p class="lbl" id="bakL"></p><div class="bakRow"><button class="yes" id="bakC">Chép mã</button></div><p class="bakSec">2. Khôi phục từ mã của máy khác</p><textarea id="bakP" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Bấm giữ vào đây rồi chọn Dán mã TSTD…" aria-label="Dán mã sao lưu để khôi phục"></textarea><div class="bakRow"><button id="bakI">Khôi phục từ mã</button><button id="bakE">Xóa ô</button></div><p class="lbl" id="bakS" role="status"></p><button id="bakX">Đóng</button></div></div>
 <div class="modal" id="cfm" hidden><div role="dialog" aria-modal="true" aria-labelledby="cfmH"><h2 id="cfmH">Tu lại từ đầu?</h2><p>Cảnh giới, linh khí, tu vi, thể chất, bí tịch, thần thông, động phủ và tàn trang làm lại từ đầu. Giữ nguyên đạo hiệu, đạo lữ, ấn Prime, Thiên Cơ Bàn (cấp, lệnh, phù, bảo vật), Thông Thiên Tháp 3D, đồng hồ ngày và trạng thái treo máy hôm nay.</p><button class="yes" id="cfmY">Tu lại</button><button id="cfmN">Thôi</button></div></div>
 <div class="modal" id="twM" hidden><div role="dialog" aria-modal="true" aria-labelledby="twH" class="twD">
 <button type="button" class="mClose" data-close="twX" aria-label="Đóng">✕</button>
@@ -701,7 +736,7 @@ header .ttlW span{display:none}
 <div class="modal" id="aiM" hidden><div role="dialog" aria-modal="true" aria-labelledby="aiH" class="aiD">
 <button type="button" class="mClose" data-close="aiX" aria-label="Đóng">✕</button>
 <div class="aiHead">
-  <div class="aiOrb" aria-hidden="true">🪷</div>
+  <div class="aiOrb" aria-hidden="true">✦</div>
   <div class="aiTitle"><h2 id="aiH">Mặc Ngọc · Khí Linh AI</h2><small id="aiSub">Quân Sư Cẩu Đạo &amp; Tri Kỷ Nghìn Năm · Riêng tư</small></div>
   <button type="button" class="aiModeB" id="aiCfgB">⚙ API</button>
 </div>
@@ -721,7 +756,15 @@ header .ttlW span{display:none}
   <button type="button" data-aiq="Ngồi lâu hơi buồn, kể chút triết lý Cẩu Đạo đi Mặc Ngọc.">💬 Tâm sự Cẩu Đạo</button>
 </div>
 <form class="aiF" id="aiF"><input id="aiI" maxlength="240" placeholder="Hỏi Mặc Ngọc bất cứ điều gì…" autocomplete="off"><button type="submit" class="yes" id="aiSendB">Hỏi</button></form>
-<div class="aiFoot"><span>🔒 Đối thoại riêng tư của riêng bạn (không hiện ở Truyền âm)</span><div style="display:flex;gap:6px"><button type="button" id="aiClr" style="min-height:26px;padding:1px 8px;font-size:11px">Xóa trò chuyện</button><button type="button" id="aiX" style="min-height:26px;padding:1px 10px;font-size:11px">Đóng</button></div></div>
+<div class="aiFoot"><span>🔒 Riêng tư của riêng bạn</span><div style="display:flex;gap:6px"><button type="button" id="aiClr" style="min-height:26px;padding:1px 8px;font-size:11px">Xóa chat</button><button type="button" id="aiX" style="min-height:26px;padding:1px 10px;font-size:11px">Đóng</button></div></div>
+</div></div>
+<div class="modal" id="rkM" hidden><div role="dialog" aria-modal="true" aria-labelledby="rkH" class="rkD">
+<button type="button" class="mClose" data-close="rkX" aria-label="Đóng">✕</button>
+<div class="rkHead"><h2 id="rkH">🏆 Bảng Xếp Hạng Thiên Kiêu</h2><button type="button" id="rkSync" style="min-height:30px;padding:3px 10px;font-size:11.5px">🔄 Cập nhật</button></div>
+<div class="rkTabs" id="rkTabs"><button type="button" class="on" data-rktab="floor">🗼 Top Tháp 3D</button><button type="button" data-rktab="stage">✨ Top Cảnh Giới</button></div>
+<p class="lbl" id="rkSt" style="margin:0 0 6px"></p>
+<ul class="rkList" id="rkList"></ul>
+<div style="text-align:center;margin-top:10px"><button id="rkX" type="button">Đóng</button></div>
 </div></div>
 
 <script>
@@ -2363,7 +2406,7 @@ function twGainBodyExp(amt){
     if((W.bodyLv-1)%5===0){tierUp=true;if(W.bodyLv%10===0){S.tc=(S.tc||0)+5}}
   }
   if(ups){
-    if(tierUp){twB.bolt=1.1;twB.shake=Math.max(twB.shake,0.45);twAddFloat('⚡ LỘT XÁC '+twBodyName(W.bodyLv).split(' ')[0].toUpperCase()+'!',-1.5,2.4,'#ffe082',1);toast('⚡ Lôi Kiếp Luyện Thể! Đạt '+twBodyName(W.bodyLv)+' (+Thể chất gốc)')}
+    if(tierUp){twSfx('bolt');twB.bolt=1.1;twB.shake=Math.max(twB.shake,0.45);twAddFloat('⚡ LỘT XÁC '+twBodyName(W.bodyLv).split(' ')[0].toUpperCase()+'!',-1.5,2.4,'#ffe082',1);toast('⚡ Lôi Kiếp Luyện Thể! Đạt '+twBodyName(W.bodyLv)+' (+Thể chất gốc)')}
     else twAddFloat('Luyện Thể Lv.'+W.bodyLv+' (+2 Thể chất)',-1.5,2.1,'#ffd27a',0);
   }
   return ups;
@@ -2372,7 +2415,7 @@ function twGainBodyExp(amt){
 function twCastQi(){
   if(!twB.active||twB.ended||twB.qi<100)return;
   const W=twOf(),ps=twStats(),db=twB.daoBuff>0?(twDaoBonus()?.atkM||1.25):1;
-  twB.qi=0;twB.pLunge=0.35;twB.shake=Math.max(twB.shake,0.3);
+  twB.qi=0;twB.pLunge=0.35;twB.shake=Math.max(twB.shake,0.3);twSfx('qi');
   const crit=Math.random()*100<ps.crit;
   const dmg=Math.round(ps.atk*db*2.2*(crit?1.35:1));
   twB.mHp=Math.max(0,twB.mHp-dmg);
@@ -2387,7 +2430,7 @@ function twCastQi(){
 function twCastBody(){
   if(!twB.active||twB.ended||twB.rage<100)return;
   const W=twOf(),ps=twStats(),db=twB.daoBuff>0?(twDaoBonus()?.atkM||1.25):1;
-  twB.rage=0;twB.pLunge=0.4;twB.shake=Math.max(twB.shake,0.4);
+  twB.rage=0;twB.pLunge=0.4;twB.shake=Math.max(twB.shake,0.4);twSfx('body');
   const interrupted=twB.mon.isBoss&&twB.bossCh>=5.5&&twB.bossStun<=0;
   const dmg=Math.round(ps.atk*db*1.8*(interrupted?2.0:1.0));
   twB.mHp=Math.max(0,twB.mHp-dmg);
@@ -2504,7 +2547,7 @@ function twShowChestOvl(opened){
 
 function twOpenChest(){
   const W=twOf(),ch=W.chest;if(!ch||ch.opened||twB.chestOpened)return;
-  ch.opened=true;twB.chestOpened=true;twB.chestOpen=0.01;twB.shake=0.4;
+  ch.opened=true;twB.chestOpened=true;twB.chestOpen=0.01;twB.shake=0.4;twSfx('chest');
   W.prot+=ch.prot;
   ch.items.forEach(it=>{W.bag.unshift(it)});
   if(W.bag.length>40)W.bag.length=40;
@@ -2545,10 +2588,10 @@ function twEnhanceSlot(slot){
   W.stones-=c;
   const baseR=twEnhRate(e),rate=Math.min(1,baseR+(W.bless[slot]||0)*0.15);
   if(Math.random()<rate){
-    W.enh[slot]=e+1;W.bless[slot]=0;
+    W.enh[slot]=e+1;W.bless[slot]=0;twSfx('enh_ok');
     toast('✨ Cường hóa '+TW_SLOTS[slot].n+' lên +'+(e+1)+' thành công!');
   }else{
-    W.bless[slot]=(W.bless[slot]||0)+1;
+    W.bless[slot]=(W.bless[slot]||0)+1;twSfx('enh_fail');
     if(e>=10){
       const safe=Math.floor(e/5)*5,useP=$('twUseProt')&&$('twUseProt').checked&&W.prot>0;
       if(e<=safe){toast('Chưa lên +'+(e+1)+' · Giữ nguyên mốc an toàn +'+safe+' (+15% Chúc Phúc)')}
@@ -2932,7 +2975,7 @@ function twStep(dt){
     if(ps.leech>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(dmg*ps.leech));
     twB.projs.push({t:0,d:0.24,ox:-1.3,oy:1.05,oz:0,tx:1.6,ty:1.0,tz:0,col:crit?'#ffe082':'#8be8ff',w:crit?3:2});
     twSpawnSparks(1.6,1.0,0,crit?'#ffe082':'#8be8ff',crit?10:5);
-    if(crit)twB.shake=Math.max(twB.shake,0.18);
+    if(crit){twB.shake=Math.max(twB.shake,0.18);twSfx('crit')}else twSfx('hit');
     twAddFloat((crit?'BẠO -':'-')+twFmt(dmg),1.55,1.85,crit?'#ffe082':'#fff',crit);
     twB.qi=Math.min(100,twB.qi+22);twB.rage=Math.min(100,twB.rage+22);
     if(twB.mHp<=0){twOnWin();return}
@@ -3134,22 +3177,22 @@ function aiTipSync(){
   const s=aiStateSummary(),W=twOf(),idle=twIdleCalc();
   let tip=null;
   if(!UI.aiWelcomed){
-    tip={k:'welcome',txt:'<b>🪷 Mặc Ngọc:</b> Chào '+s.name+'! Ta là Khí Linh riêng của ngươi — bấm Điểm danh rồi vào Tháp 3D luyện thể nhé.',btn:'Gặp Mặc Ngọc',act:()=>{UI.aiWelcomed=true;uiSave();aiOpen()}};
+    tip={k:'welcome',txt:'<b>✦ Mặc Ngọc:</b> Chào '+s.name+'! Ta là Khí Linh riêng của ngươi — bấm Điểm danh rồi vào Tháp 3D luyện thể nhé.',btn:'Gặp Mặc Ngọc',act:()=>{UI.aiWelcomed=true;uiSave();aiOpen()}};
   }else if(!S.checked&&!s.fz){
-    tip={k:'checkin_'+S.day,txt:'<b>🪷 Mặc Ngọc:</b> Chưa điểm danh hôm nay — bấm nhận <b>+0,1% linh khí</b> & giữ chuỗi 7 ngày!',btn:'Điểm danh',act:()=>{if(!$('chk').disabled)$('chk').click()}};
+    tip={k:'checkin_'+S.day,txt:'<b>✦ Mặc Ngọc:</b> Chưa điểm danh hôm nay — bấm nhận <b>+0,1% linh khí</b> & giữ chuỗi 7 ngày!',btn:'Điểm danh',act:()=>{if(!$('chk').disabled)$('chk').click()}};
   }else if(W.chest&&!W.chest.opened){
-    tip={k:'chest_'+W.chest.f,txt:'<b>🪷 Mặc Ngọc:</b> <b>Rương Vàng Boss Tầng '+W.chest.f+'</b> đang chờ mở nhận Tinh Thạch & Trang Bị!',btn:'Mở Rương',act:()=>{twOpen()}};
+    tip={k:'chest_'+W.chest.f,txt:'<b>✦ Mặc Ngọc:</b> <b>Rương Vàng Boss Tầng '+W.chest.f+'</b> đang chờ mở nhận Tinh Thạch & Trang Bị!',btn:'Mở Rương',act:()=>{twOpen()}};
   }else if(s.full&&!s.fz){
     if(s.maj&&s.chance<85){
-      tip={k:'brk_low_'+S.s,txt:'<b>🪷 Mặc Ngọc:</b> Đầy 100% linh khí nhưng tỉ lệ mới <b>'+s.chance+'%</b> — hỏi ta cách nâng tỉ lệ chắc ăn trước!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Ta có nên đột phá cảnh giới bây giờ không?')}};
+      tip={k:'brk_low_'+S.s,txt:'<b>✦ Mặc Ngọc:</b> Đầy 100% linh khí nhưng tỉ lệ mới <b>'+s.chance+'%</b> — hỏi ta cách nâng tỉ lệ chắc ăn trước!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Ta có nên đột phá cảnh giới bây giờ không?')}};
     }else{
-      tip={k:'brk_ok_'+S.s,txt:'<b>🪷 Mặc Ngọc:</b> Linh khí viên mãn ('+s.chance+'%) — có thể đột phá lên <b>'+stg(S.s+1).n+'</b> ngay!',btn:'Đột phá',act:()=>{if(!$('brk').disabled)$('brk').click()}};
+      tip={k:'brk_ok_'+S.s,txt:'<b>✦ Mặc Ngọc:</b> Linh khí viên mãn ('+s.chance+'%) — có thể đột phá lên <b>'+stg(S.s+1).n+'</b> ngay!',btn:'Đột phá',act:()=>{if(!$('brk').disabled)$('brk').click()}};
     }
   }else if(s.qRdy>0||idle.mins>=10){
     const msg=s.qRdy>0&&idle.mins>=10?('<b>'+s.qRdy+' Nhiệm vụ Tháp</b> & Rương treo máy đang chờ nhận!'):s.qRdy>0?('Có <b>'+s.qRdy+' Nhiệm vụ Leo Tháp</b> xong rồi, vào nhận thưởng ngay!'):('Rương treo máy Tháp 3D đã tích <b>'+idle.mins+' phút</b> Tinh Thạch!');
-    tip={k:'tw_'+(s.qRdy>0?'q'+s.qRdy:'i'),txt:'<b>🪷 Mặc Ngọc:</b> '+msg,btn:s.qRdy>0?'Nhận NV':'Vào Tháp',act:()=>{twOpen();if(s.qRdy>0)twSetTab('quest')}};
+    tip={k:'tw_'+(s.qRdy>0?'q'+s.qRdy:'i'),txt:'<b>✦ Mặc Ngọc:</b> '+msg,btn:s.qRdy>0?'Nhận NV':'Vào Tháp',act:()=>{twOpen();if(s.qRdy>0)twSetTab('quest')}};
   }else if(tskOn()&&S.task&&!S.task.done){
-    tip={k:'dl_'+S.day,txt:'<b>🪷 Mặc Ngọc:</b> Làm nốt nhiệm vụ Đạo Lữ hôm nay để tăng Thiện cảm trợ chiến Boss 3D!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Nói ta nghe về Đạo Lữ và cách trợ chiến trong Tháp 3D.')}};
+    tip={k:'dl_'+S.day,txt:'<b>✦ Mặc Ngọc:</b> Làm nốt nhiệm vụ Đạo Lữ hôm nay để tăng Thiện cảm trợ chiến Boss 3D!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Nói ta nghe về Đạo Lữ và cách trợ chiến trong Tháp 3D.')}};
   }
   const show=!!(tip&&tip.k!==aiTipDismissKey);
   if(dot)dot.hidden=!tip;
@@ -3170,6 +3213,133 @@ $('aiTipX').addEventListener('click',()=>{
   else if(s.qRdy>0||idle.mins>=10)aiTipDismissKey='tw_'+(s.qRdy>0?'q'+s.qRdy:'i');
   else if(tskOn()&&S.task&&!S.task.done)aiTipDismissKey='dl_'+S.day;
   aiTipSync();
+});
+
+// ── ÂM THANH TU TIÊN 0 KB (Web Audio Synthesizer · Nút 🔊/🔇)
+let sfxCtx=null;
+const sfxOn=()=>UI.sfx!==false;
+function sfxSync(){const b=$('sfxB');if(b){b.textContent=sfxOn()?'🔊':'🔇';b.setAttribute('aria-pressed',sfxOn())}}
+function twSfx(kind){
+  if(!sfxOn())return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!sfxCtx)sfxCtx=new AC();
+    if(sfxCtx.state==='suspended')sfxCtx.resume();
+    const now=sfxCtx.currentTime;
+    const tone=(f0,f1,dur,type,vol,delay)=>{
+      const o=sfxCtx.createOscillator(),g=sfxCtx.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f0,now+(delay||0));
+      if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,now+(delay||0)+dur);
+      g.gain.setValueAtTime(0.0001,now+(delay||0));
+      g.gain.linearRampToValueAtTime(vol||0.06,now+(delay||0)+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+(delay||0)+dur);
+      o.connect(g);g.connect(sfxCtx.destination);
+      o.start(now+(delay||0));o.stop(now+(delay||0)+dur+0.02);
+    };
+    if(kind==='hit')tone(520,240,0.08,'triangle',0.035);
+    else if(kind==='crit'){tone(880,440,0.14,'sawtooth',0.045);tone(1320,990,0.16,'sine',0.04,0.03)}
+    else if(kind==='qi'){tone(660,1320,0.14,'sine',0.055);tone(880,1560,0.16,'triangle',0.045,0.05);tone(1100,1760,0.18,'sine',0.04,0.1)}
+    else if(kind==='body'){tone(190,72,0.28,'triangle',0.09);tone(392,523,0.24,'sine',0.05,0.03)}
+    else if(kind==='bolt'){tone(1100,120,0.32,'sawtooth',0.075);tone(160,55,0.42,'triangle',0.09,0.04)}
+    else if(kind==='chest'){[523,587,659,784,880,1046].forEach((f,i)=>tone(f,f*1.01,0.28,'sine',0.06,i*0.06))}
+    else if(kind==='enh_ok'){tone(659,659,0.16,'sine',0.06);tone(987,987,0.26,'sine',0.065,0.08)}
+    else if(kind==='enh_fail'){tone(240,150,0.2,'triangle',0.055)}
+  }catch(e){}
+}
+$('sfxB').addEventListener('click',()=>{UI.sfx=!sfxOn();uiSave();sfxSync();if(sfxOn())twSfx('enh_ok')});
+sfxSync();
+
+// ── BẢNG XẾP HẠNG THIÊN KIÊU (Supabase tstd_rank — append-only)
+let rkTab='floor',rkLastPush=0;
+async function rkPush(force){
+  if(!sbMode)return;
+  if(!force&&Date.now()-rkLastPush<30000)return;
+  const W=twOf(),ps=twStats(),uid=sbMeId();
+  const nm=(S.name||'Đạo hữu '+uid.slice(-4)).slice(0,24);
+  rkLastPush=Date.now();
+  try{
+    await sbReq('tstd_rank',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid,name:nm,realm:stg(S.s).n,stage:S.s|0,best_floor:W.best|0,body_lv:W.bodyLv|0,power:Math.max(0,Math.round(ps.power))})});
+  }catch(e){}
+}
+async function rkDraw(){
+  const ul=$('rkList'),st=$('rkSt');
+  st.textContent='Đang tải Bảng Xếp Hạng Thiên Kiêu…';ul.textContent='';
+  try{
+    const rows=await sbReq('tstd_rank?select=id,uid,name,realm,stage,best_floor,body_lv,power,created_at&order=id.desc&limit=300');
+    const byUid=new Map();
+    (Array.isArray(rows)?rows:[]).forEach(r=>{
+      const cur=byUid.get(r.uid);
+      if(!cur||r.id>cur.id)byUid.set(r.uid,r);
+    });
+    const list=[...byUid.values()];
+    if(rkTab==='floor')list.sort((a,b)=>(b.best_floor-a.best_floor)||(b.power-a.power)||(b.stage-a.stage));
+    else list.sort((a,b)=>(b.stage-a.stage)||(b.best_floor-a.best_floor)||(b.power-a.power));
+    const top=list.slice(0,20),me=sbMeId();
+    st.textContent=top.length?('Tổng '+list.length+' đạo hữu đã ghi danh · Tự cập nhật khi mở bảng'):'Chưa có đạo hữu nào lên bảng. Hãy là người đầu tiên!';
+    top.forEach((r,idx)=>{
+      const li=document.createElement('li');li.className='rkRow'+(r.uid===me?' me':'');
+      const med=idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':'#'+(idx+1);
+      li.innerHTML='<span class="rkNum">'+med+'</span><div class="rkInfo"><b></b><small></small></div><div class="rkVal"><b></b><small></small></div>';
+      li.querySelector('.rkInfo b').textContent=r.name+(r.uid===me?' (Bạn)':'');
+      li.querySelector('.rkInfo small').textContent=r.realm+' · Luyện Thể Lv.'+r.body_lv;
+      if(rkTab==='floor'){
+        li.querySelector('.rkVal b').textContent='🗼 Tầng '+r.best_floor;
+        li.querySelector('.rkVal small').textContent='⚔ '+twFmt(r.power);
+      }else{
+        li.querySelector('.rkVal b').textContent=r.realm;
+        li.querySelector('.rkVal small').textContent='🗼 Tầng '+r.best_floor;
+      }
+      ul.append(li);
+    });
+  }catch(e){st.textContent='Không tải được Bảng Xếp Hạng, kiểm tra mạng rồi thử lại nhé.'}
+}
+$('rkB').addEventListener('click',async()=>{$('rkM').hidden=false;$('rkM').firstElementChild.scrollTop=0;await rkPush(false);rkDraw()});
+$('rkX').addEventListener('click',()=>{$('rkM').hidden=true});
+$('rkSync').addEventListener('click',async()=>{await rkPush(true);await rkDraw();toast('Đã cập nhật thứ hạng của bạn!')});
+$('rkTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rktab]');if(!b)return;rkTab=b.dataset.rktab;$('rkTabs').querySelectorAll('[data-rktab]').forEach(x=>x.classList.toggle('on',x.dataset.rktab===rkTab));rkDraw()});
+
+// ── LƯU & TẢI ĐÁM MÂY 1 CHẠM (Mã hóa đầu-cuối AES-256-GCM + SHA-256 slot_key)
+async function clDerive(acc,pin){
+  const normA=acc.trim().toLowerCase(),enc=new TextEncoder();
+  const hBuf=await crypto.subtle.digest('SHA-256',enc.encode('tstd_slot:'+normA+':'+pin));
+  const slotKey=[...new Uint8Array(hBuf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const km=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);
+  const aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('tstd_enc:'+normA),iterations:50000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return{slotKey,aes};
+}
+$('bakB').addEventListener('click',()=>{if(!$('clAcc').value&&S.name)$('clAcc').value=S.name;$('clSt').textContent=''});
+$('clSave').addEventListener('click',async()=>{
+  const acc=$('clAcc').value.trim(),pin=$('clPin').value.trim(),st=$('clSt');
+  if(acc.length<2||pin.length<4){st.textContent='Nhập Tên tài khoản (≥2 ký tự) và Mã PIN (≥4 ký tự).';return}
+  if(!PK_OK){st.textContent='Trình duyệt không hỗ trợ mã hóa Web Crypto.';return}
+  st.textContent='Đang mã hóa và lưu lên Đám Mây…';
+  try{
+    save();const{slotKey,aes}=await clDerive(acc,pin);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,new TextEncoder().encode(JSON.stringify(S)));
+    const W=twOf();
+    await sbReq('tstd_cloud_saves',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({slot_key:slotKey,iv:b64(iv),cipher:b64(ct),meta:{realm:stg(S.s).n,floor:W.best,t:Date.now()}})});
+    st.textContent='✓ Đã lưu Đám Mây thành công ('+stg(S.s).n+' · Tháp T'+W.best+')! Qua máy khác nhập đúng Tên + PIN bấm Tải là xong.';
+    twSfx('enh_ok');
+  }catch(e){st.textContent='Lưu lên Mây thất bại, kiểm tra mạng rồi thử lại nhé.'}
+});
+$('clLoad').addEventListener('click',async()=>{
+  const acc=$('clAcc').value.trim(),pin=$('clPin').value.trim(),st=$('clSt');
+  if(acc.length<2||pin.length<4){st.textContent='Nhập đúng Tên tài khoản và Mã PIN đã lưu.';return}
+  if(!PK_OK){st.textContent='Trình duyệt không hỗ trợ mã hóa Web Crypto.';return}
+  st.textContent='Đang tải bản lưu từ Đám Mây…';
+  try{
+    const{slotKey,aes}=await clDerive(acc,pin);
+    const rows=await sbReq('tstd_cloud_saves?select=id,iv,cipher,meta,created_at&slot_key=eq.'+slotKey+'&order=id.desc&limit=1');
+    if(!Array.isArray(rows)||!rows.length){st.textContent='Không tìm thấy bản lưu nào khớp Tên tài khoản + Mã PIN này.';return}
+    const row=rows[0];
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(row.iv)},aes,unb64(row.cipher));
+    const obj=JSON.parse(new TextDecoder().decode(pt));
+    if(!obj||typeof obj.s!=='number')throw new Error('Invalid save');
+    noSave=true;localStorage.setItem(KEY,JSON.stringify(obj));
+    st.textContent='✓ Khôi phục thành công! Đang tải lại game…';
+    setTimeout(()=>location.reload(),450);
+  }catch(e){st.textContent='Không giải mã được bản lưu (sai Tên tài khoản hoặc sai Mã PIN).'}
 });
 
 start();chInit();
