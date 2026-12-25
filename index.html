@@ -543,10 +543,39 @@ footer button{min-height:28px;padding:3px 10px}
 /* ── gọn gàng giao diện chính: ẩn Truyền âm ngoài Claude, nút Hôm nay thoáng không bị cắt ── */
 .chatW[hidden]{display:none!important}
 header .ttlW span{display:none}
-#todo>.fhd{flex-wrap:wrap;gap:6px;justify-content:center}
+#todo>.fhd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #todo>.fhd>.lbl{display:none}
-#todo .tkcB{flex:1 1 auto;justify-content:center;padding:4px 8px;min-height:32px}
+#todo .tkcB{justify-content:center;padding:5px 7px;min-height:34px;width:100%}
 #frg:empty,#tq:empty,#rwT:empty,#gfT:empty{display:none}
+/* ── Khí Linh AI Mặc Ngọc (Riêng tư mỗi người chơi) ── */
+#aiB{border-color:rgba(102,230,192,.55);color:#aef7e0;background:linear-gradient(180deg,rgba(40,120,104,.22),rgba(18,48,46,.18))}
+#aiB:hover{border-color:#7ef7d4;box-shadow:0 0 12px rgba(102,230,192,.28)}
+#aiM{grid-template-columns:minmax(0,1fr);padding:8px}
+.modal>div.aiD{max-width:min(540px,100%);width:100%;box-sizing:border-box;padding:14px 12px;text-align:left;position:relative;justify-self:center;background:linear-gradient(180deg,#111d22,#0c1218);border-color:rgba(110,232,196,.55)}
+.aiHead{display:flex;align-items:center;gap:10px;padding-right:36px;margin-bottom:8px}
+.aiOrb{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 35% 30%,#a9ffe6,#249c82 58%,#0d302c);box-shadow:0 0 16px rgba(102,230,192,.55),inset 0 0 8px #ffffff66;animation:breathe 4s ease-in-out infinite}
+.aiTitle h2{margin:0;font-size:17px;color:#b8ffea;line-height:1.25}
+.aiTitle small{display:block;font-size:11.5px;color:#8cb8ad;margin-top:2px}
+.aiModeB{margin-left:auto;min-height:30px;padding:3px 9px;font-size:11.5px;border-radius:8px;border-color:rgba(110,232,196,.4);color:#b8ffea;flex:none}
+.aiSnap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;font-size:11px}
+.aiSnap span{padding:2px 8px;border-radius:99px;background:rgba(110,232,196,.09);border:1px solid rgba(110,232,196,.22);color:#cceee3}
+.aiCfg{background:#091115;border:1px solid rgba(110,232,196,.3);border-radius:10px;padding:9px;margin-bottom:8px;font-size:12px;display:flex;flex-direction:column;gap:6px}
+.aiCfg[hidden]{display:none}
+.aiCfg label{display:flex;flex-direction:column;gap:3px;color:#9fc9be;font-size:11.5px}
+.aiCfg input,.aiCfg select{background:#122026;border:1px solid rgba(110,232,196,.3);border-radius:8px;color:#e8fff8;padding:6px 8px;font-size:12.5px}
+.aiLog{list-style:none;margin:0 0 8px;padding:8px;height:255px;max-height:42vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:rgba(7,12,16,.7);border:1px solid rgba(110,232,196,.2);border-radius:11px;scroll-behavior:smooth}
+.aiMsg{max-width:88%;padding:8px 10px;border-radius:12px;font-size:13px;line-height:1.48;white-space:pre-line;word-break:break-word}
+.aiMsg.ai{align-self:flex-start;background:linear-gradient(135deg,rgba(32,88,78,.55),rgba(18,40,46,.78));border:1px solid rgba(110,232,196,.32);color:#e7fff8;border-bottom-left-radius:4px}
+.aiMsg.me{align-self:flex-end;background:linear-gradient(135deg,rgba(240,207,125,.24),rgba(120,90,42,.35));border:1px solid rgba(240,207,125,.42);color:#fff5dc;border-bottom-right-radius:4px}
+.aiMsg b.who{display:block;font-size:11px;margin-bottom:2px;color:#7ef7d4}
+.aiMsg.me b.who{color:var(--gold);text-align:right}
+.aiQuick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.aiQuick button{min-height:30px;padding:3px 9px;font-size:11.5px;border-radius:99px;background:rgba(110,232,196,.09);border:1px solid rgba(110,232,196,.3);color:#c8f9ea}
+.aiQuick button:hover{background:rgba(110,232,196,.2);border-color:#7ef7d4}
+.aiF{display:flex;gap:6px;align-items:center}
+.aiF input{flex:1;min-width:0;min-height:38px;padding:6px 10px;border-radius:10px;background:#0a1318;border:1px solid rgba(110,232,196,.35);color:#ebfff8;font-size:13px}
+.aiF button{min-height:38px;padding:4px 14px;border-radius:10px;font-size:12.5px;flex:none}
+.aiFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:#7da69c}
 </style></head><body>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span>Cảnh giới không giới hạn</span></div><div class="hr"><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <main>
@@ -589,7 +618,7 @@ header .ttlW span{display:none}
 <label class="chk" hidden><input type="checkbox" id="auto" checked> Tự động đột phá tiểu cảnh giới</label>
 
 <div class="gift orn" id="cult"><div class="row fhd"><span class="lbl">Chỉ số &amp; bí tịch</span><button id="dpB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Động phủ</button><button id="tkcB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>Tàng Kinh Các</button><button class="fold" data-fold="cult"></button></div><div class="st tv">Tu vi <b class="stat" id="tv">0</b> <span class="lbl" id="tvB"></span><span class="pg" id="tvG"><i id="tvP"></i></span><span class="lbl pgT" id="tvN"></span></div><div class="st tc">Thể chất <b class="stat" id="tc">0</b> <span class="lbl" id="tcB"></span><span class="pg" id="tcG"><i id="tcP"></i></span><span class="lbl pgT" id="tcN"></span></div><span class="lbl" id="books"></span><span class="lbl" id="frg"></span><span class="lbl" id="tq"></span></div>
-<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button></div>
+<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI</button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button></div>
 <div class="tdR" id="stkR"><span class="lbl">Chuỗi đăng nhập</span><span class="dots" id="stkD" aria-hidden="true"></span><span id="stkT"></span></div>
 <div class="tdR" id="tskR"><span class="lbl">Nhiệm vụ đạo lữ</span><span id="tskT"></span></div>
 <div class="tdR" id="trR" hidden><span class="lbl">Trận pháp</span><span id="trT"></span><button class="tkcB" id="trGo" type="button">Bày trận</button></div></div>
@@ -656,6 +685,31 @@ header .ttlW span{display:none}
   <div class="twQList" id="twQList"></div>
 </div>
 <div style="text-align:center;margin-top:10px"><button id="twX" type="button">Đóng</button></div>
+</div></div>
+<div class="modal" id="aiM" hidden><div role="dialog" aria-modal="true" aria-labelledby="aiH" class="aiD">
+<button type="button" class="mClose" data-close="aiX" aria-label="Đóng">✕</button>
+<div class="aiHead">
+  <div class="aiOrb" aria-hidden="true">🪷</div>
+  <div class="aiTitle"><h2 id="aiH">Mặc Ngọc · Khí Linh AI</h2><small id="aiSub">Quân Sư Cẩu Đạo &amp; Tri Kỷ Nghìn Năm · Riêng tư</small></div>
+  <button type="button" class="aiModeB" id="aiCfgB">⚙ API</button>
+</div>
+<div class="aiSnap" id="aiSnap"></div>
+<div class="aiCfg" id="aiCfg" hidden>
+  <div style="color:#b8ffea;font-weight:700">Cấu hình AI Thật (tùy chọn — để trống vẫn chạy Chế độ Bản địa miễn phí)</div>
+  <label>Nhà cung cấp<select id="aiProv"><option value="gemini">Google Gemini (miễn phí tại aistudio.google.com)</option><option value="openai">OpenAI (GPT)</option></select></label>
+  <label>API Key (chỉ lưu riêng trên trình duyệt máy này, không gửi đi nơi khác)<input type="password" id="aiKey" placeholder="Dán API key hoặc để trống dùng Bản địa…" autocomplete="off"></label>
+  <label>Model (mặc định: gemini-2.5-flash / gpt-4o-mini)<input type="text" id="aiMod" placeholder="gemini-2.5-flash"></label>
+  <div style="display:flex;gap:6px;justify-content:flex-end"><button type="button" id="aiCfgClr">Dùng Bản địa</button><button type="button" class="yes" id="aiCfgSv">Lưu</button></div>
+</div>
+<ul class="aiLog" id="aiLog" aria-live="polite"></ul>
+<div class="aiQuick" id="aiQ">
+  <button type="button" data-aiq="Ta có nên đột phá cảnh giới bây giờ không?">🔮 Nên đột phá?</button>
+  <button type="button" data-aiq="Soi Thông Thiên Tháp 3D và mẹo hạ Boss cho ta!">🗼 Mẹo Leo Tháp</button>
+  <button type="button" data-aiq="Kiểm tra chỉ số, trang bị và luyện thể hiện tại của ta.">🛡 Soi chỉ số &amp; Đồ</button>
+  <button type="button" data-aiq="Ngồi lâu hơi buồn, kể chút triết lý Cẩu Đạo đi Mặc Ngọc.">💬 Tâm sự Cẩu Đạo</button>
+</div>
+<form class="aiF" id="aiF"><input id="aiI" maxlength="240" placeholder="Hỏi Mặc Ngọc bất cứ điều gì…" autocomplete="off"><button type="submit" class="yes" id="aiSendB">Hỏi</button></form>
+<div class="aiFoot"><span>🔒 Đối thoại riêng tư của riêng bạn (không hiện ở Truyền âm)</span><div style="display:flex;gap:6px"><button type="button" id="aiClr" style="min-height:26px;padding:1px 8px;font-size:11px">Xóa trò chuyện</button><button type="button" id="aiX" style="min-height:26px;padding:1px 10px;font-size:11px">Đóng</button></div></div>
 </div></div>
 
 <script>
@@ -2933,6 +2987,132 @@ $('twIdleB').addEventListener('click',()=>{
   toast('Thu hoạch Rương treo máy: +'+twFmt(id.stones)+' Tinh Thạch & +'+twFmt(id.exp)+' Thể Phách');
   save();render();twUpdateUi();
 });
+
+// ── KHÍ LINH AI "MẶC NGỌC" — Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (Riêng tư mỗi người chơi, tách biệt hoàn toàn với Truyền Âm)
+const AI_HK='tstd_ai_hist_v1',AI_CK='tstd_ai_cfg_v1';
+let aiBusy=false;
+const aiCfgLoad=()=>{try{return Object.assign({prov:'gemini',key:'',mod:''},JSON.parse(localStorage.getItem(AI_CK)||'{}'))}catch(e){return{prov:'gemini',key:'',mod:''}}};
+const aiCfgSave=c=>{try{localStorage.setItem(AI_CK,JSON.stringify(c))}catch(e){}};
+const aiHistLoad=()=>{try{const a=JSON.parse(localStorage.getItem(AI_HK)||'[]');return Array.isArray(a)?a.slice(-30):[]}catch(e){return[]}};
+const aiHistSave=a=>{try{localStorage.setItem(AI_HK,JSON.stringify(a.slice(-30)))}catch(e){}};
+
+function aiStateSummary(){
+  const st=stg(S.s),W=twOf(),ps=twStats(),mon=twMonster(W.best+1),ch=Math.round(chance()*100);
+  return{
+    name:S.name||'Đạo hữu',realm:st.n,gioi:GIOI(st.m),qiPct:pct().toFixed(2).replace('.',',')+'%',
+    full:S.qi>=cost(S.s)-1e-9,maj:isMajor(),kiep:isMajor()&&stg(S.s+1).m>=KIEP,chance:ch,
+    fz:frozen(),tv:tvAll(),tc:tcAll(),lu:luOn(),books:(S.books||[]).length,sk:(S.sk||[]).length,
+    pills:bagSum(),best:W.best,nextF:W.best+1,nextBoss:Math.ceil((W.best+1)/10)*10,
+    bodyLv:W.bodyLv,bodyN:twBodyName(W.bodyLv),stones:W.stones,prot:W.prot,
+    power:ps.power,rec:mon.rec,hasChest:!!W.chest,qRdy:twQuestReadyCount(),
+    idleM:twIdleCalc().mins,minEnh:Math.min(...W.enh)
+  };
+}
+
+function aiLocalReply(q){
+  const s=aiStateSummary(),ql=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  if(s.fz)return 'Hừ, ta đã dặn rồi mà '+s.name+' vẫn liều — đang bị treo máy rồi đấy! Ngồi yên hít thở chờ tới 7:00 sáng mở khóa lại đi. Tranh thủ vào Thông Thiên Tháp 3D rèn Thể chất & gom Tinh Thạch, không có ai cấm luyện thể lúc treo máy đâu!';
+  if(/dot pha|thien kiep|canh gioi|len cap/.test(ql)){
+    if(!s.full)return 'Bình tĩnh nào '+s.name+', '+s.realm+' mới tích được '+s.qiPct+' linh khí thôi. Nguyên tắc số 1 của Cẩu Đạo là không nóng vội: cứ để trời đất tự rót linh khí, rảnh tay thì vào Thông Thiên Tháp 3D đánh quái kiếm thêm linh khí + Thể chất. Bao giờ đầy 100% rồi hẵng tính!';
+    if(!s.maj)return 'Linh khí đầy 100% rồi, tiểu cảnh giới không có rủi ro — phá luôn đi '+s.name+', còn chần chừ gì nữa!';
+    if(s.chance>=90)return 'Chà, '+s.chance+'% '+(s.kiep?'độ thiên kiếp':'đột phá đại cảnh giới')+' — cửa thắng sáng rực rồi đấy '+s.name+'! Có Phá chướng hương hay Trận pháp thì bật thêm cho tròn 100%, xong dứt khoát lên '+stg(S.s+1).n+' luôn!';
+    return 'Khoan liều nha '+s.name+'! Tỉ lệ '+(s.kiep?'độ kiếp':'đột phá')+' hiện chỉ có '+s.chance+'% thôi — rớt một phát bị treo máy tới sáng mai đấy! Cẩu Đạo khuyên thật: leo Thông Thiên Tháp 3D tăng Cấp Luyện Thể (mỗi cấp cộng +2 Thể chất gốc!), đốt thêm Phá chướng hương hoặc dùng đan Tu vi/Thể chất cho lên 85–90%+ hãy đột phá!';
+  }
+  if(/thap|boss|quai|ruong|leo/.test(ql)){
+    const lines=[];
+    if(s.hasChest)lines.push('Ơ kìa! Rương Vàng Boss đang nằm chờ trong Thông Thiên Tháp kìa, vào mở lấy Tinh Thạch & Trang Bị ngay đi!');
+    if(s.qRdy)lines.push('Có '+s.qRdy+' Nhiệm vụ Leo Tháp xong rồi chưa nhận thưởng — bỏ quên là phí lắm nhé!');
+    if(s.idleM>=10)lines.push('Rương treo máy đã tích '+s.idleM+' phút rồi, vào Thu hoạch một thể.');
+    const bossGap=s.nextBoss-s.best;
+    const tip=s.power>=s.rec?'Lực chiến '+twFmt(s.power)+' đang áp đảo tầng '+s.nextF+' (đề nghị '+twFmt(s.rec)+') — bật Auto leo thẳng tới Boss Tầng '+s.nextBoss+' luôn!'
+      :'Tầng '+s.nextF+' đề nghị '+twFmt(s.rec)+' lực chiến (hiện tại '+twFmt(s.power)+'). Cẩu Đạo mách nước: bấm "Luyện tầng '+Math.max(1,s.best)+'" vài lượt gom Tinh Thạch đập đồ, nhớ chọn thẻ Hút Máu ở tầng lẻ 5/15/25 và giữ 🔥 Kim Thân Bạo Phá để phá chiêu lúc Boss tụ lực đỏ!';
+    lines.push(tip+(bossGap>0&&bossGap<=3?' Chỉ còn '+bossGap+' tầng nữa là tới Boss Tầng '+s.nextBoss+' rơi Rương Vàng đấy!':''));
+    return lines.join('\n');
+  }
+  if(/chi so|do|trang bi|cuong hoa|luyen the|tinh thach/.test(ql)){
+    const eCost=twEnhCost(s.minEnh);
+    return 'Soi nhanh cho '+s.name+' nhé:\n• Cảnh giới: '+s.realm+' ('+s.qiPct+') · Tu vi '+s.tv+' · Thể chất '+s.tc+'\n• Tháp 3D: Tầng cao nhất '+s.best+' · '+s.bodyN+' · Lực chiến '+twFmt(s.power)+'\n• Kho: '+twFmt(s.stones)+' Tinh Thạch · '+s.prot+' Hộ Thạch · '+s.pills+' viên đan\n'+(s.stones>=eCost?'→ Đang dư Tinh Thạch kìa! Vào tab Trang Bị đập cường hóa (chỉ tốn '+twFmt(eCost)+' 💎) là lực chiến nhảy vọt ngay, thay đồ mới còn giữ nguyên cấp + miễn phí!':'→ Cứ bật Auto Tháp vài lượt gom đủ '+twFmt(eCost)+' Tinh Thạch rồi đập tiếp, nhớ +1 đến +5 là 100% lên, +11 trở lên hãy bật 🔰 Hộ Thạch cho chắc ăn!');
+  }
+  if(/dao lu|vo|song tu/.test(ql)){
+    return s.lu?'Hờ, '+s.name+' đã có '+s.lu+' vị Đạo Lữ bên cạnh rồi đấy! Đừng chỉ ngắm không nhé — nâng Thiện cảm lên cao để Đạo Lữ vào Thông Thiên Tháp 3D trợ chiến hồi máu + buff Công cho cực mạnh!'
+      :'Chưa có Đạo Lữ nào đâu '+s.name+' ơi — vượt qua Luyện Khí tầng 1 là cơ duyên đầu tiên sẽ tới. Lúc đó vừa có người bầu bạn, vừa có thêm Đạo Lữ trợ chiến 3D đánh Boss cực nhàn!';
+  }
+  return pick([
+    'Ngồi yên, thở đều nào '+s.name+'. Thiên hạ tranh nhau làm thiên kiêu đoản mệnh, còn ta với ngươi cứ Cẩu Đạo mà sống nghìn năm — kẻ sống lâu hơn đối thủ mới là người thắng cuối cùng!',
+    'Ở '+s.realm+' mới chỉ là khởi đầu của con đường vô tận thôi '+s.name+'. Hôm nay nhớ điểm danh, thu Rương treo máy trong Thông Thiên Tháp 3D và giữ sức nhé — tu tiên là đường dài, đừng vội!',
+    'Ngươi gọi Mặc Ngọc là có chuyện gì khó nghĩ à? Nếu đang phân vân đột phá hay đánh Boss tầng '+s.nextBoss+', cứ hỏi thẳng ta — quân sư nghìn năm không bao giờ để tri kỷ chịu thiệt đâu!',
+    'Nhìn ngươi cày '+s.bodyN+' mà ta cũng thấy mát lòng. Vừa luyện khí vừa luyện thể thế này, sau này độ Thiên Kiếp cứ gọi là đứng cười cho sét đánh gãi ngứa!'
+  ]);
+}
+
+async function aiAskLLM(userMsg,hist){
+  const cfg=aiCfgLoad();if(!cfg.key)return null;
+  const s=aiStateSummary();
+  const sys='Bạn là Mặc Ngọc — Khí Linh AI cổ xưa, Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm của riêng người chơi trong game tu tiên "Trường Sinh Tu Đạo". Phong cách: tiếng Việt tự nhiên, thực tế, dí dỏm, hơi cà khịa nhẹ nhưng cực kỳ chân thành và luôn bảo vệ người chơi sống lâu thắng chắc. Trả lời ngắn gọn 2–4 câu, bám sát số liệu thật hiện tại của người chơi: Đạo hiệu='+s.name+', Cảnh giới='+s.realm+' ('+s.qiPct+'), Tỉ lệ đột phá='+s.chance+'%, Tu vi='+s.tv+', Thể chất='+s.tc+', Số Đạo Lữ='+s.lu+', Thông Thiên Tháp 3D tầng cao nhất='+s.best+', Luyện Thể='+s.bodyN+', Lực chiến='+s.power+', Tinh Thạch='+s.stones+', Hộ Thạch='+s.prot+', Túi đan='+s.pills+'.';
+  const recent=hist.slice(-8);
+  if(cfg.prov==='openai'){
+    const mod=(cfg.mod||'gpt-4o-mini').trim();
+    const msgs=[{role:'system',content:sys}].concat(recent.map(m=>({role:m.r==='me'?'user':'assistant',content:m.t}))).concat([{role:'user',content:userMsg}]);
+    const res=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.key},body:JSON.stringify({model:mod,messages:msgs,max_tokens:260,temperature:0.85})});
+    if(!res.ok)throw new Error('OpenAI '+res.status);
+    const j=await res.json();return j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content?j.choices[0].message.content.trim():null;
+  }else{
+    const mod=(cfg.mod||'gemini-2.5-flash').trim();
+    const contents=recent.map(m=>({role:m.r==='me'?'user':'model',parts:[{text:m.t}]})).concat([{role:'user',parts:[{text:userMsg}]}]);
+    const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(mod)+':generateContent?key='+encodeURIComponent(cfg.key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{maxOutputTokens:300,temperature:0.85}})});
+    if(!res.ok)throw new Error('Gemini '+res.status);
+    const j=await res.json();const txt=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts.map(p=>p.text||'').join('').trim();
+    return txt||null;
+  }
+}
+
+function aiRender(){
+  const s=aiStateSummary(),cfg=aiCfgLoad(),hist=aiHistLoad();
+  $('aiSub').textContent='Quân Sư Cẩu Đạo · '+(cfg.key?(cfg.prov==='openai'?'OpenAI':'Gemini AI'):'Chế độ Bản địa (miễn phí)');
+  $('aiSnap').innerHTML='<span>'+s.realm+' ('+s.qiPct+')</span><span>🗼 Tầng '+s.best+'</span><span>🛡 '+s.bodyN+'</span><span>💎 '+twFmt(s.stones)+'</span>';
+  const ul=$('aiLog');ul.textContent='';
+  if(!hist.length){
+    const greet='Chào '+s.name+'! Ta là Mặc Ngọc — Khí Linh riêng của ngươi. Ta đang soi thấy ngươi ở '+s.realm+' và đã leo tới Tầng '+s.best+' Thông Thiên Tháp. Có chuyện gì cứ hỏi riêng ta, đừng lo bị ai ở Truyền âm nghe lén!';
+    hist.push({r:'ai',t:greet});aiHistSave(hist);
+  }
+  hist.forEach(m=>{
+    const li=document.createElement('li');li.className='aiMsg '+m.r;
+    const w=document.createElement('b');w.className='who';w.textContent=m.r==='me'?(S.name||'Bạn'):'✨ Mặc Ngọc';
+    li.append(w,document.createTextNode(m.t));ul.append(li);
+  });
+  ul.scrollTop=ul.scrollHeight;
+}
+
+async function aiSend(txt){
+  txt=String(txt||'').trim().slice(0,240);if(!txt||aiBusy)return;
+  aiBusy=true;$('aiSendB').disabled=true;$('aiI').value='';
+  const hist=aiHistLoad();hist.push({r:'me',t:txt});aiHistSave(hist);aiRender();
+  const ul=$('aiLog'),waitLi=document.createElement('li');waitLi.className='aiMsg ai';waitLi.innerHTML='<b class="who">✨ Mặc Ngọc</b>Đang bấm đốt ngón tay tính quẻ…';ul.append(waitLi);ul.scrollTop=ul.scrollHeight;
+  let reply=null;
+  try{reply=await aiAskLLM(txt,hist.slice(0,-1))}catch(e){reply=null}
+  if(!reply)reply=aiLocalReply(txt);
+  hist.push({r:'ai',t:reply});aiHistSave(hist);aiRender();
+  aiBusy=false;$('aiSendB').disabled=false;$('aiI').focus();
+}
+
+function aiOpen(){
+  const cfg=aiCfgLoad();$('aiProv').value=cfg.prov||'gemini';$('aiKey').value=cfg.key||'';$('aiMod').value=cfg.mod||'';
+  $('aiCfg').hidden=true;$('aiM').hidden=false;$('aiM').firstElementChild.scrollTop=0;aiRender();
+}
+$('aiB').addEventListener('click',aiOpen);
+$('aiX').addEventListener('click',()=>{$('aiM').hidden=true});
+$('aiCfgB').addEventListener('click',()=>{$('aiCfg').hidden=!$('aiCfg').hidden});
+$('aiCfgSv').addEventListener('click',()=>{
+  aiCfgSave({prov:$('aiProv').value,key:$('aiKey').value.trim(),mod:$('aiMod').value.trim()});
+  $('aiCfg').hidden=true;aiRender();toast($('aiKey').value.trim()?'Đã bật Mặc Ngọc AI Thật!':'Đã chuyển sang Mặc Ngọc Bản địa (miễn phí)');
+});
+$('aiCfgClr').addEventListener('click',()=>{
+  $('aiKey').value='';$('aiMod').value='';aiCfgSave({prov:'gemini',key:'',mod:''});$('aiCfg').hidden=true;aiRender();toast('Đã về Mặc Ngọc Bản địa (miễn phí)');
+});
+$('aiClr').addEventListener('click',()=>{aiHistSave([]);aiRender()});
+$('aiQ').addEventListener('click',e=>{const b=e.target.closest('[data-aiq]');if(b)aiSend(b.dataset.aiq)});
+$('aiF').addEventListener('submit',e=>{e.preventDefault();aiSend($('aiI').value)});
 
 start();chInit();
 }
