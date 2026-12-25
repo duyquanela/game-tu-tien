@@ -2193,7 +2193,12 @@ function twBtn(){
   b.classList.toggle('has',has>0);n.hidden=!has;if(has)n.textContent=has;
 }
 
-// ── 3D Tower Combat & Visual State
+// ── 3D Tower Combat & Visual State + Painted Transparent Sprites
+const TW_IMG={};
+[['hero','thap-tu-si.png'],['boss','thap-boss.png'],['mob','thap-quai.png'],['chest','thap-ruong.png']].forEach(([k,src])=>{
+  const im=new Image();im.decoding='async';im.src=src;TW_IMG[k]=im;
+});
+const twImgOk=k=>TW_IMG[k]&&TW_IMG[k].complete&&TW_IMG[k].naturalWidth>0;
 let twTab='fight',twRaf=0,twLastT=0;
 let twB={active:false,mon:null,pMax:100,pHp:100,pSh:0,mHp:100,mMax:100,qi:40,rage:35,pSwing:0,mSwing:0,bossCh:0,bossStun:0,daoCd:10,daoBuff:0,daoVis:0,pLunge:0,mLunge:0,shake:0,bolt:0,t:0,projs:[],waves:[],floats:[],sparks:[],chestOpen:0,chestOpened:false,waitNext:0,ended:false,needBuff:false};
 
@@ -2585,69 +2590,69 @@ function twDraw3D(dt){
     ctx.fillStyle=th.glow;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1.2,2.2*(1-py/2.8)),0,7);ctx.fill();
   }
 
-  // If Boss Golden Chest is active, draw 3D Spinning Golden Chest!
+  // If Boss Golden Chest is active, draw Illustrated 3D Golden Dragon Chest!
   const Wst=twOf();
   if(Wst.chest){
-    const cyB=0.55+Math.sin(t*2.4)*0.12,cYaw=t*0.85,cc=Math.cos(cYaw),cs=Math.sin(cYaw);
-    const cp=(lx,ly,lz)=>proj(lx*cc-lz*cs,cyB+ly,lx*cs+lz*cc);
-    // Volumetric glow behind chest
-    const ctr=proj(0,cyB+0.5,0);
-    const rg=ctx.createRadialGradient(ctr.x,ctr.y,6,ctr.x,ctr.y,95*(twB.chestOpened?1.45:1));
-    rg.addColorStop(0,twB.chestOpened?'rgba(255,235,140,.85)':'rgba(240,200,90,.48)');
-    rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(ctr.x,ctr.y,110,0,7);ctx.fill();
-    // 3D Chest Base Box
-    const bw=0.72,bh=0.62,bd=0.52;
-    const v=[[-bw,0,-bd],[bw,0,-bd],[bw,0,bd],[-bw,0,bd],[-bw,bh,-bd],[bw,bh,-bd],[bw,bh,bd],[-bw,bh,bd]].map(([x,y,z])=>cp(x,y,z));
-    [[0,1,5,4,'#8a5b14'],[1,2,6,5,'#b87c1e'],[2,3,7,6,'#e3a936'],[3,0,4,7,'#a66d18']].forEach(([a,b,c,d,col])=>poly([v[a],v[b],v[c],v[d]],col,'#ffe694',1.5));
-    // 3D Hinged Lid (pops open when chestOpened!)
+    const cyB=0.55+Math.sin(t*2.4)*0.12,ctr=proj(0,cyB+0.6,0);
     if(twB.chestOpened&&twB.chestOpen<1)twB.chestOpen=Math.min(1,twB.chestOpen+dt*2.4);
-    const ang=twB.chestOpen*1.35,la=Math.cos(ang),ls=Math.sin(ang);
-    const lp=(lx,ly,lz)=>{const dz=lz+bd,ny=bh+ly*la+dz*ls,nz=-bd-ly*ls+dz*la;return cp(lx,ny,nz)};
-    const lv=[[-bw,0,-bd],[bw,0,-bd],[bw,0,bd],[-bw,0,bd],[-bw,0.34,-bd*0.8],[bw,0.34,-bd*0.8],[bw,0.34,bd*0.8],[-bw,0.34,bd*0.8]].map(([x,y,z])=>lp(x,y,z));
-    [[4,5,6,7,'#ffd466'],[2,3,7,6,'#f0b83d'],[1,2,6,5,'#c98c24'],[3,0,4,7,'#c98c24']].forEach(([a,b,c,d,col])=>poly([lv[a],lv[b],lv[c],lv[d]],col,'#fff3bd',1.4));
-    // Rays bursting out when opened
-    if(twB.chestOpen>0.15){
-      ctx.save();ctx.globalAlpha=0.55*twB.chestOpen;
-      for(let i=0;i<7;i++){
-        const ra=-Math.PI*0.85+i*0.28+Math.sin(t*3+i)*0.05;
-        ctx.beginPath();ctx.moveTo(ctr.x,ctr.y);ctx.lineTo(ctr.x+Math.cos(ra)*140,ctr.y+Math.sin(ra)*140);
-        ctx.strokeStyle='#ffe89c';ctx.lineWidth=4;ctx.stroke();
-      }
-      ctx.restore();
+    const rg=ctx.createRadialGradient(ctr.x,ctr.y,8,ctr.x,ctr.y,110*(twB.chestOpened?1.45:1));
+    rg.addColorStop(0,twB.chestOpened?'rgba(255,238,145,.92)':'rgba(240,200,90,.55)');
+    rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(ctr.x,ctr.y,125,0,7);ctx.fill();
+    // Volumetric light rays behind chest
+    ctx.save();ctx.globalAlpha=twB.chestOpened?(0.75*twB.chestOpen):0.25;
+    for(let i=0;i<9;i++){
+      const ra=-Math.PI*0.92+i*0.23+Math.sin(t*2.4+i)*0.04;
+      ctx.beginPath();ctx.moveTo(ctr.x,ctr.y);ctx.lineTo(ctr.x+Math.cos(ra)*160,ctr.y+Math.sin(ra)*160);
+      ctx.strokeStyle='#ffe89c';ctx.lineWidth=twB.chestOpened?5:2.5;ctx.stroke();
+    }
+    ctx.restore();
+    if(twImgOk('chest')){
+      const pop=1+twB.chestOpen*0.18+Math.sin(t*3)*0.03,sz=ctr.sc*2.65*pop;
+      const sh=proj(0,0.03,0);
+      ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(sh.x,sh.y,sz*0.36,sz*0.11,0,0,7);ctx.fill();
+      ctx.save();ctx.translate(ctr.x,ctr.y);ctx.rotate(Math.sin(t*2.2)*0.035);
+      ctx.shadowColor=twB.chestOpened?'#fff0a0':'#f0c25a';ctx.shadowBlur=twB.chestOpened?26:14;
+      ctx.drawImage(TW_IMG.chest,-sz*0.5,-sz*0.52,sz,sz);ctx.restore();
+    }else{
+      const cYaw=t*0.85,cc=Math.cos(cYaw),cs=Math.sin(cYaw),cp=(lx,ly,lz)=>proj(lx*cc-lz*cs,cyB+ly,lx*cs+lz*cc);
+      const bw=0.72,bh=0.62,bd=0.52;
+      const v=[[-bw,0,-bd],[bw,0,-bd],[bw,0,bd],[-bw,0,bd],[-bw,bh,-bd],[bw,bh,-bd],[bw,bh,bd],[-bw,bh,bd]].map(([x,y,z])=>cp(x,y,z));
+      [[0,1,5,4,'#8a5b14'],[1,2,6,5,'#b87c1e'],[2,3,7,6,'#e3a936'],[3,0,4,7,'#a66d18']].forEach(([a,b,c,d,col])=>poly([v[a],v[b],v[c],v[d]],col,'#ffe694',1.5));
     }
   }else{
-    // ── Normal / Boss Combat 3D Entities
+    // ── Normal / Boss Combat 3D Entities (Illustrated Sprites + 3D Arena & VFX)
     const ps=twStats(),auraCol=twAuraCol(Wst.bodyLv);
     // 1. Cultivator (Left)
-    const px=-1.65+twB.pLunge*1.2,py=0.06+Math.sin(t*3.2)*0.06;
-    // Body-Tier 3D Aura Ring under cultivator
+    const px=-1.6+twB.pLunge*1.25,py=0.04+Math.sin(t*3.0)*0.04;
+    const pFoot=proj(px,0.03,0);
+    // Ground shadow + Body-Tier 3D Aura Ring under boots
+    ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(pFoot.x,pFoot.y,pFoot.sc*0.62,pFoot.sc*0.18,0,0,7);ctx.fill();
     ctx.beginPath();
-    for(let i=0;i<=24;i++){const a=i*Math.PI*2/24;const p=proj(px+Math.cos(a)*0.68,0.05,Math.sin(a)*0.55);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+    for(let i=0;i<=24;i++){const a=i*Math.PI*2/24;const p=proj(px+Math.cos(a)*0.82,0.04,Math.sin(a)*0.62);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
     ctx.strokeStyle=auraCol;ctx.lineWidth=2.2;ctx.stroke();
-    // 3D Robe + Shoulders + Head + Flying Sword
-    const pBotL=proj(px-0.36,py,0.18),pBotR=proj(px+0.36,py,-0.18),pMidL=proj(px-0.24,py+1.15,0.12),pMidR=proj(px+0.24,py+1.15,-0.12),pTop=proj(px,py+1.45,0);
-    poly([pBotL,pBotR,pMidR,pMidL],'#e6eefc',auraCol,1.4);
-    const pSashL=proj(px-0.26,py+0.62,0.13),pSashR=proj(px+0.26,py+0.62,-0.13),pSashL2=proj(px-0.28,py+0.5,0.14),pSashR2=proj(px+0.28,py+0.5,-0.14);
-    poly([pSashL,pSashR,pSashR2,pSashL2],'#4bb6e8',null);
-    const pHead=proj(px,py+1.58,0);
-    ctx.fillStyle='#f7e3cf';ctx.beginPath();ctx.arc(pHead.x,pHead.y,pHead.sc*0.17,0,7);ctx.fill();
-    ctx.fillStyle='#1a1428';ctx.beginPath();ctx.arc(pHead.x,pHead.y-pHead.sc*0.05,pHead.sc*0.16,Math.PI,Math.PI*2);ctx.fill();
-    // Cultivator Sword
-    const sw1=proj(px+0.25,py+0.9,0.2),sw2=proj(px+1.05+twB.pLunge*0.7,py+1.25,0.05);
-    ctx.strokeStyle='#8be8ff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sw1.x,sw1.y);ctx.lineTo(sw2.x,sw2.y);ctx.stroke();
+
+    if(twImgOk('hero')){
+      const pAnc=proj(px,py,0),sz=pAnc.sc*2.65,breath=1+Math.sin(t*3.2)*0.015;
+      ctx.save();ctx.translate(pAnc.x,pAnc.y);ctx.rotate(twB.pLunge*0.18);ctx.scale(1,breath);
+      ctx.shadowColor=auraCol;ctx.shadowBlur=14;
+      ctx.drawImage(TW_IMG.hero,-sz*0.48,-sz*0.92,sz,sz);ctx.restore();
+    }else{
+      const pBotL=proj(px-0.36,py,0.18),pBotR=proj(px+0.36,py,-0.18),pMidL=proj(px-0.24,py+1.15,0.12),pMidR=proj(px+0.24,py+1.15,-0.12);
+      poly([pBotL,pBotR,pMidR,pMidL],'#e6eefc',auraCol,1.4);
+    }
     // 4-Piece Set Bonus Orbiting 3D Flying Swords
     if(ps.hasSet){
       for(let k=0;k<3;k++){
-        const a=t*2.8+k*Math.PI*2/3,sx=px+Math.cos(a)*0.85,sz=Math.sin(a)*0.65,sy2=py+1.1+Math.sin(t*4+k)*0.15;
-        const sA=proj(sx,sy2,sz),sB=proj(sx+0.28,sy2+0.12,sz);
-        ctx.strokeStyle='#ffe082';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(sA.x,sA.y);ctx.lineTo(sB.x,sB.y);ctx.stroke();
+        const a=t*2.8+k*Math.PI*2/3,sx=px+Math.cos(a)*0.95,sz=Math.sin(a)*0.65,sy2=py+1.25+Math.sin(t*4+k)*0.15;
+        const sA=proj(sx,sy2,sz),sB=proj(sx+0.32,sy2+0.12,sz);
+        ctx.strokeStyle='#ffe082';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(sA.x,sA.y);ctx.lineTo(sB.x,sB.y);ctx.stroke();
       }
     }
     // Golden Shield Dome if pSh > 0
     if(twB.pSh>0){
-      const sc=proj(px,py+0.85,0);
-      ctx.strokeStyle='rgba(255,224,130,.75)';ctx.fillStyle='rgba(255,224,130,.12)';ctx.lineWidth=2;
-      ctx.beginPath();ctx.arc(sc.x,sc.y,sc.sc*0.72,0,7);ctx.fill();ctx.stroke();
+      const sc=proj(px,py+1.05,0);
+      ctx.strokeStyle='rgba(255,224,130,.8)';ctx.fillStyle='rgba(255,224,130,.12)';ctx.lineWidth=2.2;
+      ctx.beginPath();ctx.arc(sc.x,sc.y,sc.sc*0.95,0,7);ctx.fill();ctx.stroke();
     }
     // 3D Lightning Strike on Body Tier Breakthrough
     if(twB.bolt>0){
@@ -2660,7 +2665,7 @@ function twDraw3D(dt){
 
     // 2. Đạo Lữ 3D Spirit Support Projection
     if(twB.daoVis>0){
-      const dx=-2.55,dy=0.35+Math.sin(t*4)*0.08,dz=-0.55;
+      const dx=-2.6,dy=0.35+Math.sin(t*4)*0.08,dz=-0.55;
       ctx.save();ctx.globalAlpha=Math.min(1,twB.daoVis);
       const d1=proj(dx-0.25,dy,dz),d2=proj(dx+0.25,dy,dz),d3=proj(dx,dy+1.25,dz);
       poly([d1,d2,d3],'#ff9ec7','#ffe4f0',1.4);
@@ -2669,32 +2674,30 @@ function twDraw3D(dt){
     }
 
     // 3. Monster / Towering Boss (Right)
-    const mx=1.7-twB.mLunge*1.2,scM=mon.isGrand?1.52:mon.isBoss?1.32:0.95,my=0.05+Math.sin(t*2.6+1)*0.08;
-    const mc=mon.isBoss?th.bc:th.mc;
-    // Boss orbiting rings + Red Charge Warning Sphere
+    const mx=1.65-twB.mLunge*1.25,scM=mon.isGrand?1.35:mon.isBoss?1.18:1.0,my=0.04+Math.sin(t*2.6+1)*0.04;
+    const mc=mon.isBoss?th.bc:th.mc,mFoot=proj(mx,0.03,0);
+    ctx.fillStyle='rgba(0,0,0,.48)';ctx.beginPath();ctx.ellipse(mFoot.x,mFoot.y,mFoot.sc*0.75*scM,mFoot.sc*0.21*scM,0,0,7);ctx.fill();
+    // Boss orbiting rings + Red Charge Warning Aura
     if(mon.isBoss){
       ctx.beginPath();
-      for(let i=0;i<=28;i++){const a=i*Math.PI*2/28+t*1.2;const p=proj(mx+Math.cos(a)*0.95*scM,0.06,Math.sin(a)*0.75*scM);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
-      ctx.strokeStyle=twB.bossCh>=5.5?'#ff2e4c':mc+'aa';ctx.lineWidth=twB.bossCh>=5.5?3:1.8;ctx.stroke();
+      for(let i=0;i<=28;i++){const a=i*Math.PI*2/28+t*1.2;const p=proj(mx+Math.cos(a)*1.05*scM,0.05,Math.sin(a)*0.78*scM);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+      ctx.strokeStyle=twB.bossCh>=5.5?'#ff2e4c':mc+'aa';ctx.lineWidth=twB.bossCh>=5.5?3.2:1.8;ctx.stroke();
       if(twB.bossCh>=5.5&&twB.bossStun<=0){
-        const chC=proj(mx,my+1.1*scM,0);
-        ctx.fillStyle='rgba(255,40,70,'+(0.18+0.16*Math.sin(t*14))+')';
-        ctx.beginPath();ctx.arc(chC.x,chC.y,chC.sc*0.95*scM,0,7);ctx.fill();
+        const chC=proj(mx,my+1.25*scM,0);
+        ctx.fillStyle='rgba(255,40,70,'+(0.22+0.18*Math.sin(t*14))+')';
+        ctx.beginPath();ctx.arc(chC.x,chC.y,chC.sc*1.15*scM,0,7);ctx.fill();
       }
     }
-    // 3D Faceted Monster Body + Horns + Glowing Eyes
-    const mBL=proj(mx-0.44*scM,my,0.22),mBR=proj(mx+0.44*scM,my,-0.22),mML=proj(mx-0.56*scM,my+1.15*scM,0.24),mMR=proj(mx+0.56*scM,my+1.15*scM,-0.24),mTop=proj(mx,my+1.65*scM,0);
-    poly([mBL,mBR,mMR,mML],'#261428',mc,1.8);
-    poly([mML,mMR,mTop],'#3a1936',mc,1.6);
-    // Horns for Boss
-    if(mon.isBoss){
-      const hl1=proj(mx-0.25*scM,my+1.52*scM,0),hl2=proj(mx-0.62*scM,my+2.05*scM,0),hr1=proj(mx+0.25*scM,my+1.52*scM,0),hr2=proj(mx+0.62*scM,my+2.05*scM,0);
-      ctx.strokeStyle='#ffd27a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(hl1.x,hl1.y);ctx.lineTo(hl2.x,hl2.y);ctx.moveTo(hr1.x,hr1.y);ctx.lineTo(hr2.x,hr2.y);ctx.stroke();
+    const spKey=mon.isBoss?'boss':'mob';
+    if(twImgOk(spKey)){
+      const mAnc=proj(mx,my,0),sz=mAnc.sc*(mon.isBoss?2.85:2.55)*scM,breath=1+Math.sin(t*2.8+1)*0.018;
+      ctx.save();ctx.translate(mAnc.x,mAnc.y);ctx.rotate(-twB.mLunge*0.16);ctx.scale(1,breath);
+      ctx.shadowColor=twB.bossStun>0?'#ffe082':(twB.bossCh>=5.5?'#ff2e4c':mc);ctx.shadowBlur=twB.bossCh>=5.5?24:14;
+      ctx.drawImage(TW_IMG[spKey],-sz*0.5,-sz*0.92,sz,sz);ctx.restore();
+    }else{
+      const mBL=proj(mx-0.44*scM,my,0.22),mBR=proj(mx+0.44*scM,my,-0.22),mML=proj(mx-0.56*scM,my+1.15*scM,0.24),mMR=proj(mx+0.56*scM,my+1.15*scM,-0.24),mTop=proj(mx,my+1.65*scM,0);
+      poly([mBL,mBR,mMR,mML],'#261428',mc,1.8);poly([mML,mMR,mTop],'#3a1936',mc,1.6);
     }
-    // Glowing eyes
-    const eL=proj(mx-0.16*scM,my+1.26*scM,0.22),eR=proj(mx+0.06*scM,my+1.26*scM,0.26);
-    ctx.fillStyle=twB.bossStun>0?'#ffe082':'#ff4d6d';
-    ctx.beginPath();ctx.arc(eL.x,eL.y,3.2*scM,0,7);ctx.arc(eR.x,eR.y,3.2*scM,0,7);ctx.fill();
   }
 
   // 3D Waves (Kim Thân Shockwave)
