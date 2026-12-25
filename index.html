@@ -576,6 +576,17 @@ header .ttlW span{display:none}
 .aiF input{flex:1;min-width:0;min-height:38px;padding:6px 10px;border-radius:10px;background:#0a1318;border:1px solid rgba(110,232,196,.35);color:#ebfff8;font-size:13px}
 .aiF button{min-height:38px;padding:4px 14px;border-radius:10px;font-size:12.5px;flex:none}
 .aiFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:#7da69c}
+/* ── Thanh nhắc thông minh 1 dòng của Khí Linh Mặc Ngọc ── */
+.aiTip{display:flex;align-items:center;gap:8px;padding:7px 9px;margin-bottom:8px;border-radius:11px;background:linear-gradient(90deg,rgba(32,110,96,.24),rgba(18,42,54,.3));border:1px solid rgba(110,232,196,.42);font-size:12px;line-height:1.35;color:#dffef4}
+.aiTip[hidden]{display:none}
+.aiTip .aiTipT{flex:1;min-width:0}
+.aiTip .aiTipT b{color:#8bfce0}
+.aiTip .aiTipGo{min-height:28px;padding:2px 10px;font-size:11.5px;border-radius:8px;border-color:#7ef7d4;background:rgba(110,232,196,.16);color:#d7fff3;font-weight:700;flex:none;white-space:nowrap}
+.aiTip .aiTipGo:hover{background:rgba(110,232,196,.28)}
+.aiTip .aiTipX{min-height:26px;width:26px;padding:0;border:0;background:transparent;color:#8cb8ad;font-size:14px;flex:none;cursor:pointer}
+.aiTip .aiTipX:hover{color:#fff}
+#aiB .aiDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6ef7c8;box-shadow:0 0 8px #6ef7c8;margin-left:5px;vertical-align:1px}
+#aiB .aiDot[hidden]{display:none}
 </style></head><body>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span>Cảnh giới không giới hạn</span></div><div class="hr"><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <main>
@@ -608,6 +619,7 @@ header .ttlW span{display:none}
 </div>
 
 <section class="panel orn" aria-label="Tu luyện">
+<div class="aiTip" id="aiTip" hidden><span class="aiTipT" id="aiTipT"></span><button type="button" class="aiTipGo" id="aiTipGo"></button><button type="button" class="aiTipX" id="aiTipX" aria-label="Ẩn nhắc nhở">✕</button></div>
 <div>
 <div class="row qRow"><span><span class="lbl">Linh khí</span> <span class="big" id="qp">0,00%</span> <span class="lbl">(<span id="qi">0</span> / <span id="qc">0</span>)</span></span><span class="lbl">Kế tiếp: <span id="next"></span></span></div>
 <div class="barW"><div class="bar" id="bar"><i id="barI"></i></div></div>
@@ -618,7 +630,7 @@ header .ttlW span{display:none}
 <label class="chk" hidden><input type="checkbox" id="auto" checked> Tự động đột phá tiểu cảnh giới</label>
 
 <div class="gift orn" id="cult"><div class="row fhd"><span class="lbl">Chỉ số &amp; bí tịch</span><button id="dpB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Động phủ</button><button id="tkcB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>Tàng Kinh Các</button><button class="fold" data-fold="cult"></button></div><div class="st tv">Tu vi <b class="stat" id="tv">0</b> <span class="lbl" id="tvB"></span><span class="pg" id="tvG"><i id="tvP"></i></span><span class="lbl pgT" id="tvN"></span></div><div class="st tc">Thể chất <b class="stat" id="tc">0</b> <span class="lbl" id="tcB"></span><span class="pg" id="tcG"><i id="tcP"></i></span><span class="lbl pgT" id="tcN"></span></div><span class="lbl" id="books"></span><span class="lbl" id="frg"></span><span class="lbl" id="tq"></span></div>
-<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI</button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button></div>
+<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI<i class="aiDot" id="aiDot" hidden></i></button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button></div>
 <div class="tdR" id="stkR"><span class="lbl">Chuỗi đăng nhập</span><span class="dots" id="stkD" aria-hidden="true"></span><span id="stkT"></span></div>
 <div class="tdR" id="tskR"><span class="lbl">Nhiệm vụ đạo lữ</span><span id="tskT"></span></div>
 <div class="tdR" id="trR" hidden><span class="lbl">Trận pháp</span><span id="trT"></span><button class="tkcB" id="trGo" type="button">Bày trận</button></div></div>
@@ -1379,7 +1391,7 @@ function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),
   {const now=trNow(),s=now.length?[...new Set(now.map(x=>trEvName(x.k)))].join(' · ')+': '+now.map(x=>x.n+((S.tdo||[]).includes(x.k)?'':' (chưa có trận đồ)')).join(', '):'';
    $('trR').hidden=!now.length;if($('trT').textContent!==s)$('trT').textContent=s}
   // Hôm nay: túi đan, chuỗi đăng nhập 7 ngày, nhiệm vụ đạo lữ
-  $('bagN').textContent=bagSum();tcBtn();twBtn();
+  $('bagN').textContent=bagSum();tcBtn();twBtn();if(typeof aiTipSync==='function')aiTipSync();
   {const d=S.streak||0,k=S.checked&&d?((d-1)%7)+1:d%7,today=!S.checked&&!fz;
    const sg=k+'|'+today;if($('stkD').dataset.s!==sg){$('stkD').dataset.s=sg;$('stkD').innerHTML=[1,2,3,4,5,6,7].map(n=>'<i class="'+(n<=k?'on':'')+(today&&n===k+1?' now':'')+(n===7?' big':'')+'"></i>').join('')}
    $('stkT').textContent=S.checked&&k===7?'Ngày 7: đã nhận quà lớn!':'Ngày '+k+'/7 · '+(7-k===1&&today?'đăng nhập hôm nay nhận quà lớn':'còn '+(7-k)+' ngày tới quà lớn');
@@ -3097,8 +3109,9 @@ async function aiSend(txt){
 }
 
 function aiOpen(){
+  if(!UI.aiWelcomed){UI.aiWelcomed=true;uiSave()}
   const cfg=aiCfgLoad();$('aiProv').value=cfg.prov||'gemini';$('aiKey').value=cfg.key||'';$('aiMod').value=cfg.mod||'';
-  $('aiCfg').hidden=true;$('aiM').hidden=false;$('aiM').firstElementChild.scrollTop=0;aiRender();
+  $('aiCfg').hidden=true;$('aiM').hidden=false;$('aiM').firstElementChild.scrollTop=0;aiRender();aiTipSync();
 }
 $('aiB').addEventListener('click',aiOpen);
 $('aiX').addEventListener('click',()=>{$('aiM').hidden=true});
@@ -3113,6 +3126,51 @@ $('aiCfgClr').addEventListener('click',()=>{
 $('aiClr').addEventListener('click',()=>{aiHistSave([]);aiRender()});
 $('aiQ').addEventListener('click',e=>{const b=e.target.closest('[data-aiq]');if(b)aiSend(b.dataset.aiq)});
 $('aiF').addEventListener('submit',e=>{e.preventDefault();aiSend($('aiI').value)});
+
+// ── Thanh nhắc thông minh 1 dòng của Mặc Ngọc (tự soi việc quan trọng nhất, xong hết tự ẩn)
+let aiTipDismissKey='',aiTipAct=null,aiTipLastSig='';
+function aiTipSync(){
+  const box=$('aiTip'),dot=$('aiDot');if(!box)return;
+  const s=aiStateSummary(),W=twOf(),idle=twIdleCalc();
+  let tip=null;
+  if(!UI.aiWelcomed){
+    tip={k:'welcome',txt:'<b>🪷 Mặc Ngọc:</b> Chào '+s.name+'! Ta là Khí Linh riêng của ngươi — bấm Điểm danh rồi vào Tháp 3D luyện thể nhé.',btn:'Gặp Mặc Ngọc',act:()=>{UI.aiWelcomed=true;uiSave();aiOpen()}};
+  }else if(!S.checked&&!s.fz){
+    tip={k:'checkin_'+S.day,txt:'<b>🪷 Mặc Ngọc:</b> Chưa điểm danh hôm nay — bấm nhận <b>+0,1% linh khí</b> & giữ chuỗi 7 ngày!',btn:'Điểm danh',act:()=>{if(!$('chk').disabled)$('chk').click()}};
+  }else if(W.chest&&!W.chest.opened){
+    tip={k:'chest_'+W.chest.f,txt:'<b>🪷 Mặc Ngọc:</b> <b>Rương Vàng Boss Tầng '+W.chest.f+'</b> đang chờ mở nhận Tinh Thạch & Trang Bị!',btn:'Mở Rương',act:()=>{twOpen()}};
+  }else if(s.full&&!s.fz){
+    if(s.maj&&s.chance<85){
+      tip={k:'brk_low_'+S.s,txt:'<b>🪷 Mặc Ngọc:</b> Đầy 100% linh khí nhưng tỉ lệ mới <b>'+s.chance+'%</b> — hỏi ta cách nâng tỉ lệ chắc ăn trước!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Ta có nên đột phá cảnh giới bây giờ không?')}};
+    }else{
+      tip={k:'brk_ok_'+S.s,txt:'<b>🪷 Mặc Ngọc:</b> Linh khí viên mãn ('+s.chance+'%) — có thể đột phá lên <b>'+stg(S.s+1).n+'</b> ngay!',btn:'Đột phá',act:()=>{if(!$('brk').disabled)$('brk').click()}};
+    }
+  }else if(s.qRdy>0||idle.mins>=10){
+    const msg=s.qRdy>0&&idle.mins>=10?('<b>'+s.qRdy+' Nhiệm vụ Tháp</b> & Rương treo máy đang chờ nhận!'):s.qRdy>0?('Có <b>'+s.qRdy+' Nhiệm vụ Leo Tháp</b> xong rồi, vào nhận thưởng ngay!'):('Rương treo máy Tháp 3D đã tích <b>'+idle.mins+' phút</b> Tinh Thạch!');
+    tip={k:'tw_'+(s.qRdy>0?'q'+s.qRdy:'i'),txt:'<b>🪷 Mặc Ngọc:</b> '+msg,btn:s.qRdy>0?'Nhận NV':'Vào Tháp',act:()=>{twOpen();if(s.qRdy>0)twSetTab('quest')}};
+  }else if(tskOn()&&S.task&&!S.task.done){
+    tip={k:'dl_'+S.day,txt:'<b>🪷 Mặc Ngọc:</b> Làm nốt nhiệm vụ Đạo Lữ hôm nay để tăng Thiện cảm trợ chiến Boss 3D!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Nói ta nghe về Đạo Lữ và cách trợ chiến trong Tháp 3D.')}};
+  }
+  const show=!!(tip&&tip.k!==aiTipDismissKey);
+  if(dot)dot.hidden=!tip;
+  box.hidden=!show;
+  if(show){
+    const sig=tip.k+'|'+tip.txt;
+    if(sig!==aiTipLastSig){aiTipLastSig=sig;$('aiTipT').innerHTML=tip.txt;$('aiTipGo').textContent=tip.btn}
+    aiTipAct=tip.act;
+  }
+}
+$('aiTipGo').addEventListener('click',()=>{if(aiTipAct)aiTipAct()});
+$('aiTipX').addEventListener('click',()=>{
+  const s=aiStateSummary(),W=twOf(),idle=twIdleCalc();
+  if(!UI.aiWelcomed){UI.aiWelcomed=true;uiSave()}
+  else if(!S.checked&&!s.fz)aiTipDismissKey='checkin_'+S.day;
+  else if(W.chest&&!W.chest.opened)aiTipDismissKey='chest_'+W.chest.f;
+  else if(s.full&&!s.fz)aiTipDismissKey=(s.maj&&s.chance<85?'brk_low_':'brk_ok_')+S.s;
+  else if(s.qRdy>0||idle.mins>=10)aiTipDismissKey='tw_'+(s.qRdy>0?'q'+s.qRdy:'i');
+  else if(tskOn()&&S.task&&!S.task.done)aiTipDismissKey='dl_'+S.day;
+  aiTipSync();
+});
 
 start();chInit();
 }
