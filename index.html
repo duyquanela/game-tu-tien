@@ -674,6 +674,8 @@ header .ttlW span{display:none}
 .cpShRow{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:4px 0 8px}
 .cpShSeg{height:8px;border-radius:99px;background:#0a0714;border:1px solid #ffffff1c;overflow:hidden}
 .cpShSeg.on{background:linear-gradient(90deg,#f59e0b,#fde68a);border-color:#ffd27a;box-shadow:0 0 8px rgba(255,204,92,.45)}
+.cpActGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cpActGrid button{min-height:36px;font-size:12px;padding:4px 8px}
 .cpCvW{position:relative;width:100%;aspect-ratio:16/10;min-height:210px;max-height:275px;border-radius:13px;overflow:hidden;border:1px solid rgba(240,207,125,.42);background:#090612;margin-bottom:8px}
 #cpCv{width:100%;height:100%;display:block}
 .cpSigRow{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
@@ -910,20 +912,20 @@ header .ttlW span{display:none}
       </select>
     </div>
     <div class="cpSlots" id="cpSlots"></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" id="cpOpenB" style="flex:1;min-height:36px">🌐 Mở Thế Giới (Co-op)</button>
-      <button type="button" id="cpSumB" style="flex:1;min-height:36px">✨ Gọi Hóa Thân BXH</button>
-      <button type="button" id="cpInvB" style="flex:1;min-height:36px">📨 Mời Truyền Âm</button>
-      <button type="button" class="yes" id="cpGoB" style="flex:1;min-height:36px;font-weight:700">⚔ Vào Đánh Trùm</button>
+    <div class="cpActGrid">
+      <button type="button" id="cpOpenB">🌐 Mở Thế Giới</button>
+      <button type="button" id="cpSumB">✨ Gọi Hóa Thân</button>
+      <button type="button" id="cpInvB">📨 Mời Truyền Âm</button>
+      <button type="button" class="yes" id="cpGoB" style="font-weight:700">⚔ Vào Đánh Trùm</button>
     </div>
   </div>
-  <div class="twSub"><span>🚪 Sảnh Ghép Trận (Cửa Boss &amp; Bí Cảnh)</span><div style="display:flex;gap:4px"><input id="cpJoinCode" maxlength="6" placeholder="Mã #4 số" style="width:76px;padding:3px 6px;border-radius:7px;background:#0c0916;border:1px solid #ffffff22;color:var(--ink);font-size:12px"><button type="button" id="cpJoinCodeB" style="min-height:28px;padding:2px 8px;font-size:11.5px">Vào</button><button type="button" id="cpRefB" style="min-height:28px;padding:2px 8px;font-size:11.5px">🔄</button></div></div>
+  <div class="twSub" style="flex-wrap:wrap;gap:6px"><span>🚪 Sảnh Ghép Trận</span><div style="display:flex;gap:4px"><input id="cpJoinCode" maxlength="6" placeholder="Mã #4 số" style="width:76px;padding:3px 6px;border-radius:7px;background:#0c0916;border:1px solid #ffffff22;color:var(--ink);font-size:12px"><button type="button" id="cpJoinCodeB" style="min-height:28px;padding:2px 8px;font-size:11.5px">Vào</button><button type="button" id="cpRefB" style="min-height:28px;padding:2px 8px;font-size:11.5px">🔄</button></div></div>
   <div class="cpRooms" id="cpRooms"></div>
 </div>
 <div id="cpPaneArena" hidden>
-  <div class="twBarH"><b id="cpBossN" style="color:#ff94a8">👹 Hỗn Độn Ma Đế · Trùm Co-op</b><span id="cpBossHpT">0/0</span></div>
+  <div class="twBarH" style="flex-wrap:wrap;gap:2px 8px;white-space:normal"><b id="cpBossN" style="color:#ff94a8">👹 Hỗn Độn Ma Đế · Trùm Co-op</b><span id="cpBossHpT">0/0</span></div>
   <div class="twTrk" style="margin-bottom:5px"><i class="ehp" id="cpBossHp" style="width:100%"></i></div>
-  <div class="twBarH"><span id="cpShTxt" style="color:var(--gold);font-size:11.5px">⚠ Khiên Phá Chiêu: 3/3 · Hợp Kích!</span><span id="cpBuffTxt" style="color:#7ef7d4;font-size:11px"></span></div>
+  <div class="twBarH" style="flex-wrap:wrap;gap:2px 8px;white-space:normal"><span id="cpShTxt" style="color:var(--gold);font-size:11.5px">⚠ Khiên Phá Chiêu: 3/3</span><span id="cpBuffTxt" style="color:#7ef7d4;font-size:11px"></span></div>
   <div class="cpShRow"><div class="cpShSeg on" id="cpSh1"></div><div class="cpShSeg on" id="cpSh2"></div><div class="cpShSeg on" id="cpSh3"></div></div>
   <div class="cpCvW"><canvas id="cpCv"></canvas><div class="twOvl" id="cpOvl" hidden></div></div>
   <div class="twSkills">
@@ -3975,7 +3977,7 @@ function cpUpdateArenaHud(){
   $('cpBossHpT').textContent=twFmt(Math.ceil(cpF.bHp))+'/'+twFmt(cpF.bMax);
   $('cpBossHp').style.width=Math.max(0,cpF.bHp/Math.max(1,cpF.bMax)*100)+'%';
   $('cpSh1').classList.toggle('on',cpF.sh>=1);$('cpSh2').classList.toggle('on',cpF.sh>=2);$('cpSh3').classList.toggle('on',cpF.sh>=3);
-  $('cpShTxt').textContent=cpF.stun>0?'💫 ĐÃ PHÁ GIÁP! Trùm choáng — Cả đội ×2,5 Sát thương!':'⚠ Khiên Phá Chiêu: '+cpF.sh+'/3 · Bấm Kim Thân Hợp Kích!';
+  $('cpShTxt').textContent=cpF.stun>0?'💫 ĐÃ PHÁ GIÁP! Trùm choáng (×2,5 ST)':'⚠ Khiên Phá Chiêu: '+cpF.sh+'/3';
   $('cpBuffTxt').textContent=syn.tuTuong?'🌟 Đại Trận Tứ Tượng':'Tổ đội '+syn.cnt+'/4';
   $('cpSkQiF').style.width=Math.max(0,100-cpF.qiCd/2.2*100)+'%';$('cpSkQi').classList.toggle('rdy',cpF.qiCd<=0);
   $('cpSkBrkF').style.width=Math.max(0,100-cpF.brkCd/3.5*100)+'%';$('cpSkBrk').classList.toggle('rdy',cpF.brkCd<=0);
@@ -4082,21 +4084,24 @@ function cpDraw3D(dt){
   poly(topP,'#2a1b42','#f0cf7d99',1.5);
   ctx.strokeStyle='#f0cf7d66';ctx.lineWidth=1.1;
   [2.75,1.8,0.85].forEach((rr,ri)=>{ctx.beginPath();for(let i=0;i<=28;i++){const a=i*Math.PI*2/28+t*(ri%2?-0.35:0.4);const p=proj(Math.cos(a)*rr,0.02,Math.sin(a)*rr*0.78);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.stroke()});
-  // Draw up to 4 Co-op Cultivators in semi-circle
-  const pos=[[-2.3,-0.95],[-1.6,-0.32],[-1.6,0.42],[-2.25,1.02]];
+  // Draw up to 4 Co-op Cultivators in clean staggered 2x2 formation
+  const pos=[[-2.75,-0.92],[-1.35,-0.58],[-2.55,0.62],[-1.2,0.98]];
+  const nmY=[2.12,2.18,1.72,1.62];
   cpMembers.slice(0,4).forEach((m,i)=>{
-    const [bx,bz]=pos[i],px=bx+(cpF.lunges[i]||0)*1.0,py=0.04+Math.sin(t*3+i)*0.04;
+    const [bx,bz]=pos[i],px=bx+(cpF.lunges[i]||0)*0.95,py=0.04+Math.sin(t*3+i)*0.04;
     const rt=BD_ROOTS.find(x=>x.id===m.root)||BD_ROOTS[0],ft=proj(px,0.03,bz);
-    ctx.fillStyle='rgba(0,0,0,.42)';ctx.beginPath();ctx.ellipse(ft.x,ft.y,ft.sc*0.5,ft.sc*0.14,0,0,7);ctx.fill();
-    ctx.strokeStyle=rt.col;ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(ft.x,ft.y,ft.sc*0.56,ft.sc*0.16,0,0,7);ctx.stroke();
+    ctx.fillStyle='rgba(0,0,0,.42)';ctx.beginPath();ctx.ellipse(ft.x,ft.y,ft.sc*0.46,ft.sc*0.13,0,0,7);ctx.fill();
+    ctx.strokeStyle=rt.col;ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(ft.x,ft.y,ft.sc*0.52,ft.sc*0.15,0,0,7);ctx.stroke();
     if(twImgOk('hero')){
-      const anc=proj(px,py,bz),sz=anc.sc*2.05;
+      const anc=proj(px,py,bz),sz=anc.sc*1.92;
       ctx.save();ctx.translate(anc.x,anc.y);ctx.shadowColor=rt.col;ctx.shadowBlur=12;
       ctx.drawImage(TW_IMG.hero,-sz*0.48,-sz*0.92,sz,sz);ctx.restore();
     }
-    const nm=proj(px,py+1.85,bz);
-    ctx.font='700 10.5px system-ui,sans-serif';ctx.textAlign='center';
-    ctx.fillStyle='#000c';ctx.fillText(m.name,nm.x+1,nm.y+1);ctx.fillStyle=rt.col;ctx.fillText(m.name,nm.x,nm.y);
+    const nm=proj(px,py+nmY[i],bz),lbl=m.name.length>11?m.name.slice(0,10)+'…':m.name;
+    ctx.font='700 9.5px system-ui,sans-serif';ctx.textAlign='center';
+    const tw=ctx.measureText(lbl).width+8,nx=Math.max(tw/2+4,Math.min(W-tw/2-4,nm.x)),ny=Math.max(14,nm.y);
+    ctx.fillStyle='rgba(9,6,18,.78)';ctx.beginPath();ctx.roundRect?ctx.roundRect(nx-tw/2,ny-10,tw,14,5):ctx.fillRect(nx-tw/2,ny-10,tw,14);ctx.fill();
+    ctx.fillStyle=rt.col;ctx.fillText(lbl,nx,ny+0.5);
   });
   // Colossal Co-op Boss (Right)
   const mx=1.75,my=0.04+Math.sin(t*2.4)*0.05,mft=proj(mx,0.03,0);
@@ -4113,7 +4118,7 @@ function cpDraw3D(dt){
   // Waves, Projectiles, Floats
   cpF.waves.forEach(wv=>{const pr=wv.t/wv.max,rr=0.5+pr*wv.rMax;ctx.save();ctx.globalAlpha=1-pr;ctx.strokeStyle=wv.col;ctx.lineWidth=3.2*(1-pr);ctx.beginPath();for(let i=0;i<=24;i++){const a=i*Math.PI*2/24,p=proj(wv.x+Math.cos(a)*rr,0.2,wv.z+Math.sin(a)*rr*0.7);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.stroke();ctx.restore()});
   cpF.projs.forEach(pr=>{const u=Math.min(1,pr.t/pr.d),u0=Math.max(0,u-0.35),p1=proj(pr.ox+(pr.tx-pr.ox)*u0,pr.oy+(pr.ty-pr.oy)*u0,pr.oz+(pr.tz-pr.oz)*u0),p2=proj(pr.ox+(pr.tx-pr.ox)*u,pr.oy+(pr.ty-pr.oy)*u,pr.oz+(pr.tz-pr.oz)*u);ctx.save();ctx.strokeStyle=pr.col;ctx.shadowColor=pr.col;ctx.shadowBlur=10;ctx.lineWidth=pr.w;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.restore()});
-  cpF.floats.forEach(fl=>{const pr=1-fl.life/fl.max,p=proj(fl.x,fl.y+pr*0.9,0);ctx.save();ctx.globalAlpha=Math.min(1,fl.life*2);ctx.font=(fl.big?'700 13.5px':'600 11.5px')+' system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle='#000c';ctx.fillText(fl.txt,p.x+1,p.y+1);ctx.fillStyle=fl.col;ctx.fillText(fl.txt,p.x,p.y);ctx.restore()});
+  cpF.floats.slice(-3).forEach((fl,fi)=>{const pr=1-fl.life/fl.max,p=proj(fl.x,fl.y+pr*0.85,0),fx=Math.max(70,Math.min(W-70,p.x)),fy=Math.max(18+fi*16,p.y-fi*15);ctx.save();ctx.globalAlpha=Math.min(1,fl.life*2);ctx.font=(fl.big?'700 12.5px':'600 11px')+' system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle='#000d';ctx.fillText(fl.txt,fx+1,fy+1);ctx.fillStyle=fl.col;ctx.fillText(fl.txt,fx,fy);ctx.restore()});
   ctx.restore();
 }
 function cpLoop(now){
