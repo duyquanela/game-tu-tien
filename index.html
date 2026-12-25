@@ -688,24 +688,23 @@ header .ttlW span{display:none}
 .twPet b{font-size:12px;color:var(--ink)}.twPet small{font-size:10.5px;color:var(--dim);line-height:1.3}
 .twAsc{display:inline-block;padding:0 5px;border-radius:99px;background:rgba(255,215,90,.2);border:1px solid rgba(255,215,90,.65);color:#ffe88a;font-size:10px;font-weight:700;margin-left:3px}
 #khB{grid-column:1/-1;border-color:rgba(240,207,125,.48);background:linear-gradient(90deg,rgba(240,207,125,.14),rgba(126,247,212,.08))}
-.khD{max-width:560px;width:96vw}
+.khD{max-width:560px;width:100%}
 .khGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
-.khCard{background:#ffffff07;border:1px solid #ffffff1a;border-radius:10px;padding:7px 8px;display:flex;align-items:center;gap:7px;min-width:0}
+.khCard{background:#ffffff07;border:1px solid #ffffff1a;border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left}
 .khCard.hi{border-color:rgba(240,207,125,.42);background:rgba(240,207,125,.08)}
-.khIc{font-size:19px;line-height:1;flex:none}
-.khMeta{min-width:0;flex:1}
-.khMeta b{display:block;font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.khMeta small{display:block;font-size:10px;color:var(--dim);line-height:1.25}
+.khTop{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+.khNm{font-size:12px;font-weight:700;color:var(--ink);min-width:0;line-height:1.25}
 .khVal{font-size:13px;font-weight:700;color:var(--gold);flex:none;white-space:nowrap}
+.khDesc{font-size:10.5px;color:var(--dim);line-height:1.28}
 .khSec{font-size:12px;color:var(--gold);font-weight:700;margin:8px 0 5px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .khList{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow-y:auto}
-.khRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:10px;background:#ffffff07;border:1px solid #ffffff18;font-size:12px}
+.khRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:10px;background:#ffffff07;border:1px solid #ffffff18;font-size:12px;text-align:left}
 .khRow .info{min-width:0;flex:1}.khRow .info b{display:block;font-size:12px;color:var(--ink)}.khRow .info small{display:block;font-size:10.5px;color:var(--dim)}
 .khRow .acts{display:flex;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .khRow .acts button{min-height:28px;padding:2px 8px;font-size:11px}
 .khEqGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
-.khEq{background:#ffffff07;border:1px solid #ffffff1a;border-radius:10px;padding:6px 7px;display:flex;align-items:center;gap:7px;min-width:0}
-.khEq .info{min-width:0;flex:1}.khEq b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.khEq small{display:block;font-size:10px;color:var(--dim)}
+.khEq{background:#ffffff07;border:1px solid #ffffff1a;border-radius:10px;padding:6px 7px;display:flex;align-items:center;gap:7px;min-width:0;text-align:left}
+.khEq .info{min-width:0;flex:1}.khEqHead{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}.khEqHead b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.khEqHead span{font-size:11px;font-weight:700;color:var(--gold);flex:none}.khEq small{display:block;font-size:10px;color:var(--dim)}
 .cpCvW{position:relative;width:100%;aspect-ratio:16/10;min-height:210px;max-height:275px;border-radius:13px;overflow:hidden;border:1px solid rgba(240,207,125,.42);background:#090612;margin-bottom:8px}
 #cpCv{width:100%;height:100%;display:block}
 .cpSigRow{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
@@ -4445,7 +4444,7 @@ function khDrawRes(W,T,B,pCnt){
   const g=$('khResGrid');g.textContent='';
   items.forEach(x=>{
     const d=document.createElement('div');d.className='khCard'+(x.hi?' hi':'');
-    d.innerHTML='<span class="khIc">'+x.ic+'</span><div class="khMeta"><b>'+x.n+'</b><small>'+x.d+'</small></div><span class="khVal">'+x.v+'</span>';
+    d.innerHTML='<div class="khTop"><span class="khNm">'+x.ic+' '+x.n+'</span><span class="khVal">'+x.v+'</span></div><small class="khDesc">'+x.d+'</small>';
     g.append(d);
   });
 }
@@ -4488,7 +4487,7 @@ function khDrawGear(W){
     const d=document.createElement('div');d.className='khEq '+(it?TW_TIERS[it.tier].cls:'');
     const nm=it?(i===0&&typeof bdMorphName==='function'?bdMorphName(it):it.name):sl.n;
     const st=it?((it.atk?'Công +'+twFmt(Math.round(it.atk*em))+' ':'')+(it.hp?'HP +'+twFmt(Math.round(it.hp*em))+' ':'')+(it.crit?'Bạo +'+it.crit+'%':'')):'Ô trống';
-    d.innerHTML='<img class="twIco sm'+(it?'':' empty')+'" src="'+sl.img+'" alt="'+sl.n+'"><div class="info"><b>'+nm+' <span style="color:var(--gold)">+'+e+'</span></b><small>'+(it?TW_TIERS[it.tier].n+' · ':'')+st+'</small></div>';
+    d.innerHTML='<img class="twIco sm'+(it?'':' empty')+'" src="'+sl.img+'" alt="'+sl.n+'"><div class="info"><div class="khEqHead"><b>'+nm+'</b><span>+'+e+'</span></div><small>'+(it?TW_TIERS[it.tier].n+' · ':'')+st+'</small></div>';
     eqG.append(d);
   }
   const ownPets=TW_PETS.filter(p=>W.pets[p.id]>0).length;
