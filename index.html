@@ -106,10 +106,12 @@ footer button{min-height:36px;font-size:13px;margin-left:8px}
 .calmB{position:absolute;right:10px;top:10px;z-index:3;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(12,9,20,.55);border:1px solid rgba(240,207,125,.45);color:var(--gold);opacity:.75}
 .calmB:hover,.calmB:focus-visible{opacity:1}.calmB .ic{width:17px;height:17px}
 .scene .bc{right:50px}
+html:has(body.calm){overflow:hidden}
 body.calm{overflow:hidden}
 body.calm header,body.calm .chatW,body.calm footer,body.calm main>:not(.left),body.calm .left>:not(#scene){visibility:hidden}
-body.calm #scene{position:fixed;inset:0;z-index:4;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;border-radius:0;aspect-ratio:auto;min-height:0;align-self:stretch;border:0!important}
-body.calm #scene .calmB{opacity:.78;background:rgba(12,9,20,.65);border-color:rgba(240,207,125,.75)}body.calm #scene .calmB:hover,body.calm #scene .calmB:focus-visible{opacity:1}
+body.calm #scene{position:fixed;inset:0;z-index:4;width:auto;height:100vh;height:100dvh;max-width:none;margin:0;border-radius:0;aspect-ratio:auto;min-height:0;align-self:stretch;border:0!important}
+body.calm #scene .calmB{opacity:.82;background:rgba(12,9,20,.68);border-color:rgba(240,207,125,.8)}body.calm #scene .calmB:hover,body.calm #scene .calmB:focus-visible{opacity:1}
+.scene .calmB .ic{position:static}
 body.calm #scene .tag{opacity:.7}
 .tkE{grid-column:1/-1;text-align:center;color:var(--dim);font-size:13px;padding:14px 0}
 .tkD{text-align:left;font-size:14px;line-height:1.45;margin-bottom:10px}.tkD b{color:var(--gold)}.tkD p{margin:4px 0}.tkD .yes{margin-top:8px}
@@ -450,6 +452,94 @@ footer button{min-height:28px;padding:3px 10px}
 #ttM .allG,#ttM .ttG{max-height:none;overflow:visible}
 #tkc .tkG{max-height:34vh}
 }
+/* ── Thông Thiên Tháp 3D ── */
+#twB.has{color:#ffe2a0;border-color:rgba(240,207,125,.8);box-shadow:0 0 12px rgba(240,207,125,.28)}
+#twM{grid-template-columns:minmax(0,1fr);padding:8px}
+.modal>div.twD{max-width:min(620px,100%);width:100%;box-sizing:border-box;padding:16px 14px;text-align:left;position:relative;justify-self:center;background:linear-gradient(180deg,#181226,#100c1b)}
+.twHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-right:34px;margin-bottom:8px}
+.twHead h2{margin:0;font-size:19px;color:var(--gold);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.twTag{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:rgba(109,224,255,.15);border:1px solid rgba(109,224,255,.45);color:#9ceaff}
+.twTag.boss{background:rgba(255,82,104,.2);border-color:rgba(255,105,125,.75);color:#ffb3be;box-shadow:0 0 10px rgba(255,82,104,.35)}
+.twTag.grand{background:linear-gradient(90deg,rgba(255,190,60,.28),rgba(255,82,104,.28));border-color:#ffd27a;color:#ffe6a8;box-shadow:0 0 14px rgba(255,196,70,.45)}
+.twStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.twStat{background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;padding:5px 7px;text-align:center}
+.twStat small{display:block;font-size:10.5px;color:var(--dim);line-height:1.2}
+.twStat b{display:block;font-size:13px;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.twStat b.gold{color:var(--gold)}.twStat b.cyan{color:#8be8ff}
+.twIdle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:linear-gradient(90deg,rgba(240,207,125,.12),rgba(130,90,220,.12));border:1px solid rgba(240,207,125,.35);margin-bottom:8px;font-size:12px}
+.twIdle[hidden]{display:none}
+.twIdle button{min-height:30px;padding:3px 11px;font-size:12px;flex:none}
+.twTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.twTabs button{min-height:36px;padding:4px 6px;font-size:12.5px;border-radius:10px;background:#ffffff0a;border:1px solid #ffffff1a;color:var(--dim);position:relative}
+.twTabs button.on{background:linear-gradient(180deg,rgba(240,207,125,.22),rgba(240,207,125,.08));border-color:var(--gold);color:var(--gold);font-weight:700}
+.twTabs button .twDot{display:inline-block;margin-left:4px;padding:0 5px;border-radius:99px;background:#ff5f7e;color:#fff;font-size:10.5px;font-weight:700;vertical-align:1px}
+.twCvW{position:relative;width:100%;aspect-ratio:16/10;min-height:220px;max-height:300px;border-radius:14px;overflow:hidden;border:1px solid rgba(240,207,125,.38);background:#090612;box-shadow:0 6px 26px #0009;margin-bottom:8px}
+#twCv{width:100%;height:100%;display:block}
+.twCvTop{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none;font-size:11.5px;z-index:2}
+.twCvPill{padding:2px 8px;border-radius:99px;background:rgba(10,7,18,.72);border:1px solid rgba(240,207,125,.3);color:#f3e6c8;backdrop-filter:blur(3px)}
+.twCvWarn{position:absolute;left:50%;top:36px;transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:rgba(210,30,55,.88);border:1px solid #ffd27a;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;z-index:3;animation:twPulse .55s infinite alternate;pointer-events:none}
+.twCvWarn[hidden]{display:none}
+@keyframes twPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.06)}}
+.twOvl{position:absolute;inset:0;z-index:4;background:rgba(10,7,18,.84);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;gap:8px;overflow:auto}
+.twOvl[hidden]{display:none}
+.twOvl h3{margin:0;font-size:17px;color:var(--gold);text-shadow:0 0 12px rgba(240,207,125,.5)}
+.twOvl p{margin:0;font-size:12.5px;color:#e8dff5;line-height:1.4}
+.twOvlLoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%}
+.twLootCard{background:rgba(25,18,40,.95);border:1px solid rgba(240,207,125,.5);border-radius:10px;padding:6px 10px;font-size:12px;min-width:130px;max-width:210px;text-align:left}
+.twLootCard b{display:block;font-size:12.5px;margin-bottom:2px}
+.twCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+.twCard{background:linear-gradient(180deg,#241a3a,#151026);border:1px solid rgba(240,207,125,.45);border-radius:11px;padding:8px 6px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-height:92px;justify-content:center}
+.twCard:hover{border-color:var(--gold);background:linear-gradient(180deg,#30224d,#1b1430)}
+.twCard b{font-size:12px;color:var(--gold);line-height:1.25}.twCard small{font-size:10.5px;color:#d6cce8;line-height:1.3}
+.twBars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.twBarB{background:#ffffff07;border:1px solid #ffffff12;border-radius:10px;padding:6px 8px}
+.twBarH{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:4px;gap:4px}
+.twBarH b{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.twBarH span{color:var(--dim);font-size:11px;white-space:nowrap}
+.twTrk{height:8px;border-radius:99px;background:#090612;overflow:hidden;position:relative;border:1px solid #ffffff12}
+.twTrk i{display:block;height:100%;border-radius:99px;transition:width .18s}
+.twTrk i.hp{background:linear-gradient(90deg,#36c98e,#7ef7be)}
+.twTrk i.ehp{background:linear-gradient(90deg,#d93654,#ff7a8a)}
+.twTrk i.sh{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f0cf7d,#fff3c4);opacity:.75}
+.twTrk i.exp{background:linear-gradient(90deg,#e09a38,#ffe08a)}
+.twSkills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.twSk{position:relative;overflow:hidden;min-height:48px;border-radius:11px;padding:6px 10px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1px solid rgba(109,224,255,.45);background:linear-gradient(180deg,#16293d,#0f1a2b);color:#dff8ff;cursor:pointer}
+.twSk.body{border-color:rgba(240,190,90,.55);background:linear-gradient(180deg,#3b2512,#22140a);color:#fff0d0}
+.twSk.rdy{box-shadow:0 0 14px rgba(109,224,255,.45);border-color:#9ceaff}
+.twSk.body.rdy{box-shadow:0 0 14px rgba(255,195,80,.55);border-color:#ffe08a}
+.twSk b{font-size:12.5px;position:relative;z-index:1}.twSk small{font-size:10.5px;opacity:.85;position:relative;z-index:1}
+.twSk .twFill{position:absolute;left:0;top:0;bottom:0;background:rgba(109,224,255,.18);transition:width .18s}
+.twSk.body .twFill{background:rgba(255,195,80,.22)}
+.twCtrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.twCtrl button{min-height:36px;padding:4px 10px;font-size:12px;border-radius:9px}
+.twAuto{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);cursor:pointer;padding:4px 8px;border-radius:9px;background:#ffffff08;border:1px solid #ffffff14}
+.twAuto input{accent-color:var(--gold);width:16px;height:16px}
+.twSub{font-size:12px;color:var(--dim);margin:6px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.twEqGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.twSlot{background:#ffffff07;border:1px solid #ffffff1a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.twSlotHead{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.twSlotHead b{font-size:12.5px;line-height:1.25}.twEnhTag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:rgba(240,207,125,.18);color:var(--gold);flex:none}
+.twSlotStat{font-size:11.5px;color:#d6cce8;line-height:1.35}
+.twEnhBtn{min-height:32px;padding:3px 8px;font-size:11.5px;border-radius:8px;margin-top:auto}
+.twEnhOpt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:10px;background:#ffffff06;border:1px solid #ffffff12;margin-bottom:8px;font-size:12px}
+.twBag{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
+.twBagItem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;background:#ffffff06;border:1px solid #ffffff14;font-size:12px}
+.twBagItem .info{min-width:0;flex:1}.twBagItem .info b{display:block;font-size:12.5px}.twBagItem .info small{color:var(--dim);font-size:11px}
+.twBagItem .acts{display:flex;gap:5px;flex:none}.twBagItem .acts button{min-height:30px;padding:2px 9px;font-size:11.5px}
+.twUp{color:#6ef0a6;font-weight:700;font-size:11px}.twDn{color:#9a92ad;font-size:11px}
+.twQList{display:flex;flex-direction:column;gap:8px}
+.twQCard{background:#ffffff07;border:1px solid #ffffff16;border-radius:12px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.twQCard.rdy{border-color:rgba(240,207,125,.75);background:linear-gradient(90deg,rgba(240,207,125,.12),rgba(255,255,255,.04))}
+.twQInfo{min-width:0;flex:1}.twQInfo b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}.twQInfo small{display:block;font-size:11.5px;color:var(--dim);margin-bottom:4px}
+.twQCard button{min-height:36px;padding:4px 12px;font-size:12px;flex:none}
+.twT0{color:#e2e6f0;border-color:#9aa3b866}.twT1{color:#7ef2a6;border-color:#4cd47e88}.twT2{color:#7ec8ff;border-color:#4ea8ff88}.twT3{color:#cf96ff;border-color:#b266ff99}.twT4{color:#ffe082;border-color:#f0c25aaa}.twT5{color:#ff9e66;border-color:#ff7b47bb}.twT6{color:#ff9be6;border-color:#ff7ce0cc;box-shadow:0 0 12px rgba(255,140,230,.28)}
+@media (max-width:520px){
+.twStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.twBars{grid-template-columns:1fr}
+.twEqGrid{grid-template-columns:1fr}
+.twCards{grid-template-columns:1fr}
+.twCvW{aspect-ratio:4/3;min-height:215px}
+.modal>div.twD{padding:14px 10px}
+}
 </style></head><body>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span>Cảnh giới không giới hạn</span></div><div class="hr"><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <main>
@@ -492,7 +582,7 @@ footer button{min-height:28px;padding:3px 10px}
 <label class="chk" hidden><input type="checkbox" id="auto" checked> Tự động đột phá tiểu cảnh giới</label>
 
 <div class="gift orn" id="cult"><div class="row fhd"><span class="lbl">Chỉ số &amp; bí tịch</span><button id="dpB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Động phủ</button><button id="tkcB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>Tàng Kinh Các</button><button class="fold" data-fold="cult"></button></div><div class="st tv">Tu vi <b class="stat" id="tv">0</b> <span class="lbl" id="tvB"></span><span class="pg" id="tvG"><i id="tvP"></i></span><span class="lbl pgT" id="tvN"></span></div><div class="st tc">Thể chất <b class="stat" id="tc">0</b> <span class="lbl" id="tcB"></span><span class="pg" id="tcG"><i id="tcP"></i></span><span class="lbl pgT" id="tcN"></span></div><span class="lbl" id="books"></span><span class="lbl" id="frg"></span><span class="lbl" id="tq"></span></div>
-<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button></div>
+<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button></div>
 <div class="tdR" id="stkR"><span class="lbl">Chuỗi đăng nhập</span><span class="dots" id="stkD" aria-hidden="true"></span><span id="stkT"></span></div>
 <div class="tdR" id="tskR"><span class="lbl">Nhiệm vụ đạo lữ</span><span id="tskT"></span></div>
 <div class="tdR" id="trR" hidden><span class="lbl">Trận pháp</span><span id="trT"></span><button class="tkcB" id="trGo" type="button">Bày trận</button></div></div>
@@ -512,7 +602,54 @@ footer button{min-height:28px;padding:3px 10px}
 <div class="modal" id="dpM" hidden><div role="dialog" aria-modal="true" aria-labelledby="dpH"><button type="button" class="mClose" data-close="dpX" aria-label="Đóng">✕</button><h2 id="dpH">Động phủ</h2><p class="lbl">Dùng linh khí của cảnh giới hiện tại để xây. Hiệu quả vĩnh viễn.</p><div class="dpL" id="dpL"></div><h3 class="ttSub" id="trH">Trận pháp</h3><p class="lbl" id="trSum"></p><div class="ldL" id="trL"></div><h3 class="ttSub" id="ldH">Luyện đan · Túi đan</h3><p class="lbl" id="ldS"></p><div class="ldL" id="ldL"></div><button id="dpX">Đóng</button></div></div>
 <div class="modal" id="tcbM" hidden><div role="dialog" aria-modal="true" aria-labelledby="tcbH" class="tcbD"><button type="button" class="mClose" data-close="tcbX" aria-label="Đóng">✕</button><h2 id="tcbH">Thiên Cơ Bàn</h2><div class="tcbTop" id="tcbTop"></div><div class="tcbWh" id="tcbW"></div><div class="tcbBt"><button class="yes" id="tcb1" type="button">Quay x1</button><button class="yes tcbX" id="tcb10" type="button">Quay hiếm x10</button></div><p class="lbl" id="tcbS"></p><div class="chTabs tcbTabs" role="tablist"><button type="button" class="chT on" data-tab="h" aria-pressed="true">Lịch sử</button><button type="button" class="chT" data-tab="b" aria-pressed="false">Bảo vật</button><button type="button" class="chT" data-tab="r" aria-pressed="false">ⓘ Tỉ lệ</button></div><div id="tcbC"></div><button id="tcbX" type="button">Đóng</button><div class="tcbRes" id="tcbR" hidden aria-live="polite"></div></div></div>
 <div class="modal" id="bak" hidden><div role="dialog" aria-modal="true" aria-labelledby="bakH"><button type="button" class="mClose" data-close="bakX" aria-label="Đóng">✕</button><h2 id="bakH">Sao lưu tiến độ</h2><p class="lbl">Chép mã này cất đi (Ghi chú, Google Keep, email cho chính mình; tránh gửi qua app nhắn tin vì mã dài dễ bị cắt). Khi đổi máy hoặc lỡ xóa dữ liệu trình duyệt, dán mã vào đây rồi bấm Khôi phục.</p><p class="bakW">⚠ Mã sao lưu chứa khóa riêng tin riêng — không chia sẻ cho người khác.</p><p class="bakSec">1. Mã của máy này</p><textarea id="bakT" rows="3" readonly spellcheck="false" autocomplete="off" aria-label="Mã sao lưu của máy này"></textarea><p class="lbl" id="bakL"></p><div class="bakRow"><button class="yes" id="bakC">Chép mã</button></div><p class="bakSec">2. Khôi phục từ mã của máy khác</p><textarea id="bakP" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Bấm giữ vào đây rồi chọn Dán mã TSTD…" aria-label="Dán mã sao lưu để khôi phục"></textarea><div class="bakRow"><button id="bakI">Khôi phục từ mã</button><button id="bakE">Xóa ô</button></div><p class="lbl" id="bakS" role="status"></p><button id="bakX">Đóng</button></div></div>
-<div class="modal" id="cfm" hidden><div role="dialog" aria-modal="true" aria-labelledby="cfmH"><h2 id="cfmH">Tu lại từ đầu?</h2><p>Cảnh giới, linh khí, tu vi, thể chất, bí tịch, thần thông, động phủ và tàn trang làm lại từ đầu. Giữ nguyên đạo hiệu, đạo lữ, ấn Prime, Thiên Cơ Bàn (cấp, lệnh, phù, bảo vật), đồng hồ ngày và trạng thái treo máy hôm nay.</p><button class="yes" id="cfmY">Tu lại</button><button id="cfmN">Thôi</button></div></div>
+<div class="modal" id="cfm" hidden><div role="dialog" aria-modal="true" aria-labelledby="cfmH"><h2 id="cfmH">Tu lại từ đầu?</h2><p>Cảnh giới, linh khí, tu vi, thể chất, bí tịch, thần thông, động phủ và tàn trang làm lại từ đầu. Giữ nguyên đạo hiệu, đạo lữ, ấn Prime, Thiên Cơ Bàn (cấp, lệnh, phù, bảo vật), Thông Thiên Tháp 3D, đồng hồ ngày và trạng thái treo máy hôm nay.</p><button class="yes" id="cfmY">Tu lại</button><button id="cfmN">Thôi</button></div></div>
+<div class="modal" id="twM" hidden><div role="dialog" aria-modal="true" aria-labelledby="twH" class="twD">
+<button type="button" class="mClose" data-close="twX" aria-label="Đóng">✕</button>
+<div class="twHead"><h2 id="twH">🗼 Thông Thiên Tháp 3D <span class="twTag" id="twFlTag">Tầng 1</span></h2></div>
+<div class="twStats" id="twStats"></div>
+<div class="twIdle" id="twIdle" hidden><span id="twIdleT"></span><button type="button" class="yes" id="twIdleB">Thu hoạch</button></div>
+<div class="twTabs" id="twTabs" role="tablist">
+  <button type="button" class="on" data-twtab="fight" role="tab">⚔ Chiến Đấu 3D</button>
+  <button type="button" data-twtab="gear" role="tab">🛡 Trang Bị<span class="twDot" id="twGearDot" hidden></span></button>
+  <button type="button" data-twtab="quest" role="tab">📜 Nhiệm Vụ<span class="twDot" id="twQuestDot" hidden></span></button>
+</div>
+<div id="twPaneFight">
+  <div class="twCvW">
+    <canvas id="twCv"></canvas>
+    <div class="twCvTop"><span class="twCvPill" id="twRealmP">Thanh Lâm Yêu Tháp</span><span class="twCvPill" id="twBuffP" hidden></span></div>
+    <div class="twCvWarn" id="twWarn" hidden>⚠ BOSS TỤ LỰC — Bấm Kim Thân Phá Chiêu!</div>
+    <div class="twOvl" id="twOvl" hidden></div>
+  </div>
+  <div class="twBars">
+    <div class="twBarB"><div class="twBarH"><b id="twPlN">Tu Sĩ</b><span id="twPlHpT">0/0</span></div><div class="twTrk"><i class="hp" id="twPlHp" style="width:100%"></i><i class="sh" id="twPlSh" style="width:0%"></i></div></div>
+    <div class="twBarB"><div class="twBarH"><b id="twMonN">Yêu Thú</b><span id="twMonHpT">0/0</span></div><div class="twTrk"><i class="ehp" id="twMonHp" style="width:100%"></i></div></div>
+  </div>
+  <div class="twBarB" style="margin-bottom:8px"><div class="twBarH"><b id="twBodyLbl">Luyện Thể · Phàm Thể Lv.1</b><span id="twBodyExpT">0 / 36 EXP</span></div><div class="twTrk"><i class="exp" id="twBodyBar" style="width:0%"></i></div></div>
+  <div class="twSkills">
+    <button type="button" class="twSk" id="twSkQi"><span class="twFill" id="twSkQiF" style="width:0%"></span><b>⚡ Kiếm Khí Trảm</b><small id="twSkQiS">Luyện Khí · 220% Công +0,05% LK</small></button>
+    <button type="button" class="twSk body" id="twSkBody"><span class="twFill" id="twSkBodyF" style="width:0%"></span><b>🔥 Kim Thân Bạo Phá</b><small id="twSkBodyS">Luyện Thể · Khiên + Phá Chiêu Boss</small></button>
+  </div>
+  <div class="twCtrl">
+    <label class="twAuto"><input type="checkbox" id="twAuto" checked> Auto Leo Tầng</label>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" id="twFarmB">🔄 Luyện tầng trước</button>
+      <button type="button" class="yes" id="twNextB">⚔ Leo tầng mới</button>
+    </div>
+  </div>
+  <div class="twSub"><span id="twRec"></span><span id="twDaoTip"></span></div>
+</div>
+<div id="twPaneGear" hidden>
+  <div class="twEnhOpt"><span id="twSetInfo">Bộ Trang Bị: mặc đủ 4 ô từ Linh phẩm trở lên kích hoạt Phi Kiếm 3D</span><label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="twUseProt" checked> 🔰 Dùng Hộ Thạch (+11+)</label></div>
+  <div class="twEqGrid" id="twEqGrid"></div>
+  <div class="twSub"><span>Túi Trang Bị (<b id="twBagCnt">0</b>) · Thay đồ tự giữ nguyên cấp +Cường hóa</span><button type="button" id="twSalvAll" style="min-height:28px;padding:2px 9px;font-size:11.5px">♻ Rã nhanh đồ yếu</button></div>
+  <div class="twBag" id="twBag"></div>
+</div>
+<div id="twPaneQuest" hidden>
+  <div class="twSub"><span>Nhiệm vụ tự nâng mốc vô hạn · Xong mốc nào nhận thưởng ngay</span></div>
+  <div class="twQList" id="twQList"></div>
+</div>
+<div style="text-align:center;margin-top:10px"><button id="twX" type="button">Đóng</button></div>
+</div></div>
 
 <script>
 {
@@ -1182,7 +1319,7 @@ function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),
   {const now=trNow(),s=now.length?[...new Set(now.map(x=>trEvName(x.k)))].join(' · ')+': '+now.map(x=>x.n+((S.tdo||[]).includes(x.k)?'':' (chưa có trận đồ)')).join(', '):'';
    $('trR').hidden=!now.length;if($('trT').textContent!==s)$('trT').textContent=s}
   // Hôm nay: túi đan, chuỗi đăng nhập 7 ngày, nhiệm vụ đạo lữ
-  $('bagN').textContent=bagSum();tcBtn();
+  $('bagN').textContent=bagSum();tcBtn();twBtn();
   {const d=S.streak||0,k=S.checked&&d?((d-1)%7)+1:d%7,today=!S.checked&&!fz;
    const sg=k+'|'+today;if($('stkD').dataset.s!==sg){$('stkD').dataset.s=sg;$('stkD').innerHTML=[1,2,3,4,5,6,7].map(n=>'<i class="'+(n<=k?'on':'')+(today&&n===k+1?' now':'')+(n===7?' big':'')+'"></i>').join('')}
    $('stkT').textContent=S.checked&&k===7?'Ngày 7: đã nhận quà lớn!':'Ngày '+k+'/7 · '+(7-k===1&&today?'đăng nhập hôm nay nhận quà lớn':'còn '+(7-k)+' ngày tới quà lớn');
@@ -1442,7 +1579,7 @@ const tcOpenSet=j=>tcOf().lv>=j+2,tcOpen=i=>tcOpenSet(BV[i][1]);
 function bvFx(){const o={tv:0,tc:0,daily:0,x2:0,ld:0,brk:0,kiep:0},it=(S&&S.tcb&&S.tcb.it)||{};
   for(const k in it)if(it[k]>0&&BV[k]){const f=BV[k][2];for(const x in f)o[x]+=f[x]}return o}
 function tvAll(){return(S.tv||0)+bvFx().tv}
-function tcAll(){return(S.tc||0)+bvFx().tc}
+function tcAll(){return(S.tc||0)+bvFx().tc+twEqTc()}
 const tcW=(arr,wf)=>{let t=0;arr.forEach(x=>t+=wf(x));let r=Math.random()*t;for(const x of arr){r-=wf(x);if(r<=0)return x}return arr[arr.length-1]};
 const TC_GRP=[[0,1,6],[2,3,7],[4,5,8]];   // linh khí / tu vi / thể chất lines: thường, khá, quý
 const TC_SL=[{k:'qi',v:.0003,n:'+0,03%'},{k:'p',g:0,n:'Đan thường'},{k:'frag',n:'Tàn trang'},{k:'p',g:1,n:'Đan khá'},{k:'inc',n:'Hương'},{k:'sdp',n:'Song đan'},{k:'p',g:2,n:'Đan quý'},{k:'bv',n:'Bảo vật'}];
@@ -1677,7 +1814,7 @@ function bcClaim(){if(!bcEnd)return;bcEnd=0;$('bc').hidden=true;S.bc.n++;const r
 $('bc').addEventListener('click',e=>{e.stopPropagation();bcClaim()});document.addEventListener('click',e=>{const b=e.target.closest('[data-ren]');if(!b)return;ren=+b.dataset.ren;$('allM').hidden=true;$('ttM').hidden=true;
   $('meetH').textContent='Đổi tên · chọn hình tượng';$('meetP').textContent='';meetImg=imgOf(ren);$('meetY').textContent='Lưu';$('meetI').value=S.lus[ren].name;drawMeet();$('meet').hidden=false;$('meet').firstElementChild.scrollTop=0;$('meetI').focus({preventScroll:true})});
 // restarting keeps the 24 h period and today's confirmation, so it cannot be used to confirm twice in one day
-$('cfmY').addEventListener('click',()=>{const keep={pk:S.pk,name:S.name,day:S.day,checked:S.checked,frozenUntil:S.frozenUntil,frozenAt:S.frozenAt,frozenDay:S.frozenDay,lus:S.lus,inc:S.inc,gday:S.gday,gifts:S.gifts,rw:S.rw,qiGot:S.qiGot,streak:S.streak,prime:S.prime,tmDay:S.tmDay,stu:S.stu,task:S.task,tcb:S.tcb};S=Object.assign(fresh(),keep);$('cfm').hidden=true;log('Bước lên con đường tu tiên, bắt đầu Luyện Khí tầng 1');lastS=-1;render();save()});
+$('cfmY').addEventListener('click',()=>{const keep={pk:S.pk,name:S.name,day:S.day,checked:S.checked,frozenUntil:S.frozenUntil,frozenAt:S.frozenAt,frozenDay:S.frozenDay,lus:S.lus,inc:S.inc,gday:S.gday,gifts:S.gifts,rw:S.rw,qiGot:S.qiGot,streak:S.streak,prime:S.prime,tmDay:S.tmDay,stu:S.stu,task:S.task,tcb:S.tcb,tw:S.tw};S=Object.assign(fresh(),keep);$('cfm').hidden=true;log('Bước lên con đường tu tiên, bắt đầu Luyện Khí tầng 1');lastS=-1;render();save()});
 
 // ── debug panel for testing: Ctrl+Shift+D, the ` key, #debug in the address, or 5 quick clicks on the title
 
@@ -1900,6 +2037,829 @@ async function nmSave(){const n=$('nmI').value.replace(/\s+/g,' ').trim().slice(
     if(mine&&Array.isArray(mine.m)){try{await chDb.doc('chat/'+chMe).set({u:chMe,n,r:stg(S.s).n,m:mine.m.slice(-CH_KEEP)})}catch(e){}}
     if(pm&&Array.isArray(pm.m)){try{await chDb.doc('pm/'+chMe).set(Object.assign({},pm,{u:chMe,n,m:pm.m.slice(-PM_KEEP)}))}catch(e){}}}}
 $('nmY').addEventListener('click',nmSave);$('nmI').addEventListener('keydown',e=>{if(e.key==='Enter')nmSave()});
+// ── THÔNG THIÊN THÁP 3D (Leo Tháp Vô Hạn · Song Tu Luyện Khí & Luyện Thể · Boss 10-20-30 · Rương Vàng 3D · Trang Bị · Nhiệm Vụ)
+const TW_THEMES=[
+  {n:'Thanh Lâm Yêu Tháp',sky1:'#0c1c28',sky2:'#070d16',plat:'#213c47',trim:'#6de0ff',glow:'rgba(109,224,255,.4)',mobs:['Thanh Lang Yêu','Hồ Yêu','Mộc Tinh Khôi','Bích Xà Quái'],boss:'Thanh Mộc Yêu Vương',mc:'#4ee6a8',bc:'#ff5268'},
+  {n:'U Minh Ma Điện',sky1:'#1d0e2e',sky2:'#090512',plat:'#2e1e45',trim:'#c68bff',glow:'rgba(198,139,255,.42)',mobs:['U Hồn','Huyết Thi','Hắc Ma Vệ','Quỷ Tướng'],boss:'U Minh Ma Tướng',mc:'#c27aff',bc:'#ff477e'},
+  {n:'Xích Hỏa Luyện Ngục',sky1:'#2d120e',sky2:'#110607',plat:'#47211c',trim:'#ff944d',glow:'rgba(255,148,77,.42)',mobs:['Viêm Quỷ','Hỏa Giao','Dung Nham Khôi','Xích Điểu'],boss:'Phần Thiên Viêm Hoàng',mc:'#ff8547',bc:'#ffd25a'},
+  {n:'Tinh Hà Tiên Các',sky1:'#101a38',sky2:'#060a18',plat:'#1d2c52',trim:'#8ab4ff',glow:'rgba(138,180,255,.42)',mobs:['Tinh Khôi','Lôi Linh','Kiếm Nô','Ngân Hà Vệ'],boss:'Thái Hư Kiếm Tôn',mc:'#7ec8ff',bc:'#ffe082'},
+  {n:'Hỗn Độn Cổ Tháp',sky1:'#24162c',sky2:'#0c0814',plat:'#3a2548',trim:'#f0cf7d',glow:'rgba(240,207,125,.45)',mobs:['Hỗn Độn Thú','Thái Cổ Ma Ảnh','Hư Không Vệ','Cổ Thần Khôi'],boss:'Hỗn Độn Ma Đế',mc:'#f0cf7d',bc:'#ff6ec7'}
+];
+const TW_BODY_TIERS=['Phàm Thể','Thiết Cốt','Đồng Bì','Ngọc Cốt','Kim Thân','Bất Diệt Thân','Hỗn Độn Thánh Thể'];
+const TW_AURA_COL=['#dfe6f5','#6de0ff','#7ef2a6','#ffe082','#c68bff','#ff8a5c','#ff7ce0'];
+const TW_SLOTS=[
+  {k:0,ic:'⚔',n:'Pháp Bảo',names:['Thanh Vân Kiếm','Huyền Thiết Đao','Tử Lôi Thương','Thái Hư Thần Kiếm','Hồng Mông Trảm Thiên']},
+  {k:1,ic:'🛡',n:'Chiến Giáp',names:['Thanh Bố Bào','Huyền Thiết Giáp','Long Lân Chiến Y','Tinh Hà Tiên Giáp','Hỗn Độn Đạo Bào']},
+  {k:2,ic:'💍',n:'Linh Hoàn',names:['Ngọc Lộ Giới','Thanh Long Hoàn','Tử Kim Linh Hoàn','Thái Ất Tiên Giới','Hồng Mông Thần Hoàn']},
+  {k:3,ic:'🔮',n:'Hộ Tâm Kính',names:['Đồng Cổ Kính','Bát Quái Hộ Kính','Cửu Thiên Bảo Kính','Tinh Thần Thần Kính','Vạn Đạo Hỗn Nguyên Kính']}
+];
+const TW_TIERS=[
+  {n:'Phàm phẩm',cls:'twT0',min:1},{n:'Linh phẩm',cls:'twT1',min:10},{n:'Huyền phẩm',cls:'twT2',min:20},
+  {n:'Địa phẩm',cls:'twT3',min:40},{n:'Thiên phẩm',cls:'twT4',min:70},{n:'Tiên phẩm',cls:'twT5',min:100},{n:'Hồng Mông',cls:'twT6',min:150}
+];
+const TW_BUFFS=[
+  {id:'leech',ic:'🩸',n:'Huyết Mạch Bất Diệt',d:'Hút 12% sát thương gây ra thành Sinh lực hồi phục'},
+  {id:'crit',ic:'⚡',n:'Kiếm Ý Vô Song',d:'+25% Tỉ lệ Bạo kích & +20% sát thương Bạo kích'},
+  {id:'qiexp',ic:'✨',n:'Linh Thể Song Tu',d:'+35% Linh khí, Thể Phách EXP & Tinh Thạch khi qua tầng'},
+  {id:'shield',ic:'🛡',n:'Hộ Thân Kim Chung',d:'Khởi đầu mỗi trận có sẵn Khiên 30% HP & +15% Công'}
+];
+const TW_Q_FLOOR=[5,10,20,30,50,75,100,150,200];
+const TW_Q_KILLS=[10,25,60,120,250,500];
+const TW_Q_BOSS=[1,3,5,10,15,25];
+const TW_Q_POWER=[3,6,12,20,35];
+
+function twOf(){
+  if(!S||typeof S!=='object')return {best:0,cur:1,farming:false,bodyLv:1,bodyExp:0,stones:0,prot:0,kills:0,bosses:0,auto:true,buff:'',buffFloor:0,eq:[null,null,null,null],enh:[0,0,0,0],bless:[0,0,0,0],bag:[],q:[0,0,0,0],chest:null,idleT:NOW(),uid:1};
+  if(!S.tw||typeof S.tw!=='object')S.tw={};
+  const W=S.tw;
+  if(typeof W.best!=='number')W.best=0;
+  if(typeof W.cur!=='number'||W.cur<1)W.cur=1;
+  if(typeof W.farming!=='boolean')W.farming=false;
+  if(typeof W.bodyLv!=='number'||W.bodyLv<1)W.bodyLv=1;
+  if(typeof W.bodyExp!=='number')W.bodyExp=0;
+  if(typeof W.stones!=='number')W.stones=0;
+  if(typeof W.prot!=='number')W.prot=0;
+  if(typeof W.kills!=='number')W.kills=0;
+  if(typeof W.bosses!=='number')W.bosses=0;
+  if(typeof W.auto!=='boolean')W.auto=true;
+  if(typeof W.buff!=='string')W.buff='';
+  if(typeof W.buffFloor!=='number')W.buffFloor=0;
+  if(!Array.isArray(W.eq)||W.eq.length!==4)W.eq=[null,null,null,null];
+  if(!Array.isArray(W.enh)||W.enh.length!==4)W.enh=[0,0,0,0];
+  if(!Array.isArray(W.bless)||W.bless.length!==4)W.bless=[0,0,0,0];
+  if(!Array.isArray(W.bag))W.bag=[];
+  if(!Array.isArray(W.q)||W.q.length!==4)W.q=[0,0,0,0];
+  if(typeof W.idleT!=='number')W.idleT=NOW();
+  if(typeof W.uid!=='number')W.uid=1;
+  return W;
+}
+function twEqTc(){
+  if(!S||!S.tw||!Array.isArray(S.tw.eq))return 0;
+  let t=0;S.tw.eq.forEach((g,i)=>{if(g&&g.tc)t+=Math.round(g.tc*(1+(S.tw.enh[i]||0)*0.14))});return t;
+}
+const twBodyNeed=lv=>Math.round(36*Math.pow(1.22,lv-1));
+const twBodyName=lv=>{const idx=Math.floor((lv-1)/5);return idx<TW_BODY_TIERS.length?TW_BODY_TIERS[idx]+' Lv.'+lv:'Hồng Mông Đạo Thể Tầng '+(idx-TW_BODY_TIERS.length+1)+' (Lv.'+lv+')'};
+const twAuraCol=lv=>TW_AURA_COL[Math.min(TW_AURA_COL.length-1,Math.floor((lv-1)/5))];
+const twEnhCost=e=>Math.round(15*Math.pow(1.28,e));
+const twEnhRate=e=>e<5?1:e<10?Math.max(0.65,0.85-(e-5)*0.05):Math.max(0.35,0.55-(e-10)*0.02);
+const twFmt=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('vi-VN');
+const twItemScore=g=>!g?-1:Math.round((g.atk||0)*5+(g.hp||0)*0.6+(g.crit||0)*8+(g.tc||0)*12);
+const twTheme=f=>TW_THEMES[Math.floor((f-1)/10)%TW_THEMES.length];
+
+function twMonster(f){
+  const th=twTheme(f),isBoss=f%10===0,isGrand=f%50===0;
+  const bHp=140*Math.pow(1.124,f-1),bAtk=16*Math.pow(1.112,f-1);
+  const hm=isGrand?6.0:isBoss?4.4:1.0,am=isGrand?1.85:isBoss?1.55:1.0;
+  const cyc=Math.floor((f-1)/50);
+  const name=isGrand?(cyc?'Thái Cổ '+th.boss+' '+romanTier(cyc+1):'Đại Boss · '+th.boss):isBoss?(cyc?th.boss+' '+romanTier(cyc+1):th.boss):th.mobs[(f-1)%th.mobs.length]+(cyc?' · Bậc '+(cyc+1):'');
+  return{f,isBoss,isGrand,name,hp:Math.round(bHp*hm),atk:Math.round(bAtk*am),rec:Math.round(bAtk*am*6+bHp*hm*0.42),th};
+}
+const romanTier=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||('#'+n);
+
+function twMakeGear(slot,floor,minTier){
+  const W=twOf();
+  let maxT=0;for(let i=TW_TIERS.length-1;i>=0;i--)if(floor>=TW_TIERS[i].min){maxT=i;break}
+  const tier=Math.max(minTier||0,maxT);
+  const tm=Math.pow(1.18,tier),fs=Math.pow(1.108,Math.max(0,floor-1)),jit=0.95+Math.random()*0.12;
+  let atk=0,hp=0,crit=0,tc=0,qiB=0;
+  if(slot===0){atk=Math.round(10.5*tm*fs*jit);crit=3+tier*2}
+  else if(slot===1){hp=Math.round(78*tm*fs*jit);tc=1+tier}
+  else if(slot===2){atk=Math.round(7.5*tm*fs*jit);qiB=5+tier*3}
+  else{hp=Math.round(62*tm*fs*jit);crit=2+tier;tc=1+tier}
+  const names=TW_SLOTS[slot].names;
+  const nm=names[Math.min(names.length-1,Math.floor(tier*names.length/TW_TIERS.length))]+' (T'+floor+')';
+  return{id:W.uid++,slot,tier,floor,name:nm,atk,hp,crit,tc,qiB};
+}
+
+function twStats(){
+  const W=twOf();
+  const realmM=1+(S.s||0)*0.08+Math.min(0.6,(S.books||[]).length*0.02+(S.sk||[]).length*0.03);
+  const lv=W.bodyLv;
+  let atk=16+(lv-1)*7*Math.pow(1.06,lv-1)+(tvAll()*0.5);
+  let hp=150+(lv-1)*48*Math.pow(1.06,lv-1)+(tcAll()*4);
+  let crit=10+Math.min(35,Math.floor(lv/2));
+  let qiBonus=0,minT=99,eqCnt=0;
+  for(let i=0;i<4;i++){
+    const g=W.eq[i],e=W.enh[i]||0,em=1+e*0.14;
+    if(g){eqCnt++;if(g.tier<minT)minT=g.tier;atk+=g.atk*em;hp+=g.hp*em;crit+=g.crit||0;qiBonus+=g.qiB||0}
+    else{atk+=e*3;hp+=e*18}
+  }
+  const hasSet=eqCnt===4&&minT>=1;
+  if(hasSet){const sm=1+0.12+(minT-1)*0.04;atk*=sm;hp*=sm}
+  if(W.buff==='shield')atk*=1.15;
+  atk*=realmM;hp*=realmM;
+  let critDmg=1.65;
+  if(W.buff==='crit'){crit+=25;critDmg=1.85}
+  const leech=W.buff==='leech'?0.12:0;
+  return{atk:Math.round(atk),hp:Math.round(hp),crit:Math.min(85,crit),critDmg,leech,hasSet,setTier:hasSet?minT:-1,qiBonus,power:Math.round(atk*5+hp*0.6)};
+}
+
+function twQuestTarget(idx,lvl){
+  if(idx===0)return lvl<TW_Q_FLOOR.length?TW_Q_FLOOR[lvl]:200+(lvl-TW_Q_FLOOR.length+1)*50;
+  if(idx===1)return lvl<TW_Q_KILLS.length?TW_Q_KILLS[lvl]:Math.round(500*Math.pow(1.55,lvl-TW_Q_KILLS.length+1));
+  if(idx===2)return lvl<TW_Q_BOSS.length?TW_Q_BOSS[lvl]:25+(lvl-TW_Q_BOSS.length+1)*10;
+  return lvl<TW_Q_POWER.length?TW_Q_POWER[lvl]:35+(lvl-TW_Q_POWER.length+1)*15;
+}
+function twQuestCur(idx){
+  const W=twOf();
+  if(idx===0)return W.best;
+  if(idx===1)return W.kills;
+  if(idx===2)return W.bosses;
+  return W.bodyLv+(W.enh[0]+W.enh[1]+W.enh[2]+W.enh[3]);
+}
+function twQuestReadyCount(){
+  const W=twOf();let n=0;
+  for(let i=0;i<4;i++)if(twQuestCur(i)>=twQuestTarget(i,W.q[i]||0))n++;
+  return n;
+}
+function twIdleCalc(){
+  const W=twOf();if(W.best<1)return{mins:0,stones:0,exp:0};
+  const mins=Math.min(24*60,Math.floor((NOW()-(W.idleT||NOW()))/60000));
+  if(mins<1)return{mins:0,stones:0,exp:0};
+  const f=W.best;
+  const sPerMin=(2.5+f*0.75)*Math.pow(1.075,f-1);
+  const ePerMin=(3.5+f*0.9)*Math.pow(1.075,f-1);
+  return{mins,stones:Math.round(sPerMin*mins),exp:Math.round(ePerMin*mins)};
+}
+function twBtn(){
+  const W=twOf(),q=twQuestReadyCount(),idle=twIdleCalc(),has=q+(W.chest?1:0)+(idle.mins>=10?1:0);
+  const b=$('twB'),n=$('twN');if(!b||!n)return;
+  b.classList.toggle('has',has>0);n.hidden=!has;if(has)n.textContent=has;
+}
+
+// ── 3D Tower Combat & Visual State
+let twTab='fight',twRaf=0,twLastT=0;
+let twB={active:false,mon:null,pMax:100,pHp:100,pSh:0,mHp:100,mMax:100,qi:40,rage:35,pSwing:0,mSwing:0,bossCh:0,bossStun:0,daoCd:10,daoBuff:0,daoVis:0,pLunge:0,mLunge:0,shake:0,bolt:0,t:0,projs:[],waves:[],floats:[],sparks:[],chestOpen:0,chestOpened:false,waitNext:0,ended:false,needBuff:false};
+
+function twDaoBonus(){
+  const n=luOn();if(!n)return null;
+  const idx=Math.min(S.luMain||0,n-1),L=S.lus[idx];if(!L)return null;
+  const fav=L.fav||0;return{name:L.name,heal:0.15+fav*0.001,atkM:1.25+fav*0.002};
+}
+
+function twStartFloor(f,farming){
+  const W=twOf();W.cur=Math.max(1,f);W.farming=!!farming;
+  const ps=twStats(),mon=twMonster(W.cur);
+  twB.active=true;twB.mon=mon;twB.pMax=ps.hp;twB.pHp=ps.hp;twB.pSh=W.buff==='shield'?Math.round(ps.hp*0.30):0;
+  twB.mMax=mon.hp;twB.mHp=mon.hp;twB.qi=40;twB.rage=35;twB.pSwing=0;twB.mSwing=0;
+  twB.bossCh=0;twB.bossStun=0;twB.daoCd=10;twB.daoBuff=0;twB.daoVis=0;
+  twB.pLunge=0;twB.mLunge=0;twB.shake=0;twB.projs=[];twB.waves=[];twB.floats=[];twB.sparks=[];
+  twB.waitNext=0;twB.ended=false;twB.needBuff=false;twB.chestOpen=0;twB.chestOpened=false;
+  $('twOvl').hidden=true;$('twWarn').hidden=true;
+  twUpdateUi();
+}
+
+function twAddFloat(txt,x,y,col,big){twB.floats.push({txt,x,y,col:col||'#fff',big:!!big,life:1.05,max:1.05})}
+function twSpawnSparks(x,y,z,col,cnt){for(let i=0;i<cnt;i++)twB.sparks.push({x,y,z,vx:(Math.random()-.5)*4.5,vy:1+Math.random()*3.5,vz:(Math.random()-.5)*4.5,col,life:.55+Math.random()*.35})}
+
+function twGainBodyExp(amt){
+  const W=twOf();let ups=0,tierUp=false;
+  W.bodyExp+=amt;
+  while(W.bodyExp>=twBodyNeed(W.bodyLv)){
+    W.bodyExp-=twBodyNeed(W.bodyLv);W.bodyLv++;ups++;
+    S.tc=(S.tc||0)+2;S.tv=(S.tv||0)+1;
+    if((W.bodyLv-1)%5===0){tierUp=true;if(W.bodyLv%10===0){S.tc=(S.tc||0)+5}}
+  }
+  if(ups){
+    if(tierUp){twB.bolt=1.1;twB.shake=Math.max(twB.shake,0.45);twAddFloat('⚡ LỘT XÁC '+twBodyName(W.bodyLv).split(' ')[0].toUpperCase()+'!',-1.5,2.4,'#ffe082',1);toast('⚡ Lôi Kiếp Luyện Thể! Đạt '+twBodyName(W.bodyLv)+' (+Thể chất gốc)')}
+    else twAddFloat('Luyện Thể Lv.'+W.bodyLv+' (+2 Thể chất)',-1.5,2.1,'#ffd27a',0);
+  }
+  return ups;
+}
+
+function twCastQi(){
+  if(!twB.active||twB.ended||twB.qi<100)return;
+  const W=twOf(),ps=twStats(),db=twB.daoBuff>0?(twDaoBonus()?.atkM||1.25):1;
+  twB.qi=0;twB.pLunge=0.35;twB.shake=Math.max(twB.shake,0.3);
+  const crit=Math.random()*100<ps.crit;
+  const dmg=Math.round(ps.atk*db*2.2*(crit?1.35:1));
+  twB.mHp=Math.max(0,twB.mHp-dmg);
+  if(ps.leech>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(dmg*ps.leech));
+  for(let k=0;k<3;k++)twB.projs.push({t:0,d:0.32+k*0.06,ox:-1.5,oy:1.05+(k-1)*0.28,oz:(k-1)*0.25,tx:1.65,ty:1.0,tz:0,col:'#6de0ff',w:3.2});
+  twSpawnSparks(1.6,1.0,0,'#6de0ff',14);
+  twAddFloat((crit?'⚡ KIẾM BẠO -':'⚡ KIẾM KHÍ -')+twFmt(dmg),1.55,2.15,crit?'#ffe082':'#8be8ff',1);
+  if(!frozen())tcQi(0.0005*(1+(ps.qiBonus||0)/100));
+  if(twB.mHp<=0)twOnWin();
+}
+
+function twCastBody(){
+  if(!twB.active||twB.ended||twB.rage<100)return;
+  const W=twOf(),ps=twStats(),db=twB.daoBuff>0?(twDaoBonus()?.atkM||1.25):1;
+  twB.rage=0;twB.pLunge=0.4;twB.shake=Math.max(twB.shake,0.4);
+  const interrupted=twB.mon.isBoss&&twB.bossCh>=5.5&&twB.bossStun<=0;
+  const dmg=Math.round(ps.atk*db*1.8*(interrupted?2.0:1.0));
+  twB.mHp=Math.max(0,twB.mHp-dmg);
+  twB.pSh=Math.round(twB.pMax*0.25);
+  twB.waves.push({t:0,max:0.55,x:-1.5,z:0,col:'#ffe082',rMax:4.2});
+  twSpawnSparks(1.6,1.0,0,'#ffe082',interrupted?22:12);
+  if(interrupted){
+    twB.bossCh=0;twB.bossStun=2.5;$('twWarn').hidden=true;
+    twAddFloat('🔥 PHÁ CHIÊU! -'+twFmt(dmg),1.45,2.35,'#ffdd6b',1);
+  }else{
+    twAddFloat('🔥 KIM THÂN -'+twFmt(dmg),1.55,2.05,'#ffd27a',1);
+  }
+  twGainBodyExp(Math.max(4,Math.round(5+W.cur*0.8)));
+  if(twB.mHp<=0)twOnWin();
+}
+
+function twOnWin(){
+  if(twB.ended)return;
+  twB.ended=true;twB.active=false;$('twWarn').hidden=true;
+  const W=twOf(),mon=twB.mon,f=mon.f,ps=twStats();
+  const first=f>W.best;if(first)W.best=f;
+  W.kills++;if(mon.isBoss)W.bosses++;
+  const buffM=W.buff==='qiexp'?1.35:1;
+  const bm=mon.isBoss?2.5:1,sm=mon.isGrand?4.0:mon.isBoss?2.6:1;
+  const expGain=Math.round((18+f*4.5)*Math.pow(1.10,f-1)*bm*buffM);
+  const stoneGain=Math.round((11+f*3.5)*Math.pow(1.095,f-1)*sm*(first?1.35:1)*buffM);
+  const qiPct=(mon.isBoss?0.01:first?0.003:0.0015)*(1+(ps.qiBonus||0)/100)*buffM;
+  W.stones+=stoneGain;
+  twGainBodyExp(expGain);
+  if(!frozen())tcQi(qiPct);
+  let extraLoot=null;
+  if(!mon.isBoss&&first&&f%3===0){
+    const slot=(Math.floor(f/3)-1)%4;extraLoot=twMakeGear(slot,f,0);W.bag.unshift(extraLoot);
+    if(W.bag.length>40)W.bag.length=40;
+  }
+  if(mon.isBoss){
+    const drops=mon.isGrand?2:1,prot=mon.isGrand?2:1,items=[];
+    for(let d=0;d<drops;d++){
+      let slot=-1;for(let k=0;k<4;k++)if(!W.eq[k]){slot=k;break}
+      if(slot<0)slot=(Math.floor(f/10)+d)%4;
+      const minT=mon.isGrand?Math.min(6,Math.floor(f/25)):0;
+      const it=twMakeGear(slot,f,minT);items.push(it);
+    }
+    W.chest={f,isGrand:mon.isGrand,stones:stoneGain,prot,qiPct,exp:expGain,items};
+    twB.chestOpen=0;twB.chestOpened=false;
+    log('Thông Thiên Tháp: hạ '+mon.name+' (Tầng '+f+'), nhận '+(mon.isGrand?'Rương Hoàng Kim':'Rương Vàng'));
+    twShowChestOvl(false);
+  }else if(f%10===5&&W.buffFloor<f){
+    W.buffFloor=f;twB.needBuff=true;
+    twShowBuffOvl(f,stoneGain,expGain,qiPct,extraLoot);
+  }else{
+    twAddFloat('CHIẾN THẮNG! +'+twFmt(stoneGain)+' 💎',0,2.25,'#7ef2a6',1);
+    if(extraLoot)toast('Nhặt được '+extraLoot.name+' ('+TW_TIERS[extraLoot.tier].n+')!');
+    if(W.auto){twB.waitNext=1.15}
+    else{
+      const ov=$('twOvl');ov.hidden=false;
+      ov.innerHTML='<h3>✦ Vượt Tầng '+f+' Thành Công!</h3><p>+'+twFmt(stoneGain)+' Tinh Thạch · +'+twFmt(expGain)+' Thể Phách · +'+pc(qiPct)+' Linh khí'+(extraLoot?'<br>Nhặt trang bị: <b class="'+TW_TIERS[extraLoot.tier].cls+'">'+extraLoot.name+'</b>':'')+'</p><div style="display:flex;gap:8px"><button type="button" class="yes" id="twGoN">⚔ Lên Tầng '+(W.farming?f:f+1)+'</button><button type="button" id="twGoR">🔄 Đánh lại</button></div>';
+      $('twGoN').onclick=()=>twStartFloor(W.farming?f:f+1,W.farming);
+      $('twGoR').onclick=()=>twStartFloor(f,true);
+    }
+  }
+  save();render();twUpdateUi();
+}
+
+function twOnLose(){
+  if(twB.ended)return;
+  twB.ended=true;twB.active=false;$('twWarn').hidden=true;
+  const W=twOf(),mon=twB.mon,f=mon.f;
+  const dmgRatio=Math.max(0.15,Math.min(0.95,1-twB.mHp/twB.mMax));
+  const cExp=Math.round((14+f*3.5)*Math.pow(1.09,Math.max(0,f-1))*dmgRatio*0.5);
+  const cSt=Math.round((8+f*2.5)*Math.pow(1.085,Math.max(0,f-1))*dmgRatio*0.5);
+  W.stones+=cSt;twGainBodyExp(cExp);save();render();twUpdateUi();
+  const ov=$('twOvl');ov.hidden=false;
+  ov.innerHTML='<h3>Chưa Phá Được Tầng '+f+'</h3><p>Không mất đồ hay buff! Nhận thưởng an ủi <b>+'+twFmt(cSt)+' Tinh Thạch</b> & <b>+'+twFmt(cExp)+' Thể Phách</b>.<br>Gợi ý: vào tab <b>🛡 Trang Bị</b> cường hóa hoặc luyện tầng '+(Math.max(1,f-1))+' rồi quay lại phá Boss!</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+(f>1?'<button type="button" class="yes" id="twLoF">🔄 Luyện tầng '+(f-1)+'</button>':'')+'<button type="button" id="twLoG">🛡 Cường hóa đồ</button><button type="button" id="twLoR">⚔ Thử lại</button></div>';
+  if($('twLoF'))$('twLoF').onclick=()=>twStartFloor(f-1,true);
+  $('twLoG').onclick=()=>twSetTab('gear');
+  $('twLoR').onclick=()=>twStartFloor(f,W.farming);
+}
+
+function twShowBuffOvl(f,st,ex,qp,loot){
+  const ov=$('twOvl');ov.hidden=false;
+  const picks=[...TW_BUFFS].sort(()=>Math.random()-0.5).slice(0,3);
+  ov.innerHTML='<h3>🔮 Cơ Duyên Tầng '+f+'</h3><p>+'+twFmt(st)+' 💎 · +'+twFmt(ex)+' Thể Phách · +'+pc(qp)+' LK'+(loot?' · Nhặt <b>'+loot.name+'</b>':'')+'<br>Chọn 1 Cơ Duyên chuẩn bị đánh Boss Tầng '+(f+5)+':</p><div class="twCards" id="twBuffCs"></div>';
+  const bx=$('twBuffCs');
+  picks.forEach(b=>{
+    const el=document.createElement('button');el.type='button';el.className='twCard';
+    el.innerHTML='<span style="font-size:20px">'+b.ic+'</span><b>'+b.n+'</b><small>'+b.d+'</small>';
+    el.onclick=()=>{const W=twOf();W.buff=b.id;twB.needBuff=false;save();toast('Nhận Cơ Duyên: '+b.n);twStartFloor(W.farming?f:f+1,W.farming)};
+    bx.append(el);
+  });
+}
+
+function twShowChestOvl(opened){
+  const W=twOf(),ch=W.chest;if(!ch){$('twOvl').hidden=true;return}
+  const ov=$('twOvl');ov.hidden=false;
+  if(!opened){
+    ov.innerHTML='<div style="margin-top:96px"><h3>🏆 Hạ Boss Tầng '+ch.f+' · '+(ch.isGrand?'Rương Hoàng Kim':'Rương Vàng')+' 3D</h3><p>Bấm mở rương nhận Tinh Thạch, Hộ Thạch & Trang Bị quý!</p><button type="button" class="yes" id="twOpenCh" style="margin-top:6px;min-height:42px;padding:6px 20px;font-weight:700">✨ Mở Rương Vàng</button></div>';
+    $('twOpenCh').onclick=twOpenChest;
+  }else{
+    let cards='<div class="twLootCard"><b class="gold">💎 +'+twFmt(ch.stones)+' Tinh Thạch</b><small>🔰 +'+ch.prot+' Hộ Thạch · +'+pc(ch.qiPct)+' Linh khí</small></div>';
+    ch.items.forEach((it,idx)=>{
+      const cur=W.eq[it.slot],better=twItemScore(it)>twItemScore(cur);
+      const t=TW_TIERS[it.tier],sl=TW_SLOTS[it.slot];
+      cards+='<div class="twLootCard '+t.cls+'"><b>'+sl.ic+' '+it.name+'</b><small>'+t.n+' · '+(it.atk?'Công +'+twFmt(it.atk)+' ':'')+(it.hp?'HP +'+twFmt(it.hp)+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'TC +'+it.tc:'')+'</small><div style="margin-top:4px;display:flex;justify-content:space-between;align-items:center">'+(better?'<span class="twUp">▲ Mạnh hơn</span>':'<span class="twDn">Vào túi</span>')+'<button type="button" data-eqch="'+idx+'" style="min-height:24px;padding:1px 8px;font-size:11px">Mặc ngay</button></div></div>';
+    });
+    ov.innerHTML='<h3>✨ Phần Thưởng '+(ch.isGrand?'Rương Hoàng Kim':'Rương Vàng')+' Tầng '+ch.f+'</h3><div class="twOvlLoot">'+cards+'</div><button type="button" class="yes" id="twChDone" style="margin-top:4px">⚔ Tiếp tục lên Tầng '+(ch.f+1)+'</button>';
+    ov.querySelectorAll('[data-eqch]').forEach(btn=>{btn.onclick=()=>{
+      const it=ch.items[+btn.dataset.eqch];if(!it)return;
+      twEquipItem(it.id);btn.textContent='Đã mặc ✓';btn.disabled=true;
+    }});
+    $('twChDone').onclick=()=>{const nextF=ch.f+1;W.chest=null;twB.chestOpened=false;save();render();twStartFloor(nextF,false)};
+  }
+}
+
+function twOpenChest(){
+  const W=twOf(),ch=W.chest;if(!ch||twB.chestOpened)return;
+  twB.chestOpened=true;twB.chestOpen=0.01;twB.shake=0.4;
+  W.prot+=ch.prot;
+  ch.items.forEach(it=>{W.bag.unshift(it)});
+  if(W.bag.length>40)W.bag.length=40;
+  twSpawnSparks(0,1.2,0,'#ffe082',32);twSpawnSparks(0,1.2,0,'#6de0ff',18);
+  save();render();twUpdateUi();
+  setTimeout(()=>{if(twOf().chest)twShowChestOvl(true)},550);
+}
+
+function twEquipItem(id){
+  const W=twOf(),idx=W.bag.findIndex(x=>x.id===id);if(idx<0)return;
+  const it=W.bag.splice(idx,1)[0],old=W.eq[it.slot];
+  W.eq[it.slot]=it;if(old)W.bag.unshift(old);
+  toast('Đã trang bị '+it.name+' (kế thừa +'+(W.enh[it.slot]||0)+')');
+  save();render();twDrawGear();twUpdateUi();
+}
+function twSalvageItem(id){
+  const W=twOf(),idx=W.bag.findIndex(x=>x.id===id);if(idx<0)return;
+  const it=W.bag.splice(idx,1)[0],val=Math.round((12+it.floor*2.2)*Math.pow(1.06,it.floor-1)*(1+it.tier*0.35));
+  W.stones+=val;toast('Phân giải '+it.name+' → +'+twFmt(val)+' Tinh Thạch');
+  save();render();twDrawGear();twUpdateUi();
+}
+function twSalvageWeak(){
+  const W=twOf();let cnt=0,tot=0;
+  W.bag=W.bag.filter(it=>{
+    const cur=W.eq[it.slot];
+    if(cur&&twItemScore(it)<=twItemScore(cur)){
+      cnt++;tot+=Math.round((12+it.floor*2.2)*Math.pow(1.06,it.floor-1)*(1+it.tier*0.35));return false;
+    }
+    return true;
+  });
+  if(!cnt){toast('Không có đồ yếu hơn đang mặc để rã.');return}
+  W.stones+=tot;toast('Rã nhanh '+cnt+' món → +'+twFmt(tot)+' Tinh Thạch');
+  save();render();twDrawGear();twUpdateUi();
+}
+function twEnhanceSlot(slot){
+  const W=twOf(),e=W.enh[slot]||0,c=twEnhCost(e);
+  if(W.stones<c){toast('Chưa đủ Tinh Thạch (cần '+twFmt(c)+')');return}
+  W.stones-=c;
+  const baseR=twEnhRate(e),rate=Math.min(1,baseR+(W.bless[slot]||0)*0.15);
+  if(Math.random()<rate){
+    W.enh[slot]=e+1;W.bless[slot]=0;
+    toast('✨ Cường hóa '+TW_SLOTS[slot].n+' lên +'+(e+1)+' thành công!');
+  }else{
+    W.bless[slot]=(W.bless[slot]||0)+1;
+    if(e>=10){
+      const safe=Math.floor(e/5)*5,useP=$('twUseProt')&&$('twUseProt').checked&&W.prot>0;
+      if(e<=safe){toast('Chưa lên +'+(e+1)+' · Giữ nguyên mốc an toàn +'+safe+' (+15% Chúc Phúc)')}
+      else if(useP){W.prot--;toast('🔰 Hộ Thạch bảo vệ giữ nguyên +'+e+' (+15% Chúc Phúc)')}
+      else{W.enh[slot]=e-1;toast('Cường hóa xịt: tụt nhẹ về +'+(e-1)+' (+15% Chúc Phúc)')}
+    }else{
+      toast('Chưa lên +'+(e+1)+' (không tụt cấp, +15% Chúc Phúc lần sau)');
+    }
+  }
+  save();render();twDrawGear();twUpdateUi();
+}
+
+function twDrawGear(){
+  const W=twOf(),ps=twStats(),gBox=$('twEqGrid');gBox.textContent='';
+  $('twSetInfo').innerHTML=ps.hasSet?'🌟 <b class="'+TW_TIERS[ps.setTier].cls+'">Hào Quang Bộ '+TW_TIERS[ps.setTier].n+'</b>: +'+Math.round((0.12+(ps.setTier-1)*0.04)*100)+'% Công/HP & <b>Phi Kiếm 3D phụ</b>':'🌟 Bộ Trang Bị: mặc đủ 4 ô từ <b>Linh phẩm</b> trở lên mở Phi Kiếm 3D phụ';
+  for(let i=0;i<4;i++){
+    const sl=TW_SLOTS[i],it=W.eq[i],e=W.enh[i]||0,em=1+e*0.14,cost=twEnhCost(e);
+    const rate=Math.min(100,Math.round((twEnhRate(e)+(W.bless[i]||0)*0.15)*100));
+    const card=document.createElement('div');card.className='twSlot '+(it?TW_TIERS[it.tier].cls:'');
+    const statTxt=it?((it.atk?'Công +'+twFmt(Math.round(it.atk*em))+' ':'')+(it.hp?'HP +'+twFmt(Math.round(it.hp*em))+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'Thể chất +'+Math.round(it.tc*em)+' ':'')+(it.qiB?'LK tháp +'+it.qiB+'%':'')):'Chưa có trang bị (đánh tầng 3/6/9 hoặc Boss 10)';
+    const safeTxt=e>=10?' · Mốc an toàn +'+Math.floor(e/5)*5:'';
+    card.innerHTML='<div class="twSlotHead"><b>'+sl.ic+' '+(it?it.name:sl.n)+'</b><span class="twEnhTag">+'+e+'</span></div><div class="twSlotStat">'+(it?'<i>'+TW_TIERS[it.tier].n+'</i> · ':'')+statTxt+'</div><button type="button" class="twEnhBtn '+(W.stones>=cost?'yes':'')+'" data-enh="'+i+'" '+(W.stones<cost?'disabled':'')+'>🔨 Cường hóa +'+(e+1)+' · '+twFmt(cost)+' 💎 ('+rate+'%'+safeTxt+')</button>';
+    gBox.append(card);
+  }
+  gBox.querySelectorAll('[data-enh]').forEach(b=>b.onclick=()=>twEnhanceSlot(+b.dataset.enh));
+  const bag=$('twBag');bag.textContent='';$('twBagCnt').textContent=W.bag.length;
+  if(!W.bag.length){bag.innerHTML='<p class="lbl" style="text-align:center;margin:8px 0">Túi trống. Hạ quái tầng 3/6/9 hoặc mở Rương Vàng Boss tầng 10–20–30 để nhận trang bị!</p>';return}
+  W.bag.forEach(it=>{
+    const sl=TW_SLOTS[it.slot],t=TW_TIERS[it.tier],cur=W.eq[it.slot],better=twItemScore(it)>twItemScore(cur);
+    const row=document.createElement('div');row.className='twBagItem '+t.cls;
+    row.innerHTML='<div class="info"><b>'+sl.ic+' '+it.name+' '+(better?'<span class="twUp">▲ Mạnh hơn</span>':'<span class="twDn">▼ Yếu hơn</span>')+'</b><small>'+t.n+' · '+(it.atk?'Công +'+twFmt(it.atk)+' ':'')+(it.hp?'HP +'+twFmt(it.hp)+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'TC +'+it.tc:'')+'</small></div><div class="acts"><button type="button" class="'+(better?'yes':'')+'" data-eq="'+it.id+'">Mặc</button><button type="button" data-sv="'+it.id+'">Rã</button></div>';
+    bag.append(row);
+  });
+  bag.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>twEquipItem(+b.dataset.eq));
+  bag.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>twSalvageItem(+b.dataset.sv));
+}
+
+function twDrawQuests(){
+  const W=twOf(),box=$('twQList');box.textContent='';
+  const defs=[
+    {i:0,ic:'🗼',t:tgt=>'Chinh phục Tầng '+tgt,rw:lv=>{const st=Math.round(55*Math.pow(1.42,lv));return{st,pill:1,qi:0.005,txt:'+'+twFmt(st)+' 💎 · +1 Đan dược · +0,5% LK'}}},
+    {i:1,ic:'⚔',t:tgt=>'Diệt '+twFmt(tgt)+' Quái trong Tháp',rw:lv=>{const st=Math.round(40*Math.pow(1.38,lv)),ex=Math.round(45*Math.pow(1.35,lv));return{st,ex,txt:'+'+twFmt(st)+' 💎 · +'+twFmt(ex)+' Thể Phách'}}},
+    {i:2,ic:'👹',t:tgt=>'Hạ '+tgt+' Boss Trấn Tháp',rw:lv=>{const st=Math.round(90*Math.pow(1.45,lv)),tc=2+Math.min(10,lv);return{st,tc,prot:1,txt:'+'+twFmt(st)+' 💎 · +'+tc+' Thể chất · +1 🔰 Hộ Thạch'}}},
+    {i:3,ic:'🔨',t:tgt=>'Đạt tổng Cấp Luyện Thể + Cường hóa '+tgt,rw:lv=>{const st=Math.round(50*Math.pow(1.4,lv));return{st,qi:0.004,prot:lv>=1?1:0,txt:'+'+twFmt(st)+' 💎 · +0,4% LK'+(lv>=1?' · +1 🔰':'')}}}
+  ];
+  defs.forEach(d=>{
+    const lv=W.q[d.i]||0,tgt=twQuestTarget(d.i,lv),cur=twQuestCur(d.i),rdy=cur>=tgt,rw=d.rw(lv);
+    const pct=Math.min(100,Math.round(cur/Math.max(1,tgt)*100));
+    const el=document.createElement('div');el.className='twQCard'+(rdy?' rdy':'');
+    el.innerHTML='<div class="twQInfo"><b>'+d.ic+' '+d.t(tgt)+' <span class="lbl">('+twFmt(Math.min(cur,tgt))+'/'+twFmt(tgt)+')</span></b><small>Thưởng: '+rw.txt+'</small><div class="twTrk"><i class="'+(rdy?'exp':'hp')+'" style="width:'+pct+'%"></i></div></div><button type="button" class="'+(rdy?'yes':'')+'" '+(rdy?'':'disabled')+'>'+(rdy?'Nhận':'Chưa đủ')+'</button>';
+    el.querySelector('button').onclick=()=>{
+      W.q[d.i]=lv+1;W.stones+=rw.st||0;if(rw.prot)W.prot+=rw.prot;if(rw.tc)S.tc=(S.tc||0)+rw.tc;
+      if(rw.ex)twGainBodyExp(rw.ex);if(rw.qi&&!frozen())tcQi(rw.qi);
+      if(rw.pill){const p=phDrop();bagPut(Math.floor(Math.random()*3)*2,p,1)}
+      toast('Hoàn thành nhiệm vụ: '+rw.txt);save();render();twDrawQuests();twUpdateUi();
+    };
+    box.append(el);
+  });
+}
+
+function twUpdateUi(){
+  const W=twOf(),ps=twStats(),mon=twB.mon||twMonster(W.cur);
+  const flTag=$('twFlTag');
+  flTag.textContent=mon.isGrand?'Tầng '+mon.f+' · ĐẠI BOSS':mon.isBoss?'Tầng '+mon.f+' · BOSS':'Tầng '+mon.f+(W.farming?' (Luyện)':'');
+  flTag.className='twTag'+(mon.isGrand?' grand':mon.isBoss?' boss':'');
+  $('twStats').innerHTML=
+    '<div class="twStat"><small>Lực chiến</small><b class="gold">'+twFmt(ps.power)+'</b></div>'+
+    '<div class="twStat"><small>Công / HP</small><b class="cyan">'+twFmt(ps.atk)+' / '+twFmt(ps.hp)+'</b></div>'+
+    '<div class="twStat"><small>Tinh Thạch</small><b class="gold">💎 '+twFmt(W.stones)+'</b></div>'+
+    '<div class="twStat"><small>Hộ Thạch</small><b>🔰 '+W.prot+'</b></div>';
+  const idle=twIdleCalc(),idEl=$('twIdle');
+  if(idle.mins>=1){idEl.hidden=false;$('twIdleT').innerHTML='⏳ Rương treo máy ('+idle.mins+'p · T'+W.best+'): <b style="color:var(--gold)">+'+twFmt(idle.stones)+' 💎</b> · +'+twFmt(idle.exp)+' Thể Phách'}
+  else idEl.hidden=true;
+  const qCnt=twQuestReadyCount(),qDot=$('twQuestDot');qDot.hidden=!qCnt;if(qCnt)qDot.textContent=qCnt;
+  const upCnt=W.bag.filter(it=>twItemScore(it)>twItemScore(W.eq[it.slot])).length,gDot=$('twGearDot');gDot.hidden=!upCnt;if(upCnt)gDot.textContent=upCnt;
+  $('twRealmP').textContent=mon.th.n;
+  const bObj=TW_BUFFS.find(x=>x.id===W.buff);
+  $('twBuffP').hidden=!bObj;if(bObj)$('twBuffP').textContent=bObj.ic+' '+bObj.n;
+  $('twPlN').textContent=(S.name||'Tu Sĩ')+(twB.pSh>0?' 🛡':'');
+  $('twPlHpT').textContent=twFmt(Math.ceil(twB.pHp))+'/'+twFmt(twB.pMax);
+  $('twPlHp').style.width=Math.max(0,Math.min(100,twB.pHp/Math.max(1,twB.pMax)*100))+'%';
+  $('twPlSh').style.width=Math.max(0,Math.min(100,twB.pSh/Math.max(1,twB.pMax)*100))+'%';
+  $('twMonN').textContent=mon.name+(twB.bossStun>0?' 💫':'');
+  $('twMonHpT').textContent=twFmt(Math.ceil(twB.mHp))+'/'+twFmt(twB.mMax);
+  $('twMonHp').style.width=Math.max(0,Math.min(100,twB.mHp/Math.max(1,twB.mMax)*100))+'%';
+  const bNeed=twBodyNeed(W.bodyLv);
+  $('twBodyLbl').textContent='Luyện Thể · '+twBodyName(W.bodyLv);
+  $('twBodyExpT').textContent=twFmt(W.bodyExp)+' / '+twFmt(bNeed)+' EXP';
+  $('twBodyBar').style.width=Math.min(100,W.bodyExp/Math.max(1,bNeed)*100)+'%';
+  $('twSkQiF').style.width=Math.min(100,twB.qi)+'%';$('twSkQi').classList.toggle('rdy',twB.qi>=100);
+  $('twSkBodyF').style.width=Math.min(100,twB.rage)+'%';$('twSkBody').classList.toggle('rdy',twB.rage>=100);
+  $('twAuto').checked=!!W.auto;
+  $('twFarmB').disabled=W.best<1;$('twFarmB').textContent='🔄 Luyện tầng '+Math.max(1,W.best);
+  $('twNextB').textContent='⚔ Leo tầng '+(W.best+1);
+  const ratio=ps.power/Math.max(1,mon.rec);
+  $('twRec').innerHTML='Đề nghị: <b>'+twFmt(mon.rec)+'</b> · '+(ratio>=1?'<span class="twUp">Dễ thắng</span>':ratio>=0.78?'<span style="color:var(--gold)">Cân tài</span>':'<span style="color:#ff8a99">Khó — nên cường hóa</span>');
+  const dl=twDaoBonus();$('twDaoTip').textContent=dl?'🤝 '+dl.name+' trợ chiến':'Chưa có Đạo Lữ trợ chiến';
+}
+
+// ── Real-Time 3D Perspective Engine (60fps, Zero Dependencies)
+function twDraw3D(dt){
+  const cv=$('twCv');if(!cv)return;
+  const r=cv.getBoundingClientRect();if(r.width<20||r.height<20)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const ctx=cv.getContext('2d');ctx.save();ctx.scale(dpr,dpr);
+  const W=r.width,H=r.height,t=twB.t,mon=twB.mon||twMonster(twOf().cur),th=mon.th;
+
+  // Sky gradient + depth stars
+  const sg=ctx.createLinearGradient(0,0,0,H);sg.addColorStop(0,th.sky1);sg.addColorStop(1,th.sky2);
+  ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<26;i++){
+    const sx=((i*97.3+t*4*(i%3?1:-.5))%W+W)%W,sy=((i*53.1)% (H*0.58));
+    ctx.fillStyle='rgba(255,245,220,'+(0.25+0.45*Math.abs(Math.sin(t*1.4+i)))+')';
+    ctx.fillRect(sx,sy,i%4?1.3:2.1,i%4?1.3:2.1);
+  }
+
+  // 3D Perspective projection with gentle camera orbit & combat shake
+  const yaw=Math.sin(t*0.35)*0.13,cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const shX=twB.shake>0?(Math.random()-.5)*11*twB.shake:0,shY=twB.shake>0?(Math.random()-.5)*8*twB.shake:0;
+  const fov=Math.min(W,H)*1.18,camY=2.45,camZ=6.2;
+  const proj=(x,y,z)=>{
+    const rx=x*cy-z*sy,rz=x*sy+z*cy+camZ;
+    const sc=fov/Math.max(1.2,rz);
+    return{x:W*0.5+rx*sc+shX,y:H*0.64-(y-camY*0.38)*sc+shY,sc,z:rz};
+  };
+  const poly=(pts,fill,stroke,lw)=>{
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke()}
+  };
+
+  // 4 3D background pagoda pillars
+  [[-3.6,-3.2],[3.6,-3.2],[-2.4,-4.4],[2.4,-4.4]].forEach(([px,pz])=>{
+    const b1=proj(px-0.28,0,pz),b2=proj(px+0.28,0,pz),t1=proj(px-0.22,3.8,pz),t2=proj(px+0.22,3.8,pz);
+    poly([b1,b2,t2,t1],'rgba(26,20,42,.72)',th.trim+'44',1);
+    const lan=proj(px,2.5,pz+0.15);
+    const lg=ctx.createRadialGradient(lan.x,lan.y,1,lan.x,lan.y,14*lan.sc/70);
+    lg.addColorStop(0,'#ffe8a3');lg.addColorStop(1,'transparent');ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lan.x,lan.y,14*lan.sc/70,0,7);ctx.fill();
+  });
+
+  // 3D Octagonal Stone Arena Platform (extruded sides + top face)
+  const rad=3.55,topPts=[],botPts=[];
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4+Math.PI/8;
+    topPts.push(proj(Math.cos(a)*rad,0,Math.sin(a)*rad*0.78));
+    botPts.push(proj(Math.cos(a)*rad,-0.45,Math.sin(a)*rad*0.78));
+  }
+  for(let i=0;i<8;i++){
+    const j=(i+1)%8;if(topPts[i].y<botPts[i].y){poly([topPts[i],topPts[j],botPts[j],botPts[i]],i%2?'#141022':'#1c1630',th.trim+'33',1)}
+  }
+  poly(topPts,th.plat,th.trim+'99',1.6);
+
+  // Rotating 3D Daoist Bagua Array on floor
+  ctx.save();ctx.strokeStyle=th.trim+'88';ctx.lineWidth=1.2;
+  [2.55,1.75,0.85].forEach((rr,ri)=>{
+    ctx.beginPath();
+    for(let i=0;i<=32;i++){const a=i*Math.PI*2/32+t*(ri%2?-0.35:0.45);const p=proj(Math.cos(a)*rr,0.02,Math.sin(a)*rr*0.78);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+    ctx.stroke();
+  });
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4+t*0.25,p1=proj(Math.cos(a)*0.85,0.02,Math.sin(a)*0.85*0.78),p2=proj(Math.cos(a)*2.55,0.02,Math.sin(a)*2.55*0.78);
+    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+  }
+  ctx.restore();
+
+  // Rising 3D spirit particles
+  for(let i=0;i<14;i++){
+    const a=i*2.1+t*0.6,rr=1.2+(i%4)*0.65,py=((t*0.7+i*0.37)%2.6);
+    const p=proj(Math.cos(a)*rr,py,Math.sin(a)*rr*0.7);
+    ctx.fillStyle=th.glow;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1.2,2.2*(1-py/2.8)),0,7);ctx.fill();
+  }
+
+  // If Boss Golden Chest is active, draw 3D Spinning Golden Chest!
+  const Wst=twOf();
+  if(Wst.chest){
+    const cyB=0.55+Math.sin(t*2.4)*0.12,cYaw=t*0.85,cc=Math.cos(cYaw),cs=Math.sin(cYaw);
+    const cp=(lx,ly,lz)=>proj(lx*cc-lz*cs,cyB+ly,lx*cs+lz*cc);
+    // Volumetric glow behind chest
+    const ctr=proj(0,cyB+0.5,0);
+    const rg=ctx.createRadialGradient(ctr.x,ctr.y,6,ctr.x,ctr.y,95*(twB.chestOpened?1.45:1));
+    rg.addColorStop(0,twB.chestOpened?'rgba(255,235,140,.85)':'rgba(240,200,90,.48)');
+    rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(ctr.x,ctr.y,110,0,7);ctx.fill();
+    // 3D Chest Base Box
+    const bw=0.72,bh=0.62,bd=0.52;
+    const v=[[-bw,0,-bd],[bw,0,-bd],[bw,0,bd],[-bw,0,bd],[-bw,bh,-bd],[bw,bh,-bd],[bw,bh,bd],[-bw,bh,bd]].map(([x,y,z])=>cp(x,y,z));
+    [[0,1,5,4,'#8a5b14'],[1,2,6,5,'#b87c1e'],[2,3,7,6,'#e3a936'],[3,0,4,7,'#a66d18']].forEach(([a,b,c,d,col])=>poly([v[a],v[b],v[c],v[d]],col,'#ffe694',1.5));
+    // 3D Hinged Lid (pops open when chestOpened!)
+    if(twB.chestOpened&&twB.chestOpen<1)twB.chestOpen=Math.min(1,twB.chestOpen+dt*2.4);
+    const ang=twB.chestOpen*1.35,la=Math.cos(ang),ls=Math.sin(ang);
+    const lp=(lx,ly,lz)=>{const dz=lz+bd,ny=bh+ly*la+dz*ls,nz=-bd-ly*ls+dz*la;return cp(lx,ny,nz)};
+    const lv=[[-bw,0,-bd],[bw,0,-bd],[bw,0,bd],[-bw,0,bd],[-bw,0.34,-bd*0.8],[bw,0.34,-bd*0.8],[bw,0.34,bd*0.8],[-bw,0.34,bd*0.8]].map(([x,y,z])=>lp(x,y,z));
+    [[4,5,6,7,'#ffd466'],[2,3,7,6,'#f0b83d'],[1,2,6,5,'#c98c24'],[3,0,4,7,'#c98c24']].forEach(([a,b,c,d,col])=>poly([lv[a],lv[b],lv[c],lv[d]],col,'#fff3bd',1.4));
+    // Rays bursting out when opened
+    if(twB.chestOpen>0.15){
+      ctx.save();ctx.globalAlpha=0.55*twB.chestOpen;
+      for(let i=0;i<7;i++){
+        const ra=-Math.PI*0.85+i*0.28+Math.sin(t*3+i)*0.05;
+        ctx.beginPath();ctx.moveTo(ctr.x,ctr.y);ctx.lineTo(ctr.x+Math.cos(ra)*140,ctr.y+Math.sin(ra)*140);
+        ctx.strokeStyle='#ffe89c';ctx.lineWidth=4;ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }else{
+    // ── Normal / Boss Combat 3D Entities
+    const ps=twStats(),auraCol=twAuraCol(Wst.bodyLv);
+    // 1. Cultivator (Left)
+    const px=-1.65+twB.pLunge*1.2,py=0.06+Math.sin(t*3.2)*0.06;
+    // Body-Tier 3D Aura Ring under cultivator
+    ctx.beginPath();
+    for(let i=0;i<=24;i++){const a=i*Math.PI*2/24;const p=proj(px+Math.cos(a)*0.68,0.05,Math.sin(a)*0.55);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+    ctx.strokeStyle=auraCol;ctx.lineWidth=2.2;ctx.stroke();
+    // 3D Robe + Shoulders + Head + Flying Sword
+    const pBotL=proj(px-0.36,py,0.18),pBotR=proj(px+0.36,py,-0.18),pMidL=proj(px-0.24,py+1.15,0.12),pMidR=proj(px+0.24,py+1.15,-0.12),pTop=proj(px,py+1.45,0);
+    poly([pBotL,pBotR,pMidR,pMidL],'#e6eefc',auraCol,1.4);
+    const pSashL=proj(px-0.26,py+0.62,0.13),pSashR=proj(px+0.26,py+0.62,-0.13),pSashL2=proj(px-0.28,py+0.5,0.14),pSashR2=proj(px+0.28,py+0.5,-0.14);
+    poly([pSashL,pSashR,pSashR2,pSashL2],'#4bb6e8',null);
+    const pHead=proj(px,py+1.58,0);
+    ctx.fillStyle='#f7e3cf';ctx.beginPath();ctx.arc(pHead.x,pHead.y,pHead.sc*0.17,0,7);ctx.fill();
+    ctx.fillStyle='#1a1428';ctx.beginPath();ctx.arc(pHead.x,pHead.y-pHead.sc*0.05,pHead.sc*0.16,Math.PI,Math.PI*2);ctx.fill();
+    // Cultivator Sword
+    const sw1=proj(px+0.25,py+0.9,0.2),sw2=proj(px+1.05+twB.pLunge*0.7,py+1.25,0.05);
+    ctx.strokeStyle='#8be8ff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sw1.x,sw1.y);ctx.lineTo(sw2.x,sw2.y);ctx.stroke();
+    // 4-Piece Set Bonus Orbiting 3D Flying Swords
+    if(ps.hasSet){
+      for(let k=0;k<3;k++){
+        const a=t*2.8+k*Math.PI*2/3,sx=px+Math.cos(a)*0.85,sz=Math.sin(a)*0.65,sy2=py+1.1+Math.sin(t*4+k)*0.15;
+        const sA=proj(sx,sy2,sz),sB=proj(sx+0.28,sy2+0.12,sz);
+        ctx.strokeStyle='#ffe082';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(sA.x,sA.y);ctx.lineTo(sB.x,sB.y);ctx.stroke();
+      }
+    }
+    // Golden Shield Dome if pSh > 0
+    if(twB.pSh>0){
+      const sc=proj(px,py+0.85,0);
+      ctx.strokeStyle='rgba(255,224,130,.75)';ctx.fillStyle='rgba(255,224,130,.12)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(sc.x,sc.y,sc.sc*0.72,0,7);ctx.fill();ctx.stroke();
+    }
+    // 3D Lightning Strike on Body Tier Breakthrough
+    if(twB.bolt>0){
+      const pt=proj(px,py+0.9,0);
+      ctx.save();ctx.strokeStyle='#fff4b8';ctx.shadowColor='#ffe082';ctx.shadowBlur=16;ctx.lineWidth=3.5;
+      ctx.beginPath();ctx.moveTo(pt.x+(Math.random()-.5)*14,0);
+      for(let s=1;s<=5;s++)ctx.lineTo(pt.x+(Math.random()-.5)*22,pt.y*s/5);
+      ctx.stroke();ctx.restore();
+    }
+
+    // 2. Đạo Lữ 3D Spirit Support Projection
+    if(twB.daoVis>0){
+      const dx=-2.55,dy=0.35+Math.sin(t*4)*0.08,dz=-0.55;
+      ctx.save();ctx.globalAlpha=Math.min(1,twB.daoVis);
+      const d1=proj(dx-0.25,dy,dz),d2=proj(dx+0.25,dy,dz),d3=proj(dx,dy+1.25,dz);
+      poly([d1,d2,d3],'#ff9ec7','#ffe4f0',1.4);
+      const dh=proj(dx,dy+1.38,dz);ctx.fillStyle='#ffe8f2';ctx.beginPath();ctx.arc(dh.x,dh.y,dh.sc*0.14,0,7);ctx.fill();
+      ctx.restore();
+    }
+
+    // 3. Monster / Towering Boss (Right)
+    const mx=1.7-twB.mLunge*1.2,scM=mon.isGrand?1.52:mon.isBoss?1.32:0.95,my=0.05+Math.sin(t*2.6+1)*0.08;
+    const mc=mon.isBoss?th.bc:th.mc;
+    // Boss orbiting rings + Red Charge Warning Sphere
+    if(mon.isBoss){
+      ctx.beginPath();
+      for(let i=0;i<=28;i++){const a=i*Math.PI*2/28+t*1.2;const p=proj(mx+Math.cos(a)*0.95*scM,0.06,Math.sin(a)*0.75*scM);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+      ctx.strokeStyle=twB.bossCh>=5.5?'#ff2e4c':mc+'aa';ctx.lineWidth=twB.bossCh>=5.5?3:1.8;ctx.stroke();
+      if(twB.bossCh>=5.5&&twB.bossStun<=0){
+        const chC=proj(mx,my+1.1*scM,0);
+        ctx.fillStyle='rgba(255,40,70,'+(0.18+0.16*Math.sin(t*14))+')';
+        ctx.beginPath();ctx.arc(chC.x,chC.y,chC.sc*0.95*scM,0,7);ctx.fill();
+      }
+    }
+    // 3D Faceted Monster Body + Horns + Glowing Eyes
+    const mBL=proj(mx-0.44*scM,my,0.22),mBR=proj(mx+0.44*scM,my,-0.22),mML=proj(mx-0.56*scM,my+1.15*scM,0.24),mMR=proj(mx+0.56*scM,my+1.15*scM,-0.24),mTop=proj(mx,my+1.65*scM,0);
+    poly([mBL,mBR,mMR,mML],'#261428',mc,1.8);
+    poly([mML,mMR,mTop],'#3a1936',mc,1.6);
+    // Horns for Boss
+    if(mon.isBoss){
+      const hl1=proj(mx-0.25*scM,my+1.52*scM,0),hl2=proj(mx-0.62*scM,my+2.05*scM,0),hr1=proj(mx+0.25*scM,my+1.52*scM,0),hr2=proj(mx+0.62*scM,my+2.05*scM,0);
+      ctx.strokeStyle='#ffd27a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(hl1.x,hl1.y);ctx.lineTo(hl2.x,hl2.y);ctx.moveTo(hr1.x,hr1.y);ctx.lineTo(hr2.x,hr2.y);ctx.stroke();
+    }
+    // Glowing eyes
+    const eL=proj(mx-0.16*scM,my+1.26*scM,0.22),eR=proj(mx+0.06*scM,my+1.26*scM,0.26);
+    ctx.fillStyle=twB.bossStun>0?'#ffe082':'#ff4d6d';
+    ctx.beginPath();ctx.arc(eL.x,eL.y,3.2*scM,0,7);ctx.arc(eR.x,eR.y,3.2*scM,0,7);ctx.fill();
+  }
+
+  // 3D Waves (Kim Thân Shockwave)
+  twB.waves.forEach(wv=>{
+    const prog=wv.t/wv.max,rr=0.5+prog*wv.rMax;
+    ctx.save();ctx.globalAlpha=1-prog;ctx.strokeStyle=wv.col;ctx.lineWidth=3.5*(1-prog);
+    ctx.beginPath();
+    for(let i=0;i<=28;i++){const a=i*Math.PI*2/28;const p=proj(wv.x+Math.cos(a)*rr,0.18,wv.z+Math.sin(a)*rr*0.72);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+    ctx.stroke();ctx.restore();
+  });
+
+  // 3D Flying Sword Qi Projectiles
+  twB.projs.forEach(pr=>{
+    const u=Math.min(1,pr.t/pr.d),u0=Math.max(0,u-0.32);
+    const p1=proj(pr.ox+(pr.tx-pr.ox)*u0,pr.oy+(pr.ty-pr.oy)*u0,pr.oz+(pr.tz-pr.oz)*u0);
+    const p2=proj(pr.ox+(pr.tx-pr.ox)*u,pr.oy+(pr.ty-pr.oy)*u,pr.oz+(pr.tz-pr.oz)*u);
+    ctx.save();ctx.strokeStyle=pr.col;ctx.shadowColor=pr.col;ctx.shadowBlur=10;ctx.lineWidth=pr.w||2.5;
+    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.restore();
+  });
+
+  // 3D Sparks
+  twB.sparks.forEach(sp=>{
+    const p=proj(sp.x,sp.y,sp.z);ctx.fillStyle=sp.col;ctx.globalAlpha=Math.max(0,sp.life);
+    ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,7);ctx.fill();ctx.globalAlpha=1;
+  });
+
+  // Floating Damage / Status Numbers
+  twB.floats.forEach(fl=>{
+    const prog=1-fl.life/fl.max,p=proj(fl.x,fl.y+prog*0.95,0);
+    ctx.save();ctx.globalAlpha=Math.min(1,fl.life*2);
+    ctx.font=(fl.big?'700 15px':'700 12.5px')+' system-ui,sans-serif';ctx.textAlign='center';
+    ctx.fillStyle='#000b';ctx.fillText(fl.txt,p.x+1,p.y+1);
+    ctx.fillStyle=fl.col;ctx.fillText(fl.txt,p.x,p.y);ctx.restore();
+  });
+  ctx.restore();
+}
+
+function twStep(dt){
+  twB.t+=dt;
+  if(twB.pLunge>0)twB.pLunge=Math.max(0,twB.pLunge-dt*2.6);
+  if(twB.mLunge>0)twB.mLunge=Math.max(0,twB.mLunge-dt*2.6);
+  if(twB.shake>0)twB.shake=Math.max(0,twB.shake-dt*2.2);
+  if(twB.bolt>0)twB.bolt=Math.max(0,twB.bolt-dt*1.4);
+  if(twB.daoVis>0)twB.daoVis=Math.max(0,twB.daoVis-dt*0.7);
+  twB.projs=twB.projs.filter(p=>(p.t+=dt)<p.d);
+  twB.waves=twB.waves.filter(w=>(w.t+=dt)<w.max);
+  twB.floats=twB.floats.filter(f=>(f.life-=dt)>0);
+  twB.sparks=twB.sparks.filter(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.z+=s.vz*dt;s.vy-=8*dt;return(s.life-=dt)>0});
+
+  const W=twOf();
+  if(twB.waitNext>0){
+    twB.waitNext-=dt;
+    if(twB.waitNext<=0&&!W.chest&&!twB.needBuff){twStartFloor(W.farming?W.cur:W.cur+1,W.farming)}
+    return;
+  }
+  if(!twB.active||twB.ended||W.chest)return;
+
+  const ps=twStats(),mon=twB.mon;
+  if(twB.daoBuff>0)twB.daoBuff=Math.max(0,twB.daoBuff-dt);
+  if(twB.bossStun>0)twB.bossStun=Math.max(0,twB.bossStun-dt);
+
+  // Đạo Lữ Hợp Kích every 12s
+  const dl=twDaoBonus();
+  if(dl){
+    twB.daoCd-=dt;
+    if(twB.daoCd<=0){
+      twB.daoCd=12;twB.daoBuff=5;twB.daoVis=2.6;
+      const heal=Math.round(twB.pMax*dl.heal);
+      twB.pHp=Math.min(twB.pMax,twB.pHp+heal);
+      twB.projs.push({t:0,d:0.35,ox:-2.4,oy:1.1,oz:-0.4,tx:1.6,ty:1.1,tz:0,col:'#ff9ec7',w:3});
+      twAddFloat('🤝 +'+twFmt(heal)+' HP · +Công',-1.5,2.0,'#ff9ec7',0);
+    }
+  }
+
+  // Boss Charge Mechanic
+  if(mon.isBoss&&twB.bossStun<=0){
+    twB.bossCh+=dt;
+    $('twWarn').hidden=twB.bossCh<5.5;
+    if(twB.bossCh>=5.5&&twB.bossCh<8.0&&W.auto&&twB.rage>=100){twCastBody();if(twB.ended)return}
+    else if(twB.bossCh>=8.0){
+      twB.bossCh=0;$('twWarn').hidden=true;twB.mLunge=0.45;twB.shake=0.45;
+      let hit=Math.round(mon.atk*1.85);
+      if(twB.pSh>0){const a=Math.min(twB.pSh,hit);twB.pSh-=a;hit-=a}
+      twB.pHp=Math.max(0,twB.pHp-hit);
+      twSpawnSparks(-1.5,1.0,0,'#ff4766',16);twAddFloat('BOSS TỤ LỰC -'+twFmt(hit),-1.5,2.2,'#ff6680',1);
+      if(twB.pHp<=0){twOnLose();return}
+    }
+  }
+
+  // Player basic strike (0.9s)
+  twB.pSwing+=dt;
+  if(twB.pSwing>=0.9){
+    twB.pSwing=0;twB.pLunge=0.22;
+    const db=twB.daoBuff>0?(dl?.atkM||1.25):1,crit=Math.random()*100<ps.crit;
+    let dmg=Math.round(ps.atk*db*(crit?ps.critDmg:1));
+    if(ps.hasSet&&Math.random()<0.25){
+      const extra=Math.round(ps.atk*db*0.55);dmg+=extra;
+      twB.projs.push({t:0,d:0.28,ox:-1.4,oy:1.45,oz:0.3,tx:1.6,ty:1.1,tz:0,col:'#ffe082',w:2.2});
+    }
+    twB.mHp=Math.max(0,twB.mHp-dmg);
+    if(ps.leech>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(dmg*ps.leech));
+    twB.projs.push({t:0,d:0.24,ox:-1.3,oy:1.05,oz:0,tx:1.6,ty:1.0,tz:0,col:crit?'#ffe082':'#8be8ff',w:crit?3:2});
+    twSpawnSparks(1.6,1.0,0,crit?'#ffe082':'#8be8ff',crit?10:5);
+    if(crit)twB.shake=Math.max(twB.shake,0.18);
+    twAddFloat((crit?'BẠO -':'-')+twFmt(dmg),1.55,1.85,crit?'#ffe082':'#fff',crit);
+    twB.qi=Math.min(100,twB.qi+22);twB.rage=Math.min(100,twB.rage+22);
+    if(twB.mHp<=0){twOnWin();return}
+    if(W.auto){
+      if(twB.qi>=100){twCastQi();if(twB.ended)return}
+      if(twB.rage>=100&&(!mon.isBoss||twB.bossCh<3.5)){twCastBody();if(twB.ended)return}
+    }
+  }
+
+  // Monster basic strike (1.25s)
+  if(twB.bossStun<=0){
+    twB.mSwing+=dt;
+    if(twB.mSwing>=1.25){
+      twB.mSwing=0;twB.mLunge=0.22;
+      let hit=mon.atk;
+      if(twB.pSh>0){const a=Math.min(twB.pSh,hit);twB.pSh-=a;hit-=a}
+      twB.pHp=Math.max(0,twB.pHp-hit);
+      twAddFloat('-'+twFmt(hit),-1.5,1.8,'#ff94a3',0);
+      if(twB.pHp<=0){twOnLose();return}
+    }
+  }
+}
+
+function twLoop(now){
+  if($('twM').hidden){twRaf=0;return}
+  const dt=Math.min(0.1,(now-(twLastT||now))/1000);twLastT=now;
+  if(twTab==='fight'){twStep(dt);twDraw3D(dt);twUpdateUi()}
+  twRaf=requestAnimationFrame(twLoop);
+}
+
+function twSetTab(tab){
+  twTab=tab;
+  $('twTabs').querySelectorAll('[data-twtab]').forEach(b=>b.classList.toggle('on',b.dataset.twtab===tab));
+  $('twPaneFight').hidden=tab!=='fight';
+  $('twPaneGear').hidden=tab!=='gear';
+  $('twPaneQuest').hidden=tab!=='quest';
+  if(tab==='gear')twDrawGear();
+  if(tab==='quest')twDrawQuests();
+  twUpdateUi();
+}
+
+function twOpen(){
+  const W=twOf();$('twM').hidden=false;$('twM').firstElementChild.scrollTop=0;
+  twSetTab('fight');
+  if(W.chest){twB.mon=twMonster(W.chest.f);twB.active=false;twB.ended=true;twShowChestOvl(false)}
+  else if(!twB.active&&!twB.needBuff){twStartFloor(W.best+1,false)}
+  twLastT=performance.now();if(!twRaf)twRaf=requestAnimationFrame(twLoop);
+  twUpdateUi();
+}
+function twClose(){$('twM').hidden=true;if(twRaf){cancelAnimationFrame(twRaf);twRaf=0}save();twBtn()}
+
+$('twB').addEventListener('click',twOpen);
+$('twX').addEventListener('click',twClose);
+$('twTabs').addEventListener('click',e=>{const b=e.target.closest('[data-twtab]');if(b)twSetTab(b.dataset.twtab)});
+$('twSkQi').addEventListener('click',twCastQi);
+$('twSkBody').addEventListener('click',twCastBody);
+$('twAuto').addEventListener('change',e=>{twOf().auto=e.target.checked;save()});
+$('twFarmB').addEventListener('click',()=>{const W=twOf();if(W.best>=1)twStartFloor(W.best,true)});
+$('twNextB').addEventListener('click',()=>{const W=twOf();twStartFloor(W.best+1,false)});
+$('twSalvAll').addEventListener('click',twSalvageWeak);
+$('twIdleB').addEventListener('click',()=>{
+  const W=twOf(),id=twIdleCalc();if(id.mins<1)return;
+  W.stones+=id.stones;W.idleT=NOW();twGainBodyExp(id.exp);
+  toast('Thu hoạch Rương treo máy: +'+twFmt(id.stones)+' Tinh Thạch & +'+twFmt(id.exp)+' Thể Phách');
+  save();render();twUpdateUi();
+});
+
 start();chInit();
 }
 </script>
