@@ -619,6 +619,27 @@ header .ttlW span{display:none}
 .clRow{display:flex;gap:6px;flex-wrap:wrap}
 .clRow button{flex:1;min-height:34px;font-size:12px}
 #sfxB{min-width:34px;padding:3px 8px}
+/* ── Giai đoạn 1: Đạo Lộ 3 Lớp (Linh Căn · Hướng Tu · Nghề Phụ) + Thiên Thời Giờ Thật ── */
+#dlB{border-color:rgba(240,207,125,.55);color:#ffe8a8}
+.skyPill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11.5px;background:rgba(130,100,220,.16);border:1px solid rgba(190,165,255,.38);color:#e4d9ff;cursor:pointer;margin-top:4px}
+.skyPill.hot{background:linear-gradient(90deg,rgba(240,190,70,.22),rgba(130,90,220,.22));border-color:rgba(240,207,125,.65);color:#ffe9a8}
+#dlM{grid-template-columns:minmax(0,1fr);padding:8px}
+.modal>div.dlD{max-width:min(580px,100%);width:100%;box-sizing:border-box;padding:15px 12px;text-align:left;position:relative;justify-self:center;background:linear-gradient(180deg,#181228,#0f0b1a)}
+.dlHero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(240,207,125,.14),rgba(90,60,160,.2));border:1px solid rgba(240,207,125,.42);margin-bottom:10px;flex-wrap:wrap}
+.dlHero b{font-size:16px;color:var(--gold);display:block}.dlHero small{font-size:11.5px;color:#d8cee8}
+.dlSec{font-size:12px;font-weight:700;color:var(--gold);margin:10px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.dlRoots{display:flex;flex-wrap:wrap;gap:5px}
+.dlRoot{min-height:30px;padding:3px 9px;border-radius:99px;font-size:11.5px;background:#ffffff08;border:1px solid #ffffff1a;color:var(--dim);cursor:pointer}
+.dlRoot.on{border-color:var(--gold);background:rgba(240,207,125,.18);color:#fff2c8;font-weight:700;box-shadow:0 0 10px rgba(240,207,125,.28)}
+.dlRoot.rare{border-color:rgba(160,130,255,.45);color:#d6c4ff}
+.dlPaths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dlPath{padding:8px 7px;border-radius:11px;background:#ffffff07;border:1px solid #ffffff18;color:var(--ink);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.dlPath:hover{border-color:rgba(240,207,125,.5)}
+.dlPath.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(240,207,125,.2),rgba(240,207,125,.06));box-shadow:0 0 12px rgba(240,207,125,.22)}
+.dlPath b{font-size:12.5px;color:var(--gold)}.dlPath small{font-size:10.5px;color:#cfc5e0;line-height:1.3}
+.dlCrafts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dlSkyBox{margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(100,80,190,.12);border:1px solid rgba(175,155,255,.28);font-size:11.5px;line-height:1.45;color:#e0d6f5}
+@media (max-width:520px){.dlPaths{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span>Cảnh giới không giới hạn</span></div><div class="hr"><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <main>
@@ -656,12 +677,13 @@ header .ttlW span{display:none}
 <div class="row qRow"><span><span class="lbl">Linh khí</span> <span class="big" id="qp">0,00%</span> <span class="lbl">(<span id="qi">0</span> / <span id="qc">0</span>)</span></span><span class="lbl">Kế tiếp: <span id="next"></span></span></div>
 <div class="barW"><div class="bar" id="bar"><i id="barI"></i></div></div>
 <div class="lbl">Hấp thu +0,01% / 10s · <b id="cdw">kế tiếp 10s</b></div>
+<div><button type="button" class="skyPill" id="skyB" title="Thiên Thời theo giờ thực tế Việt Nam — bấm xem Đạo Lộ & khung giờ vàng"></button></div>
 </div>
 <div class="brkW"><button id="brk" disabled>Đột phá</button></div>
 <p class="note" id="note"></p>
 <label class="chk" hidden><input type="checkbox" id="auto" checked> Tự động đột phá tiểu cảnh giới</label>
 
-<div class="gift orn" id="cult"><div class="row fhd"><span class="lbl">Chỉ số &amp; bí tịch</span><button id="dpB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Động phủ</button><button id="tkcB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>Tàng Kinh Các</button><button class="fold" data-fold="cult"></button></div><div class="st tv">Tu vi <b class="stat" id="tv">0</b> <span class="lbl" id="tvB"></span><span class="pg" id="tvG"><i id="tvP"></i></span><span class="lbl pgT" id="tvN"></span></div><div class="st tc">Thể chất <b class="stat" id="tc">0</b> <span class="lbl" id="tcB"></span><span class="pg" id="tcG"><i id="tcP"></i></span><span class="lbl pgT" id="tcN"></span></div><span class="lbl" id="books"></span><span class="lbl" id="frg"></span><span class="lbl" id="tq"></span></div>
+<div class="gift orn" id="cult"><div class="row fhd"><span class="lbl">Chỉ số &amp; bí tịch</span><button id="dlB" class="tkcB" title="Đạo Lộ 3 Lớp · Chọn Linh Căn, Hướng Tu, Nghề Phụ & Pháp Bảo Bản Mệnh">🧭 Đạo Lộ</button><button id="dpB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Động phủ</button><button id="tkcB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>Tàng Kinh Các</button><button class="fold" data-fold="cult"></button></div><div class="st tv">Tu vi <b class="stat" id="tv">0</b> <span class="lbl" id="tvB"></span><span class="pg" id="tvG"><i id="tvP"></i></span><span class="lbl pgT" id="tvN"></span></div><div class="st tc">Thể chất <b class="stat" id="tc">0</b> <span class="lbl" id="tcB"></span><span class="pg" id="tcG"><i id="tcP"></i></span><span class="lbl pgT" id="tcN"></span></div><span class="lbl" id="books"></span><span class="lbl" id="frg"></span><span class="lbl" id="tq"></span></div>
 <div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI<i class="aiDot" id="aiDot" hidden></i></button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button></div>
 <div class="tdR" id="stkR"><span class="lbl">Chuỗi đăng nhập</span><span class="dots" id="stkD" aria-hidden="true"></span><span id="stkT"></span></div>
 <div class="tdR" id="tskR"><span class="lbl">Nhiệm vụ đạo lữ</span><span id="tskT"></span></div>
@@ -771,6 +793,19 @@ header .ttlW span{display:none}
 <ul class="rkList" id="rkList"></ul>
 <div style="text-align:center;margin-top:10px"><button id="rkX" type="button">Đóng</button></div>
 </div></div>
+<div class="modal" id="dlM" hidden><div role="dialog" aria-modal="true" aria-labelledby="dlH" class="dlD">
+<button type="button" class="mClose" data-close="dlX" aria-label="Đóng">✕</button>
+<h2 id="dlH" style="margin:0 0 8px;padding-right:34px;font-size:18px;color:var(--gold)">🧭 Đạo Lộ · Xây Dựng Nhân Vật 3 Lớp</h2>
+<div class="dlHero"><div><b id="dlTitle">⚡ Lôi Kiếm Tôn</b><small id="dlDesc"></small></div><span class="twTag" id="dlArtTag">Bản Mệnh: Phi Kiếm</span></div>
+<div class="dlSec"><span>1. Linh Căn Bẩm Sinh (Đổi màu hào quang 3D &amp; nội tại)</span><button type="button" id="dlRoll" style="min-height:26px;padding:2px 9px;font-size:11px">🎲 Tẩy Tủy ngẫu nhiên</button></div>
+<div class="dlRoots" id="dlRoots"></div>
+<div class="dlSec"><span>2. Hướng Tu Luyện Chính (Đổi tự do · Pháp Bảo Bản Mệnh tự biến hình!)</span></div>
+<div class="dlPaths" id="dlPaths"></div>
+<div class="dlSec"><span>3. Nghề Phụ Tiên Gia (Đổi tự do · Cộng hưởng Động Phủ &amp; Tháp 3D)</span></div>
+<div class="dlCrafts" id="dlCrafts"></div>
+<div class="dlSkyBox" id="dlSkyBox"></div>
+<div style="text-align:center;margin-top:10px"><button id="dlX" type="button">Đóng</button></div>
+</div></div>
 
 <script>
 {
@@ -789,7 +824,7 @@ const cost=s=>30*1.55**s;
 const isMajor=()=>stg(S.s+1).m!==stg(S.s).m;
 const BASE=[0,.85,.7,.6,.5,.45,.4,.35,.3];
 const chance=()=>{const m=stg(S.s+1).m;return Math.min(.95,(m<BASE.length?BASE[m]:Math.max(.15,.3-.01*(m-8)))+S.fails*.05+luInc()*.05+tvB()+(S.fMaj||0)*.01+(m>=KIEP?tcB()+(S.fKiep||0)*.01:0)
-  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0))};   // trận pháp, bảo vật
+  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0)+(typeof bdFx==='function'?bdFx().brk:0))};   // trận pháp, bảo vật, đạo lộ, thiên thời
 // tàn trang: each confirmed login gives one page; 5 pages make a Tàn Quyển, either +1% to major breakthroughs (Phá Cảnh)
 // or +1% to heavenly tribulations (Độ Kiếp). Every 7th day of an unbroken login streak gives a whole bí tịch, or
 // +1 Phá chướng hương when no bí tịch is left, or +0,15% linh khí when the incense is already 3/3.
@@ -937,7 +972,7 @@ function usePill(i,p,sign,noQi){applyItem(pillFx(i,p),sign,noQi);if(PILLS[i].nk)
 // which is worth twice as much: 1 pill, or 2 with 50% + 5% per Đan Phòng level, so a lò is never a loss on average.
 // lines: linh khí Tụ Khí → Thiên Linh → Cửu Chuyển; tu vi Huyền Sâm → Bồi Nguyên → Ngộ Đạo; thể chất Long Huyết → Luyện Cốt → Kim Cương
 // luyện keeps the phẩm and raises the kind (×2 within a line); 3 Tẩy Tủy Đan make a Nguyên Khí Đan
-const LD_UP={0:1,1:6,3:2,2:7,5:4,4:8,9:10},LD_N=3,ldTwo=()=>Math.min(.95,.5+.05*dpL('dp')+(trOn('dh')?.1:0)+bvFx().ld);   // Địa Hỏa Đan Trận +10%
+const LD_UP={0:1,1:6,3:2,2:7,5:4,4:8,9:10},LD_N=3,ldTwo=()=>Math.min(.95,.5+.05*dpL('dp')+(trOn('dh')?.1:0)+bvFx().ld+(typeof bdFx==='function'?bdFx().ld:0));   // Địa Hỏa Đan Trận +10%, Đan Y Sư +10%
 // the bag: {"kind:phẩm": count}; the first bag (an array of counts, before phẩm) becomes Nhất phẩm
 const bagOf=()=>{if(Array.isArray(S.bag)){const o={};S.bag.forEach((n,i)=>{if(n>0)o[i+':1']=n});S.bag=o}return S.bag=S.bag&&typeof S.bag==='object'?S.bag:{}};
 const bagSum=()=>Object.values(bagOf()).reduce((a,x)=>a+x,0);
@@ -1439,7 +1474,7 @@ function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),
   {const now=trNow(),s=now.length?[...new Set(now.map(x=>trEvName(x.k)))].join(' · ')+': '+now.map(x=>x.n+((S.tdo||[]).includes(x.k)?'':' (chưa có trận đồ)')).join(', '):'';
    $('trR').hidden=!now.length;if($('trT').textContent!==s)$('trT').textContent=s}
   // Hôm nay: túi đan, chuỗi đăng nhập 7 ngày, nhiệm vụ đạo lữ
-  $('bagN').textContent=bagSum();tcBtn();twBtn();if(typeof aiTipSync==='function')aiTipSync();
+  $('bagN').textContent=bagSum();tcBtn();twBtn();if(typeof aiTipSync==='function')aiTipSync();if(typeof bdSyncSky==='function')bdSyncSky();
   {const d=S.streak||0,k=S.checked&&d?((d-1)%7)+1:d%7,today=!S.checked&&!fz;
    const sg=k+'|'+today;if($('stkD').dataset.s!==sg){$('stkD').dataset.s=sg;$('stkD').innerHTML=[1,2,3,4,5,6,7].map(n=>'<i class="'+(n<=k?'on':'')+(today&&n===k+1?' now':'')+(n===7?' big':'')+'"></i>').join('')}
    $('stkT').textContent=S.checked&&k===7?'Ngày 7: đã nhận quà lớn!':'Ngày '+k+'/7 · '+(7-k===1&&today?'đăng nhập hôm nay nhận quà lớn':'còn '+(7-k)+' ngày tới quà lớn');
@@ -1934,7 +1969,7 @@ function bcClaim(){if(!bcEnd)return;bcEnd=0;$('bc').hidden=true;S.bc.n++;const r
 $('bc').addEventListener('click',e=>{e.stopPropagation();bcClaim()});document.addEventListener('click',e=>{const b=e.target.closest('[data-ren]');if(!b)return;ren=+b.dataset.ren;$('allM').hidden=true;$('ttM').hidden=true;
   $('meetH').textContent='Đổi tên · chọn hình tượng';$('meetP').textContent='';meetImg=imgOf(ren);$('meetY').textContent='Lưu';$('meetI').value=S.lus[ren].name;drawMeet();$('meet').hidden=false;$('meet').firstElementChild.scrollTop=0;$('meetI').focus({preventScroll:true})});
 // restarting keeps the 24 h period and today's confirmation, so it cannot be used to confirm twice in one day
-$('cfmY').addEventListener('click',()=>{const keep={pk:S.pk,uid:S.uid,name:S.name,day:S.day,checked:S.checked,frozenUntil:S.frozenUntil,frozenAt:S.frozenAt,frozenDay:S.frozenDay,lus:S.lus,inc:S.inc,gday:S.gday,gifts:S.gifts,rw:S.rw,qiGot:S.qiGot,streak:S.streak,prime:S.prime,tmDay:S.tmDay,stu:S.stu,task:S.task,tcb:S.tcb,tw:S.tw};S=Object.assign(fresh(),keep);$('cfm').hidden=true;log('Bước lên con đường tu tiên, bắt đầu Luyện Khí tầng 1');lastS=-1;render();save()});
+$('cfmY').addEventListener('click',()=>{const keep={pk:S.pk,uid:S.uid,name:S.name,day:S.day,checked:S.checked,frozenUntil:S.frozenUntil,frozenAt:S.frozenAt,frozenDay:S.frozenDay,lus:S.lus,inc:S.inc,gday:S.gday,gifts:S.gifts,rw:S.rw,qiGot:S.qiGot,streak:S.streak,prime:S.prime,tmDay:S.tmDay,stu:S.stu,task:S.task,tcb:S.tcb,tw:S.tw,bd:S.bd};S=Object.assign(fresh(),keep);$('cfm').hidden=true;log('Bước lên con đường tu tiên, bắt đầu Luyện Khí tầng 1');lastS=-1;render();save()});
 
 // ── debug panel for testing: Ctrl+Shift+D, the ` key, #debug in the address, or 5 quick clicks on the title
 
@@ -2331,11 +2366,12 @@ function twStats(){
   const hasSet=eqCnt===4&&minT>=1;
   if(hasSet){const sm=1+0.12+(minT-1)*0.04;atk*=sm;hp*=sm}
   if(W.buff==='shield')atk*=1.15;
-  atk*=realmM;hp*=realmM;
+  const bf=typeof bdFx==='function'?bdFx():{atkM:1,hpM:1,crit:0,qiB:0,shStart:0,spdM:1,skM:1,dot:0,eAtkM:1,selfBurn:0,hitHeal:0,pet:0};
+  atk*=realmM*bf.atkM;hp*=realmM*bf.hpM;crit+=bf.crit;qiBonus+=bf.qiB;
   let critDmg=1.65;
   if(W.buff==='crit'){crit+=25;critDmg=1.85}
   const leech=W.buff==='leech'?0.12:0;
-  return{atk:Math.round(atk),hp:Math.round(hp),crit:Math.min(85,crit),critDmg,leech,hasSet,setTier:hasSet?minT:-1,qiBonus,power:Math.round(atk*5+hp*0.6)};
+  return{atk:Math.round(atk),hp:Math.round(hp),crit:Math.min(85,crit),critDmg,leech,hasSet,setTier:hasSet?minT:-1,qiBonus,bf,power:Math.round(atk*5+hp*0.6)};
 }
 
 function twQuestTarget(idx,lvl){
@@ -2390,7 +2426,9 @@ function twStartFloor(f,farming){
   const W=twOf();if(W.chest&&W.chest.opened){W.chest=null;twB.chestOpened=false}
   W.cur=Math.max(1,f);W.farming=!!farming;
   const ps=twStats(),mon=twMonster(W.cur);
-  twB.active=true;twB.mon=mon;twB.pMax=ps.hp;twB.pHp=ps.hp;twB.pSh=W.buff==='shield'?Math.round(ps.hp*0.30):0;
+  twB.active=true;twB.mon=mon;twB.pMax=ps.hp;twB.pHp=ps.hp;
+  const shPct=(W.buff==='shield'?0.30:0)+(ps.bf?ps.bf.shStart:0);
+  twB.pSh=shPct>0?Math.round(ps.hp*shPct):0;
   twB.mMax=mon.hp;twB.mHp=mon.hp;twB.qi=40;twB.rage=35;twB.pSwing=0;twB.mSwing=0;
   twB.bossCh=0;twB.bossStun=0;twB.daoCd=10;twB.daoBuff=0;twB.daoVis=0;
   twB.pLunge=0;twB.mLunge=0;twB.shake=0;twB.projs=[];twB.waves=[];twB.floats=[];twB.sparks=[];
@@ -2422,9 +2460,10 @@ function twCastQi(){
   const W=twOf(),ps=twStats(),db=twB.daoBuff>0?(twDaoBonus()?.atkM||1.25):1;
   twB.qi=0;twB.pLunge=0.35;twB.shake=Math.max(twB.shake,0.3);twSfx('qi');
   const crit=Math.random()*100<ps.crit;
-  const dmg=Math.round(ps.atk*db*2.2*(crit?1.35:1));
+  const dmg=Math.round(ps.atk*db*2.2*(ps.bf?ps.bf.skM:1)*(crit?1.35:1));
   twB.mHp=Math.max(0,twB.mHp-dmg);
   if(ps.leech>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(dmg*ps.leech));
+  if(ps.bf&&ps.bf.skHeal>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(twB.pMax*ps.bf.skHeal));
   for(let k=0;k<3;k++)twB.projs.push({t:0,d:0.32+k*0.06,ox:-1.5,oy:1.05+(k-1)*0.28,oz:(k-1)*0.25,tx:1.65,ty:1.0,tz:0,col:'#6de0ff',w:3.2});
   twSpawnSparks(1.6,1.0,0,'#6de0ff',14);
   twAddFloat((crit?'⚡ KIẾM BẠO -':'⚡ KIẾM KHÍ -')+twFmt(dmg),1.55,2.15,crit?'#ffe082':'#8be8ff',1);
@@ -2437,9 +2476,10 @@ function twCastBody(){
   const W=twOf(),ps=twStats(),db=twB.daoBuff>0?(twDaoBonus()?.atkM||1.25):1;
   twB.rage=0;twB.pLunge=0.4;twB.shake=Math.max(twB.shake,0.4);twSfx('body');
   const interrupted=twB.mon.isBoss&&twB.bossCh>=5.5&&twB.bossStun<=0;
-  const dmg=Math.round(ps.atk*db*1.8*(interrupted?2.0:1.0));
+  const dmg=Math.round(ps.atk*db*1.8*(ps.bf?ps.bf.skM:1)*(interrupted?2.0:1.0));
   twB.mHp=Math.max(0,twB.mHp-dmg);
-  twB.pSh=Math.round(twB.pMax*0.25);
+  twB.pSh=Math.round(twB.pMax*(0.25*(ps.bf?ps.bf.shM:1)));
+  if(ps.bf&&ps.bf.skHeal>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(twB.pMax*ps.bf.skHeal));
   twB.waves.push({t:0,max:0.55,x:-1.5,z:0,col:'#ffe082',rMax:4.2});
   twSpawnSparks(1.6,1.0,0,'#ffe082',interrupted?22:12);
   if(interrupted){
@@ -2458,11 +2498,11 @@ function twOnWin(){
   const W=twOf(),mon=twB.mon,f=mon.f,ps=twStats();
   const first=f>W.best;if(first)W.best=f;
   W.kills++;if(mon.isBoss)W.bosses++;
-  const buffM=W.buff==='qiexp'?1.35:1;
+  const buffM=W.buff==='qiexp'?1.35:1,bf=ps.bf||{stoneM:1,expM:1,qiM:1};
   const bm=mon.isBoss?2.5:1,sm=mon.isGrand?4.0:mon.isBoss?2.6:1;
-  const expGain=Math.round((18+f*4.5)*Math.pow(1.10,f-1)*bm*buffM);
-  const stoneGain=Math.round((11+f*3.5)*Math.pow(1.095,f-1)*sm*(first?1.35:1)*buffM);
-  const qiPct=(mon.isBoss?0.01:first?0.003:0.0015)*(1+(ps.qiBonus||0)/100)*buffM;
+  const expGain=Math.round((18+f*4.5)*Math.pow(1.10,f-1)*bm*buffM*bf.expM);
+  const stoneGain=Math.round((11+f*3.5)*Math.pow(1.095,f-1)*sm*(first?1.35:1)*buffM*bf.stoneM);
+  const qiPct=(mon.isBoss?0.01:first?0.003:0.0015)*(1+(ps.qiBonus||0)/100)*buffM*bf.qiM;
   W.stones+=stoneGain;
   twGainBodyExp(expGain);
   if(!frozen())tcQi(qiPct);
@@ -2591,7 +2631,7 @@ function twEnhanceSlot(slot){
   const W=twOf(),e=W.enh[slot]||0,c=twEnhCost(e);
   if(W.stones<c){toast('Chưa đủ Tinh Thạch (cần '+twFmt(c)+')');return}
   W.stones-=c;
-  const baseR=twEnhRate(e),rate=Math.min(1,baseR+(W.bless[slot]||0)*0.15);
+  const baseR=twEnhRate(e)+(typeof bdFx==='function'?bdFx().enhB:0),rate=Math.min(1,baseR+(W.bless[slot]||0)*0.15);
   if(Math.random()<rate){
     W.enh[slot]=e+1;W.bless[slot]=0;twSfx('enh_ok');
     toast('✨ Cường hóa '+TW_SLOTS[slot].n+' lên +'+(e+1)+' thành công!');
@@ -2614,11 +2654,12 @@ function twDrawGear(){
   $('twSetInfo').innerHTML=ps.hasSet?'🌟 <b class="'+TW_TIERS[ps.setTier].cls+'">Hào Quang Bộ '+TW_TIERS[ps.setTier].n+'</b>: +'+Math.round((0.12+(ps.setTier-1)*0.04)*100)+'% Công/HP & <b>Phi Kiếm 3D phụ</b>':'🌟 Bộ Trang Bị: mặc đủ 4 ô từ <b>Linh phẩm</b> trở lên mở Phi Kiếm 3D phụ';
   for(let i=0;i<4;i++){
     const sl=TW_SLOTS[i],it=W.eq[i],e=W.enh[i]||0,em=1+e*0.14,cost=twEnhCost(e);
-    const rate=Math.min(100,Math.round((twEnhRate(e)+(W.bless[i]||0)*0.15)*100));
+    const rate=Math.min(100,Math.round((twEnhRate(e)+(typeof bdFx==='function'?bdFx().enhB:0)+(W.bless[i]||0)*0.15)*100));
     const card=document.createElement('div');card.className='twSlot '+(it?TW_TIERS[it.tier].cls:'');
+    const dispName=it?(i===0&&typeof bdMorphName==='function'?bdMorphName(it):it.name):(i===0?'Pháp Bảo Bản Mệnh':sl.n);
     const statTxt=it?((it.atk?'Công +'+twFmt(Math.round(it.atk*em))+' ':'')+(it.hp?'HP +'+twFmt(Math.round(it.hp*em))+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'Thể chất +'+Math.round(it.tc*em)+' ':'')+(it.qiB?'LK tháp +'+it.qiB+'%':'')):'Chưa có trang bị (đánh tầng 3/6/9 hoặc Boss 10)';
     const safeTxt=e>=10?' · Mốc an toàn +'+Math.floor(e/5)*5:'';
-    card.innerHTML='<div class="twSlotTop"><img class="twIco'+(it?'':' empty')+'" src="'+sl.img+'" alt="'+sl.n+'"><div class="twSlotMeta"><div class="twSlotHead"><b>'+(it?it.name:sl.n)+'</b><span class="twEnhTag">+'+e+'</span></div><div class="twSlotStat">'+(it?'<i>'+TW_TIERS[it.tier].n+'</i> · ':'')+statTxt+'</div></div></div><button type="button" class="twEnhBtn '+(W.stones>=cost?'yes':'')+'" data-enh="'+i+'" '+(W.stones<cost?'disabled':'')+'>🔨 Cường hóa +'+(e+1)+' · '+twFmt(cost)+' 💎 ('+rate+'%'+safeTxt+')</button>';
+    card.innerHTML='<div class="twSlotTop"><img class="twIco'+(it?'':' empty')+'" src="'+sl.img+'" alt="'+sl.n+'"><div class="twSlotMeta"><div class="twSlotHead"><b>'+dispName+'</b><span class="twEnhTag">+'+e+'</span></div><div class="twSlotStat">'+(i===0?'<b style="color:var(--gold)">Bản Mệnh</b> · ':'')+(it?'<i>'+TW_TIERS[it.tier].n+'</i> · ':'')+statTxt+'</div></div></div><button type="button" class="twEnhBtn '+(W.stones>=cost?'yes':'')+'" data-enh="'+i+'" '+(W.stones<cost?'disabled':'')+'>🔨 Cường hóa +'+(e+1)+' · '+twFmt(cost)+' 💎 ('+rate+'%'+safeTxt+')</button>';
     gBox.append(card);
   }
   gBox.querySelectorAll('[data-enh]').forEach(b=>b.onclick=()=>twEnhanceSlot(+b.dataset.enh));
@@ -2800,7 +2841,7 @@ function twDraw3D(dt){
     }
   }else{
     // ── Normal / Boss Combat 3D Entities (Illustrated Sprites + 3D Arena & VFX)
-    const ps=twStats(),auraCol=twAuraCol(Wst.bodyLv);
+    const ps=twStats(),auraCol=(typeof bdRootCol==='function'?bdRootCol():null)||twAuraCol(Wst.bodyLv);
     // 1. Cultivator (Left)
     const px=-1.6+twB.pLunge*1.25,py=0.04+Math.sin(t*3.0)*0.04;
     const pFoot=proj(px,0.03,0);
@@ -2938,17 +2979,22 @@ function twStep(dt){
   if(twB.daoBuff>0)twB.daoBuff=Math.max(0,twB.daoBuff-dt);
   if(twB.bossStun>0)twB.bossStun=Math.max(0,twB.bossStun-dt);
 
-  // Đạo Lữ Hợp Kích every 12s
-  const dl=twDaoBonus();
+  // Đạo Lữ Hợp Kích (Song Tu cuts CD from 12s -> 7s & boosts ×1.5)
+  const dl=twDaoBonus(),bf=ps.bf||{};
   if(dl){
     twB.daoCd-=dt;
     if(twB.daoCd<=0){
-      twB.daoCd=12;twB.daoBuff=5;twB.daoVis=2.6;
-      const heal=Math.round(twB.pMax*dl.heal);
+      twB.daoCd=bf.daoCd||12;twB.daoBuff=5;twB.daoVis=2.6;
+      const heal=Math.round(twB.pMax*dl.heal*(bf.daoM||1));
       twB.pHp=Math.min(twB.pMax,twB.pHp+heal);
       twB.projs.push({t:0,d:0.35,ox:-2.4,oy:1.1,oz:-0.4,tx:1.6,ty:1.1,tz:0,col:'#ff9ec7',w:3});
       twAddFloat('🤝 +'+twFmt(heal)+' HP · +Công',-1.5,2.0,'#ff9ec7',0);
     }
+  }
+  // Cổ Tu Poison DoT (4% enemy maxHP per sec)
+  if(bf.dot>0){
+    twB.mHp=Math.max(0,twB.mHp-twB.mMax*bf.dot*dt);
+    if(twB.mHp<=0){twOnWin();return}
   }
 
   // Boss Charge Mechanic
@@ -2966,18 +3012,21 @@ function twStep(dt){
     }
   }
 
-  // Player basic strike (0.9s)
-  twB.pSwing+=dt;
+  // Player basic strike (scales with Phong / Ma Tu attack speed)
+  twB.pSwing+=dt*(bf.spdM||1);
   if(twB.pSwing>=0.9){
     twB.pSwing=0;twB.pLunge=0.22;
-    const db=twB.daoBuff>0?(dl?.atkM||1.25):1,crit=Math.random()*100<ps.crit;
+    const db=twB.daoBuff>0?((dl?.atkM||1.25)*(bf.daoM||1)):1,crit=Math.random()*100<ps.crit;
     let dmg=Math.round(ps.atk*db*(crit?ps.critDmg:1));
     if(ps.hasSet&&Math.random()<0.25){
       const extra=Math.round(ps.atk*db*0.55);dmg+=extra;
       twB.projs.push({t:0,d:0.28,ox:-1.4,oy:1.45,oz:0.3,tx:1.6,ty:1.1,tz:0,col:'#ffe082',w:2.2});
     }
+    if(bf.pet>0){dmg+=Math.round(ps.atk*bf.pet)}
     twB.mHp=Math.max(0,twB.mHp-dmg);
     if(ps.leech>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(dmg*ps.leech));
+    if(bf.hitHeal>0)twB.pHp=Math.min(twB.pMax,twB.pHp+Math.round(twB.pMax*bf.hitHeal));
+    if(bf.selfBurn>0&&twB.pHp>twB.pMax*0.15)twB.pHp=Math.max(1,twB.pHp-Math.round(twB.pHp*bf.selfBurn));
     twB.projs.push({t:0,d:0.24,ox:-1.3,oy:1.05,oz:0,tx:1.6,ty:1.0,tz:0,col:crit?'#ffe082':'#8be8ff',w:crit?3:2});
     twSpawnSparks(1.6,1.0,0,crit?'#ffe082':'#8be8ff',crit?10:5);
     if(crit){twB.shake=Math.max(twB.shake,0.18);twSfx('crit')}else twSfx('hit');
@@ -2995,7 +3044,7 @@ function twStep(dt){
     twB.mSwing+=dt;
     if(twB.mSwing>=1.25){
       twB.mSwing=0;twB.mLunge=0.22;
-      let hit=mon.atk;
+      let hit=Math.round(mon.atk*(bf.eAtkM||1));
       if(twB.pSh>0){const a=Math.min(twB.pSh,hit);twB.pSh-=a;hit-=a}
       twB.pHp=Math.max(0,twB.pHp-hit);
       twAddFloat('-'+twFmt(hit),-1.5,1.8,'#ff94a3',0);
@@ -3345,6 +3394,147 @@ $('clLoad').addEventListener('click',async()=>{
     st.textContent='✓ Khôi phục thành công! Đang tải lại game…';
     setTimeout(()=>location.reload(),450);
   }catch(e){st.textContent='Không giải mã được bản lưu (sai Tên tài khoản hoặc sai Mã PIN).'}
+});
+
+// ── GIAI ĐOẠN 1: ĐẠO LỘ 3 LỚP (Linh Căn · 6 Hướng Tu · 4 Nghề Phụ · Pháp Bảo Bản Mệnh) + THIÊN THỜI GIỜ THẬT
+const BD_ROOTS=[
+  {id:'kim',n:'Kim',ic:'🪙',col:'#ffe082',d:'+10% Công kích'},
+  {id:'moc',n:'Mộc',ic:'🌿',col:'#6ef0a6',d:'+12% Sinh lực HP'},
+  {id:'thuy',n:'Thủy',ic:'💧',col:'#6de0ff',d:'+12% Hồi phục & Đạo Lữ'},
+  {id:'hoa',n:'Hỏa',ic:'🔥',col:'#ff8a5c',d:'+10% Tỉ lệ Bạo kích'},
+  {id:'tho',n:'Thổ',ic:'⛰',col:'#d4b07a',d:'+15% Khiên hộ thể'},
+  {id:'loi',n:'Lôi Linh Căn',ic:'⚡',col:'#c68bff',rare:1,d:'+16% Sát thương Tuyệt kỹ'},
+  {id:'bang',n:'Băng Linh Căn',ic:'❄',col:'#9ceaff',rare:1,d:'Giảm 12% Công Quái/Boss'},
+  {id:'phong',n:'Phong Linh Căn',ic:'🌪',col:'#8bfce0',rare:1,d:'+12% Tốc độ ra đòn'},
+  {id:'kg',n:'Không Gian',ic:'🌌',col:'#b59dff',rare:1,d:'+15% Công & +15% Tinh Thạch'},
+  {id:'tg',n:'Thời Gian',ic:'⏳',col:'#ffd27a',rare:1,d:'+20% Linh Khí & Thể Phách Tháp'}
+];
+const BD_PATHS=[
+  {id:'kiem',n:'Kiếm Tu',ic:'⚔',art:'Phi Kiếm',titles:['Kiếm Tôn','Kiếm Tiên'],wp:['Thanh Vân Kiếm','Huyền Thiết Kiếm','Tử Lôi Phi Kiếm','Thái Hư Thần Kiếm','Hồng Mông Trảm Thiên'],d:'+20% Công · +15% Bạo kích'},
+  {id:'the',n:'Thể Tu',ic:'🛡',art:'Chiến Chùy',titles:['Chiến Thần','Bất Diệt Tôn'],wp:['Long Lân Hộ Uyển','Huyền Thiết Chùy','Cửu Long Chiến Phủ','Bất Diệt Kim Chùy','Hồng Mông Khai Thiên Phủ'],d:'+35% HP · +25% Khiên Kim Thân'},
+  {id:'phat',n:'Phật Tu',ic:'☸',art:'Phật Châu',titles:['La Hán','Bồ Đề Tôn'],wp:['Bồ Đề Niệm Châu','Kim Cương Trượng','Phục Ma Thiền Trượng','Vạn Phật Kim Luân','Hồng Mông Như Lai Ấn'],d:'+20% HP · +5% Đột phá · Hồi 3% HP/đòn'},
+  {id:'ma',n:'Ma Tu',ic:'🩸',art:'Ma Đao',titles:['Ma Quân','Ma Đế'],wp:['Huyết Sát Ma Đao','U Minh Huyết Nhẫn','Vạn Hồn Ma Phiên','Cửu U Trảm Thần Đao','Hồng Mông Diệt Thế Đao'],d:'+42% Công · +15% Tốc đánh (tự đốt 2,5% HP)'},
+  {id:'co',n:'Cổ Tu',ic:'🪲',art:'Cổ Đỉnh',titles:['Cổ Vương','Vạn Độc Tôn'],wp:['Bích Xà Cốt Địch','Vạn Độc Cổ Đỉnh','Huyết Trùng Bảo Bình','Thái Cổ Độc Đỉnh','Hồng Mông Vạn Cổ Lô'],d:'Độc Cổ rút 4% HP Boss/giây · -12% Công địch'},
+  {id:'song',n:'Song Tu',ic:'💞',art:'Tiên Phiến',titles:['Tiên Lữ','Đào Hoa Tôn'],wp:['Ngọc Lộ Tiên Phiến','Uyên Ương Song Phiến','Nguyệt Hoa Bội','Tiên Duyên Cửu Vĩ Phiến','Hồng Mông Đồng Tâm Phiến'],d:'Đạo Lữ trợ chiến 7s & ×1,5 · +12% Công/HP'}
+];
+const BD_CRAFTS=[
+  {id:'dan',n:'Đan Y Sư',ic:'🧪',d:'+10% Luyện đan ra 2 viên · Hồi 5% HP khi tung chiêu'},
+  {id:'phu',n:'Phù Trận Sư',ic:'📜',d:'Khởi đầu Tháp có Khiên 15% HP · +2% Đột phá'},
+  {id:'thu',n:'Ngự Thú Sư',ic:'🐺',d:'Linh Thú đồng hành cắn thêm 18% Công mỗi đòn'},
+  {id:'tru',n:'Tiên Trù · Nhạc Tu',ic:'🎵',d:'+20% Linh Khí, Thể Phách EXP & Tinh Thạch Tháp 3D'}
+];
+
+function bdOf(){
+  if(!S||typeof S!=='object')return{root:'loi',path:'kiem',craft:'dan',rolled:0};
+  if(!S.bd||typeof S.bd!=='object')S.bd={root:'loi',path:'kiem',craft:'dan',rolled:0};
+  const B=S.bd;
+  if(!BD_ROOTS.some(r=>r.id===B.root))B.root='loi';
+  if(!BD_PATHS.some(p=>p.id===B.path))B.path='kiem';
+  if(!BD_CRAFTS.some(c=>c.id===B.craft))B.craft='dan';
+  return B;
+}
+function twSkyNow(){
+  // Vietnam real-world hour (UTC+7) + approximate lunar full moon (29.530588d synodic cycle from known full moon 2026-01-03 10:03 UTC)
+  const now=new Date(),vnH=(now.getUTCHours()+7)%24;
+  const lunarDays=((Date.now()-Date.UTC(2026,0,3,10,3))/86400000)%29.530588;
+  const normLunar=lunarDays<0?lunarDays+29.530588:lunarDays;
+  const fullMoon=(normLunar<1.0||normLunar>28.53);
+  if(fullMoon)return{id:'moon',hot:1,ic:'🌕',n:'Đêm Trăng Rằm · Hội Bàn Đào',d:'+8% Tỉ lệ Đột phá & +30% Tinh Thạch Tháp 3D!'};
+  if(vnH===23||vnH===0)return{id:'ty',hot:1,ic:'🌙',n:'Giờ Tý · Nguyệt Hoa Thịnh',d:'Ma Tu & Cổ Tu +20% Công · +15% Tinh Thạch Tháp 3D'};
+  if(vnH>=5&&vnH<7)return{id:'mao',hot:1,ic:'🌅',n:'Giờ Mão · Tử Khí Đông Lai',d:'+25% Linh Khí khi leo Thông Thiên Tháp 3D'};
+  if(vnH>=11&&vnH<13)return{id:'ngo',hot:1,ic:'☀',n:'Giờ Ngọ · Chí Dương',d:'Kiếm Tu & Phật Tu +20% Công · +5% tỉ lệ Cường hóa'};
+  if(vnH>=17&&vnH<19)return{id:'dau',hot:1,ic:'🌆',n:'Giờ Dậu · Hoàng Hôn Tụ Linh',d:'Thể Tu & Song Tu +20% HP · +20% Thể Phách EXP'};
+  return{id:'binh',hot:0,ic:'✦',n:'Thiên Thời An Hòa ('+String(vnH).padStart(2,'0')+'g)',d:'Khung giờ vàng: Tý (23–1g), Mão (5–7g), Ngọ (11–13g), Dậu (17–19g)'};
+}
+function bdTitle(){
+  const B=bdOf(),r=BD_ROOTS.find(x=>x.id===B.root),p=BD_PATHS.find(x=>x.id===B.path);
+  const pre=r.n.replace(' Linh Căn','');
+  return r.ic+' '+pre+' '+p.titles[S&&S.s>=17?1:0];
+}
+function bdRootCol(){const r=BD_ROOTS.find(x=>x.id===bdOf().root);return r?r.col:null}
+function bdMorphName(it){
+  const p=BD_PATHS.find(x=>x.id===bdOf().path)||BD_PATHS[0];
+  const nm=p.wp[Math.min(p.wp.length-1,Math.floor((it.tier||0)*p.wp.length/TW_TIERS.length))];
+  return nm+' (T'+(it.floor||1)+')';
+}
+function bdFx(){
+  const B=bdOf(),sky=twSkyNow();
+  const o={atkM:1,hpM:1,crit:0,qiB:0,shStart:0,shM:1,spdM:1,skM:1,skHeal:0,dot:0,eAtkM:1,selfBurn:0,hitHeal:0,pet:0,daoCd:12,daoM:1,brk:0,ld:0,stoneM:1,expM:1,qiM:1,enhB:0};
+  // Root
+  if(B.root==='kim')o.atkM*=1.10;
+  else if(B.root==='moc')o.hpM*=1.12;
+  else if(B.root==='thuy'){o.daoM*=1.12;o.skHeal+=0.03}
+  else if(B.root==='hoa')o.crit+=10;
+  else if(B.root==='tho')o.shM*=1.15;
+  else if(B.root==='loi')o.skM*=1.16;
+  else if(B.root==='bang')o.eAtkM*=0.88;
+  else if(B.root==='phong')o.spdM*=1.12;
+  else if(B.root==='kg'){o.atkM*=1.15;o.stoneM*=1.15}
+  else if(B.root==='tg'){o.qiM*=1.20;o.expM*=1.20}
+  // Path
+  if(B.path==='kiem'){o.atkM*=1.20;o.crit+=15}
+  else if(B.path==='the'){o.hpM*=1.35;o.shM*=1.25}
+  else if(B.path==='phat'){o.hpM*=1.20;o.brk+=0.05;o.hitHeal+=0.03}
+  else if(B.path==='ma'){o.atkM*=1.42;o.spdM*=1.15;o.selfBurn=0.025}
+  else if(B.path==='co'){o.dot=0.04;o.eAtkM*=0.88}
+  else if(B.path==='song'){o.daoCd=7;o.daoM*=1.5;o.atkM*=1.12;o.hpM*=1.12}
+  // Craft
+  if(B.craft==='dan'){o.ld+=0.10;o.skHeal+=0.05}
+  else if(B.craft==='phu'){o.shStart+=0.15;o.brk+=0.02}
+  else if(B.craft==='thu')o.pet=0.18;
+  else if(B.craft==='tru'){o.qiM*=1.20;o.expM*=1.20;o.stoneM*=1.20}
+  // Real-World Sky Event
+  if(sky.id==='moon'){o.brk+=0.08;o.stoneM*=1.30}
+  else if(sky.id==='ty'){if(B.path==='ma'||B.path==='co')o.atkM*=1.20;o.stoneM*=1.15}
+  else if(sky.id==='mao')o.qiM*=1.25;
+  else if(sky.id==='ngo'){if(B.path==='kiem'||B.path==='phat')o.atkM*=1.20;o.enhB+=0.05}
+  else if(sky.id==='dau'){if(B.path==='the'||B.path==='song')o.hpM*=1.20;o.expM*=1.20}
+  return o;
+}
+let bdSkySig='';
+function bdSyncSky(){
+  const b=$('skyB');if(!b)return;
+  const sky=twSkyNow(),sig=sky.id+'|'+bdTitle();
+  if(sig===bdSkySig)return;bdSkySig=sig;
+  b.className='skyPill'+(sky.hot?' hot':'');
+  b.textContent=sky.ic+' '+sky.n+' · '+bdTitle();
+  b.title=sky.d+'\nBấm để mở Đạo Lộ 3 Lớp (Linh Căn · Hướng Tu · Nghề Phụ)';
+}
+function bdDraw(){
+  const B=bdOf(),r=BD_ROOTS.find(x=>x.id===B.root),p=BD_PATHS.find(x=>x.id===B.path),c=BD_CRAFTS.find(x=>x.id===B.craft),sky=twSkyNow();
+  $('dlTitle').textContent=bdTitle();
+  $('dlDesc').textContent=p.n+' · '+r.n+' · '+c.n;
+  $('dlArtTag').textContent='Bản Mệnh: '+p.art;
+  const rBox=$('dlRoots');rBox.textContent='';
+  BD_ROOTS.forEach(x=>{
+    const b=document.createElement('button');b.type='button';b.className='dlRoot'+(x.rare?' rare':'')+(x.id===B.root?' on':'');
+    b.textContent=x.ic+' '+x.n;b.title=x.d;
+    b.onclick=()=>{B.root=x.id;save();render();bdDraw();twUpdateUi();toast('Linh Căn: '+x.n+' ('+x.d+')')};
+    rBox.append(b);
+  });
+  const pBox=$('dlPaths');pBox.textContent='';
+  BD_PATHS.forEach(x=>{
+    const b=document.createElement('button');b.type='button';b.className='dlPath'+(x.id===B.path?' on':'');
+    b.innerHTML='<b>'+x.ic+' '+x.n+'</b><small>'+x.d+'</small>';
+    b.onclick=()=>{B.path=x.id;save();render();bdDraw();if(!$('twM').hidden){twDrawGear();twUpdateUi()}toast('Chuyển sang '+x.n+' · Pháp Bảo hóa '+x.art+'!')};
+    pBox.append(b);
+  });
+  const cBox=$('dlCrafts');cBox.textContent='';
+  BD_CRAFTS.forEach(x=>{
+    const b=document.createElement('button');b.type='button';b.className='dlPath'+(x.id===B.craft?' on':'');
+    b.innerHTML='<b>'+x.ic+' '+x.n+'</b><small>'+x.d+'</small>';
+    b.onclick=()=>{B.craft=x.id;save();render();bdDraw();twUpdateUi();toast('Nghề phụ: '+x.n)};
+    cBox.append(b);
+  });
+  $('dlSkyBox').innerHTML='<b>'+sky.ic+' Thiên Thời hiện tại: '+sky.n+'</b><br>'+sky.d+'<br><span style="opacity:.8">• Giờ Tý (23–1g): Ma/Cổ +20% · Giờ Mão (5–7g): +25% LK · Giờ Ngọ (11–13g): Kiếm/Phật +20% · Giờ Dậu (17–19g): Thể/Song +20% · Trăng Rằm: +8% Đột phá</span>';
+}
+function bdOpen(){$('dlM').hidden=false;$('dlM').firstElementChild.scrollTop=0;bdDraw()}
+$('dlB').addEventListener('click',bdOpen);
+$('skyB').addEventListener('click',bdOpen);
+$('dlX').addEventListener('click',()=>{$('dlM').hidden=true});
+$('dlRoll').addEventListener('click',()=>{
+  const B=bdOf(),pick=BD_ROOTS[Math.floor(Math.random()*BD_ROOTS.length)];
+  B.root=pick.id;B.rolled=(B.rolled||0)+1;twSfx('enh_ok');save();render();bdDraw();toast('🎲 Tẩy Tủy nhận: '+pick.ic+' '+pick.n+' ('+pick.d+')!');
 });
 
 start();chInit();
