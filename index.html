@@ -521,7 +521,12 @@ footer button{min-height:28px;padding:3px 10px}
 .twAuto input{accent-color:var(--gold);width:16px;height:16px}
 .twSub{font-size:12px;color:var(--dim);margin:6px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .twEqGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.twSlot{background:#ffffff07;border:1px solid #ffffff1a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.twSlot{background:#ffffff07;border:1px solid #ffffff1a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.twSlotTop{display:flex;align-items:center;gap:8px}
+.twIco{width:46px;height:46px;flex:none;border-radius:10px;object-fit:cover;border:1.5px solid currentColor;background:#120d22;box-shadow:0 2px 10px #0008}
+.twIco.sm{width:36px;height:36px;border-radius:8px}
+.twIco.empty{opacity:.38;filter:grayscale(.85)}
+.twSlotMeta{min-width:0;flex:1}
 .twSlotHead{display:flex;justify-content:space-between;align-items:center;gap:4px}
 .twSlotHead b{font-size:12.5px;line-height:1.25}.twEnhTag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:rgba(240,207,125,.18);color:var(--gold);flex:none}
 .twSlotStat{font-size:11.5px;color:#d6cce8;line-height:1.35}
@@ -2227,10 +2232,10 @@ const TW_THEMES=[
 const TW_BODY_TIERS=['Phàm Thể','Thiết Cốt','Đồng Bì','Ngọc Cốt','Kim Thân','Bất Diệt Thân','Hỗn Độn Thánh Thể'];
 const TW_AURA_COL=['#dfe6f5','#6de0ff','#7ef2a6','#ffe082','#c68bff','#ff8a5c','#ff7ce0'];
 const TW_SLOTS=[
-  {k:0,ic:'⚔',n:'Pháp Bảo',names:['Thanh Vân Kiếm','Huyền Thiết Đao','Tử Lôi Thương','Thái Hư Thần Kiếm','Hồng Mông Trảm Thiên']},
-  {k:1,ic:'🛡',n:'Chiến Giáp',names:['Thanh Bố Bào','Huyền Thiết Giáp','Long Lân Chiến Y','Tinh Hà Tiên Giáp','Hỗn Độn Đạo Bào']},
-  {k:2,ic:'💍',n:'Linh Hoàn',names:['Ngọc Lộ Giới','Thanh Long Hoàn','Tử Kim Linh Hoàn','Thái Ất Tiên Giới','Hồng Mông Thần Hoàn']},
-  {k:3,ic:'🔮',n:'Hộ Tâm Kính',names:['Đồng Cổ Kính','Bát Quái Hộ Kính','Cửu Thiên Bảo Kính','Tinh Thần Thần Kính','Vạn Đạo Hỗn Nguyên Kính']}
+  {k:0,ic:'⚔',img:'tb-phap-bao.jpg',n:'Pháp Bảo',names:['Thanh Vân Kiếm','Huyền Thiết Đao','Tử Lôi Thương','Thái Hư Thần Kiếm','Hồng Mông Trảm Thiên']},
+  {k:1,ic:'🛡',img:'tb-chien-giap.jpg',n:'Chiến Giáp',names:['Thanh Bố Bào','Huyền Thiết Giáp','Long Lân Chiến Y','Tinh Hà Tiên Giáp','Hỗn Độn Đạo Bào']},
+  {k:2,ic:'💍',img:'tb-linh-hoan.jpg',n:'Linh Hoàn',names:['Ngọc Lộ Giới','Thanh Long Hoàn','Tử Kim Linh Hoàn','Thái Ất Tiên Giới','Hồng Mông Thần Hoàn']},
+  {k:3,ic:'🔮',img:'tb-ho-tam-kinh.jpg',n:'Hộ Tâm Kính',names:['Đồng Cổ Kính','Bát Quái Hộ Kính','Cửu Thiên Bảo Kính','Tinh Thần Thần Kính','Vạn Đạo Hỗn Nguyên Kính']}
 ];
 const TW_TIERS=[
   {n:'Phàm phẩm',cls:'twT0',min:1},{n:'Linh phẩm',cls:'twT1',min:10},{n:'Huyền phẩm',cls:'twT2',min:20},
@@ -2534,7 +2539,7 @@ function twShowChestOvl(opened){
     ch.items.forEach((it,idx)=>{
       const cur=W.eq[it.slot],better=twItemScore(it)>twItemScore(cur),eqAlready=W.eq[it.slot]&&W.eq[it.slot].id===it.id;
       const t=TW_TIERS[it.tier],sl=TW_SLOTS[it.slot];
-      cards+='<div class="twLootCard '+t.cls+'" style="padding:4px 8px;min-width:140px"><b style="font-size:12px">'+sl.ic+' '+it.name+'</b><small>'+t.n+' · '+(it.atk?'Công +'+twFmt(it.atk)+' ':'')+(it.hp?'HP +'+twFmt(it.hp)+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'TC +'+it.tc:'')+'</small><div style="margin-top:3px;display:flex;justify-content:space-between;align-items:center">'+(eqAlready?'<span class="twUp">Đang mặc ✓</span>':better?'<span class="twUp">▲ Mạnh hơn</span>':'<span class="twDn">Vào túi</span>')+(eqAlready?'':'<button type="button" data-eqch="'+idx+'" style="min-height:22px;padding:1px 7px;font-size:11px">Mặc</button>')+'</div></div>';
+      cards+='<div class="twLootCard '+t.cls+'" style="padding:5px 8px;min-width:155px;display:flex;align-items:center;gap:7px"><img class="twIco sm" src="'+sl.img+'" alt="'+sl.n+'"><div style="min-width:0;flex:1"><b style="font-size:12px">'+it.name+'</b><small>'+t.n+' · '+(it.atk?'Công +'+twFmt(it.atk)+' ':'')+(it.hp?'HP +'+twFmt(it.hp)+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'TC +'+it.tc:'')+'</small><div style="margin-top:3px;display:flex;justify-content:space-between;align-items:center">'+(eqAlready?'<span class="twUp">Đang mặc ✓</span>':better?'<span class="twUp">▲ Mạnh hơn</span>':'<span class="twDn">Vào túi</span>')+(eqAlready?'':'<button type="button" data-eqch="'+idx+'" style="min-height:22px;padding:1px 7px;font-size:11px">Mặc</button>')+'</div></div></div>';
     });
     ov.innerHTML='<h3 style="font-size:14.5px">✨ '+(ch.isGrand?'Rương Hoàng Kim':'Rương Vàng')+' Tầng '+ch.f+'</h3><div class="twOvlLoot" style="gap:5px">'+cards+'</div><button type="button" class="yes" id="twChDone" style="min-height:34px;padding:4px 16px;font-size:12.5px;margin-top:2px">⚔ Tiếp tục Tầng '+(ch.f+1)+'</button>';
     ov.querySelectorAll('[data-eqch]').forEach(btn=>{btn.onclick=()=>{
@@ -2613,7 +2618,7 @@ function twDrawGear(){
     const card=document.createElement('div');card.className='twSlot '+(it?TW_TIERS[it.tier].cls:'');
     const statTxt=it?((it.atk?'Công +'+twFmt(Math.round(it.atk*em))+' ':'')+(it.hp?'HP +'+twFmt(Math.round(it.hp*em))+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'Thể chất +'+Math.round(it.tc*em)+' ':'')+(it.qiB?'LK tháp +'+it.qiB+'%':'')):'Chưa có trang bị (đánh tầng 3/6/9 hoặc Boss 10)';
     const safeTxt=e>=10?' · Mốc an toàn +'+Math.floor(e/5)*5:'';
-    card.innerHTML='<div class="twSlotHead"><b>'+sl.ic+' '+(it?it.name:sl.n)+'</b><span class="twEnhTag">+'+e+'</span></div><div class="twSlotStat">'+(it?'<i>'+TW_TIERS[it.tier].n+'</i> · ':'')+statTxt+'</div><button type="button" class="twEnhBtn '+(W.stones>=cost?'yes':'')+'" data-enh="'+i+'" '+(W.stones<cost?'disabled':'')+'>🔨 Cường hóa +'+(e+1)+' · '+twFmt(cost)+' 💎 ('+rate+'%'+safeTxt+')</button>';
+    card.innerHTML='<div class="twSlotTop"><img class="twIco'+(it?'':' empty')+'" src="'+sl.img+'" alt="'+sl.n+'"><div class="twSlotMeta"><div class="twSlotHead"><b>'+(it?it.name:sl.n)+'</b><span class="twEnhTag">+'+e+'</span></div><div class="twSlotStat">'+(it?'<i>'+TW_TIERS[it.tier].n+'</i> · ':'')+statTxt+'</div></div></div><button type="button" class="twEnhBtn '+(W.stones>=cost?'yes':'')+'" data-enh="'+i+'" '+(W.stones<cost?'disabled':'')+'>🔨 Cường hóa +'+(e+1)+' · '+twFmt(cost)+' 💎 ('+rate+'%'+safeTxt+')</button>';
     gBox.append(card);
   }
   gBox.querySelectorAll('[data-enh]').forEach(b=>b.onclick=()=>twEnhanceSlot(+b.dataset.enh));
@@ -2622,7 +2627,7 @@ function twDrawGear(){
   W.bag.forEach(it=>{
     const sl=TW_SLOTS[it.slot],t=TW_TIERS[it.tier],cur=W.eq[it.slot],better=twItemScore(it)>twItemScore(cur);
     const row=document.createElement('div');row.className='twBagItem '+t.cls;
-    row.innerHTML='<div class="info"><b>'+sl.ic+' '+it.name+' '+(better?'<span class="twUp">▲ Mạnh hơn</span>':'<span class="twDn">▼ Yếu hơn</span>')+'</b><small>'+t.n+' · '+(it.atk?'Công +'+twFmt(it.atk)+' ':'')+(it.hp?'HP +'+twFmt(it.hp)+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'TC +'+it.tc:'')+'</small></div><div class="acts"><button type="button" class="'+(better?'yes':'')+'" data-eq="'+it.id+'">Mặc</button><button type="button" data-sv="'+it.id+'">Rã</button></div>';
+    row.innerHTML='<img class="twIco sm" src="'+sl.img+'" alt="'+sl.n+'"><div class="info"><b>'+it.name+' '+(better?'<span class="twUp">▲ Mạnh hơn</span>':'<span class="twDn">▼ Yếu hơn</span>')+'</b><small>'+t.n+' · '+(it.atk?'Công +'+twFmt(it.atk)+' ':'')+(it.hp?'HP +'+twFmt(it.hp)+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'TC +'+it.tc:'')+'</small></div><div class="acts"><button type="button" class="'+(better?'yes':'')+'" data-eq="'+it.id+'">Mặc</button><button type="button" data-sv="'+it.id+'">Rã</button></div>';
     bag.append(row);
   });
   bag.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>twEquipItem(+b.dataset.eq));
