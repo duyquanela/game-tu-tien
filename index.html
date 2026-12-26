@@ -1078,8 +1078,14 @@ body.landForce .dkB span.ic2{font-size:13px!important}
 body.landForce .dkB.mid{margin-top:0!important;min-height:32px!important;border-radius:9px!important;border-width:1px!important}
 body.landForce .dkChatB{display:flex!important}
 body.landForce #dkHomeB{display:none!important}
-body.landForce .modal{position:fixed!important;inset:0!important;width:100%!important;height:100%!important}
-body.landForce .modal>div{max-height:92vw!important;padding:11px!important}
+body.landForce .modal{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;padding:10px!important}
+body.landForce .modal>div{width:min(660px,92dvh)!important;max-width:92dvh!important;max-height:90vw!important;padding:10px 12px!important;overflow-y:auto!important}
+/* Smooth upright typing on iPhone when keyboard opens in virtual landscape */
+body.landTyping{position:static!important;top:auto!important;left:auto!important;width:100%!important;height:100dvh!important;max-height:none!important;transform:none!important}
+body.landTyping .modal>div{width:min(520px,95vw)!important;max-width:95vw!important;max-height:88dvh!important}
+.gIcPick{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+.gIcPick button{min-height:28px;min-width:32px;padding:2px 6px;border-radius:8px;font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);margin:0}
+.gIcPick button.on{border-color:#ffe074;background:rgba(240,207,125,.25);box-shadow:0 0 8px rgba(240,207,125,.45)}
 .afkCard{padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;gap:7px;background:linear-gradient(135deg,rgba(48,32,74,.92),rgba(22,16,38,.94));border:1px solid rgba(240,207,125,.5)!important;box-shadow:0 6px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,232,165,.22)}
 .afkTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .afkBrand{display:flex;align-items:center;gap:8px;min-width:0}
@@ -1556,12 +1562,14 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
 <div id="guildJoinV">
   <div class="rbHero" style="border-color:rgba(109,224,255,.55);background:linear-gradient(135deg,rgba(20,48,74,.65),rgba(16,14,34,.92))">
     <b>✨ Tự Sáng Lập Tông Môn Mới (Miễn phí)</b>
-    <form id="guildNewF" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
-      <select id="guildIconS" style="background:#0e0b1a;color:var(--ink);border:1px solid rgba(240,207,125,.45);border-radius:8px;padding:6px;font-size:13px">
-        <option value="⚔">⚔ Kiếm Tông</option><option value="🔥">🔥 Viêm Cốc</option><option value="🐉">🐉 Long Điện</option><option value="🪷">🪷 Cổ Tự</option>
-      </select>
-      <input id="guildNameI" maxlength="20" placeholder="Nhập tên Bang Hội (vd: Thanh Vân Tông)…" style="margin:0;flex:1;min-width:150px;text-align:left;padding:7px 10px">
-      <button type="submit" class="yes" style="margin:0;min-height:36px;padding:3px 14px">Lập Bang</button>
+    <form id="guildNewF" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      <div class="gIcPick" id="guildIconPick" role="group" aria-label="Chọn huy hiệu Bang">
+        <button type="button" class="on" data-gic="⚔">⚔</button><button type="button" data-gic="🔥">🔥</button><button type="button" data-gic="🐉">🐉</button><button type="button" data-gic="🪷">🪷</button><button type="button" data-gic="❄️">❄️</button><button type="button" data-gic="😈">😈</button><button type="button" data-gic="🌟">🌟</button><button type="button" data-gic="👑">👑</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <input id="guildNameI" maxlength="20" placeholder="Nhập tên Bang Hội (vd: Thanh Vân Tông)…" style="margin:0;flex:1;min-width:140px;text-align:left;padding:7px 10px">
+        <button type="submit" class="yes" style="margin:0;min-height:36px;padding:3px 14px;flex:none">Lập Bang</button>
+      </div>
     </form>
   </div>
   <div class="khSec"><span>🔍 Tìm Kiếm &amp; Gia Nhập Đại Tông Môn</span></div>
@@ -1614,12 +1622,10 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
     <div class="dpBox">
       <div class="dpBoxTop"><b>⚙️ Chỉnh Sửa Thông Tin Bang Hội</b></div>
       <form id="guildEditF" style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
-        <div style="display:flex;gap:6px">
-          <select id="guildEditIc" style="background:#0e0b1a;color:var(--ink);border:1px solid rgba(240,207,125,.45);border-radius:8px;padding:6px;font-size:13px">
-            <option value="⚔">⚔ Kiếm</option><option value="🔥">🔥 Viêm</option><option value="🐉">🐉 Long</option><option value="🪷">🪷 Liên</option><option value="❄️">❄️ Băng</option><option value="😈">😈 Ma</option><option value="🌟">🌟 Tinh</option><option value="👑">👑 Đế</option>
-          </select>
-          <input id="guildEditNameI" maxlength="20" placeholder="Tên Bang Hội mới…" style="margin:0;flex:1;text-align:left;padding:6px 10px">
+        <div class="gIcPick" id="guildEditIcPick" role="group" aria-label="Đổi huy hiệu Bang">
+          <button type="button" data-gic="⚔">⚔</button><button type="button" data-gic="🔥">🔥</button><button type="button" data-gic="🐉">🐉</button><button type="button" data-gic="🪷">🪷</button><button type="button" data-gic="❄️">❄️</button><button type="button" data-gic="😈">😈</button><button type="button" data-gic="🌟">🌟</button><button type="button" data-gic="👑">👑</button>
         </div>
+        <input id="guildEditNameI" maxlength="20" placeholder="Tên Bang Hội mới…" style="margin:0;text-align:left;padding:6px 10px">
         <input id="guildEditBioI" maxlength="60" placeholder="Khẩu hiệu / Thông báo Tông Môn…" style="margin:0;text-align:left;padding:6px 10px">
         <button type="submit" class="yes" style="margin:0;min-height:34px;font-weight:700">💾 Lưu Chỉnh Sửa Bang Hội</button>
       </form>
@@ -7714,7 +7720,24 @@ $('dkChatB').addEventListener('click',()=>document.body.classList.toggle('chatPo
     };
     window.addEventListener('pointerdown',once,{passive:true});
   }
-  window.addEventListener('resize',()=>{if(window.innerWidth>window.innerHeight)document.body.classList.remove('landForce')});
+  window.addEventListener('resize',()=>{if(window.innerWidth>window.innerHeight)document.body.classList.remove('landForce','landTyping')});
+  // Smooth upright typing on iPhone/Portrait mobile when keyboard opens, auto-returns to Landscape on blur!
+  let kbTimer=0;
+  document.addEventListener('focusin',e=>{
+    if(document.body.classList.contains('landForce')&&e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){
+      clearTimeout(kbTimer);
+      document.body.classList.add('landTyping');
+    }
+  });
+  document.addEventListener('focusout',e=>{
+    if(document.body.classList.contains('landTyping')){
+      clearTimeout(kbTimer);
+      kbTimer=setTimeout(()=>{
+        const ae=document.activeElement;
+        if(!ae||!/^(INPUT|TEXTAREA)$/.test(ae.tagName))document.body.classList.remove('landTyping');
+      },180);
+    }
+  });
 })();
 
 [TW_TIERS,TW_PETS,AI_QUES,AI_QUE_COSTS,DP_WARDS,DP_SEEDS,BD_ROOTS,BD_PATHS,BD_CRAFTS,CH_SKINS,CH_MOUNTS,RB_TALS].forEach(arr=>{try{Object.freeze(arr);arr.forEach(x=>x&&typeof x==='object'&&Object.freeze(x))}catch(e){}});
@@ -8241,7 +8264,7 @@ function guildDraw(){
     });
   }
   if(guildTab==='edit'){
-    if($('guildEditIc'))$('guildEditIc').value=G.ic||'⚔';
+    if($('guildEditIcPick'))$('guildEditIcPick').querySelectorAll('[data-gic]').forEach(b=>b.classList.toggle('on',b.dataset.gic===(G.ic||'⚔')));
     if($('guildEditNameI')&&document.activeElement!==$('guildEditNameI'))$('guildEditNameI').value=G.name||'';
     if($('guildEditBioI')&&document.activeElement!==$('guildEditBioI'))$('guildEditBioI').value=G.bio||'';
     if($('guildOtherL'))guildFilterList($('guildSearchI2')?$('guildSearchI2').value:'',$('guildOtherL'),G.name);
@@ -8252,11 +8275,14 @@ $('rokGuildB').addEventListener('click',guildOpen);
 $('rokPinGuild').addEventListener('click',guildOpen);
 $('guildX').addEventListener('click',()=>{$('guildM').hidden=true});
 $('guildTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gtab]');if(b)guildSetTab(b.dataset.gtab)});
+let guildNewIc='⚔',guildEdIc='⚔';
+if($('guildIconPick'))$('guildIconPick').addEventListener('click',e=>{const b=e.target.closest('[data-gic]');if(!b)return;guildNewIc=b.dataset.gic;$('guildIconPick').querySelectorAll('[data-gic]').forEach(x=>x.classList.toggle('on',x===b))});
+if($('guildEditIcPick'))$('guildEditIcPick').addEventListener('click',e=>{const b=e.target.closest('[data-gic]');if(!b)return;guildEdIc=b.dataset.gic;$('guildEditIcPick').querySelectorAll('[data-gic]').forEach(x=>x.classList.toggle('on',x===b))});
 $('guildNewF').addEventListener('submit',e=>{
   e.preventDefault();
   const nm=String($('guildNameI').value||'').trim().slice(0,20);
   if(nm.length<2){toast('Hãy nhập tên Bang Hội từ 2 ký tự trở lên!');return}
-  const G=guildOf();G.name=nm;G.ic=$('guildIconS').value||'⚔';G.lv=1;G.mem=5;G.pts+=80;
+  const G=guildOf();G.name=nm;G.ic=guildNewIc||'⚔';G.lv=1;G.mem=5;G.pts+=80;
   twSfx('chest');toast('🏛️ Sáng lập Bang Hội '+G.ic+' '+G.name+' thành công! (+80 🏅)');
   save();render();guildDraw();
 });
@@ -8283,7 +8309,8 @@ if($('guildEditF'))$('guildEditF').addEventListener('submit',e=>{
   e.preventDefault();
   const G=guildOf(),nm=String($('guildEditNameI').value||'').trim().slice(0,20),bio=String($('guildEditBioI').value||'').trim().slice(0,60);
   if(nm.length<2){toast('Tên Bang Hội cần từ 2 ký tự trở lên!');return}
-  G.name=nm;G.ic=$('guildEditIc').value||G.ic||'⚔';G.bio=bio;
+  const pickB=$('guildEditIcPick')&&$('guildEditIcPick').querySelector('.on');
+  G.name=nm;G.ic=(pickB&&pickB.dataset.gic)||guildEdIc||G.ic||'⚔';G.bio=bio;
   twSfx('enh_ok');toast('💾 Đã lưu chỉnh sửa Bang Hội: '+G.ic+' '+G.name+'!');
   save();render();guildDraw();
 });
