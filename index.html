@@ -740,7 +740,7 @@ body.landForce .rokMainQ{display:none!important}
 .rokSkyPill.wait{background:rgba(16,12,30,.85);border-color:rgba(160,185,220,.4);color:#cfe4ff;box-shadow:0 3px 12px rgba(0,0,0,.4)}
 @media (max-height:460px){.rokSkyPill{top:74px;padding:2px 9px;min-height:22px;font-size:10px}}
 body.landForce .rokSkyPill{top:74px;padding:2px 9px;min-height:22px;font-size:10px}
-@media (max-width:720px) and (orientation:portrait){body.rokMode:not(.landForce) .rokSkyPill{top:106px;max-width:86vw;font-size:10.5px}}
+@media (max-width:720px) and (orientation:portrait){body.rokMode:not(.landForce) .rokSkyPill{top:auto!important;bottom:158px!important;max-width:86vw;font-size:10.5px}}
 .rokSkyFx{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 @keyframes skyFall{0%{transform:translate(0,0) rotate(-32deg);opacity:0}12%{opacity:.95}80%{opacity:.85}100%{transform:translate(-260px,220px) rotate(-32deg);opacity:0}}
 .skyStreak{position:absolute;width:90px;height:2px;border-radius:99px;background:linear-gradient(90deg,rgba(255,244,195,1),rgba(255,210,110,0));box-shadow:0 0 8px #ffe494;animation:skyFall 3.2s linear infinite}
@@ -1484,23 +1484,30 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 /* Native Portrait Mobile 1-Handed Layout (Không ép xoay ngang CSS 90°) */
 @media (max-width:720px) and (orientation:portrait){
   body.rokMode:not(.landForce) .rokBg{object-position:center 40%!important}
-  body.rokMode:not(.landForce) .rokTL{top:6px;left:6px;gap:5px;max-width:58%}
-  body.rokMode:not(.landForce) .rokAv{width:42px;height:42px;border-radius:11px}
+  body.rokMode:not(.landForce) .rokTL{top:6px;left:6px;gap:5px;max-width:52%}
+  body.rokMode:not(.landForce) .rokAv{width:40px;height:40px;border-radius:11px}
   body.rokMode:not(.landForce) .rokPowBar{padding:2px 7px;gap:4px;flex-wrap:wrap}
   body.rokMode:not(.landForce) .rokPowBar b{font-size:12px}
   body.rokMode:not(.landForce) .rokPowBar small{font-size:10.5px}
   body.rokMode:not(.landForce) .rokMetaRow{gap:3px}
-  body.rokMode:not(.landForce) .rokTR{top:6px;right:6px;gap:4px;max-width:41%}
-  body.rokMode:not(.landForce) .rokResRow{flex-wrap:wrap;justify-content:flex-end;gap:4px}
-  body.rokMode:not(.landForce) .rokRes{min-height:26px;padding:2px 6px;font-size:10.5px}
-  body.rokMode:not(.landForce) .rokEvRow{gap:4px;flex-wrap:wrap;justify-content:flex-end}
-  body.rokMode:not(.landForce) .rokEv{width:34px;height:34px;font-size:14px}
-  body.rokMode:not(.landForce) .rokEv small{font-size:7.5px}
-  body.rokMode:not(.landForce) .rokCenter{top:43%!important}
-  body.rokMode:not(.landForce) .rokHeroImg{width:104px!important}
-  body.rokMode:not(.landForce) .rokHeroImg.mounted{width:138px!important}
-  body.rokMode:not(.landForce) .rokPin{font-size:10.5px!important;padding:3px 7px!important;min-height:26px!important}
-  body.rokMode:not(.landForce) #rokPinCp{left:78%!important;top:67%!important}
+  body.rokMode:not(.landForce) .rokTR{top:6px;right:6px;gap:4px;max-width:46%}
+  body.rokMode:not(.landForce) .rokResRow{flex-wrap:wrap;justify-content:flex-end;gap:3px}
+  body.rokMode:not(.landForce) .rokRes{min-height:25px;padding:2px 6px;font-size:10px}
+  body.rokMode:not(.landForce) .rokEvRow{gap:3px;flex-wrap:nowrap;justify-content:flex-end}
+  body.rokMode:not(.landForce) .rokEv{width:31px;height:31px;font-size:13px}
+  body.rokMode:not(.landForce) .rokEv small{font-size:7px}
+  body.rokMode:not(.landForce) .rokCenter{top:42%!important}
+  body.rokMode:not(.landForce) .rokHeroImg{width:102px!important}
+  body.rokMode:not(.landForce) .rokHeroImg.mounted{width:134px!important}
+  body.rokMode:not(.landForce) .rokPin{font-size:10px!important;padding:3px 7px!important;min-height:24px!important}
+  body.rokMode:not(.landForce) #rokPinTw{left:25%!important;top:27.5%!important}
+  body.rokMode:not(.landForce) #rokPinPvp{left:74%!important;top:27.5%!important}
+  body.rokMode:not(.landForce) #rokPinDp{left:19%!important;top:44%!important}
+  body.rokMode:not(.landForce) #rokPinGuild{left:81%!important;top:44%!important}
+  body.rokMode:not(.landForce) #rokPinCp{left:77%!important;top:55.5%!important}
+  body.rokMode:not(.landForce) #rokPinHunt{left:34%!important;top:66.5%!important}
+  body.rokMode:not(.landForce) #rokPinNpc{left:65%!important;top:66.5%!important}
+  body.rokMode:not(.landForce) #rokPinAfk{left:50%!important;top:73.5%!important}
   /* Compact floating cultivation strip neatly above bottom dock */
   body.rokMode:not(.landForce) .rokML{left:8px!important;right:8px!important;top:auto!important;bottom:118px!important;transform:none!important;justify-content:center}
   body.rokMode:not(.landForce) .rokML.rokClosed .rokTrackCard{display:none!important}
