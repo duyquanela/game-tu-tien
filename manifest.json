@@ -1,10 +1,10 @@
 {
   "name": "Trường Sinh Tu Đạo · Thông Thiên Tháp 3D",
   "short_name": "Tu Đạo 3D",
-  "description": "Game tu tiên cảnh giới vô hạn, Thông Thiên Tháp 3D, Khí Linh AI Mặc Ngọc & Truyền Âm.",
+  "description": "Game tu tiên cảnh giới vô hạn, Thông Thiên Tháp 3D, Khí Linh AI Mặc Ngọc & Truyền Âm an toàn cho mọi lứa tuổi.",
   "start_url": "./index.html",
-  "display": "fullscreen",
-  "orientation": "landscape",
+  "display": "standalone",
+  "orientation": "any",
   "background_color": "#0d0a16",
   "theme_color": "#151024",
   "icons": [
