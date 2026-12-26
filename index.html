@@ -1294,6 +1294,8 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 @keyframes pinGlow{50%{box-shadow:0 4px 18px rgba(0,0,0,.65),0 0 24px rgba(255,216,102,.85)}}
 .rokPin.afk{border-color:#ffd866;background:linear-gradient(180deg,rgba(124,78,18,.94),rgba(48,28,8,.96));color:#fff2be;animation:pinGlow 2.4s ease-in-out infinite}
 .rokPin.afk::after{border-top-color:#ffd866}
+.rokPin.npc{border-color:#8cf7bd;background:linear-gradient(180deg,rgba(20,76,62,.94),rgba(10,32,28,.96));color:#dcfff2}
+.rokPin.npc::after{border-top-color:#8cf7bd}
 .rokPin .rokDot{position:absolute;top:-8px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
 .rokPin .rokDot[hidden]{display:none}
 /* Floating Game HUD Edges (Top-Left · Top-Right · Mid-Left Tracker · Bottom-Left Chat+Orb · Bottom-Right Medallions) */
@@ -1587,6 +1589,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     <button type="button" class="rokPin guild" id="rokPinGuild" style="left:81%;top:49%">🏛 Bang Hội</button>
     <button type="button" class="rokPin" id="rokPinCp" style="left:71.8%;top:60.5%">🤝 Bí Cảnh Vực Sâu<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
     <button type="button" class="rokPin pvp" id="rokPinHunt" style="left:38%;top:71.5%">👹 Đánh Quái</button>
+    <button type="button" class="rokPin npc" id="rokPinNpc" style="left:61.5%;top:71.5%">🧙‍♂️ Sứ Giả NPC<b class="rokDot" id="rokDotNpc" hidden>0</b></button>
     <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:78%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
   </div>
 </div>
@@ -1769,8 +1772,9 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <button type="button" class="mClose" data-close="qX" aria-label="Đóng">✕</button>
 <div class="twHead"><h2 id="qH">📜 Nhiệm Vụ Tu Tiên <span class="twTag" id="qProgTag">Chương 1/12</span></h2></div>
 <div class="twTabs" id="qTabs" role="tablist">
-  <button type="button" class="on" data-qtab="main" role="tab">📜 Chính Tuyến <b id="qMainDot" style="color:#ffe28a" hidden>•</b></button>
-  <button type="button" data-qtab="side" role="tab">🌿 Phụ Tuyến <b id="qSideDot" style="color:#9ef5cf" hidden>•</b></button>
+  <button type="button" class="on" data-qtab="main" role="tab">🧙‍♂️ Chính Tuyến <b id="qMainDot" style="color:#ffe28a" hidden>•</b></button>
+  <button type="button" data-qtab="side" role="tab">🧝‍♀️ Phụ Tuyến <b id="qSideDot" style="color:#9ef5cf" hidden>•</b></button>
+  <button type="button" data-qtab="kyngo" role="tab">🏺 Kỳ Ngộ <b id="qKyngoDot" style="color:#ffd27a" hidden>•</b></button>
 </div>
 <div id="qPaneMain">
   <div class="npcCard" id="npcMainCard">
@@ -1802,6 +1806,18 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <div class="pvpList" id="qNpcSideL" style="margin-bottom:8px"></div>
   <div class="khSec"><span>🌿 8 Nhiệm Vụ Phụ Tuyến Song Song</span></div>
   <div class="pvpList" id="qSideL"></div>
+</div>
+<div id="qPaneKyngo" hidden>
+  <div class="npcCard" id="npcKyngoCard" style="border-color:rgba(255,190,110,.58)">
+    <img class="npcAv" src="nv-viem-de.jpg" alt="NPC Kỳ Ngộ Lão Nhân" style="border-color:#ffbe6e">
+    <div class="npcBody">
+      <b style="color:#ffd27a">🏺 NPC Kỳ Ngộ Lão Nhân · Đố Vui &amp; Đổi Bảo Vật</b>
+      <p id="npcKyngoSay">“Hữu duyên thiên lý năng tương ngộ! Trả lời 1 câu Đố Vui Tu Tiên hoặc trao đổi bảo vật dư thừa với lão phu mỗi ngày nhé!”</p>
+    </div>
+  </div>
+  <div class="dpBox" id="npcQuizBox" style="border-color:rgba(255,214,102,.48);margin-bottom:8px"></div>
+  <div class="khSec"><span>🏺 Kỳ Ngộ Trao Đổi Bảo Vật Hằng Ngày</span></div>
+  <div class="pvpList" id="qKyngoL"></div>
 </div>
 <div style="text-align:center;margin-top:8px"><button id="qX" type="button">Đóng</button></div>
 </div></div>
@@ -10684,13 +10700,14 @@ if($('rokMedPvp'))$('rokMedPvp').addEventListener('click',()=>{pvpFetchReal().th
 let qTab='main';
 function qOf(){
   const W=twOf(),day=twVnDay();
-  if(!W.quests||typeof W.quests!=='object')W.quests={main:{},side:{},npcDay:day,npcMain:[],npcSide:[],tipDay:''};
+  if(!W.quests||typeof W.quests!=='object')W.quests={main:{},side:{},npcDay:day,npcMain:[],npcSide:[],tipDay:'',quizDay:'',quizOk:0,exDay:day,exDone:{}};
   const Q=W.quests;
   if(!Q.main)Q.main={};
   if(!Q.side)Q.side={};
-  if(Q.npcDay!==day){Q.npcDay=day;Q.npcMain=[];Q.npcSide=[]}
+  if(Q.npcDay!==day){Q.npcDay=day;Q.npcMain=[];Q.npcSide=[];Q.exDone={}}
   if(!Array.isArray(Q.npcMain))Q.npcMain=[];
   if(!Array.isArray(Q.npcSide))Q.npcSide=[];
+  if(!Q.exDone||typeof Q.exDone!=='object')Q.exDone={};
   return Q;
 }
 function qGoto(target){
@@ -10706,8 +10723,25 @@ function qGoto(target){
   else if(target==='god'&&$('godOpenB'))$('godOpenB').click();
   else if(target==='brk'&&$('rokBrkB'))$('rokBrkB').click();
   else if(target==='tcb'&&$('rokTcbB'))$('rokTcbB').click();
-  else if(target==='hunt'&&$('rokPinMob'))$('rokPinMob').click();
+  else if(target==='hunt'&&$('rokPinHunt'))$('rokPinHunt').click();
   else if(target==='chat'&&$('rokChatBar'))$('rokChatBar').click();
+}
+// ── NPC #3: KỲ NGỘ LÃO NHÂN (ĐỐ VUI TU TIÊN HẰNG NGÀY + ĐỔI BẢO VẬT) ──
+const NPC_QUIZZES=[
+  {q:'Trong Trường Sinh Tu Đạo, cảnh giới nào kế tiếp ngay sau Luyện Khí?',opts:['Trúc Cơ','Nguyên Anh','Đại Đế'],ans:0},
+  {q:'Leo Thiên Cơ Tháp giúp tăng mạnh điều gì cho nhân vật?',opts:['Tháp Ấn Đạo Vận & Tài Nguyên','Giảm thời gian đăng nhập','Xóa toàn bộ Bang Hội'],ans:0},
+  {q:'Cơ chế nào giúp mở khóa thêm Kỹ Năng & Boss trong Bang Hội?',opts:['Tăng Cấp Độ Level Bang Hội','Đổi tên nhân vật','Rời khỏi Bang Hội'],ans:0},
+  {q:'Bí Cảnh Vực Sâu cần tối thiểu bao nhiêu người chơi thật để mở Sân Đấu?',opts:['1 người','2 người chơi thật','10 người'],ans:1},
+  {q:'Khi đột phá đại cảnh giới chưa thành, Chúc Phúc Đạo Tâm cộng thêm bao nhiêu % cho lần sau?',opts:['+1%','+10%','+0%'],ans:1},
+  {q:'Khu vực nào trong Động Phủ dùng để gieo trồng Linh Thảo theo thời gian thực?',opts:['Linh Dược Viên','Lôi Đài 1v1','Tàng Kinh Các'],ans:0},
+  {q:'Đủ 4 đạo hữu 4 hệ phái khác nhau trong Bí Cảnh Vực Sâu sẽ kích hoạt gì?',opts:['Đại Trận Tứ Tượng','Tĩnh Dưỡng Đan Điền','Hủy phòng'],ans:0},
+  {q:'Trong Động Phủ, nơi nào dùng để ghép 3 trang bị cùng phẩm thành 1 món vượt phẩm?',opts:['Luyện Khí Thất · Địa Hỏa','Linh Thú Thất','Sổ Khách Động Phủ'],ans:0},
+  {q:'Vật phẩm nào bảo vệ trang bị không tụt cấp khi cường hóa từ +11 trở lên?',opts:['🔰 Hộ Thạch','🍵 Linh Trà','🌾 Hạt Giống'],ans:0},
+  {q:'Hệ Thần Tu sử dụng tài nguyên nào để đột phá bậc Thần?',opts:['🔥 Tinh Hoa Thần Hỏa','🌊 Nước Biển','🪵 Gỗ Thông'],ans:0}
+];
+function npcDayQuiz(){
+  const d=twVnDay();let h=0;for(let i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))%NPC_QUIZZES.length;
+  return NPC_QUIZZES[h];
 }
 // ── BỘ ĐỀ NPC TẠO NHIỆM VỤ CHÍNH TUYẾN & PHỤ TUYẾN HẰNG NGÀY ──
 const NPC_MAIN_POOL=[
@@ -10776,6 +10810,7 @@ function qReadyCount(){
   SQ_LIST.forEach(q=>{if(!Q.side[q.id]&&q.cur()>=q.tgt)n++});
   Q.npcMain.forEach(it=>{const d=NPC_MAIN_POOL.find(x=>x.k===it.k);if(d&&!it.done&&qNpcCur(it,NPC_MAIN_POOL)>=d.need)n++});
   Q.npcSide.forEach(it=>{const d=NPC_SIDE_POOL.find(x=>x.k===it.k);if(d&&!it.done&&qNpcCur(it,NPC_SIDE_POOL)>=d.need)n++});
+  if(Q.quizDay!==twVnDay())n++;
   return n;
 }
 function qClaimAll(){
@@ -10793,6 +10828,7 @@ function qClaimAll(){
 function qSyncHud(){
   const Q=qOf(),rdy=qReadyCount(),am=qActiveMain();
   if($('rokDotQ')){$('rokDotQ').hidden=rdy<=0;if(rdy>0)$('rokDotQ').textContent=rdy}
+  if($('rokDotNpc')){$('rokDotNpc').hidden=rdy<=0;if(rdy>0)$('rokDotNpc').textContent=rdy}
   if($('rokQuestB'))$('rokQuestB').classList.toggle('glow',rdy>0);
   const mq=$('rokMainQ'),mt=$('rokMainQT'),ms=$('rokMainQS');
   if(mq&&mt&&ms){
@@ -10813,6 +10849,7 @@ function qSetTab(tab){
   if($('qTabs'))$('qTabs').querySelectorAll('[data-qtab]').forEach(b=>b.classList.toggle('on',b.dataset.qtab===tab));
   if($('qPaneMain'))$('qPaneMain').hidden=tab!=='main';
   if($('qPaneSide'))$('qPaneSide').hidden=tab!=='side';
+  if($('qPaneKyngo'))$('qPaneKyngo').hidden=tab!=='kyngo';
   qDraw();
 }
 function qDraw(){
@@ -10825,6 +10862,60 @@ function qDraw(){
   if($('qProgTag'))$('qProgTag').textContent='Chính tuyến '+doneMain+'/'+MQ_LIST.length;
   if($('qMainDot'))$('qMainDot').hidden=!mRdy;
   if($('qSideDot'))$('qSideDot').hidden=!sRdy;
+  const quizRdy=Q.quizDay!==today;
+  if($('qKyngoDot'))$('qKyngoDot').hidden=!quizRdy;
+  // Render NPC #3: Kỳ Ngộ Lão Nhân (Đố Vui + Trao Đổi Bảo Vật)
+  const qb=$('npcQuizBox');
+  if(qb){
+    const qz=npcDayQuiz();
+    qb.textContent='';
+    if(!quizRdy){
+      qb.innerHTML='<div class="dpBoxTop"><b>🧩 Đố Vui Tu Tiên Hằng Ngày</b><span class="lbl" style="color:#9ef5cf">✓ Đã hoàn thành hôm nay</span></div><p class="lbl" style="margin:3px 0 0">'+(Q.quizOk?'✨ Bạn đã trả lời chính xác câu hỏi hôm nay! Hẹn ngày mai gặp lại Kỳ Ngộ Lão Nhân nhé.':'🙏 Hôm nay đã nhận quà an ủi từ Lão Nhân — ngày mai quay lại thử sức tiếp nhé!')+'</p>';
+    }else{
+      qb.innerHTML='<div class="dpBoxTop"><b>🧩 Đố Vui Tu Tiên Hằng Ngày</b><span class="lbl" style="color:#ffe28a">+220 💎 · +260 EXP · +1 📜</span></div><p style="margin:4px 0 6px;font-size:12px;color:#fff4d8"><b>Câu hỏi:</b> '+esc(qz.q)+'</p><div id="npcQuizOpts" style="display:flex;flex-direction:column;gap:5px"></div>';
+      const opts=$('npcQuizOpts');
+      qz.opts.forEach((op,idx)=>{
+        const b=document.createElement('button');b.type='button';b.style.cssText='text-align:left;min-height:30px;padding:4px 10px;font-size:11.5px';
+        b.textContent=['A. ','B. ','C. '][idx]+op;
+        b.onclick=()=>{
+          Q.quizDay=today;
+          if(idx===qz.ans){
+            Q.quizOk=1;twOf().stones+=220;twGainBodyExp(260);if(typeof tcFrag==='function')tcFrag();
+            twSfx('chest');burst(1);toast('🧩 Chính xác! Kỳ Ngộ Lão Nhân thưởng +220 💎 · +260 EXP · +1 📜 Tàn Trang!');
+          }else{
+            Q.quizOk=0;twOf().stones+=80;
+            twSfx('enh_ok');toast('🧩 Chưa chuẩn lắm — đáp án đúng là "'+qz.opts[qz.ans]+'". Lão Nhân tặng +80 💎 khích lệ!');
+          }
+          save();render();qDraw();
+        };
+        opts.append(b);
+      });
+    }
+  }
+  const kl=$('qKyngoL');
+  if(kl){
+    const W=twOf(),bagCnt=(W.bag||[]).length,pillCnt=bagSum();
+    const exs=[
+      {id:'ex_gear',ic:'⚔',n:'Thu Mua Trang Bị Dư',d:'Giao 2 trang bị dư trong túi (hiện có '+bagCnt+' món) đổi bảo vật rèn đồ.',can:bagCnt>=2,rwTxt:'+1 🔰 Hộ Thạch · +160 💎',go:()=>{W.bag.splice(-2,2);W.prot++;W.stones+=160}},
+      {id:'ex_pill',ic:'💊',n:'Đổi Linh Đan Lấy Thiên Cơ Lệnh',d:'Giao 2 viên Đan Dược bất kỳ trong túi (hiện có '+pillCnt+' viên) lấy Thiên Cơ Lệnh.',can:pillCnt>=2,rwTxt:'+1 ☸ Thiên Cơ Lệnh · +120 EXP',go:()=>{let rem=2;for(const k of Object.keys(S.bag||{})){while(rem>0&&(S.bag[k]|0)>0){S.bag[k]--;if(S.bag[k]<=0)delete S.bag[k];rem--}}const T=tcOf();if(T.l<99)T.l++;twGainBodyExp(120)}},
+      {id:'ex_pet',ic:'🥚',n:'Kỳ Ngộ Cơ Duyên Linh Thú',d:'Dâng 320 💎 Linh Thạch để Kỳ Ngộ Lão Nhân cầu phúc Cơ Duyên Linh Thú.',can:W.stones>=320,rwTxt:'+1 🥚 Cơ Duyên · +2 📜 Tàn Trang',go:()=>{W.stones-=320;W.petPity=Math.min(TW_PITY_MAX-1,(W.petPity||0)+1);if(typeof tcFrag==='function'){tcFrag();tcFrag()}}}
+    ];
+    kl.textContent='';
+    exs.forEach(ex=>{
+      const done=!!Q.exDone[ex.id];
+      const d=document.createElement('div');d.className='qCard'+(done?' done':ex.can?' rdy':'');
+      d.innerHTML='<div class="qTop"><b>'+ex.ic+' '+ex.n+'</b><span class="qChapTag">'+(done?'✓ Đã đổi hôm nay':'1 lần/ngày')+'</span></div><div class="lbl">'+ex.d+'</div>';
+      const acts=document.createElement('div');acts.className='qActs';
+      acts.innerHTML='<span style="font-size:11px;color:#ffd27a;font-weight:700">🎁 '+ex.rwTxt+'</span>';
+      const b=document.createElement('button');b.type='button';
+      if(done){b.textContent='✓ Đã đổi';b.disabled=true}
+      else{
+        b.className=ex.can?'yes':'';b.disabled=!ex.can;b.textContent=ex.can?'🏺 Đổi Ngay':'Chưa đủ đồ';
+        b.onclick=()=>{if(!ex.can||Q.exDone[ex.id])return;Q.exDone[ex.id]=1;ex.go();twSfx('chest');toast('🏺 Kỳ Ngộ Trao Đổi thành công: '+ex.rwTxt+'!');save();render();qDraw()};
+      }
+      acts.append(b);d.append(acts);kl.append(d);
+    });
+  }
   // Render NPC Thái Thượng Trưởng Lão (Chính Tuyến)
   if($('npcMainSay'))$('npcMainSay').textContent=am?('“Đạo hữu '+(S.name||'Tu Sĩ')+', Chương '+am.ch+' ('+am.n+') đang chờ ngươi phá giải! Cũng có thể xin lão phu giao thêm Sứ Mệnh Đại Đạo mỗi ngày.”'):('“Đạo hữu '+(S.name||'Tu Sĩ')+' đã viên mãn 12 Chương Chính Tuyến! Hãy nhận Sứ Mệnh Chính Tuyến hằng ngày từ lão phu.”');
   if($('npcMainGenB')){$('npcMainGenB').disabled=Q.npcMain.length>=2;$('npcMainGenB').textContent=Q.npcMain.length>=2?'✓ Đã giao 2/2 Sứ Mệnh hôm nay':('📜 Tạo Sứ Mệnh Chính Tuyến ('+Q.npcMain.length+'/2)')}
@@ -10918,6 +11009,7 @@ function qOpen(tab){
   qSetTab(tab||'main');
 }
 if($('rokQuestB'))$('rokQuestB').addEventListener('click',()=>qOpen('main'));
+if($('rokPinNpc'))$('rokPinNpc').addEventListener('click',()=>qOpen('main'));
 if($('rokMainQ'))$('rokMainQ').addEventListener('click',()=>qOpen(qActiveMain()?'main':'side'));
 if($('qX'))$('qX').addEventListener('click',()=>{$('qM').hidden=true});
 if($('qTabs'))$('qTabs').addEventListener('click',e=>{const b=e.target.closest('[data-qtab]');if(b)qSetTab(b.dataset.qtab)});
