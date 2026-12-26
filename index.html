@@ -2034,7 +2034,8 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
   <div class="chSkinG" id="chSkinG"></div>
 </div>
 <div id="chPaneSkill" hidden>
-  <div class="twSub" style="margin-top:0"><span>⚡ 6 Kỹ Năng Nhân Vật (Nâng Lv.1→10 tăng trực tiếp sức mạnh Đánh Quái · Tháp 3D · 1v1)</span><span class="lbl" id="chSkSt">💎 0</span></div>
+  <div class="twSub" style="margin-top:0"><span>⚡ Kỹ Năng Theo Thể Loại (Đổi hệ giữ nguyên Lv.1→10!)</span><span class="lbl" id="chSkSt">💎 0</span></div>
+  <div id="chPathBar" style="display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 6px"></div>
   <div class="skGrid" id="chSkillG"></div>
 </div>
 <div id="chPaneMount" hidden>
@@ -6560,6 +6561,7 @@ function uiHudSync(){
   if($('dkCpN')){$('dkCpN').hidden=!cpCnt;if(cpCnt)$('dkCpN').textContent=cpCnt}
   if(typeof pvpBadgeSync==='function')pvpBadgeSync();
   if(typeof chHeroSync==='function')chHeroSync();
+  if(typeof chSyncArenaSkillLabels==='function')chSyncArenaSkillLabels();
   if(typeof afkDraw==='function')afkDraw();
   if(typeof rokSync==='function')rokSync();
 }
@@ -6705,14 +6707,69 @@ function chMetaOf(){
   if((m.rb.cnt||0)>=1&&!m.mounts.thanhlong)m.mounts.thanhlong=1;
   return m;
 }
-const CH_SKILLS=[
-  {id:'s0',tp:'Chủ động',ic:'⚡',n:'Kiếm Khí Trảm',base:185,step:15,cost:45,d:'Chém luồng kiếm khí xuyên giáp trong Đánh Quái & Lôi Đài 1v1.'},
-  {id:'s1',tp:'Chủ động',ic:'🔥',n:'Hỏa Đạn · Thiên Hỏa Lôi',base:260,step:20,cost:65,d:'Triệu hồi dị hỏa / lôi kiếp bùng nổ, tăng mạnh sát thương chí mạng.'},
-  {id:'s2',tp:'Chủ động',ic:'🛡',n:'Kim Thân Hộ Thể',base:28,step:3,cost:60,d:'Tạo khiên hộ thể, hồi Mệnh & phá chiêu làm choáng kẻ địch.'},
-  {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Tuyệt Kỹ Bản Mệnh',base:380,step:30,cost:95,d:'Tuyệt kỹ tối thượng đổi tên theo Hướng Tu, gây sát thương hủy diệt.'},
-  {id:'p0',tp:'Bị động',ic:'🌀',n:'Thiên Đạo Tụ Linh',base:4,step:4,cost:75,d:'Tăng vĩnh viễn tốc độ Hấp thu Linh Khí & sản lượng Rương AFK.'},
-  {id:'p1',tp:'Bị động',ic:'🔥',n:'Thần Hỏa Chiến Ý',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi khi đánh quái.'}
-];
+const PATH_SKILLS={
+  kiem:{c0:'#7ef7ff',c1:'#6de0ff',c3:'#ffe278',list:[
+    {id:'s0',tp:'Chủ động',ic:'⚡',n:'Thanh Trúc Kiếm Trảm',base:185,step:15,cost:45,d:'Chém kiếm khí thanh trúc xuyên giáp cực nhanh.'},
+    {id:'s1',tp:'Chủ động',ic:'🗡',n:'Cửu Tiêu Phi Kiếm Trận',base:260,step:20,cost:65,d:'Triệu hồi mưa phi kiếm tinh hà tăng mạnh chí mạng.'},
+    {id:'s2',tp:'Chủ động',ic:'🛡',n:'Kiếm Ý Hộ Thân',base:28,step:3,cost:60,d:'Kết kiếm khiên hộ thể, hồi Mệnh & phá chiêu làm choáng.'},
+    {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Vạn Kiếm Quy Tông',base:380,step:30,cost:95,d:'Vạn thanh tiên kiếm từ cửu thiên giáng xuống hủy diệt kẻ địch.'},
+    {id:'p0',tp:'Bị động',ic:'🌀',n:'Kiếm Tâm Thông Minh',base:4,step:4,cost:75,d:'Tăng vĩnh viễn tốc độ hấp thu Linh Khí & sản lượng Rương AFK.'},
+    {id:'p1',tp:'Bị động',ic:'⚔',n:'Sát Khí Kiếm Đạo',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi.'}
+  ]},
+  the:{c0:'#ffb84d',c1:'#ff7a33',c3:'#ffe066',list:[
+    {id:'s0',tp:'Chủ động',ic:'👊',n:'Bàn Cổ Phá Không Quyền',base:190,step:15,cost:45,d:'Đấm chấn nát không gian, sát thương cận chiến cực mạnh.'},
+    {id:'s1',tp:'Chủ động',ic:'🔥',n:'Liệt Diễm Chấn Thiên Cước',base:265,step:20,cost:65,d:'Tung địa chấn bùng nổ hỏa khí, tăng tỉ lệ bạo kích.'},
+    {id:'s2',tp:'Chủ động',ic:'🛡',n:'Bất Hoại Kim Thân',base:32,step:3,cost:60,d:'Kích hoạt Kim Thân siêu dày, hồi Mệnh & phá chiêu ×2.'},
+    {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Bất Diệt Thần Quyền',base:390,step:30,cost:95,d:'Quyền kình thái cổ nghiền nát mọi phòng ngự của Boss.'},
+    {id:'p0',tp:'Bị động',ic:'🌀',n:'Luyện Cốt Tụ Linh',base:4,step:4,cost:75,d:'Cường hóa gân cốt, tăng tốc độ hấp thu Linh Khí & Quà AFK.'},
+    {id:'p1',tp:'Bị động',ic:'💪',n:'Man Hoang Thần Lực',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi.'}
+  ]},
+  phat:{c0:'#ffe680',c1:'#ffcc4d',c3:'#fff0a6',list:[
+    {id:'s0',tp:'Chủ động',ic:'🪷',n:'Đại Bi Kim Chưởng',base:185,step:15,cost:45,d:'Chưởng ấn Phật quang đánh xuyên tà khí yêu ma.'},
+    {id:'s1',tp:'Chủ động',ic:'🔔',n:'Kim Chung Hàng Ma Chú',base:260,step:20,cost:65,d:'Sóng âm chuông vàng chấn nhiếp tinh thần & gây bạo kích.'},
+    {id:'s2',tp:'Chủ động',ic:'🛡',n:'Bồ Đề Kim Liên Trận',base:32,step:3,cost:60,d:'Kim liên hộ thể hồi máu dồi dào, tạo khiên & cắt chiêu.'},
+    {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Vạn Phật Triều Tông',base:385,step:30,cost:95,d:'Phật quang thiên lôi giáng thế trấn áp vạn ma.'},
+    {id:'p0',tp:'Bị động',ic:'🌀',n:'Tịnh Tâm Tụng Kinh',base:4,step:4,cost:75,d:'Tịnh tâm ngộ đạo, tăng tốc độ Linh Khí & Quà AFK.'},
+    {id:'p1',tp:'Bị động',ic:'🪷',n:'Công Đức Vô Lượng',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi.'}
+  ]},
+  ma:{c0:'#ff5e8a',c1:'#c86dff',c3:'#ff477e',list:[
+    {id:'s0',tp:'Chủ động',ic:'🩸',n:'Huyết Ảnh Đoạt Mệnh Trảm',base:195,step:16,cost:45,d:'Chém ma khí sắc lạnh gây sát thương xuyên thấu cực cao.'},
+    {id:'s1',tp:'Chủ động',ic:'⚡',n:'Cửu U Ma Lôi Bộc',base:275,step:21,cost:65,d:'Triệu hồi tử lôi ma đạo bùng nổ chí mạng khủng khiếp.'},
+    {id:'s2',tp:'Chủ động',ic:'🛡',n:'Ma Diễm Phệ Hồn Thuẫn',base:28,step:3,cost:60,d:'Khiên ma hỏa hấp thụ sát thương, hồi huyết & phản choáng.'},
+    {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Huyết Ma Trảm Thiên',base:400,step:32,cost:95,d:'Huyết sát thiên kiếm chém rách hư không diệt sát đối thủ.'},
+    {id:'p0',tp:'Bị động',ic:'🌀',n:'Thôn Phệ Linh Khí',base:4,step:4,cost:75,d:'Hấp thu thiên địa ma khí, tăng tốc Linh Khí & Quà AFK.'},
+    {id:'p1',tp:'Bị động',ic:'😈',n:'Ma Tâm Bất Diệt',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi.'}
+  ]},
+  co:{c0:'#6ff0b8',c1:'#a2ff70',c3:'#52e69c',list:[
+    {id:'s0',tp:'Chủ động',ic:'🪲',n:'Kim Tằm Cổ Tiễn',base:188,step:15,cost:45,d:'Phóng cổ trùng linh độc xuyên thủng phòng ngự địch.'},
+    {id:'s1',tp:'Chủ động',ic:'☠️',n:'Vạn Độc Huyền Sương Bạo',base:268,step:20,cost:65,d:'Kích nổ sương độc bạo kích ăn mòn sinh lực đối thủ.'},
+    {id:'s2',tp:'Chủ động',ic:'🛡',n:'Cổ Giáp Hộ Mệnh',base:30,step:3,cost:60,d:'Vỏ cổ trùng hộ thân tạo khiên, hồi phục & phá chiêu.'},
+    {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Vạn Cổ Phệ Hồn Trận',base:390,step:31,cost:95,d:'Triệu hồi vạn cổ thần trùng càn quét toàn sân đấu.'},
+    {id:'p0',tp:'Bị động',ic:'🌀',n:'Dưỡng Cổ Tụ Nguyên',base:4,step:4,cost:75,d:'Nuôi dưỡng cổ nguyên, tăng tốc Linh Khí & Quà AFK.'},
+    {id:'p1',tp:'Bị động',ic:'🪲',n:'Cổ Đạo Độc Tôn',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi.'}
+  ]},
+  song:{c0:'#ff9ec4',c1:'#ffd080',c3:'#ffb3e6',list:[
+    {id:'s0',tp:'Chủ động',ic:'✨',n:'Âm Dương Song Kiếm',base:188,step:15,cost:45,d:'Hợp kiếm âm dương công kích liên hoàn sắc bén.'},
+    {id:'s1',tp:'Chủ động',ic:'🌸',n:'Hồng Loan Tinh Hà Vũ',base:265,step:20,cost:65,d:'Mưa hoa linh khí cộng hưởng tăng mạnh bạo kích.'},
+    {id:'s2',tp:'Chủ động',ic:'🛡',n:'Đồng Tâm Hộ Giới',base:30,step:3,cost:60,d:'Kết giới đạo lữ tạo khiên, hồi Mệnh & cắt chiêu địch.'},
+    {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Âm Dương Hợp Kích',base:390,step:30,cost:95,d:'Cộng hưởng âm dương thiên địa tung đại chiêu hợp kích.'},
+    {id:'p0',tp:'Bị động',ic:'🌀',n:'Cộng Hưởng Song Tu',base:4,step:4,cost:75,d:'Tăng mạnh tốc độ hấp thu Linh Khí & Quà AFK.'},
+    {id:'p1',tp:'Bị động',ic:'💕',n:'Đạo Lữ Đồng Tâm',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi.'}
+  ]}
+};
+function chCurKit(){
+  const pid=(typeof bdOf==='function'&&bdOf().path)||'kiem';
+  return PATH_SKILLS[pid]||PATH_SKILLS.kiem;
+}
+const CH_SKILLS=PATH_SKILLS.kiem.list;
+function chSyncArenaSkillLabels(){
+  const kit=chCurKit().list;
+  const setB=(id,k)=>{const el=$(id);if(!el)return;const b=el.querySelector('b');if(b)b.textContent=k.ic+' '+k.n};
+  setB('twSkQi',kit[0]);setB('twSkFire',kit[1]);setB('twSkBody',kit[2]);setB('twSkUlt',kit[3]);
+  setB('pvpSk0',kit[0]);setB('pvpSk1',kit[1]);setB('pvpSk2',kit[2]);setB('pvpSk3',kit[3]);
+  setB('huntSk0',kit[0]);setB('huntSk1',kit[1]);setB('huntSk2',kit[2]);setB('huntSk3',kit[3]);
+  setB('cpSkQi',kit[0]);setB('cpSkFire',kit[1]);setB('cpSkBrk',kit[2]);setB('cpSkUlt',kit[3]);
+}
 function chSkillsOf(){
   const m=chMetaOf();
   if(!m.skills||typeof m.skills!=='object')m.skills={s0:1,s1:1,s2:1,s3:1,p0:1,p1:1};
@@ -6811,16 +6868,28 @@ function chModalDraw(){
       d.querySelector('.chSkinB').append(bt);sg.append(d);
     });
   }
-  // Tab 2: Character Skills (6 skills Lv.1 -> Lv.10)
+  // Tab 2: Character Skills (6 unique skills per Cultivation Path — 36 skills total!)
+  const pb=$('chPathBar');
+  if(pb&&typeof BD_PATHS!=='undefined'){
+    const B=bdOf();pb.textContent='';
+    BD_PATHS.forEach(p=>{
+      const b=document.createElement('button');b.type='button';
+      b.className=B.path===p.id?'yes':'';
+      b.style.cssText='min-height:26px;padding:2px 8px;font-size:11px;border-radius:99px';
+      b.textContent=p.ic+' '+p.n;
+      b.onclick=()=>{B.path=p.id;twSfx('enh_ok');save();render();chModalDraw();toast('🧭 Đã chuyển sang thể loại '+p.n+' — mở trọn bộ 6 kỹ năng riêng!')};
+      pb.append(b);
+    });
+  }
   const skg=$('chSkillG');
   if(skg){
     if($('chSkSt'))$('chSkSt').textContent='💎 '+twFmt(W.stones);
-    const sks=chSkillsOf(),B=typeof bdOf==='function'?bdOf():{path:'kiem'};
+    const sks=chSkillsOf(),kit=chCurKit().list;
     skg.textContent='';
-    CH_SKILLS.forEach(k=>{
+    kit.forEach(k=>{
       const lv=sks[k.id]||1,isPas=k.tp==='Bị động',cost=Math.round(k.cost*Math.pow(1.42,lv-1));
       const val=k.base+(lv-1)*k.step,nxt=val+k.step;
-      const title=k.id==='s3'?(PVP_ULTS[B.path]||'🌟 Tuyệt Kỹ Bản Mệnh'):(k.ic+' '+k.n);
+      const title=k.ic+' '+k.n;
       const d=document.createElement('div');d.className='skCard'+(isPas?' pas':'');
       d.innerHTML='<div class="skCardTop"><b>'+title+'</b><span class="skTag">'+k.tp+' · Lv.'+lv+'/10</span></div><small>'+k.d+'<br><b style="color:#9ef5cf">Hiện tại: '+val+'%'+(lv<10?' → Lv.'+(lv+1)+': '+nxt+'%':' (Tối đa)')+'</b></small>';
       const bt=document.createElement('button');bt.type='button';
@@ -6838,6 +6907,7 @@ function chModalDraw(){
       d.append(bt);skg.append(d);
     });
   }
+  if(typeof chSyncArenaSkillLabels==='function')chSyncArenaSkillLabels();
   // Tab 3: Mounts
   const mg=$('chMountG');
   if(mg){
@@ -7232,21 +7302,22 @@ function pvpCast(idx){
   b.me.mp-=costs[idx];b.me.cd[idx]=cds[idx];b.me.lung=0.28;
   const cr=Math.random()*100<(b.me.crit+(idx===1?25:0));
   const cm=cr?1.65:1;
-  const sm=typeof chSkillMult==='function'?chSkillMult(idx):1;
+  const sm=typeof chSkillMult==='function'?chSkillMult(idx):1,kit=typeof chCurKit==='function'?chCurKit():{c0:'#7ef7ff',c1:'#ff9848',c3:'#ffd866',list:CH_SKILLS};
+  const skObj=kit.list[idx]||kit.list[0];
   if(idx===0){
-    b.banner='⚡ KIẾM KHÍ TRẢM!';b.bannerT=0.95;
-    b.fx.push({tp:'beam',from:'me',t:0.48,c:'#7ef7ff'});twSfx('hit');
-    pvpHit('en',b.me.atk*1.85*cm*sm,cr,'⚡','#7ef7ff');
+    b.banner=skObj.ic+' '+skObj.n.toUpperCase()+'!';b.bannerT=0.95;
+    b.fx.push({tp:'beam',from:'me',t:0.48,c:kit.c0});twSfx('hit');
+    pvpHit('en',b.me.atk*1.85*cm*sm,cr,skObj.ic,kit.c0);
   }else if(idx===1){
-    b.banner='🔥 THIÊN HỎA LÔI!';b.bannerT=1.05;
-    b.fx.push({tp:'orb',from:'me',t:0.55,c:'#ff9848'});b.shake=7;twSfx('crit');
-    pvpHit('en',b.me.atk*2.6*cm*sm,cr,'🔥','#ffae5c');
+    b.banner=skObj.ic+' '+skObj.n.toUpperCase()+'!';b.bannerT=1.05;
+    b.fx.push({tp:'orb',from:'me',t:0.55,c:kit.c1});b.shake=7;twSfx('crit');
+    pvpHit('en',b.me.atk*2.6*cm*sm,cr,skObj.ic,kit.c1);
   }else if(idx===2){
-    b.banner='🛡 KIM THÂN PHÁ CHIÊU!';b.bannerT=1.0;
+    b.banner=skObj.ic+' '+skObj.n.toUpperCase()+'!';b.bannerT=1.0;
     const shAdd=Math.round(b.me.maxHp*0.28*sm),heal=Math.round(b.me.maxHp*0.12*sm);
     b.me.sh=Math.min(b.me.maxHp*0.5,b.me.sh+shAdd);
     b.me.hp=Math.min(b.me.maxHp,b.me.hp+heal);
-    b.fx.push({tp:'shield',from:'me',t:0.65,c:'#70e8ff'});twSfx('enh_ok');
+    b.fx.push({tp:'shield',from:'me',t:0.65,c:kit.c0});twSfx('enh_ok');
     b.nums.push({x:0.28,y:0.36,t:1,txt:'🛡 +'+twFmt(heal)+' HP',c:'#8cf7bd',big:true});
     if(b.en.cast>0){
       b.en.cast=0;b.en.stun=2.0;b.shake=9;
@@ -7254,9 +7325,9 @@ function pvpCast(idx){
       pvpHit('en',b.me.atk*1.4,true,'Phản kích','#ffe270');
     }
   }else{
-    b.banner=b.ultN.toUpperCase()+'!';b.bannerT=1.2;
-    b.fx.push({tp:'ult',from:'me',t:0.78,c:'#ffd866'});b.shake=13;twSfx('crit');
-    pvpHit('en',b.me.atk*3.8*cm*sm,true,b.ultN.split(' ')[0],'#ffe066');
+    b.banner=skObj.ic+' '+skObj.n.toUpperCase()+'!';b.bannerT=1.2;
+    b.fx.push({tp:'ult',from:'me',t:0.78,c:kit.c3});b.shake=13;twSfx('crit');
+    pvpHit('en',b.me.atk*3.8*cm*sm,true,skObj.ic,kit.c3);
   }
   pvpSyncBars();
 }
