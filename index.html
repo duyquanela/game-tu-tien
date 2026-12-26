@@ -2048,6 +2048,7 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
     <p class="lbl" id="rbDesc" style="margin:4px 0 8px">Khi đạt từ <b>Luyện Khí tầng 5</b> (hoặc <b>Tầng 15 Tháp 3D</b>), bạn có thể chuyển kiếp về Luyện Khí tầng 1 để nhận <b>🌟 Đạo Quả Luân Hồi</b> và tăng vĩnh viễn tốc độ tu luyện!</p>
     <p class="lbl" style="margin:0 0 8px;color:#9bf7be">✓ Giữ nguyên 100%: Đạo Lữ, Tháp 3D, Trang bị, 5 Linh Thú, 4 Thú Cưỡi, Ngoại Hình, Động Phủ Toàn Năng, Thiên Cơ Bàn, Đạo Lộ &amp; Kho Đồ!</p>
     <button type="button" class="yes" id="rbDoB" style="width:100%;min-height:38px;font-weight:700">♻ Chuyển Kiếp Luân Hồi</button>
+    <button type="button" id="rbFastB" style="width:100%;min-height:38px;font-weight:800;margin-top:6px;background:linear-gradient(135deg,#ffd466,#d96b27);color:#1a0d04;border:1px solid #fff0b8">⚡ Trùng Sinh 1 Chạm · Nhận Tất Cả (Tốn 500 💎)</button>
   </div>
   <div class="khSec"><span>🌟 4 Thiên Phú Luân Hồi Vĩnh Viễn (Nâng bằng Đạo Quả)</span></div>
   <div class="rbTalG" id="rbTalG"></div>
@@ -6952,10 +6953,15 @@ function chModalDraw(){
   const gain=Math.max(2,Math.floor(S.s*1.2)+Math.floor((W.best||0)/5)+1);
   if($('rbTitle'))$('rbTitle').textContent='♻ Luân Hồi Trùng Sinh · Kiếp thứ '+(rb.cnt||0);
   if($('rbPtsTag'))$('rbPtsTag').textContent='🌟 '+(rb.pts||0)+' Đạo Quả';
-  const rbb=$('rbDoB');
+  const rbb=$('rbDoB'),rbf=$('rbFastB');
+  const fastCost=500+(rb.cnt||0)*350;
   if(rbb){
     rbb.disabled=!canRb;
-    rbb.textContent=!canRb?'Cần đạt Luyện Khí tầng 5 hoặc Tầng 15 Tháp 3D':rbArm?('⚠️ Bấm lần nữa xác nhận Trùng Sinh (+'+gain+' 🌟 Đạo Quả)'):('♻ Chuyển Kiếp Luân Hồi · Nhận +'+gain+' 🌟 Đạo Quả');
+    rbb.textContent=!canRb?'Cần đạt Luyện Khí tầng 5 hoặc Tầng 15 Tháp 3D':rbArm?('⚠️ Bấm lần nữa xác nhận Trùng Sinh (+'+gain+' 🌟 Đạo Quả)'):('♻ Chuyển Kiếp Miễn Phí · Nhận +'+gain+' 🌟 Đạo Quả');
+  }
+  if(rbf){
+    rbf.disabled=!canRb||W.stones<fastCost;
+    rbf.textContent=!canRb?'⚡ Trùng Sinh 1 Chạm (Cần Luyện Khí tầng 5)':('⚡ Trùng Sinh 1 Chạm · Nhận Tất Cả (+'+gain+' 🌟 & Tự Nâng Thiên Phú) · '+twFmt(fastCost)+' 💎');
   }
   const tg=$('rbTalG');
   if(tg){
@@ -6987,6 +6993,30 @@ $('rbDoB').addEventListener('click',()=>{
   lightning();burst(3);twSfx('chest');
   toast('♻ LUÂN HỒI TRÙNG SINH KIẾP '+rb.cnt+'! +'+gain+' 🌟 Đạo Quả · Mở khóa 👑 Hỗn Độn Tiên Đế & 🐉 Thanh Long!');
   twAnnounceRare('♻ Đạo hữu '+(S.name||'Tu Sĩ')+' vừa độ Luân Hồi Trùng Sinh — bước vào Kiếp thứ '+rb.cnt+' (+'+gain+' Đạo Quả)!');
+  save();render();chModalDraw();
+});
+if($('rbFastB'))$('rbFastB').addEventListener('click',()=>{
+  const W=twOf(),m=chMetaOf(),rb=m.rb;
+  const canRb=S.s>=4||(W.best||0)>=15,fastCost=500+(rb.cnt||0)*350;
+  if(!canRb){toast('Cần đạt Luyện Khí tầng 5 hoặc Tầng 15 Tháp 3D để Trùng Sinh!');return}
+  if(W.stones<fastCost){toast('Cần '+twFmt(fastCost)+' 💎 Linh Thạch/Tinh Thạch để Trùng Sinh 1 Chạm!');return}
+  W.stones-=fastCost;
+  const gain=Math.max(2,Math.floor(S.s*1.2)+Math.floor((W.best||0)/5)+1);
+  rb.cnt=(rb.cnt||0)+1;rb.pts=(rb.pts||0)+gain;
+  // Auto-unlock all Rebirth rewards + auto-upgrade all 4 Permanent Rebirth Talents evenly!
+  m.skins.tiende=1;if(!m.mounts.thanhlong)m.mounts.thanhlong=1;
+  W.godFire=(W.godFire||0)+150;
+  let ups=0,guard=0;
+  while(guard++<40){
+    const cands=RB_TALS.map(t=>({k:t.k,lv:rb.tal[t.k]||0,c:1+(rb.tal[t.k]||0)})).filter(x=>x.lv<10&&rb.pts>=x.c).sort((a,b)=>a.lv-b.lv);
+    if(!cands.length)break;
+    rb.pts-=cands[0].c;rb.tal[cands[0].k]=cands[0].lv+1;ups++;
+  }
+  // Keep Luyện Khí tầng 5 minimum so player stays combat-ready!
+  S.s=Math.max(4,S.s);S.qi=0;S.fails=0;S.frozenUntil=0;S.frozenAt=0;lastS=-1;
+  lightning();burst(3);twSfx('chest');
+  toast('⚡ TRÙNG SINH 1 CHẠM KIẾP '+rb.cnt+' (-'+twFmt(fastCost)+' 💎)! +'+gain+' 🌟 · Tự nâng +'+ups+' cấp Thiên Phú · +150 🔥 Thần Hỏa!');
+  twAnnounceRare('⚡ Đạo hữu '+(S.name||'Tu Sĩ')+' dùng Linh Thạch độ Trùng Sinh 1 Chạm lên Kiếp '+rb.cnt+' (+'+ups+' cấp Thiên Phú Luân Hồi)!');
   save();render();chModalDraw();
 });
 const chOpen=tab=>{$('chM').hidden=false;$('chM').firstElementChild.scrollTop=0;chSetTab(tab||'skin')};
