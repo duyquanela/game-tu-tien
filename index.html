@@ -885,7 +885,7 @@ body.calm #mobDock,body.calm .heroOrbs{visibility:hidden}
 </section>
 </main>
 <section class="chatW" aria-label="Truyền âm"><div class="gift orn" id="chat"><div class="row fhd"><span class="lbl">Truyền âm <i class="chInfo" tabindex="0" title="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ." aria-label="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ.">ⓘ</i></span><span class="chTabs"><button type="button" class="chT on" id="chTR" aria-pressed="true">Phòng chung</button><button type="button" class="chT" id="chTP" aria-pressed="false">Tin riêng</button></span><button class="fold" data-fold="chat"></button></div><ul class="chL" id="chL" aria-live="polite" aria-label="Tin nhắn giữa các đạo hữu"></ul><p class="lbl" id="chS" role="status"></p><div class="stS" id="stS" hidden aria-label="Gợi ý sticker"></div><div class="stP" id="stP" hidden aria-label="Bảng sticker"></div><form class="chF" id="chF"><input id="chI" maxlength="200" placeholder="Nhắn cho các đạo hữu…" autocomplete="off" disabled aria-label="Nội dung tin nhắn"><button type="button" class="stB" id="stB" disabled aria-label="Mở bảng sticker" aria-expanded="false" title="Sticker tu tiên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button id="chB" disabled>Gửi</button></form></div></section>
-<footer><span class="ftx">Tự bế quan khi rời đi · <span id="cloudS">Hỗ trợ lưu Đám Mây</span></span><button id="rkB" title="Bảng Xếp Hạng Thiên Kiêu">🏆 Xếp hạng</button><button id="sfxB" title="Bật / Tắt âm thanh tu tiên">🔊</button><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
+<footer><span class="ftx">Tự bế quan · <span id="cloudS">🛡️ Bảo mật Auth JWT + Server Anti-Cheat</span></span><button id="rkB" title="Bảng Xếp Hạng Thiên Kiêu">🏆 Xếp hạng</button><button id="sfxB" title="Bật / Tắt âm thanh tu tiên">🔊</button><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
 <nav id="mobDock" aria-label="Điều hướng nhanh">
   <button type="button" class="dkB on" id="dkHomeB"><span class="ic2">🧘</span><span>Tu Luyện</span></button>
   <button type="button" class="dkB" id="dkDpB"><span class="ic2">🏠</span><span>Động Phủ</span><b class="dkDot" id="dkDpN" hidden>0</b></button>
@@ -1782,9 +1782,20 @@ function load(){
 function absorb(){if(frozen())return;const c=cost(S.s);S.qi=Math.min(c,S.qi+c*STEP);
   if(S.qi>=c-1e-9&&S.auto&&!isMajor())advance()}
 function advance(silent){S.qi=0;S.s++;setTimeout(meetLu,400);if(!silent){burst(1);log('Tiến vào '+stg(S.s).n);toast(stg(S.s).n)}}
-function tryBreak(){const c=cost(S.s);if(S.qi<c-1e-9||frozen())return;
+let brkBusy=false;
+async function tryBreak(){const c=cost(S.s);if(brkBusy||S.qi<c-1e-9||frozen())return;
   if(!isMajor()){advance();render();save();return}
-  const p=chance(),kiep=stg(S.s+1).m>=KIEP,win=Math.random()<p;if(luInc())S.inc=0;
+  brkBusy=true;
+  const p=chance(),kiep=stg(S.s+1).m>=KIEP;
+  let win=Math.random()<p;
+  if(sbMode&&!secTampered){
+    try{
+      const sr=await sbReq('rpc/tstd_server_roll_breakthrough',{method:'POST',body:JSON.stringify({p_chance:p})});
+      if(sr&&typeof sr.win==='boolean')win=sr.win;
+    }catch(e){}
+  }
+  brkBusy=false;
+  if(luInc())S.inc=0;
   (S.tr||[]).filter(t=>trDef(t.k).u==='brk').forEach(t=>trEnd(t.k));   // incense burns and breakthrough trận scatter on every attempt, won or lost
   if(kiep)lightning();
   if(win){S.fails=0;if(p<=.25)S.prime.hh=S.prime.hh||1;advance(true);burst(kiep?3:2);const t=(kiep?'Vượt qua thiên kiếp, bước vào ':'Đột phá thành công: ')+stg(S.s).n;log(t);toast(t);
@@ -2551,12 +2562,45 @@ function pmThreads(){const th={},add=(p,m)=>{(th[p]=th[p]||[]).push(m)};if(!chMe
   Object.entries(pmDocs).forEach(([id,v])=>{if(id===chMe||!v||!Array.isArray(v.m))return;v.m.forEach(m=>{if(ok(m)&&m.to===chMe)add(id,{id,t:m.t,x:txt(id,m)})})});
   Object.values(th).forEach(a=>a.sort((a,b)=>a.t-b.t));return th}
 const pmUnread=(th,p)=>(th[p]||[]).filter(m=>m.id===p&&m.t>(pmRead()[p]||0)).length;
-const SB_URL='https://tvpwvukblvclcvhkdxvq.supabase.co',SB_KEY='sb_publishable_WdjeCHey7j2_wtoAp-qosw_wrl2pvrG';
-let sbMode=false,sbLastChatId=0,sbLastPmId=0,sbPollT=0;
+const SB_URL='https://tvpwvukblvclcvhkdxvq.supabase.co',SB_KEY='sb_publishable_WdjeCHey7j2_wtoAp-qosw_wrl2pvrG',SB_AK='tstd-sb-auth';
+let sbMode=false,sbLastChatId=0,sbLastPmId=0,sbPollT=0,sbAuth=null,sbAuthP=null;
+function sbAuthLoad(){if(sbAuth)return sbAuth;try{const x=JSON.parse(localStorage.getItem(SB_AK)||'null');if(x&&x.at)sbAuth=x}catch(e){}return sbAuth}
+function sbAuthSave(s){sbAuth=s;try{if(s)localStorage.setItem(SB_AK,JSON.stringify(s));else localStorage.removeItem(SB_AK)}catch(e){}}
+async function sbEnsureAuth(force){
+  const cur=sbAuthLoad(),now=Date.now();
+  if(!force&&cur&&cur.at&&cur.exp>now+60000)return cur.at;
+  if(sbAuthP)return sbAuthP;
+  sbAuthP=(async()=>{
+    try{
+      if(cur&&cur.rt){
+        const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cur.rt})});
+        if(r.ok){
+          const j=await r.json();
+          if(j&&j.access_token){sbAuthSave({at:j.access_token,rt:j.refresh_token||cur.rt,exp:Date.now()+(j.expires_in||3600)*1000,sub:j.user&&j.user.id||cur.sub});return j.access_token}
+        }
+      }
+      const r2=await fetch(SB_URL+'/auth/v1/signup',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({})});
+      if(r2.ok){
+        const j=await r2.json();
+        if(j&&j.access_token){sbAuthSave({at:j.access_token,rt:j.refresh_token||'',exp:Date.now()+(j.expires_in||3600)*1000,sub:j.user&&j.user.id||''});return j.access_token}
+      }
+    }catch(e){}
+    return null;
+  })().finally(()=>{sbAuthP=null});
+  return sbAuthP;
+}
 function sbMeId(){if(!S.uid||typeof S.uid!=='string'||S.uid.length<8){S.uid='tu_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);save()}return S.uid}
-async function sbReq(path,opt){
-  const headers=Object.assign({'apikey':SB_KEY,'Content-Type':'application/json'},(opt&&opt.headers)||{});
+async function sbReq(path,opt,retried){
+  const tok=await sbEnsureAuth(false);
+  const baseH={'apikey':SB_KEY,'Content-Type':'application/json'};
+  if(tok)baseH['Authorization']='Bearer '+tok;
+  const headers=Object.assign(baseH,(opt&&opt.headers)||{});
   const res=await fetch(SB_URL+'/rest/v1/'+path,Object.assign({},opt,{headers}));
+  if(res.status===401&&!retried){
+    sbAuthSave(sbAuth?Object.assign({},sbAuth,{at:'',exp:0}):null);
+    const tok2=await sbEnsureAuth(true);
+    if(tok2)return sbReq(path,opt,true);
+  }
   if(!res.ok)throw new Error('HTTP '+res.status);
   const txt=await res.text();return txt?JSON.parse(txt):null;
 }
@@ -3141,10 +3185,30 @@ function twShowChestOvl(opened){
   }
 }
 
-function twOpenChest(){
+async function twRollChestServer(src,luckMult){
+  const W=twOf(),pf=twPetFx(),lm=(luckMult||1)*pf.luckM;
+  if(sbMode&&!secTampered){
+    try{
+      const sr=await sbReq('rpc/tstd_server_roll_chest',{method:'POST',body:JSON.stringify({p_kind:src,p_luck:lm})});
+      if(sr&&sr.server){
+        const out={prot:sr.prot|0,pills:[],frags:0,fragTxt:'',tcl:0,pet:null,tags:[],ascended:!!sr.ascended};
+        W.petPity=Math.max(0,Math.min(TW_PITY_MAX,sr.pity|0));
+        if(sr.pill){const pl=tcPill(2);out.pills.push(pl.t);out.tags.push('💊 '+pl.t)}
+        if(sr.frag){const fr=tcFrag();out.frags=1;out.fragTxt=fr.t;out.tags.push('📜 '+fr.t)}
+        if(sr.tcl){const T=tcOf();if(T.l<99)T.l++;out.tcl=1;out.tags.push('☸ +1 Thiên Cơ Lệnh')}
+        if(sr.pet){const g=twGrantPet();out.pet=g;out.tags.unshift(g.tag)}
+        if(out.prot>0)out.tags.unshift('🔰 +'+out.prot+' Hộ Thạch');
+        return out;
+      }
+    }catch(e){}
+  }
+  return twRollRareDrops(src,luckMult);
+}
+
+async function twOpenChest(){
   const W=twOf(),ch=W.chest;if(!ch||ch.opened||twB.chestOpened)return;
   ch.opened=true;twB.chestOpened=true;twB.chestOpen=0.01;twB.shake=0.4;twSfx('chest');
-  const rare=twRollRareDrops(ch.isGrand?'grand':'boss',1);
+  const rare=await twRollChestServer(ch.isGrand?'grand':'boss',1);
   ch.prot=rare.prot;ch.rareTags=rare.tags;
   W.prot+=rare.prot;
   ch.items.forEach(it=>{W.bag.unshift(it)});
@@ -4095,7 +4159,7 @@ async function rkPush(force){
   const nm=(S.name||'Đạo hữu '+uid.slice(-4)).replace(/[<>"'`]/g,'').slice(0,24);
   rkLastPush=Date.now();
   try{
-    await sbReq('tstd_rank',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid,name:nm,realm:stg(S.s).n,stage:S.s|0,best_floor:W.best|0,body_lv:W.bodyLv|0,power:Math.max(0,Math.round(ps.power))})});
+    await sbReq('rpc/tstd_submit_rank',{method:'POST',body:JSON.stringify({p_uid:uid,p_name:nm,p_realm:stg(S.s).n,p_stage:S.s|0,p_best_floor:W.best|0,p_body_lv:W.bodyLv|0,p_power:Math.max(0,Math.round(ps.power))})});
   }catch(e){}
 }
 async function rkDraw(){
@@ -4696,7 +4760,7 @@ function cpApplyBreak(n,who,slotIdx,isLocal){
   if(cpF.bHp<=0)cpOnWin();
   cpUpdateArenaHud();
 }
-function cpOnWin(){
+async function cpOnWin(){
   if(cpF.win)return;
   cpF.win=true;cpF.on=false;twSfx('chest');
   const W=twOf(),bObj=CP_BOSSES[cpBossIdx]||CP_BOSSES[0],syn=cpSynergy(),pf=twPetFx(),today=twVnDay();
@@ -4710,7 +4774,7 @@ function cpOnWin(){
     gear=twMakeGear(Math.floor(Math.random()*4),Math.max(10,W.best+2),bObj.tierMin,true);
     W.bag.unshift(gear);if(W.bag.length>40)W.bag.length=40;
   }
-  const rare=twRollRareDrops('coop',luckM);
+  const rare=await twRollChestServer('coop',luckM);
   W.prot+=rare.prot;
   twGainBodyExp(Math.round(60+W.best*15));
   if(!frozen())tcQi(0.012);
@@ -5322,7 +5386,7 @@ function uiHudSync(){
   if($('hubPetV'))$('hubPetV').textContent=pf.active?(pf.active.ic+' '+pf.active.n+' ★'+(W.pets[pf.active.id]||1)):(petCnt+'/5 · Cơ Duyên '+(W.petPity||0)+'/'+TW_PITY_MAX);
   const gRdy=c.plots.filter(p=>p&&now>=p.end).length,gGrow=c.plots.filter(p=>p&&now<p.end).length;
   if($('hubGarV'))$('hubGarV').textContent=gRdy?('🌾 '+gRdy+' ô đã chín!'):gGrow?('🌱 '+gGrow+'/4 đang lớn'):'4 ô đất trống';
-  if($('hubTmV'))$('hubTmV').textContent='Đạo Tâm Lv.'+(B.daoTam||0)+' · '+(B.merit||0)+' Công Đức';
+  if($('hubTmV'))$('hubTmV').textContent='Lv.'+(B.daoTam||0)+' · '+(B.merit||0)+' Công Đức';
   // 5. Mobile 5-Tab Bottom Dock badges
   const dpCnt=typeof dpReadyCount==='function'?dpReadyCount():0;
   const twCnt=twQuestReadyCount()+(W.chest?1:0)+(twIdleCalc().mins>=10?1:0);
