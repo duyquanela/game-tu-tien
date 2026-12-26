@@ -478,7 +478,7 @@ footer button{min-height:28px;padding:3px 10px}
 #ttM .allG,#ttM .ttG{max-height:none;overflow:visible}
 #tkc .tkG{max-height:34vh}
 }
-/* ── Thông Thiên Tháp 3D ── */
+/* ── Thiên Cơ Tháp ── */
 #twB.has{color:#ffe2a0;border-color:rgba(240,207,125,.8);box-shadow:0 0 12px rgba(240,207,125,.28)}
 #twM{grid-template-columns:minmax(0,1fr);padding:8px}
 .modal>div.twD{max-width:min(620px,100%);width:100%;box-sizing:border-box;padding:16px 14px;text-align:left;position:relative;justify-self:center;background:linear-gradient(180deg,#181226,#100c1b)}
@@ -718,6 +718,22 @@ header .ttlW span{display:none}
 .rokMainQ small{color:#cfd8e6;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-height:460px){.rokMainQ{display:none!important}}
 body.landForce .rokMainQ{display:none!important}
+.gChatL{list-style:none;margin:6px 0;padding:7px;max-height:205px;min-height:110px;overflow-y:auto;border-radius:10px;background:#0a0714;border:1px solid #ffffff1a;display:flex;flex-direction:column;gap:5px;font-size:12px}
+.gChatMsg{padding:5px 8px;border-radius:8px;background:#ffffff08;border:1px solid #ffffff12;line-height:1.38}
+.gChatMsg.me{background:rgba(240,207,125,.11);border-color:rgba(240,207,125,.35)}
+.gChatMsg.sys{background:rgba(126,247,212,.09);border-color:rgba(126,247,212,.3);color:#bdfbe8}
+.gChatQuick{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.gChatQuick button{min-height:24px;padding:1px 8px;font-size:10.5px;border-radius:99px}
+.gBossCard{background:#ffffff07;border:1px solid rgba(255,112,138,.36);border-radius:11px;padding:9px 10px;display:flex;flex-direction:column;gap:5px}
+.gBossCard.lock{opacity:.58;border-style:dashed;border-color:rgba(255,170,130,.3)}
+.gBossCard.done{opacity:.7;border-color:rgba(126,247,212,.4)}
+.npcCard{display:flex;gap:10px;align-items:center;padding:9px 10px;margin-bottom:8px;border-radius:12px;background:linear-gradient(135deg,rgba(48,28,84,.68),rgba(15,11,28,.92));border:1px solid rgba(240,207,125,.48)}
+.npcAv{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 18%;border:2px solid var(--gold);box-shadow:0 0 12px rgba(240,207,125,.45);flex:none}
+.npcBody{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.npcBody b{font-size:13px;color:#ffe69c}
+.npcBody p{margin:0;font-size:11.5px;color:#dfd8f0;line-height:1.38}
+.npcBtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.npcBtns button{min-height:28px;padding:2px 10px;font-size:11px;font-weight:700}
 .cpSlot b{display:block;font-size:12.5px;color:var(--ink)}.cpSlot small{font-size:11px;color:var(--dim)}
 .cpRooms{display:flex;flex-direction:column;gap:6px;max-height:175px;overflow-y:auto;margin-top:6px}
 .cpRoom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;background:#ffffff06;border:1px solid #ffffff14;font-size:12px}
@@ -1445,7 +1461,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 }
 </style></head><body class="rokMode">
 <div id="bgArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bgMoon" cx="78%" cy="16%" r="36%"><stop offset="0%" stop-color="#ffe7a8" stop-opacity=".22"/><stop offset="40%" stop-color="#8b6cd6" stop-opacity=".1"/><stop offset="100%" stop-color="#0c0916" stop-opacity="0"/></radialGradient><linearGradient id="bgM1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c214a" stop-opacity=".55"/><stop offset="100%" stop-color="#0c0916" stop-opacity=".95"/></linearGradient><linearGradient id="bgM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2a38" stop-opacity=".6"/><stop offset="100%" stop-color="#0a0714" stop-opacity=".98"/></linearGradient></defs><rect width="1600" height="900" fill="url(#bgMoon)"/><circle cx="1260" cy="145" r="52" fill="#fff2c8" opacity=".14"/><circle cx="1260" cy="145" r="78" fill="none" stroke="#f0cf7d" stroke-opacity=".14" stroke-dasharray="6 10"/><path d="M0 640 Q180 490 360 580 T760 540 T1180 480 T1600 590 L1600 900 L0 900 Z" fill="url(#bgM1)"/><path d="M0 730 Q240 600 480 680 T980 620 T1400 660 L1600 620 L1600 900 L0 900 Z" fill="url(#bgM2)"/><g fill="#f0cf7d" opacity=".18"><path d="M1175 480 l25 -34 l25 34 z M1182 456 l18 -24 l18 24 z M1196 420 h8 v20 h-8 z"/></g><g fill="#ffe8b0" opacity=".28"><circle cx="180" cy="120" r="1.8"/><circle cx="420" cy="80" r="1.4"/><circle cx="690" cy="160" r="2"/><circle cx="940" cy="95" r="1.5"/><circle cx="1430" cy="210" r="1.8"/><circle cx="290" cy="280" r="1.3"/><circle cx="1090" cy="250" r="1.6"/></g></svg></div>
-<header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span id="ttlSub">Cảnh giới không giới hạn</span></div><div class="hr"><div class="hudBar" id="hudBar"><button type="button" class="hudP pwr" id="hudPwr" title="Lực chiến hiện tại — bấm mở Thông Thiên Tháp 3D">⚔ <b id="hudPwrV">0</b></button><button type="button" class="hudP st" id="hudSt" title="Tinh Thạch — bấm mở Kho Tài Nguyên">💎 <b id="hudStV">0</b></button><button type="button" class="hudP pet" id="hudPet" title="Linh Thú 3D — bấm mở Linh Thú Thất">🐾 <b id="hudPetV">0/5</b></button><button type="button" class="hudP rb" id="hudChar" title="Nhân Vật · Thú Cưỡi · Luân Hồi Trùng Sinh">🐎 <b id="hudCharV">Hóa Thân · Kiếp 0</b></button><button type="button" class="hudP" id="hudPvpB" title="Đấu Trường Solo 1 vs 1 — Tiên Giới Luận Kiếm Đài" style="border-color:rgba(255,118,142,.68);color:#ffb3c1">⚔ <b>1v1</b></button><button type="button" class="hudP" id="hudGiftB" title="Nhập Giftcode nhận quà" style="border-color:rgba(255,190,92,.65);color:#ffe49c">🎁 <b>Code</b></button><button type="button" class="hudP landMiniB" id="hudRkB" title="Bảng Xếp Hạng">🏆</button><button type="button" class="hudP landMiniB" id="hudBakB" title="Sao lưu Đám Mây">☁</button><button type="button" class="hudP landMiniB" id="landExitB" title="Đổi Dọc / Ngang">📱</button></div><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
+<header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span id="ttlSub">Cảnh giới không giới hạn</span></div><div class="hr"><div class="hudBar" id="hudBar"><button type="button" class="hudP pwr" id="hudPwr" title="Lực chiến hiện tại — bấm mở Thiên Cơ Tháp">⚔ <b id="hudPwrV">0</b></button><button type="button" class="hudP st" id="hudSt" title="Tinh Thạch — bấm mở Kho Tài Nguyên">💎 <b id="hudStV">0</b></button><button type="button" class="hudP pet" id="hudPet" title="Linh Thú 3D — bấm mở Linh Thú Thất">🐾 <b id="hudPetV">0/5</b></button><button type="button" class="hudP rb" id="hudChar" title="Nhân Vật · Thú Cưỡi · Luân Hồi Trùng Sinh">🐎 <b id="hudCharV">Hóa Thân · Kiếp 0</b></button><button type="button" class="hudP" id="hudPvpB" title="Đấu Trường Solo 1 vs 1 — Tiên Giới Luận Kiếm Đài" style="border-color:rgba(255,118,142,.68);color:#ffb3c1">⚔ <b>1v1</b></button><button type="button" class="hudP" id="hudGiftB" title="Nhập Giftcode nhận quà" style="border-color:rgba(255,190,92,.65);color:#ffe49c">🎁 <b>Code</b></button><button type="button" class="hudP landMiniB" id="hudRkB" title="Bảng Xếp Hạng">🏆</button><button type="button" class="hudP landMiniB" id="hudBakB" title="Sao lưu Đám Mây">☁</button><button type="button" class="hudP landMiniB" id="landExitB" title="Đổi Dọc / Ngang">📱</button></div><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <div class="landBar" id="landBar"><span>📱 Chế độ <b>Màn Hình Ngang 1 trang</b> — chơi không cần cuộn!</span><button type="button" class="yes" id="landGoB">↻ Xoay Ngang</button></div>
 <main>
 <div class="left">
@@ -1515,7 +1531,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <label class="chk" hidden><input type="checkbox" id="auto" checked> Tự động đột phá tiểu cảnh giới</label>
 
 <div class="gift orn" id="cult"><div class="row fhd"><span class="lbl">Chỉ số &amp; bí tịch</span><button class="fold" data-fold="cult"></button></div><div class="cultBtns"><button id="dlB" class="tkcB" title="Đạo Lộ 3 Lớp · Chọn Linh Căn, Hướng Tu, Nghề Phụ & Pháp Bảo Bản Mệnh">🧭 Đạo Lộ</button><button id="hfB" class="tkcB" title="Cầu Viện Hộ Pháp Độ Thiên Kiếp Toàn Server">⚡ Hộ Pháp<b id="hfN" hidden>0</b></button><button id="dpB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Động phủ<b id="dpN" hidden>0</b></button><button id="tkcB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>Tàng Kinh Các</button></div><div class="st tv">Tu vi <b class="stat" id="tv">0</b> <span class="lbl" id="tvB"></span><span class="pg" id="tvG"><i id="tvP"></i></span><span class="lbl pgT" id="tvN"></span></div><div class="st tc">Thể chất <b class="stat" id="tc">0</b> <span class="lbl" id="tcB"></span><span class="pg" id="tcG"><i id="tcP"></i></span><span class="lbl pgT" id="tcN"></span></div><span class="lbl" id="books"></span><span class="lbl" id="frg"></span><span class="lbl" id="tq"></span></div>
-<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="pvpB" class="tkcB" title="Đấu Trường Solo 1 vs 1 · So tài thực lực toàn server, leo hạng & đổi Công Huân">⚔ Đấu 1v1<b id="pvpN">5</b></button><button id="cpB" class="tkcB" title="Tổ Đội Co-op 4 Người · Mở Thế Giới, Ghép Trận & Hợp Kích Phá Giáp">🤝 Co-op 4P<b id="cpN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI<i class="aiDot" id="aiDot" hidden></i></button><button id="tmB" class="tkcB" title="Thử Thách Tâm Ma AI · Đấu bản sao Hắc Hóa nhận Đạo Tâm Vô Cấu">😈 Tâm Ma</button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button><button id="khB" class="tkcB" title="Kho chứa toàn bộ tài nguyên, đan dược, tàn trang, bảo vật, trang bị &amp; linh thú">🎒 Kho tài nguyên<b id="khN">💎 0</b></button></div>
+<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thiên Cơ Tháp · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Thiên Cơ Tháp<b id="twN" hidden>0</b></button><button id="pvpB" class="tkcB" title="Đấu Trường Solo 1 vs 1 · So tài thực lực toàn server, leo hạng & đổi Công Huân">⚔ Đấu 1v1<b id="pvpN">5</b></button><button id="cpB" class="tkcB" title="Bí Cảnh Vực Sâu · Mở Thế Giới, Ghép Trận & Hợp Kích Phá Giáp">🤝 Bí Cảnh Vực Sâu<b id="cpN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI<i class="aiDot" id="aiDot" hidden></i></button><button id="tmB" class="tkcB" title="Thử Thách Tâm Ma AI · Đấu bản sao Hắc Hóa nhận Đạo Tâm Vô Cấu">😈 Tâm Ma</button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button><button id="khB" class="tkcB" title="Kho chứa toàn bộ tài nguyên, đan dược, tàn trang, bảo vật, trang bị &amp; linh thú">🎒 Kho tài nguyên<b id="khN">💎 0</b></button></div>
 <div class="tdR" id="stkR"><span class="lbl">Chuỗi đăng nhập</span><span class="dots" id="stkD" aria-hidden="true"></span><span id="stkT"></span></div>
 <div class="tdR" id="tskR"><span class="lbl">Nhiệm vụ đạo lữ</span><span id="tskT"></span></div>
 <div class="tdR" id="trR" hidden><span class="lbl">Trận pháp</span><span id="trT"></span><button class="tkcB" id="trGo" type="button">Bày trận</button></div></div>
@@ -1542,9 +1558,9 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <nav id="mobDock" aria-label="Điều hướng nhanh">
   <button type="button" class="dkB on" id="dkHomeB"><span class="ic2">🧘</span><span>Tu Luyện</span></button>
   <button type="button" class="dkB" id="dkDpB"><span class="ic2">🏠</span><span>Động Phủ</span><b class="dkDot" id="dkDpN" hidden>0</b></button>
-  <button type="button" class="dkB mid" id="dkTwB"><span class="ic2">🗼</span><span>Tháp 3D</span><b class="dkDot" id="dkTwN" hidden>0</b></button>
+  <button type="button" class="dkB mid" id="dkTwB"><span class="ic2">🗼</span><span>Thiên Cơ Tháp</span><b class="dkDot" id="dkTwN" hidden>0</b></button>
   <button type="button" class="dkB pvp dkChatB" id="dkPvpB"><span class="ic2">⚔</span><span>Đấu 1v1</span><b class="dkDot" id="dkPvpN">5</b></button>
-  <button type="button" class="dkB" id="dkCpB"><span class="ic2">🤝</span><span>Co-op 4P</span><b class="dkDot" id="dkCpN" hidden>0</b></button>
+  <button type="button" class="dkB" id="dkCpB"><span class="ic2">🤝</span><span>Bí Cảnh Vực Sâu</span><b class="dkDot" id="dkCpN" hidden>0</b></button>
   <button type="button" class="dkB" id="dkKhB"><span class="ic2">🎒</span><span>Kho Đồ</span></button>
   <button type="button" class="dkB dkChatB" id="dkChB"><span class="ic2">🎭</span><span>Hóa Thân</span></button>
   <button type="button" class="dkB dkChatB" id="dkChatB"><span class="ic2">💬</span><span>Truyền Âm</span></button>
@@ -1565,11 +1581,11 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
       <span class="rokMtChip" id="rokMtChip" title="Đổi Thú Cưỡi &amp; Trùng Sinh"><img id="rokMtImg" src="cuoi-kiem.jpg" alt="" hidden><span id="rokMtTxt">🐎 Chọn Thú Cưỡi</span></span>
     </div>
     <!-- 7 Biển Tên Công Trình Neo Khớp Chính Xác Vào Kiến Trúc Trên Đảo Tiên -->
-    <button type="button" class="rokPin" id="rokPinTw" style="left:31.2%;top:32.5%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
+    <button type="button" class="rokPin" id="rokPinTw" style="left:31.2%;top:32.5%">🗼 Thiên Cơ Tháp<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
     <button type="button" class="rokPin pvp" id="rokPinPvp" style="left:70%;top:28.5%">⚔ Lôi Đài 1v1<b class="rokDot" id="rokDotPinPvp">3</b></button>
     <button type="button" class="rokPin" id="rokPinDp" style="left:20.5%;top:53.5%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
     <button type="button" class="rokPin guild" id="rokPinGuild" style="left:81%;top:49%">🏛 Bang Hội</button>
-    <button type="button" class="rokPin" id="rokPinCp" style="left:71.8%;top:60.5%">🤝 Bí Cảnh 4P<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
+    <button type="button" class="rokPin" id="rokPinCp" style="left:71.8%;top:60.5%">🤝 Bí Cảnh Vực Sâu<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
     <button type="button" class="rokPin pvp" id="rokPinHunt" style="left:38%;top:71.5%">👹 Đánh Quái</button>
     <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:78%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
   </div>
@@ -1579,7 +1595,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <div class="rokTL">
     <button type="button" class="rokAv" id="rokAvB" title="8 Nhân Vật · Thú Cưỡi · Trùng Sinh"><img id="rokAvImg" src="nhan-vat.jpg" alt="Avatar"><span id="rokAvKiep">Kiếp 0</span></button>
     <div class="rokIdBox">
-      <div class="rokPowBar rokPtr" id="rokPowB" title="Lực Chiến · Bấm mở Thông Thiên Tháp 3D"><b>⚔ <span id="rokPowV">0</span></b><button type="button" class="rokLvP" id="rokLvB" title="Cấp Độ Nhân Vật &amp; Nhận Thưởng Mốc Level" style="position:relative;cursor:pointer;min-height:20px"><span id="rokLvV">Lv.5</span><b class="rokDot" id="rokDotLv" style="position:absolute;top:-5px;right:-5px;min-width:14px;height:14px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:8.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center" hidden>1</b></button><small id="rokRealmV">Luyện Khí tầng 5</small></div>
+      <div class="rokPowBar rokPtr" id="rokPowB" title="Lực Chiến · Bấm mở Thiên Cơ Tháp"><b>⚔ <span id="rokPowV">0</span></b><button type="button" class="rokLvP" id="rokLvB" title="Cấp Độ Nhân Vật &amp; Nhận Thưởng Mốc Level" style="position:relative;cursor:pointer;min-height:20px"><span id="rokLvV">Lv.5</span><b class="rokDot" id="rokDotLv" style="position:absolute;top:-5px;right:-5px;min-width:14px;height:14px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:8.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center" hidden>1</b></button><small id="rokRealmV">Luyện Khí tầng 5</small></div>
       <div class="rokMetaRow">
         <button type="button" class="rokVipB" id="rokVipB" title="Đạo Hạnh Tiên Tôn (Bậc 0–15 · Tăng 100% miễn phí nhờ tu luyện!)">🏅 Đạo Hạnh <span id="rokVipV">0</span></button>
         <button type="button" class="rokTag" id="rokGodB" title="Hệ Thần Tu Song Hành &amp; Hệ Thống Cảnh Giới" style="border-color:rgba(255,152,92,.65);color:#ffd09e">🔥 Phàm Thai</button>
@@ -1658,7 +1674,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <h2 id="tutH" style="margin:0 0 4px;padding-right:34px;font-size:19px;color:#ffe28a">✨ Cẩm Nang Nhập Môn — Trường Sinh Tu Đạo</h2>
 <p class="lbl" style="margin:0 0 10px">Khí Linh Mặc Ngọc tóm gọn 5 bước dễ hiểu nhất cho mọi lứa tuổi bắt đầu hành trình tu tiên:</p>
 <div class="tutStep"><span class="tutNum">1</span><div><b>Tự Động Tu Luyện &amp; Đột Phá An Tâm</b><p>Nhân vật tự hấp thu linh khí ngay cả khi tắt máy. Khi đột phá đại cảnh giới chưa thành, bạn chỉ cần <b>Tĩnh Dưỡng 15 phút</b> (hoặc hóa giải ngay bằng 180 💎) — không mất quà đăng nhập và còn được cộng thêm <b>+10% Chúc Phúc</b> cho lần sau!</p></div></div>
-<div class="tutStep"><span class="tutNum">2</span><div><b>Chạm Thẳng Vào 7 Công Trình Trên Đảo Tiên</b><p><b>🗼 Tháp 3D</b> (leo tháp rèn thể), <b>👹 Đánh Quái</b> (săn yêu tích Thần Hỏa), <b>🌿 Động Phủ</b> (trồng thuốc · nuôi thú), <b>⚔ Lôi Đài 1v1</b>, <b>🤝 Bí Cảnh 4P</b>, <b>🏛 Bang Hội</b> và <b>🎁 Rương AFK</b> nằm ngay trên Đảo Tiên.</p></div></div>
+<div class="tutStep"><span class="tutNum">2</span><div><b>Chạm Thẳng Vào 7 Công Trình Trên Đảo Tiên</b><p><b>🗼 Thiên Cơ Tháp</b> (leo tháp rèn thể), <b>👹 Đánh Quái</b> (săn yêu tích Thần Hỏa), <b>🌿 Động Phủ</b> (trồng thuốc · nuôi thú), <b>⚔ Lôi Đài 1v1</b>, <b>🤝 Bí Cảnh Vực Sâu</b>, <b>🏛 Bang Hội</b> và <b>🎁 Rương AFK</b> nằm ngay trên Đảo Tiên.</p></div></div>
 <div class="tutStep"><span class="tutNum">3</span><div><b>Đạo Hạnh Tiên Tôn — 100% Miễn Phí Tu Luyện</b><p>Mọi bậc <b>🏅 Đạo Hạnh (0–15)</b> đều tăng tự động bằng việc leo tháp, đột phá, điểm danh và đánh 1v1 — hoàn toàn công bằng, không ép nạp tiền.</p></div></div>
 <div class="tutStep"><span class="tutNum">4</span><div><b>Trợ Năng Đọc Dễ &amp; Giao Diện 1 Tay</b><p>Dùng nút <b>A+</b> ở góc trên phải để tăng cỡ chữ lớn dễ đọc. Trên điện thoại có thể chơi tự nhiên bằng <b>1 tay màn hình dọc</b>, hoặc bấm <b>📱</b> để chuyển ngang tùy thích.</p></div></div>
 <div class="tutStep"><span class="tutNum">5</span><div><b>Cộng Đồng Văn Minh &amp; Chế Độ An Toàn</b><p>Kênh <b>🌐 Chat Thế Giới</b> đã bật lọc từ cấm tự động, hỗ trợ <b>Chặn người chơi (🚫)</b> và nút <b>🛡️ An toàn</b> (chỉ hiện Sticker chúc nhau &amp; chặn tin lạ) phù hợp cho học sinh và gia đình.</p></div></div>
@@ -1676,7 +1692,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="khSec"><span>✨ Phúc lợi đang kích hoạt vĩnh viễn</span></div>
 <div class="dpBox" id="vipPerks" style="font-size:12.5px;line-height:1.6"></div>
 <div class="khSec"><span>📈 Cách tăng bậc Đạo Hạnh 100% miễn phí</span></div>
-<p class="lbl" style="margin:0 0 8px;line-height:1.5">• Đột phá cảnh giới: <b>+12 điểm/tầng</b> · Leo Thông Thiên Tháp: <b>+8 điểm/tầng</b><br>• Luyện Thể: <b>+4 điểm/cấp</b> · Thắng Đấu 1v1: <b>+10 điểm/trận</b><br>• Chuỗi đăng nhập: <b>+15 điểm/ngày</b> · Trùng Sinh: <b>+150 điểm/kiếp</b> · Nhập Giftcode: <b>+40 điểm/mã</b></p>
+<p class="lbl" style="margin:0 0 8px;line-height:1.5">• Đột phá cảnh giới: <b>+12 điểm/tầng</b> · Leo Thiên Cơ Tháp: <b>+8 điểm/tầng</b><br>• Luyện Thể: <b>+4 điểm/cấp</b> · Thắng Đấu 1v1: <b>+10 điểm/trận</b><br>• Chuỗi đăng nhập: <b>+15 điểm/ngày</b> · Trùng Sinh: <b>+150 điểm/kiếp</b> · Nhập Giftcode: <b>+40 điểm/mã</b></p>
 <div style="text-align:center;margin-top:8px"><button id="vipX" type="button">Đóng</button></div>
 </div></div>
 <!-- Modal Đánh Quái Dã Ngoại 3D (Săn Yêu · Tích Thần Hỏa · Rơi Đồ · Phong Cách Phàm Nhân Tu Tiên) -->
@@ -1730,7 +1746,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     <div class="lbl" id="lvMExpSub">EXP Luyện Thể: 0 / 49 · Mỗi lần lên cấp tặng ngay 💎 Tinh Thạch + 🔥 Thần Hỏa + Thể Chất!</div>
     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
       <button type="button" id="lvGoHunt" style="min-height:28px;padding:2px 8px;font-size:11px">👹 Đánh Quái</button>
-      <button type="button" id="lvGoTw" style="min-height:28px;padding:2px 8px;font-size:11px">🗼 Tháp 3D</button>
+      <button type="button" id="lvGoTw" style="min-height:28px;padding:2px 8px;font-size:11px">🗼 Thiên Cơ Tháp</button>
       <button type="button" id="lvGoWb" style="min-height:28px;padding:2px 8px;font-size:11px">🐉 Boss Thế Giới</button>
       <button type="button" id="lvGoAfk" style="min-height:28px;padding:2px 8px;font-size:11px">🎁 Rương AFK</button>
     </div>
@@ -1757,11 +1773,34 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <button type="button" data-qtab="side" role="tab">🌿 Phụ Tuyến <b id="qSideDot" style="color:#9ef5cf" hidden>•</b></button>
 </div>
 <div id="qPaneMain">
-  <p class="lbl" style="margin:0 0 7px">Hoàn thành từng chương đại đạo để mở khóa chương tiếp theo và nhận thưởng <b>Linh Thạch (💎) · EXP · Bảo Vật</b>!</p>
+  <div class="npcCard" id="npcMainCard">
+    <img class="npcAv" src="nv-phat-to.jpg" alt="NPC Thái Thượng Trưởng Lão">
+    <div class="npcBody">
+      <b>🧙‍♂️ NPC Thái Thượng Trưởng Lão · Chủ Trì Chính Tuyến</b>
+      <p id="npcMainSay">“Đạo hữu hãy tu tâm vững chí, hoàn thành từng chương đại đạo để bước lên đỉnh tiên giới!”</p>
+      <div class="npcBtns">
+        <button type="button" class="yes" id="npcMainGenB">📜 Tạo Sứ Mệnh Chính Tuyến (0/2)</button>
+        <button type="button" id="npcMainTipB">🙏 Thỉnh Giáo (+100 EXP)</button>
+      </div>
+    </div>
+  </div>
+  <div class="pvpList" id="qNpcMainL" style="margin-bottom:8px"></div>
+  <div class="khSec"><span>📜 12 Chương Nhiệm Vụ Chính Tuyến</span></div>
   <div class="pvpList" id="qMainL"></div>
 </div>
 <div id="qPaneSide" hidden>
-  <p class="lbl" style="margin:0 0 7px">Các nhiệm vụ phụ tuyến mở song song — hoàn thành bất kỳ lúc nào để gom thêm <b>Linh Thạch &amp; Tài Nguyên</b>!</p>
+  <div class="npcCard" id="npcSideCard" style="border-color:rgba(126,247,212,.5)">
+    <img class="npcAv" src="dao-lu-1.jpg" alt="NPC Bách Hiểu Tiên Tử" style="border-color:#7ef7d4">
+    <div class="npcBody">
+      <b style="color:#9ef5cf">🧝‍♀️ NPC Bách Hiểu Tiên Tử · Tạo Nhiệm Vụ Phụ Tuyến</b>
+      <p id="npcSideSay">“Tiểu nữ đang có nhiều ủy thác tiên giới thưởng Linh Thạch &amp; Đan Dược — đạo hữu có muốn nhận thêm không?”</p>
+      <div class="npcBtns">
+        <button type="button" class="yes" id="npcSideGenB">✨ NPC Tạo Nhiệm Vụ Phụ Mới (0/3)</button>
+      </div>
+    </div>
+  </div>
+  <div class="pvpList" id="qNpcSideL" style="margin-bottom:8px"></div>
+  <div class="khSec"><span>🌿 8 Nhiệm Vụ Phụ Tuyến Song Song</span></div>
   <div class="pvpList" id="qSideL"></div>
 </div>
 <div style="text-align:center;margin-top:8px"><button id="qX" type="button">Đóng</button></div>
@@ -1803,8 +1842,10 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   </div>
   <div class="twTabs" id="guildTabs" role="tablist">
     <button type="button" class="on" data-gtab="hall" role="tab">🏛 Đại Điện</button>
+    <button type="button" data-gtab="boss" role="tab">👹 Boss Bang</button>
+    <button type="button" data-gtab="chat" role="tab">💬 Chat Bang</button>
     <button type="button" data-gtab="war" role="tab">⚔️ Linh Mạch</button>
-    <button type="button" data-gtab="tech" role="tab">⚡ Kỹ Năng Bang</button>
+    <button type="button" data-gtab="tech" role="tab">⚡ Kỹ Năng</button>
     <button type="button" data-gtab="mem" role="tab">👥 Thành Viên</button>
     <button type="button" data-gtab="edit" role="tab">⚙️ Chỉnh Bang</button>
   </div>
@@ -1817,10 +1858,31 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
       </div>
     </div>
     <div class="dpBox" style="border-color:rgba(255,112,138,.55)">
-      <div class="dpBoxTop"><b>👹 Boss Tông Môn — Thái Cổ Ma Long</b><span class="lbl" id="guildBossSt">1/1 lượt hôm nay</span></div>
-      <p class="lbl" style="margin:2px 0 6px">Tiêu diệt Boss Bang Hội hằng ngày nhận ngay <b>+240 💎 · +90 🏅 Cống Hiến · +100 🔥 Thần Hỏa · +1 🔰 Hộ Thạch</b>!</p>
-      <button type="button" class="yes" id="guildBossB" style="width:100%;min-height:36px;font-weight:700">⚔ Khiêu Chiến Boss Bang Hội</button>
+      <div class="dpBoxTop"><b>👹 4 Boss Tông Môn &amp; 💬 Chat Bang Hội</b><span class="lbl" id="guildBossSt">Mở khóa theo cấp Bang</span></div>
+      <p class="lbl" style="margin:2px 0 6px">Chinh phục <b>4 Boss Bang Hội</b> mỗi ngày để kiếm Linh Thạch, Thần Hỏa, Hộ Thạch, Thiên Cơ Lệnh &amp; EXP nâng cấp Bang!</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button type="button" class="yes" id="guildBossB" style="min-height:34px;font-weight:700">👹 Mở 4 Boss Bang</button>
+        <button type="button" id="guildChatGoB" style="min-height:34px;font-weight:700;border-color:rgba(126,247,212,.55);color:#aef8e0">💬 Vào Chat Bang</button>
+      </div>
     </div>
+  </div>
+  <div id="guildPaneBoss" hidden>
+    <div class="gLvBanner" id="guildBossBanner"></div>
+    <div class="pvpList" id="guildBossL"></div>
+  </div>
+  <div id="guildPaneChat" hidden>
+    <div class="gLvBanner" id="guildChatHead"><span>💬 Kênh Chat Nội Bộ Bang Hội · 🟢 Trực tuyến</span><button type="button" id="guildChatRefB" style="min-height:24px;padding:1px 8px;font-size:11px">🔄</button></div>
+    <div class="gChatQuick" id="guildChatQuick">
+      <button type="button" data-gcq="🤝 Điểm danh Bang Hội hôm nay!">🤝 Điểm danh!</button>
+      <button type="button" data-gcq="👹 Mọi người vào đánh Boss Bang lấy EXP lên cấp nhé!">👹 Đánh Boss Bang!</button>
+      <button type="button" data-gcq="⚔️ Cùng thủ Linh Mạch Bang Chiến nào anh em!">⚔️ Thủ Linh Mạch!</button>
+      <button type="button" data-gcq="🎉 Chúc mừng đồng môn đột phá cảnh giới!">🎉 Chúc mừng!</button>
+    </div>
+    <ul class="gChatL" id="guildChatL" aria-live="polite"></ul>
+    <form id="guildChatF" style="display:flex;gap:6px;margin-top:6px">
+      <input id="guildChatI" maxlength="180" placeholder="Nhắn tin cho thành viên cùng Bang Hội…" autocomplete="off" style="margin:0;flex:1;text-align:left;padding:7px 10px;font-size:12px">
+      <button type="submit" class="yes" id="guildChatSendB" style="margin:0;min-height:36px;padding:2px 14px;flex:none">Gửi</button>
+    </form>
   </div>
   <div id="guildPaneWar" hidden>
     <div class="dpBox" style="border-color:rgba(126,242,194,.5);margin-bottom:8px">
@@ -1887,7 +1949,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="rbHero" id="godCurBox" style="border-color:rgba(255,156,92,.65)">
   <b id="godCurT">🔥 Phàm Thai · 0 Thần Hỏa</b>
   <div class="rokBar" style="margin:5px 0;height:8px"><i id="godBar" style="width:0%"></i></div>
-  <div class="lbl" id="godCurSub">Đánh Quái Dã Ngoại · Leo Tháp 3D · Thắng 1v1 để tích 🔥 Thần Hỏa đột phá Hệ Thần Tu (+5% Công/HP mỗi bậc)!</div>
+  <div class="lbl" id="godCurSub">Đánh Quái Dã Ngoại · Leo Thiên Cơ Tháp · Thắng 1v1 để tích 🔥 Thần Hỏa đột phá Hệ Thần Tu (+5% Công/HP mỗi bậc)!</div>
 </div>
 <div class="khSec"><span>📜 Hệ Thống Tu Luyện Chính (13 Đại Cảnh Giới → Hồng Mông)</span></div>
 <div id="godMainL" class="dpBox" style="font-size:11.5px;line-height:1.55;max-height:220px;overflow-y:auto"></div>
@@ -1999,10 +2061,10 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <p class="lbl" id="clSt" role="status" style="margin:5px 0 0"></p>
 </div>
 <p class="lbl">Hoặc chép mã sao lưu thủ công bên dưới:</p><p class="bakW">⚠ Mã sao lưu chứa khóa riêng tin riêng — không chia sẻ cho người khác.</p><p class="bakSec">1. Mã của máy này</p><textarea id="bakT" rows="3" readonly spellcheck="false" autocomplete="off" aria-label="Mã sao lưu của máy này"></textarea><p class="lbl" id="bakL"></p><div class="bakRow"><button class="yes" id="bakC">Chép mã</button></div><p class="bakSec">2. Khôi phục từ mã của máy khác</p><textarea id="bakP" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Bấm giữ vào đây rồi chọn Dán mã TSTD…" aria-label="Dán mã sao lưu để khôi phục"></textarea><div class="bakRow"><button id="bakI">Khôi phục từ mã</button><button id="bakE">Xóa ô</button></div><p class="lbl" id="bakS" role="status"></p><button id="bakX">Đóng</button></div></div>
-<div class="modal" id="cfm" hidden><div role="dialog" aria-modal="true" aria-labelledby="cfmH"><h2 id="cfmH">Tu lại từ đầu?</h2><p>Cảnh giới, linh khí, tu vi, thể chất, bí tịch, thần thông, công trình động phủ gốc và tàn trang làm lại từ đầu. Giữ nguyên đạo hiệu, đạo lữ, ấn Prime, Thiên Cơ Bàn, Thông Thiên Tháp 3D, Đạo Lộ, 5 Linh Thú 3D, Dược Viên, Cấm Chế, Thành Tựu, đồng hồ ngày và trạng thái treo máy hôm nay.</p><button class="yes" id="cfmY">Tu lại</button><button id="cfmN">Thôi</button></div></div>
+<div class="modal" id="cfm" hidden><div role="dialog" aria-modal="true" aria-labelledby="cfmH"><h2 id="cfmH">Tu lại từ đầu?</h2><p>Cảnh giới, linh khí, tu vi, thể chất, bí tịch, thần thông, công trình động phủ gốc và tàn trang làm lại từ đầu. Giữ nguyên đạo hiệu, đạo lữ, ấn Prime, Thiên Cơ Bàn, Thiên Cơ Tháp, Đạo Lộ, 5 Linh Thú 3D, Dược Viên, Cấm Chế, Thành Tựu, đồng hồ ngày và trạng thái treo máy hôm nay.</p><button class="yes" id="cfmY">Tu lại</button><button id="cfmN">Thôi</button></div></div>
 <div class="modal" id="twM" hidden><div role="dialog" aria-modal="true" aria-labelledby="twH" class="twD">
 <button type="button" class="mClose" data-close="twX" aria-label="Đóng">✕</button>
-<div class="twHead"><h2 id="twH">🗼 Thông Thiên Tháp 3D <span class="twTag" id="twFlTag">Tầng 1</span> <span class="twTag" style="color:#9ef5cf;border-color:rgba(126,247,212,.4)">🧭 Không tăng Lực Chiến</span> <button type="button" class="drOpenB" style="min-height:24px;padding:1px 7px;font-size:11px;border-radius:99px">ⓘ Tỉ lệ rơi</button></h2></div>
+<div class="twHead"><h2 id="twH">🗼 Thiên Cơ Tháp <span class="twTag" id="twFlTag">Tầng 1</span> <span class="twTag" style="color:#9ef5cf;border-color:rgba(126,247,212,.4)">🧭 Không tăng Lực Chiến</span> <button type="button" class="drOpenB" style="min-height:24px;padding:1px 7px;font-size:11px;border-radius:99px">ⓘ Tỉ lệ rơi</button></h2></div>
 <div class="twStats" id="twStats"></div>
 <div class="twIdle" id="twIdle" hidden><span id="twIdleT"></span><button type="button" class="yes" id="twIdleB">Thu hoạch</button></div>
 <div class="twTabs" id="twTabs" role="tablist">
@@ -2092,7 +2154,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <ul class="aiLog" id="aiLog" aria-live="polite"></ul>
 <div class="aiQuick" id="aiQ">
   <button type="button" data-aiq="Ta có nên đột phá cảnh giới bây giờ không?">🔮 Nên đột phá?</button>
-  <button type="button" data-aiq="Soi Thông Thiên Tháp 3D và mẹo hạ Boss cho ta!">🗼 Mẹo Leo Tháp</button>
+  <button type="button" data-aiq="Soi Thiên Cơ Tháp và mẹo hạ Boss cho ta!">🗼 Mẹo Leo Tháp</button>
   <button type="button" data-aiq="Kiểm tra chỉ số, trang bị và luyện thể hiện tại của ta.">🛡 Soi chỉ số &amp; Đồ</button>
   <button type="button" data-aiq="Nói ta nghe về Linh Thú 3D và Động Phủ Toàn Năng!">🐾 Linh Thú &amp; Động Phủ</button>
 </div>
@@ -2101,7 +2163,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div id="aiPaneForge" hidden>
   <div class="dpBox" style="border-color:rgba(255,214,102,.55);text-align:left">
     <div class="dpBoxTop"><b>⚡ Khai Sáng Tuyệt Học Trấn Phái Độc Quyền</b><span class="lbl" id="skForgeCur">Chưa khai sáng</span></div>
-    <p class="lbl" style="margin:3px 0 6px">Tự đặt tên <b>Đại Chiêu (Chiêu 4)</b> &amp; phối <b>2 hiệu ứng thực chiến</b> — chiêu của riêng anh sẽ hiện tên + phát huy sức mạnh trong <b>Tháp 3D · Lôi Đài 1v1 · Săn Quái · Bí Cảnh &amp; Boss Thế Giới</b>!</p>
+    <p class="lbl" style="margin:3px 0 6px">Tự đặt tên <b>Đại Chiêu (Chiêu 4)</b> &amp; phối <b>2 hiệu ứng thực chiến</b> — chiêu của riêng anh sẽ hiện tên + phát huy sức mạnh trong <b>Thiên Cơ Tháp · Lôi Đài 1v1 · Săn Quái · Bí Cảnh &amp; Boss Thế Giới</b>!</p>
     <div style="display:flex;gap:6px;margin-bottom:6px">
       <input id="skForgeName" maxlength="24" placeholder="Đặt tên chiêu (vd: Vô Cực Đoạt Hồn Kiếm)…" style="margin:0;flex:1;text-align:left;padding:6px 10px">
       <button type="button" id="skForgeRand" style="margin:0;min-height:34px;padding:2px 9px;font-size:11px">🎲 Gợi ý</button>
@@ -2141,7 +2203,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="rkHead"><h2 id="rkH">🏆 Xếp Hạng &amp; Thưởng Top Hằng Ngày</h2><div style="display:flex;gap:5px"><button type="button" class="yes" id="rkClaimAllB" style="min-height:30px;padding:3px 10px;font-size:11.5px;font-weight:700" hidden>🎁 Nhận hết (3/3)</button><button type="button" id="rkSync" style="min-height:30px;padding:3px 9px;font-size:11.5px">🔄</button></div></div>
 <div class="rkTabs" id="rkTabs" style="flex-wrap:wrap;gap:4px">
   <button type="button" class="on" data-rktab="pvp">⚔️ Lôi Đài</button>
-  <button type="button" data-rktab="floor">🗼 Tháp 3D</button>
+  <button type="button" data-rktab="floor">🗼 Thiên Cơ Tháp</button>
   <button type="button" data-rktab="coop">🤝 Bí Cảnh</button>
   <button type="button" data-rktab="power">⚡ Lực Chiến</button>
   <button type="button" data-rktab="level">📈 Cấp Độ</button>
@@ -2166,7 +2228,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="dlRoots" id="dlRoots"></div>
 <div class="dlSec"><span>2. Hướng Tu Luyện Chính (Đổi tự do · Pháp Bảo Bản Mệnh tự biến hình!)</span></div>
 <div class="dlPaths" id="dlPaths"></div>
-<div class="dlSec"><span>3. Nghề Phụ Tiên Gia (Đổi tự do · Cộng hưởng Động Phủ &amp; Tháp 3D)</span></div>
+<div class="dlSec"><span>3. Nghề Phụ Tiên Gia (Đổi tự do · Cộng hưởng Động Phủ &amp; Thiên Cơ Tháp)</span></div>
 <div class="dlCrafts" id="dlCrafts"></div>
 <div class="dlSkyBox" id="dlSkyBox"></div>
 <div style="text-align:center;margin-top:10px"><button id="dlX" type="button">Đóng</button></div>
@@ -2220,7 +2282,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <!-- Giai đoạn 3: Co-op Tổ Đội 4 Người -->
 <div class="modal" id="cpM" hidden><div role="dialog" aria-modal="true" aria-labelledby="cpH" class="cpD">
 <button type="button" class="mClose" data-close="cpX" aria-label="Đóng">✕</button>
-<div class="twHead"><h2 id="cpH">🤝 Tổ Đội Co-op 4 Người <span class="twTag" id="cpRoomTag">Chưa vào phòng</span> <button type="button" class="drOpenB" style="min-height:24px;padding:1px 7px;font-size:11px;border-radius:99px">ⓘ Tỉ lệ rơi</button></h2></div>
+<div class="twHead"><h2 id="cpH">🤝 Bí Cảnh Vực Sâu <span class="twTag" id="cpRoomTag">Chưa vào phòng</span> <button type="button" class="drOpenB" style="min-height:24px;padding:1px 7px;font-size:11px;border-radius:99px">ⓘ Tỉ lệ rơi</button></h2></div>
 <div class="twTabs" id="cpTabs" role="tablist">
   <button type="button" class="on" data-cptab="lobby" role="tab">🌐 Ghép Đội 4P</button>
   <button type="button" data-cptab="arena" id="cpArenaTabB" role="tab" hidden>⚔ Đấu 4P 3D</button>
@@ -2347,14 +2409,14 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="modal" id="drM" hidden><div role="dialog" aria-modal="true" aria-labelledby="drH" class="khD">
 <button type="button" class="mClose" data-close="drX" aria-label="Đóng">✕</button>
 <h2 id="drH" style="margin:0 0 6px;padding-right:34px;font-size:17px;color:var(--gold)">📖 Bảng Tỉ Lệ Rơi Đồ &amp; Cơ Duyên</h2>
-<p class="lbl" style="margin:0 0 6px">Minh bạch toàn bộ xác suất rơi đồ trong Tháp 3D &amp; Co-op 4 Người (được cộng thêm nhờ Linh Hồ, Huyễn Trận &amp; Đại Trận Tứ Tượng).</p>
+<p class="lbl" style="margin:0 0 6px">Minh bạch toàn bộ xác suất rơi đồ trong Thiên Cơ Tháp &amp; Co-op 4 Người (được cộng thêm nhờ Linh Hồ, Huyễn Trận &amp; Đại Trận Tứ Tượng).</p>
 <table class="drTbl">
 <tr><th>Nguồn đánh</th><th>Chắc chắn</th><th>Rơi may mắn</th></tr>
 <tr><td><b>Quái thường Tháp</b></td><td>Tinh Thạch · Thể Phách · LK</td><td><b>8%</b> Trang Bị · <b>6%</b> Tàn Trang · <b>5%</b> Đan thường</td></tr>
 <tr><td><b>Boss Tháp (T10/20/30…)</b></td><td>1 Trang Bị đúng phẩm</td><td><b>30%</b> Hộ Thạch · <b>22%</b> Đan Quý · <b>20%</b> Tàn Trang · <b>8%</b> Thiên Cơ Lệnh · <b>3%</b> 🥚 Trứng Linh Thú</td></tr>
 <tr><td><b>Đại Boss (T50/100…)</b></td><td>1 Trang Bị + 1 Hộ Thạch</td><td><b>45%</b> Đan Quý · <b>40%</b> Tàn Trang · <b>20%</b> Thiên Cơ Lệnh · <b>12%</b> 🥚 Trứng Linh Thú</td></tr>
-<tr><td><b>Co-op 4P (3 Lượt Vàng/ngày)</b></td><td>Tinh Thạch · Thể Phách</td><td><b>60%</b> Trang Bị · <b>35%</b> Hộ Thạch · <b>25%</b> Đan Quý · <b>25%</b> Tàn Trang · <b>7%</b> 🥚 Trứng Linh Thú <i>(+25% vận may khi đủ Đại Trận Tứ Tượng)</i></td></tr>
-<tr><td><b>Co-op 4P (Lượt 4+/ngày)</b></td><td>Tinh Thạch · Thành Tựu</td><td>Tỉ lệ đồ hiếm bằng <b>1/3</b> Lượt Vàng để giữ giá trị đồ</td></tr>
+<tr><td><b>Bí Cảnh Vực Sâu (3 Lượt Vàng/ngày)</b></td><td>Tinh Thạch · Thể Phách</td><td><b>60%</b> Trang Bị · <b>35%</b> Hộ Thạch · <b>25%</b> Đan Quý · <b>25%</b> Tàn Trang · <b>7%</b> 🥚 Trứng Linh Thú <i>(+25% vận may khi đủ Đại Trận Tứ Tượng)</i></td></tr>
+<tr><td><b>Bí Cảnh Vực Sâu (Lượt 4+/ngày)</b></td><td>Tinh Thạch · Thành Tựu</td><td>Tỉ lệ đồ hiếm bằng <b>1/3</b> Lượt Vàng để giữ giá trị đồ</td></tr>
 </table>
 <div class="dpBox" style="margin-bottom:0">
   <b>🛡 2 Quy tắc chống xui &amp; nổ cực phẩm:</b><br>
@@ -2389,8 +2451,8 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div id="chPaneRebirth" hidden>
   <div class="rbHero">
     <div class="dpBoxTop"><b id="rbTitle">♻ Luân Hồi Trùng Sinh · Kiếp thứ 0</b><span class="twPityTag" id="rbPtsTag">🌟 0 Đạo Quả</span></div>
-    <p class="lbl" id="rbDesc" style="margin:4px 0 8px">Khi đạt từ <b>Luyện Khí tầng 5</b> (hoặc <b>Tầng 15 Tháp 3D</b>), bạn có thể chuyển kiếp về Luyện Khí tầng 1 để nhận <b>🌟 Đạo Quả Luân Hồi</b> và tăng vĩnh viễn tốc độ tu luyện!</p>
-    <p class="lbl" style="margin:0 0 8px;color:#9bf7be">✓ Giữ nguyên 100%: Đạo Lữ, Tháp 3D, Trang bị, 5 Linh Thú, 4 Thú Cưỡi, Ngoại Hình, Động Phủ Toàn Năng, Thiên Cơ Bàn, Đạo Lộ &amp; Kho Đồ!</p>
+    <p class="lbl" id="rbDesc" style="margin:4px 0 8px">Khi đạt từ <b>Luyện Khí tầng 5</b> (hoặc <b>Tầng 15 Thiên Cơ Tháp</b>), bạn có thể chuyển kiếp về Luyện Khí tầng 1 để nhận <b>🌟 Đạo Quả Luân Hồi</b> và tăng vĩnh viễn tốc độ tu luyện!</p>
+    <p class="lbl" style="margin:0 0 8px;color:#9bf7be">✓ Giữ nguyên 100%: Đạo Lữ, Thiên Cơ Tháp, Trang bị, 5 Linh Thú, 4 Thú Cưỡi, Ngoại Hình, Động Phủ Toàn Năng, Thiên Cơ Bàn, Đạo Lộ &amp; Kho Đồ!</p>
     <button type="button" class="yes" id="rbDoB" style="width:100%;min-height:38px;font-weight:700">♻ Chuyển Kiếp Luân Hồi</button>
     <button type="button" id="rbFastB" style="width:100%;min-height:38px;font-weight:800;margin-top:6px;background:linear-gradient(135deg,#ffd466,#d96b27);color:#1a0d04;border:1px solid #fff0b8">⚡ Trùng Sinh 1 Chạm · Nhận Tất Cả (Tốn 500 💎)</button>
   </div>
@@ -4121,7 +4183,7 @@ function chItem(m,col,rl){const li=document.createElement('li');if(m.id===chMe)l
     const cleaned=safeCleanChat(m.x);
     const x=document.createElement('span');x.className='x';x.textContent=cleaned;li.append(x);
     if(col==='chat'){
-      const cpMch=/Co-op\s*#(\d{4})/i.exec(cleaned);
+      const cpMch=/(?:Co-op|Vực Sâu)\s*#(\d{4})/i.exec(cleaned);
       const pvMch=!cpMch&&/Solo\s*1v1\s*#(\d{4})/i.exec(cleaned);
       if(cpMch){
         const jb=document.createElement('button');jb.type='button';jb.className='chJoinB';jb.dataset.cpjoin=cpMch[1];
@@ -4308,7 +4370,7 @@ async function nmSave(){const n=$('nmI').value.replace(/[<>"'`]/g,'').replace(/\
     if(mine&&Array.isArray(mine.m)){try{await chDb.doc('chat/'+chMe).set({u:chMe,n,r:stg(S.s).n,m:mine.m.slice(-CH_KEEP)})}catch(e){}}
     if(pm&&Array.isArray(pm.m)){try{await chDb.doc('pm/'+chMe).set(Object.assign({},pm,{u:chMe,n,m:pm.m.slice(-PM_KEEP)}))}catch(e){}}}}
 $('nmY').addEventListener('click',nmSave);$('nmI').addEventListener('keydown',e=>{if(e.key==='Enter')nmSave()});
-// ── THÔNG THIÊN THÁP 3D (Leo Tháp Vô Hạn · Song Tu Luyện Khí & Luyện Thể · Boss 10-20-30 · Rương Vàng 3D · Trang Bị · Nhiệm Vụ)
+// ── THIÊN CƠ THÁP (Leo Tháp Vô Hạn · Song Tu Luyện Khí & Luyện Thể · Boss 10-20-30 · Rương Vàng 3D · Trang Bị · Nhiệm Vụ)
 const TW_THEMES=[
   {n:'Thanh Lâm Yêu Tháp',sky1:'#0c1c28',sky2:'#070d16',plat:'#213c47',trim:'#6de0ff',glow:'rgba(109,224,255,.4)',mobs:['Thanh Lang Yêu','Hồ Yêu','Mộc Tinh Khôi','Bích Xà Quái'],boss:'Thanh Mộc Yêu Vương',mc:'#4ee6a8',bc:'#ff5268'},
   {n:'U Minh Ma Điện',sky1:'#1d0e2e',sky2:'#090512',plat:'#2e1e45',trim:'#c68bff',glow:'rgba(198,139,255,.42)',mobs:['U Hồn','Huyết Thi','Hắc Ma Vệ','Quỷ Tướng'],boss:'U Minh Ma Tướng',mc:'#c27aff',bc:'#ff477e'},
@@ -4711,7 +4773,7 @@ function twOnWin(){
   W.kills++;if(mon.isBoss)W.bosses++;if(typeof tlHit==='function')tlHit('tower');
   const buffM=W.buff==='qiexp'?1.35:1,bf=ps.bf||{stoneM:1,expM:1,qiM:1},pf=ps.pf||twPetFx();
   const sm=mon.isGrand?3.2:mon.isBoss?2.2:1;
-  // Thông Thiên Tháp KHÔNG tăng Lực Chiến/BodyLv — thưởng chuyên biệt: Linh Thạch, Linh Khí, Tàn Trang, Linh Đan & Tháp Ấn Đạo Vận!
+  // Thiên Cơ Tháp KHÔNG tăng Lực Chiến/BodyLv — thưởng chuyên biệt: Linh Thạch, Linh Khí, Tàn Trang, Linh Đan & Tháp Ấn Đạo Vận!
   const stoneGain=Math.round((24+f*6+Math.sqrt(f)*14)*sm*(first?1.45:1)*buffM*bf.stoneM*pf.stM);
   const qiPct=(mon.isBoss?0.012:first?0.0038:0.0018)*(1+(ps.qiBonus||0)/100)*buffM*bf.qiM;
   const bonusTags=[];
@@ -4732,7 +4794,7 @@ function twOnWin(){
     W.prot=(W.prot||0)+bossProt;
     W.chest={f,isGrand:mon.isGrand,stones:stoneGain,prot:bossProt,qiPct,exp:0,items,rareTags:['📜 +2 Tàn Trang','💊 +1 Linh Đan Quý','🔰 +'+bossProt+' Hộ Thạch']};
     twB.chestOpen=0;twB.chestOpened=false;
-    log('Thông Thiên Tháp: hạ '+mon.name+' (Tầng '+f+'), nhận '+(mon.isGrand?'Rương Hoàng Kim':'Rương Vàng'));
+    log('Thiên Cơ Tháp: hạ '+mon.name+' (Tầng '+f+'), nhận '+(mon.isGrand?'Rương Hoàng Kim':'Rương Vàng'));
     twShowChestOvl(false);
   }else if(f%10===5&&W.buffFloor<f){
     W.buffFloor=f;twB.needBuff=true;
@@ -4747,7 +4809,7 @@ function twOnWin(){
     if(W.auto){twB.waitNext=1.15}
     else{
       const ov=$('twOvl');ov.hidden=false;
-      ov.innerHTML='<h3>✦ Vượt Tầng '+f+' Thành Công!</h3><p>+'+twFmt(stoneGain)+' 💎 Linh Thạch · +'+pc(qiPct)+' Linh khí'+bTxt+(rTxt?'<br><b style="color:var(--gold)">'+rTxt.slice(3)+'</b>':'')+'<br><small style="color:#9ef5cf">🧭 Tháp 3D tăng Tháp Ấn Đạo Vận &amp; Tài Nguyên (không tăng Lực Chiến)</small></p><div style="display:flex;gap:8px"><button type="button" class="yes" id="twGoN">⚔ Lên Tầng '+(W.farming?f:f+1)+'</button><button type="button" id="twGoR">🔄 Đánh lại</button></div>';
+      ov.innerHTML='<h3>✦ Vượt Tầng '+f+' Thành Công!</h3><p>+'+twFmt(stoneGain)+' 💎 Linh Thạch · +'+pc(qiPct)+' Linh khí'+bTxt+(rTxt?'<br><b style="color:var(--gold)">'+rTxt.slice(3)+'</b>':'')+'<br><small style="color:#9ef5cf">🧭 Thiên Cơ Tháp tăng Tháp Ấn Đạo Vận &amp; Tài Nguyên (không tăng Lực Chiến)</small></p><div style="display:flex;gap:8px"><button type="button" class="yes" id="twGoN">⚔ Lên Tầng '+(W.farming?f:f+1)+'</button><button type="button" id="twGoR">🔄 Đánh lại</button></div>';
       $('twGoN').onclick=()=>twStartFloor(W.farming?f:f+1,W.farming);
       $('twGoR').onclick=()=>twStartFloor(f,true);
     }
@@ -4895,7 +4957,7 @@ function twDrawGear(){
     const rate=Math.min(100,Math.round((twEnhRate(e)+(typeof bdFx==='function'?bdFx().enhB:0)+dpL('lk')*0.02+(W.bless[i]||0)*0.15)*100));
     const card=document.createElement('div');card.className='twSlot '+(it?TW_TIERS[it.tier].cls:'');
     const dispName=it?(i===0&&typeof bdMorphName==='function'?bdMorphName(it):it.name):(i===0?'Pháp Bảo Bản Mệnh':sl.n);
-    const statTxt=it?((it.atk?'Công +'+twFmt(Math.round(it.atk*em))+' ':'')+(it.hp?'HP +'+twFmt(Math.round(it.hp*em))+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'Thể chất +'+Math.round(it.tc*em)+' ':'')+(it.qiB?'LK tháp +'+it.qiB+'%':'')):'Chưa có trang bị (8% quái thường, Boss tầng 10–20–30 hoặc Co-op 4P)';
+    const statTxt=it?((it.atk?'Công +'+twFmt(Math.round(it.atk*em))+' ':'')+(it.hp?'HP +'+twFmt(Math.round(it.hp*em))+' ':'')+(it.crit?'Bạo +'+it.crit+'% ':'')+(it.tc?'Thể chất +'+Math.round(it.tc*em)+' ':'')+(it.qiB?'LK tháp +'+it.qiB+'%':'')):'Chưa có trang bị (8% quái thường, Boss tầng 10–20–30 hoặc Bí Cảnh Vực Sâu)';
     const safeTxt=e>=10?' · Mốc an toàn +'+Math.floor(e/5)*5:'';
     card.innerHTML='<div class="twSlotTop"><img class="twIco'+(it?'':' empty')+'" src="'+sl.img+'" alt="'+sl.n+'"><div class="twSlotMeta"><div class="twSlotHead"><b>'+dispName+'</b><span class="twEnhTag">+'+e+'</span></div><div class="twSlotStat">'+(i===0?'<b style="color:var(--gold)">Bản Mệnh</b> · ':'')+(it?'<i>'+TW_TIERS[it.tier].n+'</i> · ':'')+statTxt+'</div></div></div><button type="button" class="twEnhBtn '+(W.stones>=cost?'yes':'')+'" data-enh="'+i+'" '+(W.stones<cost?'disabled':'')+'>🔨 Cường hóa +'+(e+1)+' · '+twFmt(cost)+' 💎 ('+rate+'%'+safeTxt+')</button>';
     gBox.append(card);
@@ -4917,7 +4979,7 @@ function twDrawGear(){
     });
   }
   const bag=$('twBag');bag.textContent='';$('twBagCnt').textContent=W.bag.length;
-  if(!W.bag.length){bag.innerHTML='<p class="lbl" style="text-align:center;margin:8px 0">Túi trống. Hạ quái (8% rơi đồ) hoặc mở Rương Vàng Boss tầng 10–20–30 &amp; Co-op 4P để săn trang bị!</p>';return}
+  if(!W.bag.length){bag.innerHTML='<p class="lbl" style="text-align:center;margin:8px 0">Túi trống. Hạ quái (8% rơi đồ) hoặc mở Rương Vàng Boss tầng 10–20–30 &amp; Bí Cảnh Vực Sâu để săn trang bị!</p>';return}
   W.bag.forEach(it=>{
     const sl=TW_SLOTS[it.slot],t=TW_TIERS[it.tier],cur=W.eq[it.slot],better=twItemScore(it)>twItemScore(cur);
     const row=document.createElement('div');row.className='twBagItem '+t.cls;
@@ -5414,22 +5476,22 @@ function aiStateSummary(){
 function aiLocalReply(q){
   const s=aiStateSummary(),ql=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  if(s.fz)return 'Hừ, ta đã dặn rồi mà '+s.name+' vẫn liều — đang bị treo máy rồi đấy! Ngồi yên hít thở chờ tới 7:00 sáng mở khóa lại đi. Tranh thủ vào Thông Thiên Tháp 3D, Co-op 4P hay thu hoạch Dược Viên Động Phủ đi nhé!';
+  if(s.fz)return 'Hừ, ta đã dặn rồi mà '+s.name+' vẫn liều — đang bị treo máy rồi đấy! Ngồi yên hít thở chờ tới 7:00 sáng mở khóa lại đi. Tranh thủ vào Thiên Cơ Tháp, Bí Cảnh Vực Sâu hay thu hoạch Dược Viên Động Phủ đi nhé!';
   if(/dot pha|thien kiep|canh gioi|len cap|ho phap|tam ma/.test(ql)){
     if(!s.full)return 'Bình tĩnh nào '+s.name+', '+s.realm+' mới tích được '+s.qiPct+' linh khí thôi. Muốn chuẩn bị sớm thì chém 😈 Tâm Ma 3D nâng Đạo Tâm Vô Cấu (hiện Lv.'+s.tmLv+'/15), nâng Tĩnh Thất trong Động Phủ hoặc trồng Linh Thảo ở Dược Viên nhé!';
     if(!s.maj)return 'Linh khí đầy 100% rồi, tiểu cảnh giới không có rủi ro — phá luôn đi '+s.name+', còn chần chừ gì nữa!';
     if(s.chance>=90)return 'Chà, '+s.chance+'% '+(s.kiep?'độ thiên kiếp':'đột phá đại cảnh giới')+' — cửa thắng sáng rực rồi đấy '+s.name+'! Có Phá chướng hương hay Trận pháp thì bật thêm cho tròn 100%, xong dứt khoát lên '+stg(S.s+1).n+' luôn!';
-    return 'Khoan liều nha '+s.name+'! Tỉ lệ '+(s.kiep?'độ kiếp':'đột phá')+' hiện chỉ có '+s.chance+'% thôi — Cẩu Đạo mách ngay 4 cách tăng chắc ăn: 1) Vào ⚡ Hộ Pháp gọi 3 đạo hữu buff tối đa +15%; 2) Chém 😈 Tâm Ma 3D lấy +1% Đạo Tâm vĩnh viễn; 3) Nâng Tĩnh Thất trong Động Phủ; 4) Leo Tháp 3D rèn Thể chất & đốt Phá chướng hương lên 85–90%+ hãy phá!';
+    return 'Khoan liều nha '+s.name+'! Tỉ lệ '+(s.kiep?'độ kiếp':'đột phá')+' hiện chỉ có '+s.chance+'% thôi — Cẩu Đạo mách ngay 4 cách tăng chắc ăn: 1) Vào ⚡ Hộ Pháp gọi 3 đạo hữu buff tối đa +15%; 2) Chém 😈 Tâm Ma 3D lấy +1% Đạo Tâm vĩnh viễn; 3) Nâng Tĩnh Thất trong Động Phủ; 4) Leo Thiên Cơ Tháp rèn Thể chất & đốt Phá chướng hương lên 85–90%+ hãy phá!';
   }
   if(/linh thu|thu|trung|co duyen|co-op|coop|to doi/.test(ql)){
-    return 'Về săn Linh Thú & Co-op 4P của '+s.name+' ('+s.daoTitle+'):\n• Linh Thú 3D: đang có '+s.petCnt+'/5 con · Vận khí Cơ Duyên '+s.petPity+'/'+TW_PITY_MAX+' (đủ 15 rương chắc chắn nổ trứng 100%!).\n• Co-op 4 Người: hôm nay còn '+s.cpRem+'/3 Lượt Vàng rơi đồ xịn — nhớ gọi đủ 4 hệ phái mở Đại Trận Tứ Tượng (+25% vận may)!\n• Có thú rồi nhớ vào 🏠 Động phủ → 🐾 Linh Thú Thất cho ăn/ngủ say tiến hóa lên Thượng Cổ Thần Thú (+60% hiệu lực)!';
+    return 'Về săn Linh Thú & Bí Cảnh Vực Sâu của '+s.name+' ('+s.daoTitle+'):\n• Linh Thú 3D: đang có '+s.petCnt+'/5 con · Vận khí Cơ Duyên '+s.petPity+'/'+TW_PITY_MAX+' (đủ 15 rương chắc chắn nổ trứng 100%!).\n• Co-op 4 Người: hôm nay còn '+s.cpRem+'/3 Lượt Vàng rơi đồ xịn — nhớ gọi đủ 4 hệ phái mở Đại Trận Tứ Tượng (+25% vận may)!\n• Có thú rồi nhớ vào 🏠 Động phủ → 🐾 Linh Thú Thất cho ăn/ngủ say tiến hóa lên Thượng Cổ Thần Thú (+60% hiệu lực)!';
   }
   if(/dong phu|duoc vien|cam che|luyen khi|tinh that|kho/.test(ql)){
-    return '🏠 Động Phủ Toàn Năng & 🎒 Kho của '+s.name+':\n• Dược Viên: trồng 4 ô Linh Thảo theo giờ thực (tắt máy vẫn chín, thu hoạch ra thẳng Đan!).'+(s.caveRdy?' Hiện có '+s.caveRdy+' mục trong Động Phủ đã sẵn sàng thu hoạch kìa!':'')+'\n• Tĩnh Thất: bế quan 30p trên mắt linh mạch + tăng % đột phá.\n• Luyện Khí Thất: dẫn địa hỏa ghép 3 trang bị thừa cùng phẩm → 1 món Vượt Phẩm!\n• 3 Cấm Chế (Huyễn / Phòng Ngự / Sát Trận) bảo vệ & tự phóng sét trợ chiến trong Tháp 3D!';
+    return '🏠 Động Phủ Toàn Năng & 🎒 Kho của '+s.name+':\n• Dược Viên: trồng 4 ô Linh Thảo theo giờ thực (tắt máy vẫn chín, thu hoạch ra thẳng Đan!).'+(s.caveRdy?' Hiện có '+s.caveRdy+' mục trong Động Phủ đã sẵn sàng thu hoạch kìa!':'')+'\n• Tĩnh Thất: bế quan 30p trên mắt linh mạch + tăng % đột phá.\n• Luyện Khí Thất: dẫn địa hỏa ghép 3 trang bị thừa cùng phẩm → 1 món Vượt Phẩm!\n• 3 Cấm Chế (Huyễn / Phòng Ngự / Sát Trận) bảo vệ & tự phóng sét trợ chiến trong Thiên Cơ Tháp!';
   }
   if(/thap|boss|quai|ruong|leo/.test(ql)){
     const lines=[];
-    if(s.hasChest)lines.push('Ơ kìa! Rương Vàng Boss đang nằm chờ trong Thông Thiên Tháp kìa, vào mở lấy Tinh Thạch & săn Trứng Linh Thú ngay đi!');
+    if(s.hasChest)lines.push('Ơ kìa! Rương Vàng Boss đang nằm chờ trong Thiên Cơ Tháp kìa, vào mở lấy Tinh Thạch & săn Trứng Linh Thú ngay đi!');
     if(s.qRdy)lines.push('Có '+s.qRdy+' Nhiệm vụ Leo Tháp xong rồi chưa nhận thưởng — bỏ quên là phí lắm nhé!');
     if(s.idleM>=10)lines.push('Rương treo máy đã tích '+s.idleM+' phút rồi, vào Thu hoạch một thể.');
     const bossGap=s.nextBoss-s.best;
@@ -5440,16 +5502,16 @@ function aiLocalReply(q){
   }
   if(/chi so|do|trang bi|cuong hoa|luyen the|tinh thach/.test(ql)){
     const eCost=twEnhCost(s.minEnh);
-    return 'Soi nhanh cho '+s.name+' ('+s.daoTitle+') nhé:\n• Cảnh giới: '+s.realm+' ('+s.qiPct+') · Tu vi '+s.tv+' · Thể chất '+s.tc+' · Đạo Tâm Lv.'+s.tmLv+'\n• Tháp 3D: Tầng '+s.best+' · '+s.bodyN+' · Lực chiến '+twFmt(s.power)+' · Linh Thú '+s.petCnt+'/5\n• Kho: '+twFmt(s.stones)+' Tinh Thạch · '+s.prot+' Hộ Thạch · '+s.pills+' viên đan\n'+(s.stones>=eCost?'→ Đang dư Tinh Thạch kìa! Vào 🎒 Kho hoặc Tháp đập cường hóa ('+twFmt(eCost)+' 💎), đồ thừa cùng phẩm mang sang Luyện Khí Thất ghép 3→1 vượt phẩm nhé!':'→ Đánh Co-op '+s.cpRem+'/3 Lượt Vàng hoặc Auto Tháp gom đủ '+twFmt(eCost)+' Tinh Thạch rồi đập tiếp!');
+    return 'Soi nhanh cho '+s.name+' ('+s.daoTitle+') nhé:\n• Cảnh giới: '+s.realm+' ('+s.qiPct+') · Tu vi '+s.tv+' · Thể chất '+s.tc+' · Đạo Tâm Lv.'+s.tmLv+'\n• Thiên Cơ Tháp: Tầng '+s.best+' · '+s.bodyN+' · Lực chiến '+twFmt(s.power)+' · Linh Thú '+s.petCnt+'/5\n• Kho: '+twFmt(s.stones)+' Tinh Thạch · '+s.prot+' Hộ Thạch · '+s.pills+' viên đan\n'+(s.stones>=eCost?'→ Đang dư Tinh Thạch kìa! Vào 🎒 Kho hoặc Tháp đập cường hóa ('+twFmt(eCost)+' 💎), đồ thừa cùng phẩm mang sang Luyện Khí Thất ghép 3→1 vượt phẩm nhé!':'→ Đánh Co-op '+s.cpRem+'/3 Lượt Vàng hoặc Auto Tháp gom đủ '+twFmt(eCost)+' Tinh Thạch rồi đập tiếp!');
   }
   if(/dao lu|vo|song tu/.test(ql)){
-    return s.lu?'Hờ, '+s.name+' đã có '+s.lu+' vị Đạo Lữ bên cạnh rồi đấy! Đừng chỉ ngắm không nhé — nâng Thiện cảm lên cao để Đạo Lữ vào Thông Thiên Tháp 3D trợ chiến hồi máu + buff Công cho cực mạnh!'
+    return s.lu?'Hờ, '+s.name+' đã có '+s.lu+' vị Đạo Lữ bên cạnh rồi đấy! Đừng chỉ ngắm không nhé — nâng Thiện cảm lên cao để Đạo Lữ vào Thiên Cơ Tháp trợ chiến hồi máu + buff Công cho cực mạnh!'
       :'Chưa có Đạo Lữ nào đâu '+s.name+' ơi — vượt qua Luyện Khí tầng 1 là cơ duyên đầu tiên sẽ tới. Lúc đó vừa có người bầu bạn, vừa có thêm Đạo Lữ trợ chiến 3D đánh Boss cực nhàn!';
   }
   return pick([
     'Ngồi yên, thở đều nào '+s.name+' ('+s.daoTitle+'). Thiên hạ tranh nhau làm thiên kiêu đoản mệnh, còn ta với ngươi cứ Cẩu Đạo trồng thuốc Dược Viên, nuôi Linh Thú mà sống nghìn năm!',
     'Ở '+s.realm+' mới chỉ là khởi đầu thôi '+s.name+'. Hôm nay còn '+s.cpRem+'/3 Lượt Vàng Co-op và cơ duyên Linh Thú '+s.petPity+'/'+TW_PITY_MAX+' — nhớ ghé 🎒 Kho tài nguyên kiểm kê đồ đạc nhé!',
-    'Ngươi gọi Mặc Ngọc là có chuyện gì khó nghĩ à? Hỏi ta về Đột phá, Co-op 4P, Linh Thú 3D hay Động Phủ Toàn Năng đều được — quân sư nghìn năm không bao giờ để tri kỷ chịu thiệt!',
+    'Ngươi gọi Mặc Ngọc là có chuyện gì khó nghĩ à? Hỏi ta về Đột phá, Bí Cảnh Vực Sâu, Linh Thú 3D hay Động Phủ Toàn Năng đều được — quân sư nghìn năm không bao giờ để tri kỷ chịu thiệt!',
     'Nhìn ngươi vừa cày '+s.bodyN+', vừa nuôi '+s.petCnt+' Linh Thú mà ta thấy mát lòng. Sau này độ Thiên Kiếp cứ gọi thêm 3 đạo hữu ⚡ Hộ Pháp là đứng cười cho sét gãi ngứa!'
   ]);
 }
@@ -5588,7 +5650,7 @@ function aiButler(act){
     const pets=TW_PETS.filter(x=>W.pets[x.id]>0).map(x=>x.n+' ★'+W.pets[x.id]).join(', ');
     const st='【TRƯỜNG SINH KÝ · '+s.name.toUpperCase()+'】\n'
       +'Thuở ban sơ bước vào Tiên Đồ, đạo hữu '+s.name+' mang danh hiệu '+s.daoTitle+', nay đã tu tới '+s.realm+' ('+s.gioi+'), rèn thân đạt '+s.bodyN+' với lực chiến '+twFmt(s.power)+'.\n'
-      +'Trên Thông Thiên Tháp 3D, dấu chân đã in tới Tầng '+s.best+', '+(s.tmLv?'chém gục Tâm Ma '+s.tmLv+' lần luyện thành Đạo Tâm Vô Cấu':'đang tôi luyện đạo tâm vững chãi')+(s.merit?', từng '+s.merit+' lần Hộ Pháp độ kiếp cứu đạo hữu khắp server':'')+'.\n'
+      +'Trên Thiên Cơ Tháp, dấu chân đã in tới Tầng '+s.best+', '+(s.tmLv?'chém gục Tâm Ma '+s.tmLv+' lần luyện thành Đạo Tâm Vô Cấu':'đang tôi luyện đạo tâm vững chãi')+(s.merit?', từng '+s.merit+' lần Hộ Pháp độ kiếp cứu đạo hữu khắp server':'')+'.\n'
       +(s.lu?'Bên cạnh có '+s.lu+' vị Đạo Lữ kề vai sát cánh':'Một mình độc bước giữa tinh hà bao la')+(pets?(', lại thêm Linh Thú '+pets+' hộ tống'):'')+', cùng Khí Linh Mặc Ngọc ('+bi.cur.n+') làm tri kỷ nghìn năm. Đường trường sinh còn vô tận, câu chuyện mới chỉ bắt đầu!';
     aiLastStory=st;aiAddBond(3);save();
     if($('aiCopyStory'))$('aiCopyStory').hidden=false;
@@ -5599,7 +5661,7 @@ function aiButler(act){
 async function aiAskLLM(userMsg,hist){
   const cfg=aiCfgLoad();if(!cfg.key)return null;
   const s=aiStateSummary(),p=aiPersDef(),bi=aiBondInfo(),a=aiOf();
-  const sys='Bạn là Mặc Ngọc — Khí Linh AI cổ xưa ('+p.n+' · bậc thân mật '+bi.cur.n+') của riêng người chơi trong game tu tiên "Trường Sinh Tu Đạo". Phong cách: tiếng Việt tự nhiên, '+p.tone+'. Trả lời ngắn gọn 2–4 câu, bám sát số liệu thật: Đạo hiệu='+s.name+', Đạo Lộ='+s.daoTitle+', Cảnh giới='+s.realm+' ('+s.qiPct+'), Tỉ lệ đột phá='+s.chance+'%, Quẻ hôm nay='+(a.que?a.que.rk+' ('+a.que.d+')':'chưa gieo')+', Đạo Tâm Lv='+s.tmLv+', Công Đức='+s.merit+', Tu vi='+s.tv+', Thể chất='+s.tc+', Số Đạo Lữ='+s.lu+', Tháp 3D tầng='+s.best+', Luyện Thể='+s.bodyN+', Lực chiến='+s.power+', Linh Thú 3D='+s.petCnt+'/5 (Cơ Duyên '+s.petPity+'/15), Co-op Lượt Vàng='+s.cpRem+'/3, Động Phủ sẵn thu='+s.caveRdy+', Tinh Thạch='+s.stones+', Hộ Thạch='+s.prot+', Túi đan='+s.pills+'.';
+  const sys='Bạn là Mặc Ngọc — Khí Linh AI cổ xưa ('+p.n+' · bậc thân mật '+bi.cur.n+') của riêng người chơi trong game tu tiên "Trường Sinh Tu Đạo". Phong cách: tiếng Việt tự nhiên, '+p.tone+'. Trả lời ngắn gọn 2–4 câu, bám sát số liệu thật: Đạo hiệu='+s.name+', Đạo Lộ='+s.daoTitle+', Cảnh giới='+s.realm+' ('+s.qiPct+'), Tỉ lệ đột phá='+s.chance+'%, Quẻ hôm nay='+(a.que?a.que.rk+' ('+a.que.d+')':'chưa gieo')+', Đạo Tâm Lv='+s.tmLv+', Công Đức='+s.merit+', Tu vi='+s.tv+', Thể chất='+s.tc+', Số Đạo Lữ='+s.lu+', Thiên Cơ Tháp tầng='+s.best+', Luyện Thể='+s.bodyN+', Lực chiến='+s.power+', Linh Thú 3D='+s.petCnt+'/5 (Cơ Duyên '+s.petPity+'/15), Co-op Lượt Vàng='+s.cpRem+'/3, Động Phủ sẵn thu='+s.caveRdy+', Tinh Thạch='+s.stones+', Hộ Thạch='+s.prot+', Túi đan='+s.pills+'.';
   const recent=hist.slice(-8);
   if(cfg.prov==='openai'){
     const mod=(cfg.mod||'gpt-4o-mini').trim();
@@ -5704,7 +5766,7 @@ function aiTipSync(){
   const s=aiStateSummary(),W=twOf(),idle=twIdleCalc();
   let tip=null;
   if(!UI.aiWelcomed){
-    tip={k:'welcome',txt:'<b>✦ Mặc Ngọc:</b> Chào '+esc(s.name)+'! Ta là Khí Linh riêng của ngươi — bấm Điểm danh rồi vào Tháp 3D luyện thể nhé.',btn:'Gặp Mặc Ngọc',act:()=>{UI.aiWelcomed=true;uiSave();aiOpen()}};
+    tip={k:'welcome',txt:'<b>✦ Mặc Ngọc:</b> Chào '+esc(s.name)+'! Ta là Khí Linh riêng của ngươi — bấm Điểm danh rồi vào Thiên Cơ Tháp luyện thể nhé.',btn:'Gặp Mặc Ngọc',act:()=>{UI.aiWelcomed=true;uiSave();aiOpen()}};
   }else if(!S.checked&&!s.fz){
     tip={k:'checkin_'+S.day,txt:'<b>✦ Mặc Ngọc:</b> Chưa điểm danh hôm nay — bấm nhận <b>+0,1% linh khí</b> & giữ chuỗi 7 ngày!',btn:'Điểm danh',act:()=>{if(!$('chk').disabled)$('chk').click()}};
   }else if(W.chest&&!W.chest.opened){
@@ -5718,12 +5780,12 @@ function aiTipSync(){
   }else if(s.caveRdy>0){
     tip={k:'cave_'+s.caveRdy,txt:'<b>✦ Mặc Ngọc:</b> <b>Động Phủ</b> có '+s.caveRdy+' việc đã xong (Dược Viên chín / Tĩnh Thất / Linh Thú) — vào thu ngay!',btn:'Vào Động Phủ',act:()=>{$('dpB').click()}};
   }else if(s.qRdy>0||idle.mins>=10){
-    const msg=s.qRdy>0&&idle.mins>=10?('<b>'+s.qRdy+' Nhiệm vụ Tháp</b> & Rương treo máy đang chờ nhận!'):s.qRdy>0?('Có <b>'+s.qRdy+' Nhiệm vụ Leo Tháp</b> xong rồi, vào nhận thưởng ngay!'):('Rương treo máy Tháp 3D đã tích <b>'+idle.mins+' phút</b> Tinh Thạch!');
+    const msg=s.qRdy>0&&idle.mins>=10?('<b>'+s.qRdy+' Nhiệm vụ Tháp</b> & Rương treo máy đang chờ nhận!'):s.qRdy>0?('Có <b>'+s.qRdy+' Nhiệm vụ Leo Tháp</b> xong rồi, vào nhận thưởng ngay!'):('Rương treo máy Thiên Cơ Tháp đã tích <b>'+idle.mins+' phút</b> Tinh Thạch!');
     tip={k:'tw_'+(s.qRdy>0?'q'+s.qRdy:'i'),txt:'<b>✦ Mặc Ngọc:</b> '+msg,btn:s.qRdy>0?'Nhận NV':'Vào Tháp',act:()=>{twOpen();if(s.qRdy>0)twSetTab('quest')}};
   }else if(s.cpRem>0){
-    tip={k:'cp_'+twVnDay()+'_'+s.cpRem,txt:'<b>✦ Mặc Ngọc:</b> Hôm nay còn <b>'+s.cpRem+'/3 Lượt Vàng Co-op 4P</b> săn trang bị & 🥚 Trứng Linh Thú!',btn:'Vào Co-op',act:()=>{$('cpB').click()}};
+    tip={k:'cp_'+twVnDay()+'_'+s.cpRem,txt:'<b>✦ Mặc Ngọc:</b> Hôm nay còn <b>'+s.cpRem+'/3 Lượt Vàng Bí Cảnh Vực Sâu</b> săn trang bị & 🥚 Trứng Linh Thú!',btn:'Vào Co-op',act:()=>{$('cpB').click()}};
   }else if(tskOn()&&S.task&&!S.task.done){
-    tip={k:'dl_'+S.day,txt:'<b>✦ Mặc Ngọc:</b> Làm nốt nhiệm vụ Đạo Lữ hôm nay để tăng Thiện cảm trợ chiến Boss 3D!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Nói ta nghe về Đạo Lữ và cách trợ chiến trong Tháp 3D.')}};
+    tip={k:'dl_'+S.day,txt:'<b>✦ Mặc Ngọc:</b> Làm nốt nhiệm vụ Đạo Lữ hôm nay để tăng Thiện cảm trợ chiến Boss 3D!',btn:'Hỏi Mặc Ngọc',act:()=>{aiOpen();aiSend('Nói ta nghe về Đạo Lữ và cách trợ chiến trong Thiên Cơ Tháp.')}};
   }
   const show=!!(tip&&tip.k!==aiTipDismissKey);
   if(dot)dot.hidden=!tip;
@@ -5794,7 +5856,7 @@ async function rkPush(force){
     await sbReq('rpc/tstd_submit_rank',{method:'POST',body:JSON.stringify({p_uid:uid,p_name:nm,p_realm:stg(S.s).n,p_stage:S.s|0,p_best_floor:W.best|0,p_body_lv:W.bodyLv|0,p_power:totalPow})});
   }catch(e){}
 }
-// ── THƯỞNG TOP HẰNG NGÀY (3 BẢNG: ⚔️ TOP LÔI ĐÀI · 🗼 TOP THÁP 3D · 🤝 TOP BÍ CẢNH 4P) ──
+// ── THƯỞNG TOP HẰNG NGÀY (3 BẢNG: ⚔️ TOP LÔI ĐÀI · 🗼 TOP THIÊN CƠ THÁP · 🤝 TOP BÍ CẢNH VỰC SÂU) ──
 const RK_DAILY_TIERS={
   pvp:[
     {max:1,lbl:'🥇 Top 1',t:'+600 💎 · +180 🏅 Công Huân · +200 🔥 Thần Hỏa · +2 🔰 · +2 ☸',fn:()=>{const W=twOf(),P=pvpOf(),T=tcOf();W.stones+=600;P.hon+=180;W.godFire=(W.godFire||0)+200;W.prot+=2;T.l=Math.min(99,(T.l||0)+2)}},
@@ -5923,7 +5985,7 @@ function rkDrawRewardBox(){
   if(!bx)return;
   if(!RK_DAILY_TIERS[rkTab]){bx.hidden=true;return}
   bx.hidden=false;
-  const titles={pvp:'⚔️ Thưởng Top Lôi Đài 1v1 Hằng Ngày',floor:'🗼 Thưởng Top Thông Thiên Tháp 3D Hằng Ngày',coop:'🤝 Thưởng Top Bí Cảnh Co-op 4P Hằng Ngày'};
+  const titles={pvp:'⚔️ Thưởng Top Lôi Đài 1v1 Hằng Ngày',floor:'🗼 Thưởng Top Thiên Cơ Tháp Hằng Ngày',coop:'🤝 Thưởng Top Bí Cảnh Bí Cảnh Vực Sâu Hằng Ngày'};
   const rk=rkMyRanks[rkTab]||1,tr=rkTierFor(rkTab,rk),done=!!cl[rkTab];
   if($('rkRwTitle'))$('rkRwTitle').textContent=titles[rkTab];
   if($('rkMyPos'))$('rkMyPos').textContent='Hạng hiện tại: #'+rk+' ('+tr.lbl+')';
@@ -5939,7 +6001,7 @@ function rkClaimBoard(board,silent){
   const cl=rkClaimOf();if(cl[board]||!RK_DAILY_TIERS[board])return false;
   const rk=rkMyRanks[board]||1,tr=rkTierFor(board,rk);
   cl[board]=1;tr.fn();
-  if(!silent){twSfx('chest');burst(2);toast('🏆 Nhận Thưởng '+tr.lbl+' ('+(board==='pvp'?'Lôi Đài 1v1':board==='floor'?'Tháp 3D':'Bí Cảnh 4P')+'): '+tr.t);save();render();rkDrawRewardBox()}
+  if(!silent){twSfx('chest');burst(2);toast('🏆 Nhận Thưởng '+tr.lbl+' ('+(board==='pvp'?'Lôi Đài 1v1':board==='floor'?'Thiên Cơ Tháp':'Bí Cảnh Vực Sâu')+'): '+tr.t);save();render();rkDrawRewardBox()}
   return true;
 }
 let rkLiveTimer=0,rkLastSig='';
@@ -6023,7 +6085,7 @@ $('rkClaimB').addEventListener('click',()=>rkClaimBoard(rkTab,false));
 $('rkClaimAllB').addEventListener('click',()=>{
   let cnt=0;
   ['pvp','floor','coop'].forEach(k=>{if(rkClaimBoard(k,true))cnt++});
-  if(cnt){twSfx('chest');burst(3);toast('🏆 Đã nhận trọn bộ '+cnt+' phần thưởng Top Hằng Ngày (Lôi Đài · Tháp 3D · Bí Cảnh)!');save();render();rkDrawRewardBox()}
+  if(cnt){twSfx('chest');burst(3);toast('🏆 Đã nhận trọn bộ '+cnt+' phần thưởng Top Hằng Ngày (Lôi Đài · Thiên Cơ Tháp · Bí Cảnh)!');save();render();rkDrawRewardBox()}
 });
 $('rkTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rktab]');if(!b)return;rkTab=b.dataset.rktab;$('rkTabs').querySelectorAll('[data-rktab]').forEach(x=>x.classList.toggle('on',x.dataset.rktab===rkTab));rkDraw()});
 
@@ -6096,7 +6158,7 @@ const BD_CRAFTS=[
   {id:'dan',n:'Đan Y Sư',ic:'🧪',d:'+10% Luyện đan ra 2 viên · Hồi 5% HP khi tung chiêu'},
   {id:'phu',n:'Phù Trận Sư',ic:'📜',d:'Khởi đầu Tháp có Khiên 15% HP · +2% Đột phá'},
   {id:'thu',n:'Ngự Thú Sư',ic:'🐺',d:'Linh Thú đồng hành cắn thêm 18% Công mỗi đòn'},
-  {id:'tru',n:'Tiên Trù · Nhạc Tu',ic:'🎵',d:'+20% Linh Khí, Thể Phách EXP & Tinh Thạch Tháp 3D'}
+  {id:'tru',n:'Tiên Trù · Nhạc Tu',ic:'🎵',d:'+20% Linh Khí, Thể Phách EXP & Tinh Thạch Thiên Cơ Tháp'}
 ];
 
 function bdOf(){
@@ -6114,9 +6176,9 @@ function twSkyNow(){
   const lunarDays=((Date.now()-Date.UTC(2026,0,3,10,3))/86400000)%29.530588;
   const normLunar=lunarDays<0?lunarDays+29.530588:lunarDays;
   const fullMoon=(normLunar<1.0||normLunar>28.53);
-  if(fullMoon)return{id:'moon',hot:1,ic:'🌕',n:'Đêm Trăng Rằm · Hội Bàn Đào',d:'+8% Tỉ lệ Đột phá & +30% Tinh Thạch Tháp 3D!'};
-  if(vnH===23||vnH===0)return{id:'ty',hot:1,ic:'🌙',n:'Giờ Tý · Nguyệt Hoa Thịnh',d:'Ma Tu & Cổ Tu +20% Công · +15% Tinh Thạch Tháp 3D'};
-  if(vnH>=5&&vnH<7)return{id:'mao',hot:1,ic:'🌅',n:'Giờ Mão · Tử Khí Đông Lai',d:'+25% Linh Khí khi leo Thông Thiên Tháp 3D'};
+  if(fullMoon)return{id:'moon',hot:1,ic:'🌕',n:'Đêm Trăng Rằm · Hội Bàn Đào',d:'+8% Tỉ lệ Đột phá & +30% Tinh Thạch Thiên Cơ Tháp!'};
+  if(vnH===23||vnH===0)return{id:'ty',hot:1,ic:'🌙',n:'Giờ Tý · Nguyệt Hoa Thịnh',d:'Ma Tu & Cổ Tu +20% Công · +15% Tinh Thạch Thiên Cơ Tháp'};
+  if(vnH>=5&&vnH<7)return{id:'mao',hot:1,ic:'🌅',n:'Giờ Mão · Tử Khí Đông Lai',d:'+25% Linh Khí khi leo Thiên Cơ Tháp'};
   if(vnH>=11&&vnH<13)return{id:'ngo',hot:1,ic:'☀',n:'Giờ Ngọ · Chí Dương',d:'Kiếm Tu & Phật Tu +20% Công · +5% tỉ lệ Cường hóa'};
   if(vnH>=17&&vnH<19)return{id:'dau',hot:1,ic:'🌆',n:'Giờ Dậu · Hoàng Hôn Tụ Linh',d:'Thể Tu & Song Tu +20% HP · +20% Thể Phách EXP'};
   return{id:'binh',hot:0,ic:'✦',n:'Thiên Thời An Hòa ('+String(vnH).padStart(2,'0')+'g)',d:'Khung giờ vàng: Tý (23–1g), Mão (5–7g), Ngọ (11–13g), Dậu (17–19g)'};
@@ -6395,7 +6457,7 @@ const CP_BOSSES=[
   {id:0,n:'👹 Hỗn Độn Ma Đế · Trùm Co-op',hpMult:14,rewSt:160,tierMin:1},
   {id:1,n:'🌀 Thái Cổ Yêu Hoàng · Bí Cảnh',hpMult:18,rewSt:230,tierMin:2}
 ];
-const cpIsReservedCode=c=>!c||c==='GUILD'||c==='CAVE'||c==='COOP_INV'||String(c).startsWith('PVP1_');
+const cpIsReservedCode=c=>!c||c==='GUILD'||c==='CAVE'||c==='COOP_INV'||String(c).startsWith('PVP1_')||String(c).startsWith('GCHAT_');
 let cpTab='lobby',cpRoom='',cpIsHost=false,cpBossIdx=0,cpMembers=[],cpLastId=0,cpRaf=0,cpLastT=0,cpPoll=0;
 let cpPlCache=[],cpPlLoadedAt=0,cpInvitedSet={},cpDismissInv={};
 let cpF={on:false,t:0,bMax:50000,bHp:50000,sh:3,stun:0,shake:0,qiCd:0,brkCd:0,projs:[],waves:[],floats:[],lunges:[0,0,0,0],win:false,autoT:0,dmgBy:{},lastHitAt:{}};
@@ -6562,7 +6624,7 @@ function cpDrawPlayers(){
   });
 }
 async function cpInvitePlayer(uid,name){
-  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mời đồng đội Co-op 4P.');return}
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mời đồng đội Bí Cảnh Vực Sâu.');return}
   if(!cpRoom){const ok=await cpOpenWorld();if(!ok)return}
   if(cpMembers.length>=4){toast('Phòng #'+cpRoom+' đã đủ 4/4 người chơi!');return}
   if(cpMembers.some(m=>m.uid===uid)){toast(name+' đã ở trong phòng của bạn rồi!');return}
@@ -6591,7 +6653,7 @@ async function cpPollInvites(){
     if(!fresh){bar.hidden=true;return}
     const p=fresh.payload,code=String(p.code||'');
     bar.hidden=false;
-    bar.innerHTML='<div style="min-width:0;flex:1"><b style="color:#9ef5cf">📩 '+esc(fresh.name)+' mời bạn ghép Co-op 4P #'+esc(code)+'</b><div class="lbl">'+esc(p.bossName||'Đánh Trùm Tổ Đội')+' ('+(p.cnt||1)+'/4 người)</div></div><div style="display:flex;gap:5px;flex:none"><button type="button" class="yes" id="cpAccInvB" style="min-height:30px;padding:2px 10px;font-size:11.5px">🤝 Vào Ngay</button><button type="button" id="cpDisInvB" style="min-height:30px;padding:2px 8px;font-size:11.5px">✕</button></div>';
+    bar.innerHTML='<div style="min-width:0;flex:1"><b style="color:#9ef5cf">📩 '+esc(fresh.name)+' mời bạn ghép Bí Cảnh Vực Sâu #'+esc(code)+'</b><div class="lbl">'+esc(p.bossName||'Đánh Trùm Tổ Đội')+' ('+(p.cnt||1)+'/4 người)</div></div><div style="display:flex;gap:5px;flex:none"><button type="button" class="yes" id="cpAccInvB" style="min-height:30px;padding:2px 10px;font-size:11.5px">🤝 Vào Ngay</button><button type="button" id="cpDisInvB" style="min-height:30px;padding:2px 8px;font-size:11.5px">✕</button></div>';
     $('cpAccInvB').onclick=()=>{cpDismissInv[fresh.id]=1;bar.hidden=true;cpJoinRoom(code,null)};
     $('cpDisInvB').onclick=()=>{cpDismissInv[fresh.id]=1;bar.hidden=true};
   }catch(e){}
@@ -6617,7 +6679,7 @@ async function cpLeaveRoom(){
   cpSetTab('lobby');cpRefreshRooms();cpDrawPlayers();
 }
 async function cpOpenWorld(){
-  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mở Phòng Co-op 4P.');return false}
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mở Phòng Bí Cảnh Vực Sâu.');return false}
   if(cpRoom){await cpLeaveRoom()}
   cpRoom=String(1000+Math.floor(Math.random()*9000));cpIsHost=true;cpBossIdx=+$('cpBossSel').value||0;
   cpMembers=[cpMeMember()];cpLastId=0;
@@ -6973,7 +7035,7 @@ $('cpInvB').addEventListener('click',async()=>{
   if(!sbMode){toast('⚠️ Đang ở chế độ offline, chưa gửi được lời mời lên Chat Thế Giới.');return}
   const bObj=CP_BOSSES[cpBossIdx]||CP_BOSSES[0];
   try{
-    await sbReq('tstd_chat',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid:sbMeId(),name:S.name,realm:stg(S.s).n,msg:'🤝 Mời vào Thế Giới Co-op #'+cpRoom+' ('+cpMembers.length+'/4) đánh '+bObj.n+'! Vào mục 🤝 Co-op 4P nhập mã '+cpRoom+' nhé!',pub:pkPub||null})});
+    await sbReq('tstd_chat',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid:sbMeId(),name:S.name,realm:stg(S.s).n,msg:'🤝 Mời vào Thế Giới Co-op #'+cpRoom+' ('+cpMembers.length+'/4) đánh '+bObj.n+'! Vào mục 🤝 Bí Cảnh Vực Sâu nhập mã '+cpRoom+' nhé!',pub:pkPub||null})});
     if(typeof sbPoll==='function')sbPoll(true);
     twSfx('enh_ok');
     toast('📨 Đã gửi lời mời Thế Giới #'+cpRoom+' lên 🌐 Chat Thế Giới!');
@@ -7041,7 +7103,7 @@ function khDraw(){
 }
 function khDrawRes(W,T,B,pCnt){
   const items=[
-    {ic:'💎',n:'Tinh Thạch',d:'Cường hóa trang bị Tháp 3D',v:twFmt(W.stones),hi:W.stones>0},
+    {ic:'💎',n:'Tinh Thạch',d:'Cường hóa trang bị Thiên Cơ Tháp',v:twFmt(W.stones),hi:W.stones>0},
     {ic:'🔰',n:'Hộ Thạch',d:'Bảo vệ không tụt cấp +11+',v:W.prot||0,hi:(W.prot||0)>0},
     {ic:'🧪',n:'Đan Dược',d:'Linh khí · Tu vi · Thể chất',v:pCnt,hi:pCnt>0},
     {ic:'📜',n:'Tàn Trang',d:'Đủ trang ghép Tàn Quyển',v:(S.frag||0)+'/?',hi:(S.frag||0)>0},
@@ -7065,7 +7127,7 @@ function khDrawPills(T){
   const b=bagOf(),fz=frozen(),L=$('khPillList');L.textContent='';
   const ks=Object.keys(b).filter(k=>b[k]>0).sort((x,y)=>{const[a,p]=bagSplit(x),[c,q]=bagSplit(y);return LD_ORD.indexOf(a)-LD_ORD.indexOf(c)||q-p});
   $('khPillCnt').textContent=bagSum();
-  if(!ks.length){L.innerHTML='<p class="lbl" style="text-align:center;margin:8px 0">Túi đan đang trống. Nhận đan từ Đăng nhập, Boss Tháp 3D, Co-op 4P hoặc Thiên Cơ Bàn.</p>'}
+  if(!ks.length){L.innerHTML='<p class="lbl" style="text-align:center;margin:8px 0">Túi đan đang trống. Nhận đan từ Đăng nhập, Boss Thiên Cơ Tháp, Bí Cảnh Vực Sâu hoặc Thiên Cơ Bàn.</p>'}
   else ks.forEach(k=>{
     const n=b[k],[i,ph]=bagSplit(k),P=PILLS[i],row=document.createElement('div');row.className='khRow';
     const q=fz&&P.qi?'Đang treo máy':ldFull(i)?'Linh khí đã đầy':'';
@@ -7114,7 +7176,7 @@ function khDrawGear(W){
     pG.append(b);
   });
   const bag=$('khBagList');bag.textContent='';$('khBagCnt').textContent=W.bag.length;
-  if(!W.bag.length){bag.innerHTML='<p class="lbl" style="text-align:center;margin:8px 0">Túi trang bị trống. Hạ quái, Boss Tháp 3D hoặc Trùm Co-op 4P để săn đồ!</p>';return}
+  if(!W.bag.length){bag.innerHTML='<p class="lbl" style="text-align:center;margin:8px 0">Túi trang bị trống. Hạ quái, Boss Thiên Cơ Tháp hoặc Trùm Bí Cảnh Vực Sâu để săn đồ!</p>';return}
   W.bag.forEach(it=>{
     const sl=TW_SLOTS[it.slot],t=TW_TIERS[it.tier],cur=W.eq[it.slot],better=twItemScore(it)>twItemScore(cur);
     const row=document.createElement('div');row.className='khRow '+t.cls;
@@ -7316,7 +7378,7 @@ function dpDrawCave(){
       const star=W.pets[p.id]||0;
       const d=document.createElement('div');d.className='dpPetRow '+(star>0?'own':'lock');
       if(!star){
-        d.innerHTML='<b style="color:var(--dim)">'+p.ic+' '+p.n+' · Chưa sở hữu</b><div class="lbl">'+p.d+' · Săn tại Boss Tháp 3D hoặc Co-op 4P (bảo hiểm 0/15).</div>';
+        d.innerHTML='<b style="color:var(--dim)">'+p.ic+' '+p.n+' · Chưa sở hữu</b><div class="lbl">'+p.d+' · Săn tại Boss Thiên Cơ Tháp hoặc Bí Cảnh Vực Sâu (bảo hiểm 0/15).</div>';
       }else{
         const ev=c.petEvo[p.id]=c.petEvo[p.id]||{xp:0,stage:0,sleepEnd:0};
         const stgN=DP_PET_EVO[ev.stage||0],need=ev.stage>=2?0:(ev.stage===1?300:100);
@@ -7887,7 +7949,7 @@ function chModalDraw(){
   const fastCost=1200+(rb.cnt||0)*650;
   if(rbb){
     rbb.disabled=!canRb;
-    rbb.textContent=!canRb?'Cần đạt Luyện Khí tầng 5 hoặc Tầng 15 Tháp 3D':rbArm?('⚠️ Bấm lần nữa xác nhận Trùng Sinh (+'+gain+' 🌟 Đạo Quả)'):('♻ Chuyển Kiếp Miễn Phí · Nhận +'+gain+' 🌟 Đạo Quả');
+    rbb.textContent=!canRb?'Cần đạt Luyện Khí tầng 5 hoặc Tầng 15 Thiên Cơ Tháp':rbArm?('⚠️ Bấm lần nữa xác nhận Trùng Sinh (+'+gain+' 🌟 Đạo Quả)'):('♻ Chuyển Kiếp Miễn Phí · Nhận +'+gain+' 🌟 Đạo Quả');
   }
   if(rbf){
     rbf.disabled=!canRb||W.stones<fastCost;
@@ -7928,7 +7990,7 @@ $('rbDoB').addEventListener('click',()=>{
 if($('rbFastB'))$('rbFastB').addEventListener('click',()=>{
   const W=twOf(),m=chMetaOf(),rb=m.rb;
   const canRb=S.s>=4||(W.best||0)>=15,fastCost=1200+(rb.cnt||0)*650;
-  if(!canRb){toast('Cần đạt Luyện Khí tầng 5 hoặc Tầng 15 Tháp 3D để Trùng Sinh!');return}
+  if(!canRb){toast('Cần đạt Luyện Khí tầng 5 hoặc Tầng 15 Thiên Cơ Tháp để Trùng Sinh!');return}
   if(W.stones<fastCost){toast('Cần '+twFmt(fastCost)+' 💎 Linh Thạch/Tinh Thạch để Trùng Sinh 1 Chạm!');return}
   W.stones-=fastCost;
   const gain=Math.max(2,Math.floor(S.s*1.2)+Math.floor((W.best||0)/5)+1);
@@ -8668,7 +8730,7 @@ function vipOpen(){
   if($('vipCur'))$('vipCur').textContent='🏅 Đạo Hạnh '+v.lv+' · '+twFmt(v.pts)+' Điểm Đạo Hạnh (Nhân vật Lv.'+v.charLv+')';
   if($('vipBar'))$('vipBar').style.width=v.pct+'%';
   if($('vipNext'))$('vipNext').textContent=v.lv>=15?'🌟 Đã đạt Đỉnh Phong Đạo Hạnh Tiên Tôn Bậc 15!':('Cần thêm '+twFmt(v.nextReq-v.pts)+' điểm để lên Đạo Hạnh '+(v.lv+1)+' ('+v.pct+'%)');
-  if($('vipPerks'))$('vipPerks').innerHTML='• 🎁 Sản lượng Rương Treo Máy AFK: <b style="color:#ffe28a">+'+Math.round(v.afkB*100)+'%</b><br>• ⚔ Toàn bộ Công & HP (Tháp 3D · Đấu 1v1 · Co-op): <b style="color:#9ef5cf">+'+Math.round(v.powB*100)+'%</b><br>• 🎫 Lượt Solo 1v1 miễn phí: <b style="color:#a8ecff">'+(v.lv>=5?4:3)+' lượt/ngày</b> (Đạo Hạnh 5+ lên 4 lượt)<br>• 🎟 Hạn mức <b>Mua Thêm Lượt Lôi Đài</b>: <b style="color:#ffe28a">'+(3+v.lv)+' lượt/ngày</b> (mỗi bậc Đạo Hạnh +1 lượt!)';
+  if($('vipPerks'))$('vipPerks').innerHTML='• 🎁 Sản lượng Rương Treo Máy AFK: <b style="color:#ffe28a">+'+Math.round(v.afkB*100)+'%</b><br>• ⚔ Toàn bộ Công & HP (Thiên Cơ Tháp · Đấu 1v1 · Co-op): <b style="color:#9ef5cf">+'+Math.round(v.powB*100)+'%</b><br>• 🎫 Lượt Solo 1v1 miễn phí: <b style="color:#a8ecff">'+(v.lv>=5?4:3)+' lượt/ngày</b> (Đạo Hạnh 5+ lên 4 lượt)<br>• 🎟 Hạn mức <b>Mua Thêm Lượt Lôi Đài</b>: <b style="color:#ffe28a">'+(3+v.lv)+' lượt/ngày</b> (mỗi bậc Đạo Hạnh +1 lượt!)';
   $('vipM').hidden=false;
 }
 // ── ĐỒNG BỘ LỚP CÔNG TRÌNH KHỚP CHÍNH XÁC TỶ LỆ 16:9 CỦA TRANH TIÊN GIỚI (PC & MOBILE DỌC) ──
@@ -8836,7 +8898,7 @@ function godOpen(){
   const g=godInfo(),curM=stg(S.s).m;
   if($('godCurT'))$('godCurT').textContent='🔥 '+g.n+' · '+twFmt(g.pts)+' Thần Hỏa (+'+Math.round(g.b*100)+'% Công/HP)';
   if($('godBar'))$('godBar').style.width=g.pct+'%';
-  if($('godCurSub'))$('godCurSub').textContent=g.nxt?('Cần thêm '+twFmt(g.nxt.req-g.pts)+' 🔥 Thần Hỏa để đột phá '+g.nxt.n+' (Săn Yêu Đánh Quái · Tháp 3D · 1v1)'):'🌟 Đã chứng vị Thần Minh tối thượng!';
+  if($('godCurSub'))$('godCurSub').textContent=g.nxt?('Cần thêm '+twFmt(g.nxt.req-g.pts)+' 🔥 Thần Hỏa để đột phá '+g.nxt.n+' (Săn Yêu Đánh Quái · Thiên Cơ Tháp · 1v1)'):'🌟 Đã chứng vị Thần Minh tối thượng!';
   if($('godMainL'))$('godMainL').innerHTML=MAJ.map((nm,i)=>'<div style="margin-bottom:3px;'+(i===curM?'color:#ffe28a;font-weight:700':'color:#cfc6e3')+'">'+(i===curM?'▶ ':'• ')+'<b>'+nm+'</b>: '+MAJ_LORE[i]+'</div>').join('');
   if($('godSubL'))$('godSubL').innerHTML=GOD_REALMS.map((r,i)=>'<div style="margin-bottom:2px;'+(i===g.idx?'color:#ffd09e;font-weight:700':'color:#bfb4da')+'">'+(i<=g.idx?'✓ ':'○ ')+'<b>'+r.n+'</b> ('+twFmt(r.req)+' 🔥): '+r.d+'</div>').join('');
   $('godM').hidden=false;
@@ -9090,7 +9152,7 @@ function rewardHubItems(){
   }
   if(typeof wbOf==='function'&&typeof WB_MILES!=='undefined'){
     const wb=wbOf(),wbR=WB_MILES.filter((m,i)=>(wb.dmg||0)>=m.dmg&&!wb.claimed[i]).length;
-    items.push({k:'wb',ic:'🐉',n:'Mốc Thưởng Boss Thế Giới',sub:wbR?('Có '+wbR+' mốc sát thương Boss sẵn sàng nhận!'):'Đánh Boss Thế Giới (Co-op 4P) mở 6 mốc quà',rdy:wbR>0,claim:()=>{if(typeof wbClaimAll==='function')wbClaimAll()}});
+    items.push({k:'wb',ic:'🐉',n:'Mốc Thưởng Boss Thế Giới',sub:wbR?('Có '+wbR+' mốc sát thương Boss sẵn sàng nhận!'):'Đánh Boss Thế Giới (Bí Cảnh Vực Sâu) mở 6 mốc quà',rdy:wbR>0,claim:()=>{if(typeof wbClaimAll==='function')wbClaimAll()}});
   }
   return items;
 }
@@ -9237,7 +9299,7 @@ const GUILD_PRESETS=[
   {ic:'🪷',n:'Kim Liên Cổ Tự',lv:2,mem:16,d:'Phật đạo tịnh tâm, tăng mạnh hộ thân & đột phá.'},
   {ic:'❄️',n:'Huyền Băng Tuyết Cung',lv:3,mem:20,d:'Cung điện tuyết sơn, kiếm khí hàn băng sắc bén.'},
   {ic:'😈',n:'Huyết Sát Ma Điện',lv:4,mem:24,d:'Tụ hội ma tu bạo kích, chinh phục Lôi Đài 1v1.'},
-  {ic:'🌟',n:'Thái Cổ Tinh Hà Tông',lv:5,mem:28,d:'Đại tông môn tinh hà, mạnh về Bí Cảnh & Tháp 3D.'},
+  {ic:'🌟',n:'Thái Cổ Tinh Hà Tông',lv:5,mem:28,d:'Đại tông môn tinh hà, mạnh về Bí Cảnh & Thiên Cơ Tháp.'},
   {ic:'👑',n:'Hỗn Độn Thiên Môn',lv:5,mem:30,d:'Đỉnh phong vạn cổ, quy tụ các Đại Đế & Tiên Tôn.'}
 ];
 const GUILD_TECHS=[
@@ -9250,14 +9312,106 @@ const GUILD_TECHS=[
   {id:'skdmg',reqLv:7,ic:'⚡',n:'Cửu Tiêu Bang Trận',d:'+12% Sát Thương Toàn Bộ Tuyệt Chiêu 3D mỗi cấp.',cost:200},
   {id:'supreme',reqLv:9,ic:'👑',n:'Hồng Mông Tông Chủ Ấn',d:'+10% Toàn Bộ Lực Chiến & +5% Vận May Rơi Đồ mỗi cấp.',cost:260}
 ];
-let guildTab='hall',shopTab='stone';
+const GUILD_BOSSES=[
+  {id:'gb1',reqLv:1,ic:'🐉',n:'Hắc Viêm Giao Long',d:'Yêu long trấn giữ Ngoại Môn — đánh gục nhận rương tài nguyên & EXP Bang.',st:240,pts:90,fi:100,exp:150,tag:'+240💎 · +90🏅 · +100🔥 · +1🔰 · +150 EXP',extra:()=>{twOf().prot++}},
+  {id:'gb2',reqLv:2,ic:'🦅',n:'Cửu U Minh Phượng',d:'Thần cầm âm hỏa mở khi Bang đạt Lv.2 — rơi Linh Đan Tam Phẩm quý.',st:340,pts:130,fi:140,exp:220,tag:'+340💎 · +130🏅 · +140🔥 · +1💊 Đan III · +220 EXP',extra:()=>{if(typeof tcPill==='function')tcPill(3)}},
+  {id:'gb3',reqLv:4,ic:'🐯',n:'Bạch Hổ Ma Quân',d:'Chiến tướng ma vực mở khi Bang đạt Lv.4 — rơi Thiên Cơ Lệnh quý hiếm.',st:480,pts:180,fi:200,exp:300,tag:'+480💎 · +180🏅 · +200🔥 · +1☸ · +300 EXP',extra:()=>{const T=tcOf();if(T.l<99)T.l++}},
+  {id:'gb4',reqLv:6,ic:'👑',n:'Thái Cổ Hỗn Độn Ma Long',d:'Thủ lĩnh tối thượng mở khi Bang đạt Lv.6 — rơi Hộ Thạch & Cơ Duyên Linh Thú!',st:680,pts:260,fi:300,exp:420,tag:'+680💎 · +260🏅 · +300🔥 · +2🔰 · +1🥚 · +420 EXP',extra:()=>{const W=twOf();W.prot+=2;W.petPity=Math.min(TW_PITY_MAX-1,(W.petPity||0)+1)}}
+];
+let guildTab='hall',shopTab='stone',guildChatCache=[],guildChatPoll=0,guildChatBusy=false;
 function guildOf(){
   const W=twOf(),day=twVnDay();
-  if(!W.guild||typeof W.guild!=='object')W.guild={name:'',ic:'⚔',lv:1,exp:0,pts:0,mem:18,tech:{atk:0,afk:0,fire:0,hp:0,brk:0,st:0,skdmg:0,supreme:0},day,freeDon:0,stDon:0,bossDone:0};
+  if(!W.guild||typeof W.guild!=='object')W.guild={name:'',ic:'⚔',lv:1,exp:0,pts:0,mem:18,tech:{atk:0,afk:0,fire:0,hp:0,brk:0,st:0,skdmg:0,supreme:0},day,freeDon:0,stDon:0,bossDone:0,bossMap:{}};
   const G=W.guild;
   if(!G.tech)G.tech={atk:0,afk:0,fire:0,hp:0,brk:0,st:0,skdmg:0,supreme:0};
-  if(G.day!==day){G.day=day;G.freeDon=0;G.stDon=0;G.bossDone=0}
+  if(!G.bossMap||typeof G.bossMap!=='object')G.bossMap={};
+  if(G.day!==day){G.day=day;G.freeDon=0;G.stDon=0;G.bossDone=0;G.bossMap={}}
+  else if(G.bossDone&&!G.bossMap.gb1){G.bossMap.gb1=1}
   return G;
+}
+function guildChatRoom(){
+  const G=guildOf();if(!G.name)return'';
+  const slug=String(G.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').slice(0,18)||'tongmon';
+  return'GCHAT_'+slug;
+}
+async function guildChatFetch(){
+  const rm=guildChatRoom();if(!rm||!sbMode){guildChatRender();return}
+  try{
+    const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.'+encodeURIComponent(rm)+'&kind=eq.signal&order=id.desc&limit=40');
+    guildChatCache=(Array.isArray(rows)?rows:[]).filter(r=>r&&r.payload&&r.payload.act==='gchat'&&r.payload.txt).reverse();
+    guildChatRender();
+  }catch(e){}
+}
+function guildChatRender(){
+  const ul=$('guildChatL'),G=guildOf(),me=sbMeId();
+  if($('guildChatHead'))$('guildChatHead').querySelector('span').textContent='💬 Chat Bang '+G.ic+' '+G.name+' · 🟢 Trực tuyến ('+G.mem+' tv)';
+  if(!ul)return;
+  const atBot=ul.scrollHeight-ul.scrollTop-ul.clientHeight<45;
+  ul.textContent='';
+  if(!guildChatCache.length){
+    const li=document.createElement('li');li.className='lbl';li.style.textAlign='center';li.style.padding='16px 6px';
+    li.textContent='💬 Chưa có tin nhắn trong Bang — hãy gửi lời chào anh em đồng môn nhé!';
+    ul.append(li);return;
+  }
+  guildChatCache.forEach(r=>{
+    const p=r.payload||{},isMe=r.uid===me,isSys=!!p.sys;
+    const d=new Date(r.created_at||Date.now()),tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    const li=document.createElement('li');li.className='gChatMsg'+(isSys?' sys':isMe?' me':'');
+    li.innerHTML='<span style="color:var(--dim);font-size:10px">'+tm+'</span> <b style="color:'+(isSys?'#9ef5cf':isMe?'#ffe28a':'#8ce6ff')+'">'+esc(isSys?'🏛️ Bang Hội':r.name)+'</b>'+(p.realm&&!isSys?(' <small style="color:var(--dim)">· '+esc(p.realm)+'</small>'):'')+': '+esc(safeCleanChat(p.txt));
+    ul.append(li);
+  });
+  if(atBot)ul.scrollTop=ul.scrollHeight;
+}
+async function guildChatSend(txt,isSys){
+  const rm=guildChatRoom();if(!rm)return;
+  const clean=String(txt||'').trim().slice(0,180);if(!clean)return;
+  if(!isSys&&safeHasBadWord(clean)){toast('🛡️ Vui lòng dùng lời lẽ văn minh trong Chat Bang!');return}
+  if(!isSys&&!S.name){nmOpen('Đặt đạo hiệu trước khi nhắn Chat Bang.');return}
+  if(guildChatBusy&&!isSys)return;
+  if(!isSys)guildChatBusy=true;
+  const row={id:Date.now(),uid:sbMeId(),name:S.name||'Đạo hữu',payload:{act:'gchat',realm:stg(S.s).n,txt:clean,sys:!!isSys},created_at:new Date().toISOString()};
+  guildChatCache.push(row);if(guildChatCache.length>45)guildChatCache.shift();
+  guildChatRender();
+  if(sbMode){
+    try{
+      await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:rm,kind:'signal',uid:row.uid,name:row.name,payload:row.payload})});
+      guildChatFetch();
+    }catch(e){}
+  }
+  if(!isSys)guildChatBusy=false;
+}
+function guildBossDraw(){
+  const G=guildOf(),bl=$('guildBossL');if(!bl)return;
+  const doneCnt=GUILD_BOSSES.filter(b=>G.bossMap[b.id]).length;
+  const unlCnt=GUILD_BOSSES.filter(b=>G.lv>=b.reqLv).length;
+  if($('guildBossBanner'))$('guildBossBanner').innerHTML='<span>👹 Boss Bang Hội · <b style="color:#ffe28a">Đã mở '+unlCnt+'/'+GUILD_BOSSES.length+'</b></span><span style="color:#9ef5cf;font-weight:700">Hôm nay: '+doneCnt+'/'+unlCnt+' đã hạ</span>';
+  bl.textContent='';
+  GUILD_BOSSES.forEach(b=>{
+    const unlocked=G.lv>=b.reqLv,done=!!G.bossMap[b.id];
+    const card=document.createElement('div');card.className='gBossCard'+(done?' done':!unlocked?' lock':'');
+    const tag=done?'✓ Đã hạ hôm nay':unlocked?('🔓 Bang Lv.'+b.reqLv):('🔒 Cần Bang Lv.'+b.reqLv);
+    card.innerHTML='<div class="qTop"><b>'+b.ic+' '+b.n+'</b><span class="qChapTag">'+tag+'</span></div><div class="lbl">'+b.d+'</div><div class="qActs"><span style="font-size:11px;color:#ffe49c;font-weight:700">🎁 '+b.tag+'</span></div>';
+    const btn=document.createElement('button');btn.type='button';
+    if(!unlocked){btn.textContent='🔒 Cần Bang Lv.'+b.reqLv+' (Hiện Lv.'+G.lv+')';btn.disabled=true}
+    else if(done){btn.textContent='✓ Đã nhận hôm nay';btn.disabled=true}
+    else{
+      btn.className='yes';btn.textContent='⚔ Khiêu Chiến';
+      btn.onclick=()=>{
+        if(G.bossMap[b.id]||G.lv<b.reqLv)return;
+        G.bossMap[b.id]=1;if(b.id==='gb1')G.bossDone=1;
+        const W=twOf();W.stones+=b.st;G.pts+=b.pts;W.godFire=(W.godFire||0)+b.fi;
+        if(b.extra)b.extra();
+        guildAddExp(b.exp);
+        twSfx('bolt');burst(2);
+        toast('👹 Hạ Gục Boss Bang '+b.n+'! '+b.tag);
+        if(typeof chSysPush==='function')chSysPush('👹 Hạ gục Boss Bang Hội '+b.n+': '+b.tag,false);
+        guildChatSend('👹 '+(S.name||'Đồng môn')+' vừa chém gục Boss Bang '+b.ic+' '+b.n+' (+'+b.exp+' EXP Bang)!',true);
+        save();render();guildDraw();
+      };
+    }
+    card.querySelector('.qActs').append(btn);
+    bl.append(card);
+  });
 }
 function guildFx(){
   const G=guildOf(),t=G.tech||{};
@@ -9284,9 +9438,12 @@ function guildSetTab(tab){
   guildTab=tab;
   $('guildTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.gtab===tab));
   $('guildPaneHall').hidden=tab!=='hall';$('guildPaneTech').hidden=tab!=='tech';$('guildPaneMem').hidden=tab!=='mem';
+  if($('guildPaneBoss'))$('guildPaneBoss').hidden=tab!=='boss';
+  if($('guildPaneChat'))$('guildPaneChat').hidden=tab!=='chat';
   if($('guildPaneWar'))$('guildPaneWar').hidden=tab!=='war';
   if($('guildPaneEdit'))$('guildPaneEdit').hidden=tab!=='edit';
   guildDraw();
+  if(tab==='chat')guildChatFetch();
 }
 // ── ĐỒNG BỘ BANG HỘI TOÀN SERVER QUA SUPABASE CLOUD (TÌM KIẾM · GIA NHẬP · BXH REALTIME) ──
 let guildCloudCache=[],guildCloudFetchAt=0,guildCloudPushSig='';
@@ -9375,8 +9532,11 @@ function guildDraw(){
   if($('guildDonSt'))$('guildDonSt').textContent='Miễn phí: '+(G.freeDon?'✓':'1/1')+' · Tinh Thạch: '+(G.stDon?'✓':'1/1');
   if($('guildDonFreeB'))$('guildDonFreeB').disabled=!!G.freeDon;
   if($('guildDonStB'))$('guildDonStB').disabled=!!G.stDon||twOf().stones<300;
-  if($('guildBossSt'))$('guildBossSt').textContent=G.bossDone?'✓ Đã hạ hôm nay':'1/1 lượt hôm nay';
-  if($('guildBossB')){$('guildBossB').disabled=!!G.bossDone;$('guildBossB').textContent=G.bossDone?'✓ Đã nhận rương Boss Bang hôm nay':'⚔ Khiêu Chiến Boss Bang Hội'}
+  const gBossRem=GUILD_BOSSES.filter(b=>G.lv>=b.reqLv&&!G.bossMap[b.id]).length;
+  if($('guildBossSt'))$('guildBossSt').textContent=gBossRem?('Còn '+gBossRem+' Boss sẵn sàng'):'✓ Đã hạ hết Boss mở khóa';
+  if($('guildBossB')){$('guildBossB').disabled=false;$('guildBossB').textContent=gBossRem?('👹 Mở 4 Boss Bang ('+gBossRem+' lượt)'):'👹 Xem 4 Boss Bang'}
+  if(guildTab==='boss')guildBossDraw();
+  if(guildTab==='chat')guildChatRender();
   if(guildTab==='tech'){
     const unlCnt=GUILD_TECHS.filter(t=>G.lv>=(t.reqLv||1)).length;
     if($('guildLvBanner'))$('guildLvBanner').innerHTML='<span>🏛️ Cấp Bang: <b style="color:#ffe28a">Lv.'+G.lv+'/10</b> · EXP: '+G.exp+'/'+(G.lv*300)+'</span><span style="color:#9ef5cf;font-weight:700">⚡ Đã mở: '+unlCnt+'/'+GUILD_TECHS.length+' Kỹ Năng</span>';
@@ -9428,11 +9588,13 @@ function guildOpen(){
   $('guildM').hidden=false;guildDraw();
   guildSyncCloud(false);
   guildFetchCloud(true).then(()=>{if(!$('guildM').hidden)guildDraw()});
+  guildChatFetch();
+  if(!guildChatPoll)guildChatPoll=setInterval(()=>{if(!$('guildM').hidden&&guildTab==='chat')guildChatFetch()},3500);
 }
 if($('rokGuildMoreB'))$('rokGuildMoreB').addEventListener('click',()=>{$('rokMorePop').hidden=true;guildOpen()});
 if($('rokGuildB'))$('rokGuildB').addEventListener('click',guildOpen);
 $('rokPinGuild').addEventListener('click',guildOpen);
-$('guildX').addEventListener('click',()=>{$('guildM').hidden=true});
+$('guildX').addEventListener('click',()=>{$('guildM').hidden=true;if(guildChatPoll){clearInterval(guildChatPoll);guildChatPoll=0}});
 $('guildTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gtab]');if(b)guildSetTab(b.dataset.gtab)});
 let guildNewIc='⚔',guildEdIc='⚔';
 if($('guildIconPick'))$('guildIconPick').addEventListener('click',e=>{const b=e.target.closest('[data-gic]');if(!b)return;guildNewIc=b.dataset.gic;$('guildIconPick').querySelectorAll('[data-gic]').forEach(x=>x.classList.toggle('on',x===b))});
@@ -9454,11 +9616,15 @@ $('guildDonStB').addEventListener('click',()=>{
   const G=guildOf(),W=twOf();if(G.stDon||W.stones<300)return;W.stones-=300;G.stDon=1;G.pts+=120;guildAddExp(180);twSfx('chest');
   toast('💎 Cống Hiến 300 💎 Linh Thạch: +120 🏅 Cống Hiến · +180 EXP Bang!');save();render();guildDraw();
 });
-$('guildBossB').addEventListener('click',()=>{
-  const G=guildOf(),W=twOf();if(G.bossDone)return;G.bossDone=1;
-  W.stones+=240;G.pts+=90;W.godFire=(W.godFire||0)+100;W.prot++;guildAddExp(150);
-  twSfx('chest');burst(2);toast('👹 Hạ Gục Boss Bang Hội! +240 💎 · +90 🏅 · +100 🔥 Thần Hỏa · +1 🔰 Hộ Thạch!');
-  save();render();guildDraw();
+$('guildBossB').addEventListener('click',()=>guildSetTab('boss'));
+if($('guildChatGoB'))$('guildChatGoB').addEventListener('click',()=>guildSetTab('chat'));
+if($('guildChatRefB'))$('guildChatRefB').addEventListener('click',guildChatFetch);
+if($('guildChatQuick'))$('guildChatQuick').addEventListener('click',e=>{const b=e.target.closest('[data-gcq]');if(b)guildChatSend(b.dataset.gcq,false)});
+if($('guildChatF'))$('guildChatF').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=$('guildChatI');if(!inp)return;
+  const v=inp.value.trim();if(!v)return;
+  inp.value='';guildChatSend(v,false);
 });
 $('guildLeaveB').addEventListener('click',()=>{const G=guildOf();G.name='';save();guildDraw();toast('Đã rời Bang Hội.')});
 $('guildShopGoB').addEventListener('click',()=>{$('guildM').hidden=true;shopOpen('guild')});
@@ -9689,7 +9855,7 @@ function aiCoachDraw(){
   const minSk=Math.min(sks.s0||1,sks.s1||1,sks.s2||1,sks.s3||1);
   if(!W.customUlt)tips.push('⚡ Chưa khai sáng <b>Tuyệt Học riêng</b> → sang Tab 2 tạo miễn phí (+35% sát thương Đại Chiêu)!');
   if(!m.mount)tips.push('🐎 Chưa cưỡi <b>Thú Cưỡi</b> → vào Hóa Thân cưỡi Ngự Kiếm / Thanh Long để tăng lực chiến & AFK!');
-  if(minSk<3&&W.stones>=80)tips.push('⚡ Kỹ năng đang ở <b>Lv.'+minSk+'</b> → nâng lên Lv.3+ giúp phá Tháp 3D dễ hơn 25%!');
+  if(minSk<3&&W.stones>=80)tips.push('⚡ Kỹ năng đang ở <b>Lv.'+minSk+'</b> → nâng lên Lv.3+ giúp phá Thiên Cơ Tháp dễ hơn 25%!');
   const afk=afkCalc();
   if(afk.mins>=15)tips.push('🎁 Rương AFK đã tích <b>'+afk.mins+' phút (+'+twFmt(afk.stones)+'💎)</b> — nên thu hoạch ngay!');
   if(luOn()>0)tips.push('💕 Đạo Lữ chính đang cộng hưởng <b>+18% Song Tu Hợp Kích</b> mỗi lần tung Đại Chiêu!');
@@ -10208,9 +10374,9 @@ function dpVisitDraw(){
 }
 if($('dpVisRefB'))$('dpVisRefB').addEventListener('click',()=>dpVisitLoad(true));
 
-// 2. CO-OP 4P GHÉP NHANH (TỰ TÌM PHÒNG NGƯỜI CHƠI THẬT ĐANG MỞ HOẶC MỞ PHÒNG MỚI)
+// 2. BÍ CẢNH VỰC SÂU GHÉP NHANH (TỰ TÌM PHÒNG NGƯỜI CHƠI THẬT ĐANG MỞ HOẶC MỞ PHÒNG MỚI)
 if($('cpQuickB'))$('cpQuickB').addEventListener('click',async()=>{
-  if(!S.name){nmOpen('Đặt đạo hiệu trước khi ghép đội Co-op 4P.');return}
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi ghép đội Bí Cảnh Vực Sâu.');return}
   if(sbMode){
     try{
       const rows=await sbReq('tstd_coop?select=id,room_code,kind,uid,name,payload,created_at&order=id.desc&limit=160');
@@ -10517,11 +10683,15 @@ if($('rokMedPvp'))$('rokMedPvp').addEventListener('click',()=>{pvpFetchReal().th
 // ── HỆ THỐNG NHIỆM VỤ CHÍNH TUYẾN (12 CHƯƠNG) & PHỤ TUYẾN (8 NHIỆM VỤ) ──
 let qTab='main';
 function qOf(){
-  const W=twOf();
-  if(!W.quests||typeof W.quests!=='object')W.quests={main:{},side:{}};
-  if(!W.quests.main)W.quests.main={};
-  if(!W.quests.side)W.quests.side={};
-  return W.quests;
+  const W=twOf(),day=twVnDay();
+  if(!W.quests||typeof W.quests!=='object')W.quests={main:{},side:{},npcDay:day,npcMain:[],npcSide:[],tipDay:''};
+  const Q=W.quests;
+  if(!Q.main)Q.main={};
+  if(!Q.side)Q.side={};
+  if(Q.npcDay!==day){Q.npcDay=day;Q.npcMain=[];Q.npcSide=[]}
+  if(!Array.isArray(Q.npcMain))Q.npcMain=[];
+  if(!Array.isArray(Q.npcSide))Q.npcSide=[];
+  return Q;
 }
 function qGoto(target){
   if($('qM'))$('qM').hidden=true;
@@ -10535,19 +10705,54 @@ function qGoto(target){
   else if(target==='lu'){const b=document.querySelector('[data-tt]');if(b)b.click()}
   else if(target==='god'&&$('godOpenB'))$('godOpenB').click();
   else if(target==='brk'&&$('rokBrkB'))$('rokBrkB').click();
+  else if(target==='tcb'&&$('rokTcbB'))$('rokTcbB').click();
+  else if(target==='hunt'&&$('rokPinMob'))$('rokPinMob').click();
+  else if(target==='chat'&&$('rokChatBar'))$('rokChatBar').click();
+}
+// ── BỘ ĐỀ NPC TẠO NHIỆM VỤ CHÍNH TUYẾN & PHỤ TUYẾN HẰNG NGÀY ──
+const NPC_MAIN_POOL=[
+  {k:'tw_kill',ic:'🗼',n:'Khảo Nghiệm Thiên Cơ Tháp',d:'Đánh thắng 1 trận bất kỳ trong Thiên Cơ Tháp để chứng đạo tâm.',go:'tw',base:()=>twOf().kills||0,need:1,rwTxt:'+240 💎 · +320 EXP · +1 📜 Tàn Trang',rw:()=>{twOf().stones+=240;twGainBodyExp(320);if(typeof tcFrag==='function')tcFrag()}},
+  {k:'guild_boss',ic:'👹',n:'Trảm Yêu Hộ Tông',d:'Khiêu chiến 1 Boss Bang Hội hoặc Dâng Hương Bang Hội hôm nay.',go:'guild',base:()=>{const G=guildOf();return(G.freeDon||0)+(G.stDon||0)+Object.keys(G.bossMap||{}).length},need:1,rwTxt:'+280 💎 · +100 🏅 Cống Hiến',rw:()=>{twOf().stones+=280;guildOf().pts+=100}},
+  {k:'pvp_run',ic:'⚔️',n:'Luận Đạo Lôi Đài',d:'Tham gia 1 trận Solo 1v1 hoặc Đấu 4 Người tại Đấu Trường.',go:'pvp',base:()=>(pvpOf().w||0)+(pvpOf().l||0),need:1,rwTxt:'+260 💎 · +360 EXP · +1 💊 Đan II',rw:()=>{twOf().stones+=260;twGainBodyExp(360);if(typeof tcPill==='function')tcPill(2)}},
+  {k:'cave_act',ic:'🌿',n:'Tu Dưỡng Động Phủ',d:'Gieo trồng Dược Viên hoặc Bế Quan Tĩnh Thất trong Động Phủ.',go:'dp',base:()=>(tlOf().done&&tlOf().done.cave)?1:0,need:1,instantIfPos:true,rwTxt:'+220 💎 · +300 EXP · +1 📜 Tàn Trang',rw:()=>{twOf().stones+=220;twGainBodyExp(300);if(typeof tcFrag==='function')tcFrag()}}
+];
+const NPC_SIDE_POOL=[
+  {k:'s_garden',ic:'🌱',n:'Ủy Thác Dược Thảo',d:'Chăm sóc 1 ô Linh Thảo trong Dược Viên Động Phủ cho Bách Hiểu Tiên Tử.',go:'dp',base:()=>(twCave().plots||[]).filter(Boolean).length,need:1,instantIfPos:true,rwTxt:'+190 💎 · +250 EXP',rw:()=>{twOf().stones+=190;twGainBodyExp(250)}},
+  {k:'s_tcb',ic:'☸',n:'Chiêm Quẻ Thiên Cơ',d:'Mở Thiên Cơ Bàn hoặc nhận Rương Treo Máy AFK 1 lần.',go:'tcb',base:()=>(twOf().idleT||0)>0?1:0,need:1,instantIfPos:true,rwTxt:'+200 💎 · +1 📜 Tàn Trang',rw:()=>{twOf().stones+=200;if(typeof tcFrag==='function')tcFrag()}},
+  {k:'s_hunt',ic:'🔥',n:'Thu Thập Tinh Hoa Thần Hỏa',d:'Đánh quái dã ngoại hoặc Boss Bang để tích thêm 🔥 Thần Hỏa.',go:'hunt',base:()=>twOf().godFire||0,need:15,rwTxt:'+230 💎 · +60 🔥 Thần Hỏa',rw:()=>{const W=twOf();W.stones+=230;W.godFire=(W.godFire||0)+60}},
+  {k:'s_guild',ic:'🏛️',n:'Đồng Môn Hảo Hữu',d:'Gửi 1 lời chào trong Chat Bang hoặc Chat Thế Giới kết giao đạo hữu.',go:'chat',base:()=>chLast||0,need:1,rwTxt:'+180 💎 · +240 EXP · +1 💊 Đan I',rw:()=>{twOf().stones+=180;twGainBodyExp(240);if(typeof tcPill==='function')tcPill(1)}},
+  {k:'s_pvp',ic:'🏟️',n:'Tỷ Thí Chiêu Thức',d:'Đấu 1 trận (hoặc Đấu Thử) trên Lôi Đài 1v1 để khảo nghiệm kỹ năng.',go:'pvp',base:()=>(pvpOf().w||0)+(pvpOf().l||0),need:1,rwTxt:'+220 💎 · +280 EXP',rw:()=>{twOf().stones+=220;twGainBodyExp(280)}},
+  {k:'s_tw',ic:'🗼',n:'Thám Hiểm Thiên Cơ Tháp',d:'Đánh thắng 1 tầng bất kỳ trong Thiên Cơ Tháp nhận Tháp Ấn.',go:'tw',base:()=>twOf().kills||0,need:1,rwTxt:'+210 💎 · +1 🔰 Hộ Thạch',rw:()=>{const W=twOf();W.stones+=210;W.prot++}}
+];
+function qNpcCur(item,pool){
+  const def=pool.find(x=>x.k===item.k);if(!def)return 0;
+  const nowV=def.base();
+  if(def.instantIfPos&&nowV>=def.need)return def.need;
+  return Math.max(0,nowV-(item.baseVal||0));
+}
+function qNpcGenerate(kind){
+  const Q=qOf(),isMain=kind==='main',arr=isMain?Q.npcMain:Q.npcSide,lim=isMain?2:3,pool=isMain?NPC_MAIN_POOL:NPC_SIDE_POOL;
+  if(arr.length>=lim){toast(isMain?'🧙‍♂️ Hôm nay Thái Thượng Trưởng Lão đã giao đủ 2 sứ mệnh Chính Tuyến!':'🧝‍♀️ Hôm nay Bách Hiểu Tiên Tử đã tạo đủ 3 nhiệm vụ Phụ Tuyến!');return}
+  const used=new Set(arr.map(x=>x.k));
+  const cands=pool.filter(x=>!used.has(x.k));
+  const pick=(cands.length?cands:pool)[Math.floor(Math.random()*(cands.length||pool.length))];
+  arr.unshift({id:(isMain?'nm_':'ns_')+Date.now(),k:pick.k,baseVal:pick.base(),done:0});
+  twSfx('enh_ok');
+  toast((isMain?'🧙‍♂️ Thái Thượng Trưởng Lão vừa giao Sứ Mệnh: ':'🧝‍♀️ Bách Hiểu Tiên Tử vừa tạo Nhiệm Vụ Phụ: ')+pick.n+'!');
+  save();render();qDraw();
 }
 const MQ_LIST=[
   {id:'m1',ch:1,n:'Dẫn Khí Nhập Thể',d:'Đạt cảnh giới Luyện Khí tầng 6 để khai mở linh mạch sơ kỳ.',go:'brk',cur:()=>(S.s|0)+1,tgt:6,rwTxt:'+250 💎 · +300 EXP',rw:()=>{twOf().stones+=250;twGainBodyExp(300)}},
-  {id:'m2',ch:2,n:'Sơ Nhập Thông Thiên Tháp',d:'Chinh phục Tầng 5 Thông Thiên Tháp 3D rèn luyện thực chiến.',go:'tw',cur:()=>twOf().best||0,tgt:5,rwTxt:'+320 💎 · +1 🔰 Hộ Thạch',rw:()=>{const W=twOf();W.stones+=320;W.prot++}},
+  {id:'m2',ch:2,n:'Sơ Nhập Thiên Cơ Tháp',d:'Chinh phục Tầng 5 Thiên Cơ Tháp rèn luyện thực chiến.',go:'tw',cur:()=>twOf().best||0,tgt:5,rwTxt:'+320 💎 · +1 🔰 Hộ Thạch',rw:()=>{const W=twOf();W.stones+=320;W.prot++}},
   {id:'m3',ch:3,n:'Khai Mở Trận Pháp Động Phủ',d:'Nâng ít nhất 1 cấp Trận Pháp Phòng Hộ trong Động Phủ.',go:'dp',cur:()=>{const w=twCave().wards||{};return(w.huyen||0)+(w.phong||0)+(w.sat||0)},tgt:1,rwTxt:'+380 💎 · +400 EXP',rw:()=>{twOf().stones+=380;twGainBodyExp(400)}},
-  {id:'m4',ch:4,n:'Rèn Đúc Pháp Khí',d:'Cường hóa bất kỳ 1 ô trang bị lên +5 trong Tháp 3D.',go:'tw',cur:()=>Math.max(0,...(twOf().enh||[0])),tgt:5,rwTxt:'+450 💎 · +1 Đan Tam Phẩm',rw:()=>{twOf().stones+=450;tcPill(3)}},
+  {id:'m4',ch:4,n:'Rèn Đúc Pháp Khí',d:'Cường hóa bất kỳ 1 ô trang bị lên +5 trong Thiên Cơ Tháp.',go:'tw',cur:()=>Math.max(0,...(twOf().enh||[0])),tgt:5,rwTxt:'+450 💎 · +1 Đan Tam Phẩm',rw:()=>{twOf().stones+=450;tcPill(3)}},
   {id:'m5',ch:5,n:'Duyên Phận Tông Môn',d:'Gia nhập hoặc tự sáng lập một Bang Hội để tu luyện cùng đồng môn.',go:'guild',cur:()=>guildOf().name?1:0,tgt:1,rwTxt:'+500 💎 · +120 🏅 Cống Hiến',rw:()=>{twOf().stones+=500;guildOf().pts+=120}},
   {id:'m6',ch:6,n:'Trúc Cơ Thành Đạo',d:'Đột phá thành công lên cảnh giới Trúc Cơ mở 120 Pháp Khiếu.',go:'brk',cur:()=>(S.s|0)+1,tgt:11,rwTxt:'+750 💎 · +1 ☸ Thiên Cơ Lệnh',rw:()=>{twOf().stones+=750;const T=tcOf();if(T.l<99)T.l++}},
   {id:'m7',ch:7,n:'Lôi Đài Luận Kiếm',d:'Giành 3 chiến thắng tại Đấu Trường Lôi Đài Solo 1v1.',go:'pvp',cur:()=>pvpOf().w||0,tgt:3,rwTxt:'+850 💎 · +800 EXP',rw:()=>{twOf().stones+=850;twGainBodyExp(800)}},
-  {id:'m8',ch:8,n:'Chinh Phục Yêu Tháp',d:'Vượt qua Tầng 20 Thông Thiên Tháp 3D.',go:'tw',cur:()=>twOf().best||0,tgt:20,rwTxt:'+1.100 💎 · +2 🔰 Hộ Thạch',rw:()=>{const W=twOf();W.stones+=1100;W.prot+=2}},
+  {id:'m8',ch:8,n:'Chinh Phục Yêu Tháp',d:'Vượt qua Tầng 20 Thiên Cơ Tháp.',go:'tw',cur:()=>twOf().best||0,tgt:20,rwTxt:'+1.100 💎 · +2 🔰 Hộ Thạch',rw:()=>{const W=twOf();W.stones+=1100;W.prot+=2}},
   {id:'m9',ch:9,n:'Ngưng Tụ Kim Đan',d:'Đột phá đại cảnh giới Kim Đan, hóa Mệnh Hỏa thành Huyền Thế.',go:'brk',cur:()=>(S.s|0)+1,tgt:21,rwTxt:'+1.500 💎 · +2 ☸ Thiên Cơ Lệnh',rw:()=>{twOf().stones+=1500;const T=tcOf();T.l=Math.min(99,(T.l||0)+2)}},
   {id:'m10',ch:10,n:'Luân Hồi Chuyển Kiếp',d:'Hoàn thành Luân Hồi Trùng Sinh lần đầu (Kiếp 1).',go:'rb',cur:()=>(chMetaOf().rb&&chMetaOf().rb.cnt)||0,tgt:1,rwTxt:'+2.000 💎 · +200 🔥 Thần Hỏa',rw:()=>{const W=twOf();W.stones+=2000;W.godFire=(W.godFire||0)+200}},
-  {id:'m11',ch:11,n:'Đại Thành Thông Thiên',d:'Chinh phục Tầng 40 Thông Thiên Tháp 3D.',go:'tw',cur:()=>twOf().best||0,tgt:40,rwTxt:'+2.600 💎 · +3 🔰 Hộ Thạch',rw:()=>{const W=twOf();W.stones+=2600;W.prot+=3}},
+  {id:'m11',ch:11,n:'Đại Thành Thông Thiên',d:'Chinh phục Tầng 40 Thiên Cơ Tháp.',go:'tw',cur:()=>twOf().best||0,tgt:40,rwTxt:'+2.600 💎 · +3 🔰 Hộ Thạch',rw:()=>{const W=twOf();W.stones+=2600;W.prot+=3}},
   {id:'m12',ch:12,n:'Phá Đan Thành Anh',d:'Đột phá cảnh giới Nguyên Anh — bản thể ngự trị thiên địa.',go:'brk',cur:()=>(S.s|0)+1,tgt:31,rwTxt:'+3.500 💎 · +3 ☸ Thiên Cơ Lệnh',rw:()=>{twOf().stones+=3500;const T=tcOf();T.l=Math.min(99,(T.l||0)+3)}}
 ];
 const SQ_LIST=[
@@ -10569,6 +10774,8 @@ function qReadyCount(){
   const am=qActiveMain();
   if(am&&am.cur()>=am.tgt)n++;
   SQ_LIST.forEach(q=>{if(!Q.side[q.id]&&q.cur()>=q.tgt)n++});
+  Q.npcMain.forEach(it=>{const d=NPC_MAIN_POOL.find(x=>x.k===it.k);if(d&&!it.done&&qNpcCur(it,NPC_MAIN_POOL)>=d.need)n++});
+  Q.npcSide.forEach(it=>{const d=NPC_SIDE_POOL.find(x=>x.k===it.k);if(d&&!it.done&&qNpcCur(it,NPC_SIDE_POOL)>=d.need)n++});
   return n;
 }
 function qClaimAll(){
@@ -10579,6 +10786,8 @@ function qClaimAll(){
     else break;
   }
   SQ_LIST.forEach(q=>{if(!Q.side[q.id]&&q.cur()>=q.tgt){Q.side[q.id]=1;q.rw();cnt++}});
+  Q.npcMain.forEach(it=>{const d=NPC_MAIN_POOL.find(x=>x.k===it.k);if(d&&!it.done&&qNpcCur(it,NPC_MAIN_POOL)>=d.need){it.done=1;d.rw();cnt++}});
+  Q.npcSide.forEach(it=>{const d=NPC_SIDE_POOL.find(x=>x.k===it.k);if(d&&!it.done&&qNpcCur(it,NPC_SIDE_POOL)>=d.need){it.done=1;d.rw();cnt++}});
   return cnt;
 }
 function qSyncHud(){
@@ -10607,13 +10816,55 @@ function qSetTab(tab){
   qDraw();
 }
 function qDraw(){
-  const Q=qOf(),am=qActiveMain();
+  const Q=qOf(),am=qActiveMain(),today=twVnDay();
   const doneMain=MQ_LIST.filter(q=>Q.main[q.id]).length;
-  const mRdy=am&&am.cur()>=am.tgt?1:0;
-  const sRdy=SQ_LIST.filter(q=>!Q.side[q.id]&&q.cur()>=q.tgt).length;
+  const nmRdy=Q.npcMain.filter(it=>{const d=NPC_MAIN_POOL.find(x=>x.k===it.k);return d&&!it.done&&qNpcCur(it,NPC_MAIN_POOL)>=d.need}).length;
+  const nsRdy=Q.npcSide.filter(it=>{const d=NPC_SIDE_POOL.find(x=>x.k===it.k);return d&&!it.done&&qNpcCur(it,NPC_SIDE_POOL)>=d.need}).length;
+  const mRdy=(am&&am.cur()>=am.tgt?1:0)+nmRdy;
+  const sRdy=SQ_LIST.filter(q=>!Q.side[q.id]&&q.cur()>=q.tgt).length+nsRdy;
   if($('qProgTag'))$('qProgTag').textContent='Chính tuyến '+doneMain+'/'+MQ_LIST.length;
   if($('qMainDot'))$('qMainDot').hidden=!mRdy;
   if($('qSideDot'))$('qSideDot').hidden=!sRdy;
+  // Render NPC Thái Thượng Trưởng Lão (Chính Tuyến)
+  if($('npcMainSay'))$('npcMainSay').textContent=am?('“Đạo hữu '+(S.name||'Tu Sĩ')+', Chương '+am.ch+' ('+am.n+') đang chờ ngươi phá giải! Cũng có thể xin lão phu giao thêm Sứ Mệnh Đại Đạo mỗi ngày.”'):('“Đạo hữu '+(S.name||'Tu Sĩ')+' đã viên mãn 12 Chương Chính Tuyến! Hãy nhận Sứ Mệnh Chính Tuyến hằng ngày từ lão phu.”');
+  if($('npcMainGenB')){$('npcMainGenB').disabled=Q.npcMain.length>=2;$('npcMainGenB').textContent=Q.npcMain.length>=2?'✓ Đã giao 2/2 Sứ Mệnh hôm nay':('📜 Tạo Sứ Mệnh Chính Tuyến ('+Q.npcMain.length+'/2)')}
+  if($('npcMainTipB')){$('npcMainTipB').disabled=Q.tipDay===today;$('npcMainTipB').textContent=Q.tipDay===today?'✓ Đã thỉnh giáo hôm nay':'🙏 Thỉnh Giáo (+100 EXP)'}
+  const nml=$('qNpcMainL');
+  if(nml){
+    nml.textContent='';
+    Q.npcMain.forEach(it=>{
+      const def=NPC_MAIN_POOL.find(x=>x.k===it.k);if(!def)return;
+      const cur=Math.min(def.need,qNpcCur(it,NPC_MAIN_POOL)),ok=!it.done&&cur>=def.need,pct=Math.min(100,Math.round(cur*100/Math.max(1,def.need)));
+      const d=document.createElement('div');d.className='qCard'+(it.done?' done':ok?' rdy':'');
+      d.style.borderColor=it.done?'rgba(126,247,212,.35)':'rgba(255,214,102,.65)';
+      d.innerHTML='<div class="qTop"><b>🧙‍♂️ [NPC Giao] '+def.ic+' '+def.n+'</b><span class="qChapTag">'+(it.done?'✓ Đã trả NPC':ok?'🎁 Sẵn sàng trả NPC':(cur+'/'+def.need))+'</span></div><div class="lbl">'+def.d+'</div><div class="twTrk" style="height:5px"><i class="'+(it.done||ok?'exp':'hp')+'" style="width:'+(it.done?100:pct)+'%"></i></div>';
+      const acts=document.createElement('div');acts.className='qActs';
+      acts.innerHTML='<span style="font-size:11px;color:#ffe49c;font-weight:700">🎁 '+def.rwTxt+'</span>';
+      if(it.done){const s=document.createElement('span');s.style.cssText='font-size:11px;color:#9ef5cf;font-weight:700';s.textContent='✓ Hoàn thành';acts.append(s)}
+      else if(ok){const b=document.createElement('button');b.type='button';b.className='yes';b.textContent='🎁 Trả NPC';b.onclick=()=>{it.done=1;def.rw();twSfx('chest');toast('🧙‍♂️ Đã trả Sứ Mệnh cho Thái Thượng Trưởng Lão: '+def.rwTxt+'!');save();render();qDraw()};acts.append(b)}
+      else{const b=document.createElement('button');b.type='button';b.textContent='🎯 Đi Làm';b.onclick=()=>qGoto(def.go);acts.append(b)}
+      d.append(acts);nml.append(d);
+    });
+  }
+  // Render NPC Bách Hiểu Tiên Tử (Phụ Tuyến)
+  if($('npcSideGenB')){$('npcSideGenB').disabled=Q.npcSide.length>=3;$('npcSideGenB').textContent=Q.npcSide.length>=3?'✓ Đã tạo đủ 3/3 Nhiệm Vụ hôm nay':('✨ NPC Tạo Nhiệm Vụ Phụ Mới ('+Q.npcSide.length+'/3)')}
+  const nsl=$('qNpcSideL');
+  if(nsl){
+    nsl.textContent='';
+    Q.npcSide.forEach(it=>{
+      const def=NPC_SIDE_POOL.find(x=>x.k===it.k);if(!def)return;
+      const cur=Math.min(def.need,qNpcCur(it,NPC_SIDE_POOL)),ok=!it.done&&cur>=def.need,pct=Math.min(100,Math.round(cur*100/Math.max(1,def.need)));
+      const d=document.createElement('div');d.className='qCard'+(it.done?' done':ok?' rdy':'');
+      d.style.borderColor=it.done?'rgba(126,247,212,.35)':'rgba(126,247,212,.62)';
+      d.innerHTML='<div class="qTop"><b style="color:#9ef5cf">🧝‍♀️ [NPC Tạo] '+def.ic+' '+def.n+'</b><span class="qChapTag">'+(it.done?'✓ Đã trả NPC':ok?'🎁 Sẵn sàng trả NPC':(cur+'/'+def.need))+'</span></div><div class="lbl">'+def.d+'</div><div class="twTrk" style="height:5px"><i class="'+(it.done||ok?'exp':'hp')+'" style="width:'+(it.done?100:pct)+'%"></i></div>';
+      const acts=document.createElement('div');acts.className='qActs';
+      acts.innerHTML='<span style="font-size:11px;color:#9ef5cf;font-weight:700">🎁 '+def.rwTxt+'</span>';
+      if(it.done){const s=document.createElement('span');s.style.cssText='font-size:11px;color:#9ef5cf;font-weight:700';s.textContent='✓ Hoàn thành';acts.append(s)}
+      else if(ok){const b=document.createElement('button');b.type='button';b.className='yes';b.textContent='🎁 Trả NPC';b.onclick=()=>{it.done=1;def.rw();twSfx('chest');toast('🧝‍♀️ Đã trả Ủy Thác cho Bách Hiểu Tiên Tử: '+def.rwTxt+'!');save();render();qDraw()};acts.append(b)}
+      else{const b=document.createElement('button');b.type='button';b.textContent='🎯 Đi Làm';b.onclick=()=>qGoto(def.go);acts.append(b)}
+      d.append(acts);nsl.append(d);
+    });
+  }
   const ml=$('qMainL');
   if(ml){
     ml.textContent='';
@@ -10670,6 +10921,14 @@ if($('rokQuestB'))$('rokQuestB').addEventListener('click',()=>qOpen('main'));
 if($('rokMainQ'))$('rokMainQ').addEventListener('click',()=>qOpen(qActiveMain()?'main':'side'));
 if($('qX'))$('qX').addEventListener('click',()=>{$('qM').hidden=true});
 if($('qTabs'))$('qTabs').addEventListener('click',e=>{const b=e.target.closest('[data-qtab]');if(b)qSetTab(b.dataset.qtab)});
+if($('npcMainGenB'))$('npcMainGenB').addEventListener('click',()=>qNpcGenerate('main'));
+if($('npcSideGenB'))$('npcSideGenB').addEventListener('click',()=>qNpcGenerate('side'));
+if($('npcMainTipB'))$('npcMainTipB').addEventListener('click',()=>{
+  const Q=qOf(),today=twVnDay();if(Q.tipDay===today)return;
+  Q.tipDay=today;twGainBodyExp(100);if(!frozen())tcQi(0.0025);
+  twSfx('enh_ok');toast('🙏 Thái Thượng Trưởng Lão chỉ điểm: +100 EXP · +0,25% Linh Khí!');
+  save();render();qDraw();
+});
 
 // Shortcuts for new features
 if($('rokDaoOrb'))$('rokDaoOrb').addEventListener('click',()=>{const b=document.querySelector('[data-tt]');if(b)b.click()});
