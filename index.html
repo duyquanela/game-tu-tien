@@ -2318,9 +2318,9 @@ function skGain(m){const own=S.sk=S.sk||[],pool=SK.map((s,i)=>i).filter(i=>!own.
 // thể chất (×1 … ×11, close to how the tu vi needed per 1% grows) and linh khí (×1 … ×3, already a share of the stage).
 const PHAM=['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'],PH_M=[0,1,2,3,4,5,6,7,9,11],NK_MAX=3;
 const phDrop=lk=>{let p=1+Math.round(Math.min(stg(S.s).m,17)*8/17);if(Math.random()<(lk||.1))p++;return Math.min(9,p)};
-const pillFx=(i,p)=>{const P=PILLS[i],m=PH_M[p]||1,q=1+.25*((p||1)-1);return{qi:P.qi?P.qi*q:0,tv:P.tv?P.tv*m:0,tc:P.tc?P.tc*m:0,nk:P.nk||0}};
-const pillName=(i,p)=>PILLS[i].n+' · '+PHAM[p||1]+' phẩm';
-function usePill(i,p,sign,noQi){applyItem(pillFx(i,p),sign,noQi);if(PILLS[i].nk)S.nk=Math.max(0,Math.min(NK_MAX,(S.nk||0)+sign))}
+const pillFx=(i,p)=>{const P=PILLS[i]||PILLS[0],m=PH_M[p]||1,q=1+.25*((p||1)-1);return{qi:P.qi?P.qi*q:0,tv:P.tv?P.tv*m:0,tc:P.tc?P.tc*m:0,nk:P.nk||0}};
+const pillName=(i,p)=>(PILLS[i]||PILLS[0]).n+' · '+PHAM[p||1]+' phẩm';
+function usePill(i,p,sign,noQi){applyItem(pillFx(i,p),sign,noQi);if((PILLS[i]||PILLS[0]).nk)S.nk=Math.max(0,Math.min(NK_MAX,(S.nk||0)+sign))}
 // túi đan: login pills wait here until used. Luyện đan in Động phủ turns 3 of one pill into the next pill of its line,
 // which is worth twice as much: 1 pill, or 2 with 50% + 5% per Đan Phòng level, so a lò is never a loss on average.
 // lines: linh khí Tụ Khí → Thiên Linh → Cửu Chuyển; tu vi Huyền Sâm → Bồi Nguyên → Ngộ Đạo; thể chất Long Huyết → Luyện Cốt → Kim Cương
@@ -3176,7 +3176,7 @@ const TC_GRP=[[0,1,6],[2,3,7],[4,5,8]];   // linh khí / tu vi / thể chất li
 const TC_SL=[{k:'qi',v:.0003,n:'+0,03%'},{k:'p',g:0,n:'Đan thường'},{k:'frag',n:'Tàn trang'},{k:'p',g:1,n:'Đan khá'},{k:'inc',n:'Hương'},{k:'sdp',n:'Song đan'},{k:'p',g:2,n:'Đan quý'},{k:'bv',n:'Bảo vật'}];
 const tcSlW=lv=>[26-.25*(lv-1),22,16,12,8,7,7,2+.25*(lv-1)];
 const TC_RT=[{k:'qi',v:.0006,w:22},{k:'p',g:1,w:25},{k:'frag',w:20},{k:'p',g:2,w:15},{k:'inc',w:10},{k:'bv',w:8}];
-function tcPill(g){const i=TC_GRP[Math.floor(Math.random()*3)][g],p=phDrop();bagPut(i,p,1);return{ic:'p',n:pillName(i,p).replace(' · ','<br>'),t:pillName(i,p)+' vào Túi đan'}}
+function tcPill(g){const gg=Math.max(0,Math.min(2,(g|0))),i=TC_GRP[Math.floor(Math.random()*3)][gg]??0,p=phDrop();bagPut(i,p,1);return{ic:'p',n:pillName(i,p).replace(' · ','<br>'),t:pillName(i,p)+' vào Túi đan'}}
 function tcQi(v){const c=cost(S.s);if(S.qi>=c-1e-9){const p=phDrop();bagPut(0,p,1);return{ic:'p',n:pillName(0,p).replace(' · ','<br>'),t:'thanh linh khí đã đầy → '+pillName(0,p)+' vào Túi đan'}}
   addQi(v);return{ic:'qi',n:'+'+pc(v).replace(/0%$/,'%'),t:'+'+pc(v)+' linh khí'}}
 function tcFrag(){S.frag=(S.frag||0)+1;if(S.frag>=fragNeed()){const a=Math.random()<.5?'maj':'kiep';S.frag=0;S.fragNeed=0;S[a==='maj'?'fMaj':'fKiep']=(S[a==='maj'?'fMaj':'fKiep']||0)+1;return{ic:'frag',n:'Tàn trang',t:'tàn trang, ghép thành '+TQ[a]}}
@@ -3860,11 +3860,17 @@ const twTheme=f=>TW_THEMES[Math.floor((f-1)/10)%TW_THEMES.length];
 
 function twMonster(f){
   const th=twTheme(f),isBoss=f%10===0,isGrand=f%50===0;
-  const bHp=140*Math.pow(1.124,f-1),bAtk=16*Math.pow(1.112,f-1);
-  const hm=isGrand?6.0:isBoss?4.4:1.0,am=isGrand?1.85:isBoss?1.55:1.0;
+  // Đánh Theo Thực Lực (Thiên Đạo Áp Chế): quái & Boss tự căn chuẩn theo thực lực + độ khó leo tầng (không còn dạng dễ thắng 1 hit!)
+  const ps=(typeof twStats==='function'&&S&&typeof S==='object')?twStats():{power:2000,atk:120,hp:1200};
+  const fCurve=1800*Math.pow(1.145,Math.max(0,f-1));
+  const adaptMult=0.72+Math.min(0.55,(f-1)*0.036)+(isGrand?0.35:isBoss?0.22:0);
+  const eff=Math.max(fCurve,Math.max(1200,ps.power)*adaptMult);
+  const hp=Math.round(eff*(isGrand?2.65:isBoss?2.05:0.88));
+  const atk=Math.round(eff*(isGrand?0.135:isBoss?0.112:0.068));
+  const rec=Math.round(eff*(isGrand?1.32:isBoss?1.15:0.96));
   const cyc=Math.floor((f-1)/50);
   const name=isGrand?(cyc?'Thái Cổ '+th.boss+' '+romanTier(cyc+1):'Đại Boss · '+th.boss):isBoss?(cyc?th.boss+' '+romanTier(cyc+1):th.boss):th.mobs[(f-1)%th.mobs.length]+(cyc?' · Bậc '+(cyc+1):'');
-  return{f,isBoss,isGrand,name,hp:Math.round(bHp*hm),atk:Math.round(bAtk*am),rec:Math.round(bAtk*am*6+bHp*hm*0.42),th};
+  return{f,isBoss,isGrand,name,hp,atk,rec,th};
 }
 const romanTier=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||('#'+n);
 
@@ -4342,7 +4348,7 @@ function twUpdateUi(){
   $('twFarmB').disabled=W.best<1;$('twFarmB').textContent='🔄 Luyện tầng '+Math.max(1,W.best);
   $('twNextB').textContent='⚔ Leo tầng '+(W.best+1);
   const ratio=ps.power/Math.max(1,mon.rec);
-  $('twRec').innerHTML='Đề nghị: <b>'+twFmt(mon.rec)+'</b> · '+(ratio>=1?'<span class="twUp">Dễ thắng</span>':ratio>=0.78?'<span style="color:var(--gold)">Cân tài</span>':'<span style="color:#ff8a99">Khó — nên cường hóa</span>');
+  $('twRec').innerHTML='Thực lực tầng: <b>'+twFmt(mon.rec)+'</b> · '+(ratio>=1.25?'<span style="color:#7ef2c2">⚔ Vượt chuẩn · Chủ động ra chiêu</span>':ratio>=0.92?'<span style="color:var(--gold)">⚔ Cân tài cân sức · Dùng 4 Kỹ Năng!</span>':ratio>=0.72?'<span style="color:#ffae5c">🔥 Thử thách cao · Cần Phá Chiêu Boss</span>':'<span style="color:#ff7894">💀 Nguy hiểm · Cần Cường Hóa &amp; Kỹ Năng</span>');
   const dl=twDaoBonus();$('twDaoTip').textContent=dl?'🤝 '+dl.name+' trợ chiến':'Chưa có Đạo Lữ trợ chiến';
 }
 
