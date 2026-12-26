@@ -1816,6 +1816,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 </div></div>
 <!-- Ngăn Nhỏ "☰ Thêm" cho các tính năng phụ trợ -->
 <div id="rokMorePop" hidden>
+  <button type="button" id="rokGuildMoreB">🏛<span>Bang Hội</span></button>
   <button type="button" id="rokWbGoB">🐉<span>Boss Thế Giới</span></button>
   <button type="button" id="rokLkGoB">⚡<span>Lôi Kiếp</span></button>
   <button type="button" data-rokclick="aiB">✨<span>Mặc Ngọc AI</span></button>
@@ -5516,22 +5517,40 @@ function rkTierFor(board,rank){
 function rkBuildBoard(board,rows){
   const me=sbMeId(),W=twOf(),st=twStats(),P=typeof pvpOf==='function'?pvpOf():{elo:1000,w:0};
   const cpWins=(typeof bdOf==='function'&&bdOf().ach&&bdOf().ach.cp_win)||0;
-  // Special Leaderboard: Top Bang Hội / Tông Môn
+  // Special Leaderboard: Top Bang Hội / Tông Môn (đồng bộ Bang Người Chơi thật trên Supabase Cloud!)
   if(board==='guild'){
     const G=typeof guildOf==='function'?guildOf():{name:''};
     const presets=typeof GUILD_PRESETS!=='undefined'?GUILD_PRESETS:[];
-    const gList=[];
+    const cloud=typeof guildCloudCache!=='undefined'&&Array.isArray(guildCloudCache)?guildCloudCache:[];
+    const normG=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const byKey=new Map();
     const basePow=Math.max(1500,Math.round(st.power));
+    // 1. Add all real player-created guilds synced on Supabase Cloud
+    cloud.forEach((c,i)=>{
+      const k=normG(c.n);if(!k)return;
+      const isMine=G.name&&normG(G.name)===k;
+      const lv=isMine?Math.max(G.lv||1,c.lv||1):(c.lv||1);
+      const mem=Math.max(c.mem||1,isMine?(G.mem||1):1);
+      const gPow=Math.max(c.power||0,Math.round((isMine?Math.max(basePow,st.power):basePow)*(mem*0.65+lv*2)));
+      byKey.set(k,{uid:isMine?me:('gc_'+i),name:(c.ic||'⚔')+' '+c.n,realm:'🟢 Bang người chơi · Cấp '+lv+'/10 · '+mem+' thành viên',lv,mem,power:gPow,exp:lv*200,isMe:isMine});
+    });
+    // 2. Merge preset NPC guilds (without overwriting real player guilds of same name)
     presets.forEach((p,i)=>{
-      const isMine=G.name&&G.name===p.n;
+      const k=normG(p.n);if(byKey.has(k))return;
+      const isMine=G.name&&normG(G.name)===k;
       const lv=isMine?G.lv:p.lv,mem=isMine?G.mem:p.mem;
       const gPow=Math.round((isMine?Math.max(basePow,st.power):basePow*(0.85+i*0.18))*(mem*0.65+lv*2));
-      gList.push({uid:isMine?me:('g_'+i),name:p.ic+' '+p.n,realm:'Cấp '+lv+'/10 · '+mem+' thành viên',lv,mem,power:gPow,exp:isMine?(G.exp||0):lv*180,isMe:isMine});
+      byKey.set(k,{uid:isMine?me:('g_'+i),name:p.ic+' '+p.n,realm:'Cấp '+lv+'/10 · '+mem+' thành viên',lv,mem,power:gPow,exp:isMine?(G.exp||0):lv*180,isMe:isMine});
     });
-    if(G.name&&!gList.some(x=>x.isMe)){
-      const gPow=Math.round(Math.max(basePow,st.power)*(G.mem*0.65+G.lv*2));
-      gList.push({uid:me,name:(G.ic||'⚔')+' '+G.name,realm:'Cấp '+G.lv+'/10 · '+G.mem+' thành viên',lv:G.lv,mem:G.mem,power:gPow,exp:G.exp||0,isMe:1});
+    // 3. Always ensure player's own live guild is visible
+    if(G.name){
+      const k=normG(G.name);
+      if(!byKey.has(k)){
+        const gPow=Math.round(Math.max(basePow,st.power)*(G.mem*0.65+G.lv*2));
+        byKey.set(k,{uid:me,name:(G.ic||'⚔')+' '+G.name,realm:'🟢 Bang người chơi · Cấp '+G.lv+'/10 · '+G.mem+' thành viên',lv:G.lv,mem:G.mem,power:gPow,exp:G.exp||0,isMe:1});
+      }
     }
+    const gList=[...byKey.values()];
     gList.sort((a,b)=>(b.lv-a.lv)||(b.power-a.power));
     const idx=gList.findIndex(x=>x.isMe);
     return{list:gList,myRank:idx>=0?idx+1:0};
@@ -5613,6 +5632,7 @@ async function rkDraw(silent){
   try{
     const rows=await sbReq('tstd_rank?select=id,uid,name,realm,stage,best_floor,body_lv,power,created_at&order=id.desc&limit=300');
     rkRowsCache=Array.isArray(rows)?rows:[];
+    if(rkTab==='guild'&&typeof guildFetchCloud==='function')await guildFetchCloud(!silent);
   }catch(e){if(!rkRowsCache.length)rkRowsCache=[]}
   // Compute player's current rank on all 3 reward boards
   ['pvp','floor','coop'].forEach(k=>{rkMyRanks[k]=rkBuildBoard(k,rkRowsCache).myRank});
@@ -8700,18 +8720,76 @@ function guildSetTab(tab){
   if($('guildPaneEdit'))$('guildPaneEdit').hidden=tab!=='edit';
   guildDraw();
 }
+// ── ĐỒNG BỘ BANG HỘI TOÀN SERVER QUA SUPABASE CLOUD (TÌM KIẾM · GIA NHẬP · BXH REALTIME) ──
+let guildCloudCache=[],guildCloudFetchAt=0,guildCloudPushSig='';
+async function guildSyncCloud(force){
+  if(!sbMode||secTampered)return;
+  const G=guildOf();if(!G.name)return;
+  const st=twStats(),vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
+  const myPow=Math.round(st.power*(1+vB+gB));
+  const sig=[G.name,G.ic,G.lv,G.mem,G.bio||'',S.name||''].join('|');
+  if(!force&&sig===guildCloudPushSig)return;
+  guildCloudPushSig=sig;
+  try{
+    await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({
+      room_code:'GUILD',kind:'guild',uid:sbMeId(),name:G.name.slice(0,24),
+      payload:{ic:G.ic||'⚔',lv:G.lv||1,mem:G.mem||1,bio:(G.bio||'Tông môn tiên giới').slice(0,60),leader:(S.name||'Đạo hữu').slice(0,20),realm:stg(S.s).n,power:myPow}
+    })});
+  }catch(e){}
+}
+async function guildFetchCloud(force){
+  if(!sbMode)return guildCloudCache;
+  if(!force&&Date.now()-guildCloudFetchAt<12000&&guildCloudCache.length)return guildCloudCache;
+  guildCloudFetchAt=Date.now();
+  try{
+    const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.GUILD&kind=eq.guild&order=id.desc&limit=150');
+    const norm=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const byName=new Map();
+    (Array.isArray(rows)?rows:[]).forEach(r=>{
+      if(!r||!r.name)return;
+      const k=norm(r.name),p=r.payload||{};
+      if(!byName.has(k)){
+        byName.set(k,{n:String(r.name).trim(),ic:p.ic||'⚔',lv:Math.max(1,p.lv|0||1),mem:Math.max(1,p.mem|0||1),d:p.bio||'Bang hội người chơi toàn server',leader:p.leader||'Đạo hữu',power:p.power|0||0,uids:new Set([r.uid]),members:[{uid:r.uid,n:p.leader||'Đạo hữu',r:p.realm||'',p:p.power|0||0}],isPlayer:true});
+      }else{
+        const cur=byName.get(k);
+        cur.lv=Math.max(cur.lv,p.lv|0||1);
+        if(!cur.uids.has(r.uid)){
+          cur.uids.add(r.uid);
+          cur.members.push({uid:r.uid,n:p.leader||'Đạo hữu',r:p.realm||'',p:p.power|0||0});
+          cur.power+=(p.power|0||0);
+        }
+        cur.mem=Math.max(cur.mem,cur.uids.size);
+      }
+    });
+    guildCloudCache=[...byName.values()];
+  }catch(e){}
+  return guildCloudCache;
+}
 function guildFilterList(q,container,excludeName){
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const k=norm(q).trim();
-  const list=GUILD_PRESETS.filter(p=>(!excludeName||p.n!==excludeName)&&(!k||norm(p.n).includes(k)||norm(p.d).includes(k)));
+  const k=norm(q).trim(),exK=norm(excludeName).trim();
+  const seen=new Set(),merged=[];
+  // 1. Real player guilds from Supabase Cloud FIRST!
+  guildCloudCache.forEach(p=>{
+    const pk=norm(p.n);if(!pk||pk===exK||seen.has(pk))return;
+    seen.add(pk);merged.push(p);
+  });
+  // 2. Preset NPC guilds below
+  GUILD_PRESETS.forEach(p=>{
+    const pk=norm(p.n);if(!pk||pk===exK||seen.has(pk))return;
+    seen.add(pk);merged.push(p);
+  });
+  const list=merged.filter(p=>!k||norm(p.n).includes(k)||norm(p.d||'').includes(k)||norm(p.leader||'').includes(k));
   container.textContent='';
-  if(!list.length){container.innerHTML='<p class="lbl" style="text-align:center;margin:6px 0">Không tìm thấy Bang Hội nào khớp với "'+esc(q)+'".</p>';return}
+  if(!list.length){container.innerHTML='<p class="lbl" style="text-align:center;margin:6px 0">Không tìm thấy Bang Hội nào khớp với "'+esc(q)+'". Thử bấm 🔄 hoặc kiểm tra lại tên nhé!</p>';return}
   const G=guildOf();
   list.forEach(p=>{
     const d=document.createElement('div');d.className='pvpOpp';
-    d.innerHTML='<div style="font-size:24px;width:38px;text-align:center">'+p.ic+'</div><div class="pvpOppI"><b>'+p.n+' · Lv.'+p.lv+'</b><small>'+p.d+' ('+p.mem+'/50 thành viên)</small></div>';
+    if(p.isPlayer)d.style.borderColor='rgba(126,242,194,.55)';
+    const tag=p.isPlayer?'<span style="color:#8cf7bd;font-size:10px;font-weight:700"> · 🟢 Bang người chơi</span>':'';
+    d.innerHTML='<div style="font-size:24px;width:38px;text-align:center">'+p.ic+'</div><div class="pvpOppI"><b>'+esc(p.n)+' · Lv.'+p.lv+tag+'</b><small>'+esc(p.d)+(p.leader?(' · Tông Chủ: '+esc(p.leader)):'')+' ('+p.mem+'/50 thành viên)</small></div>';
     const b=document.createElement('button');b.type='button';b.className='yes';b.textContent=excludeName?'Chuyển sang':'Gia nhập';b.style.minHeight='30px';
-    b.onclick=()=>{const had=!!G.name;G.name=p.n;G.ic=p.ic;G.lv=Math.max(G.lv||1,p.lv);G.mem=p.mem+1;G.bio=p.d;if(!had)G.pts+=60;twSfx('chest');toast('🏛️ '+(had?'Chuyển sang ':'Gia nhập ')+p.n+' thành công!'+(had?'':' (+60 🏅)'));save();render();guildSetTab('hall')};
+    b.onclick=()=>{const had=!!G.name;G.name=p.n;G.ic=p.ic;G.lv=Math.max(G.lv||1,p.lv);G.mem=Math.min(50,(p.mem||1)+1);G.bio=p.d;if(!had)G.pts+=60;twSfx('chest');toast('🏛️ '+(had?'Chuyển sang ':'Gia nhập ')+p.n+' thành công!'+(had?'':' (+60 🏅)'));save();render();guildSyncCloud(true);guildSetTab('hall')};
     d.append(b);container.append(d);
   });
 }
@@ -8749,11 +8827,17 @@ function guildDraw(){
   }
   if(guildTab==='mem'){
     const ml=$('guildMemL');ml.textContent='';
-    const list=[{n:(S.name||'Bạn')+' (Tông Chủ / Trưởng Lão)',r:stg(S.s).n,p:twStats().power,me:1},
-      {n:'Hàn Lập',r:'Kim Đan Trung kỳ',p:Math.round(twStats().power*1.15)},
-      {n:'Nam Cung Uyển',r:'Trúc Cơ Viên mãn',p:Math.round(twStats().power*0.98)},
-      {n:'Lệ Phi Vũ',r:'Luyện Khí tầng 9',p:Math.round(twStats().power*0.85)},
-      {n:'Thanh Nguyên Tử',r:'Nguyên Anh Sơ kỳ',p:Math.round(twStats().power*1.32)}];
+    const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const cGuild=guildCloudCache.find(x=>norm(x.n)===norm(G.name));
+    const list=[{n:(S.name||'Bạn')+' (Bạn)',r:stg(S.s).n,p:twStats().power,me:1}];
+    if(cGuild&&Array.isArray(cGuild.members)){
+      cGuild.members.forEach(m=>{if(m.uid!==sbMeId())list.push({n:m.n+' (Online)',r:m.r||'Đạo hữu',p:m.p||1000})});
+    }
+    if(list.length<4){
+      [{n:'Hàn Lập',r:'Kim Đan Trung kỳ',p:Math.round(twStats().power*1.15)},
+       {n:'Nam Cung Uyển',r:'Trúc Cơ Viên mãn',p:Math.round(twStats().power*0.98)},
+       {n:'Lệ Phi Vũ',r:'Luyện Khí tầng 9',p:Math.round(twStats().power*0.85)}].forEach(x=>list.push(x));
+    }
     list.forEach(x=>{
       const r=document.createElement('div');r.className='pvpLogI'+(x.me?' win':'');
       r.innerHTML='<span><b>'+esc(x.n)+'</b> · <small>'+esc(x.r)+'</small></span><span style="color:#ffe28a;font-weight:700">⚔ '+twFmt(x.p)+'</span>';
@@ -8768,7 +8852,12 @@ function guildDraw(){
     if($('guildOtherL'))guildFilterList($('guildSearchI2')?$('guildSearchI2').value:'',$('guildOtherL'),G.name);
   }
 }
-function guildOpen(){$('guildM').hidden=false;guildDraw()}
+function guildOpen(){
+  $('guildM').hidden=false;guildDraw();
+  guildSyncCloud(false);
+  guildFetchCloud(true).then(()=>{if(!$('guildM').hidden)guildDraw()});
+}
+if($('rokGuildMoreB'))$('rokGuildMoreB').addEventListener('click',()=>{$('rokMorePop').hidden=true;guildOpen()});
 if($('rokGuildB'))$('rokGuildB').addEventListener('click',guildOpen);
 $('rokPinGuild').addEventListener('click',guildOpen);
 $('guildX').addEventListener('click',()=>{$('guildM').hidden=true});
@@ -8781,9 +8870,9 @@ $('guildNewF').addEventListener('submit',e=>{
   const nm=String($('guildNameI').value||'').trim().slice(0,20);
   if(nm.length<2){toast('Hãy nhập tên Bang Hội từ 2 ký tự trở lên!');return}
   if(safeHasBadWord(nm)){toast('🛡️ Vui lòng đặt tên Bang Hội văn minh, phù hợp mọi lứa tuổi!');return}
-  const G=guildOf();G.name=nm;G.ic=guildNewIc||'⚔';G.lv=1;G.mem=5;G.pts+=80;
-  twSfx('chest');toast('🏛️ Sáng lập Bang Hội '+G.ic+' '+G.name+' thành công! (+80 🏅)');
-  save();render();guildDraw();
+  const G=guildOf();G.name=nm;G.ic=guildNewIc||'⚔';G.lv=1;G.mem=1;G.pts+=80;
+  twSfx('chest');toast('🏛️ Sáng lập Bang Hội '+G.ic+' '+G.name+' thành công & đã đồng bộ toàn server! (+80 🏅)');
+  save();render();guildSyncCloud(true).then(()=>guildFetchCloud(true)).then(()=>guildDraw());guildDraw();
 });
 $('guildDonFreeB').addEventListener('click',()=>{
   const G=guildOf();if(G.freeDon)return;G.freeDon=1;G.pts+=40;guildAddExp(60);twSfx('enh_ok');
@@ -8811,8 +8900,8 @@ if($('guildEditF'))$('guildEditF').addEventListener('submit',e=>{
   if(safeHasBadWord(nm)||safeHasBadWord(bio)){toast('🛡️ Vui lòng dùng tên & khẩu hiệu Bang Hội văn minh!');return}
   const pickB=$('guildEditIcPick')&&$('guildEditIcPick').querySelector('.on');
   G.name=nm;G.ic=(pickB&&pickB.dataset.gic)||guildEdIc||G.ic||'⚔';G.bio=bio;
-  twSfx('enh_ok');toast('💾 Đã lưu chỉnh sửa Bang Hội: '+G.ic+' '+G.name+'!');
-  save();render();guildDraw();
+  twSfx('enh_ok');toast('💾 Đã lưu & đồng bộ Bang Hội toàn server: '+G.ic+' '+G.name+'!');
+  save();render();guildSyncCloud(true).then(()=>guildFetchCloud(true)).then(()=>guildDraw());guildDraw();
 });
 
 // ── CỬA HÀNG SHOP THƯƠNG HỘI (Định giá cao khan hiếm · Giữ giá trị đồ & chống mua dễ) ──
@@ -9412,7 +9501,7 @@ if($('rokDaoOrb'))$('rokDaoOrb').addEventListener('click',()=>{const b=document.
 if($('rokWbGoB'))$('rokWbGoB').addEventListener('click',()=>{$('rokMorePop').hidden=true;$('cpB').click();setTimeout(()=>cpSetTab('wboss'),60)});
 if($('rokLkGoB'))$('rokLkGoB').addEventListener('click',()=>{$('rokMorePop').hidden=true;lkLaunch(false,null)});
 
-start();chInit();setTimeout(()=>{hfSync();twLoadSouls();rokSync();if(typeof chSyncArenaSkillLabels==='function')chSyncArenaSkillLabels();const tutWait=setInterval(()=>{if(UI.tutDone||!$('tutM')){clearInterval(tutWait);return}if($('meet').hidden&&$('pop').hidden){clearInterval(tutWait);$('tutM').hidden=false}},900)},1800);
+start();chInit();setTimeout(()=>{hfSync();twLoadSouls();rokSync();if(typeof chSyncArenaSkillLabels==='function')chSyncArenaSkillLabels();if(typeof guildSyncCloud==='function')guildSyncCloud(false);if(typeof guildFetchCloud==='function')guildFetchCloud(false);const tutWait=setInterval(()=>{if(UI.tutDone||!$('tutM')){clearInterval(tutWait);return}if($('meet').hidden&&$('pop').hidden){clearInterval(tutWait);$('tutM').hidden=false}},900)},1800);
 }
 </script>
 </body></html>
