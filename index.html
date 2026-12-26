@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tvpwvukblvclcvhkdxvq.supabase.co https://generativelanguage.googleapis.com https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#151024">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -86,8 +88,6 @@ footer button{min-height:36px;font-size:13px;margin-left:8px}
 .bdg.on{color:#17121f;background:linear-gradient(135deg,#fff2c8,#e8c97e);border-color:#e8c97e;box-shadow:0 0 10px #e8c97e66;font-weight:600}
 .scene.gold{box-shadow:0 0 0 2px #e8c97e,0 0 30px #e8c97e55}
 .drow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--dim)}
-#dbg{position:fixed;left:10px;bottom:10px;z-index:7;background:#000e;border:1px dashed var(--cin);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:min(94vw,560px);max-height:calc(100vh - 20px);overflow-y:auto;font-size:13px;align-items:center}
-#dbg[hidden]{display:none}#dbg button{min-height:34px;padding:4px 10px;font-size:13px}
 .rw{color:var(--jade)}.stat{font-size:18px;color:var(--gold);font-variant-numeric:tabular-nums}
 .modal input{font:inherit;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);text-align:center}
 .luSt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #4a3550;flex-wrap:wrap;color:var(--dim)}.luSt span{flex:1 1 220px}
@@ -122,7 +122,7 @@ body.calm #scene .tag{opacity:.7}
 .tkE{grid-column:1/-1;text-align:center;color:var(--dim);font-size:13px;padding:14px 0}
 .tkD{text-align:left;font-size:14px;line-height:1.45;margin-bottom:10px}.tkD b{color:var(--gold)}.tkD p{margin:4px 0}.tkD .yes{margin-top:8px}
 .fold{min-height:28px;width:28px;padding:0;border-radius:8px;font-size:13px;line-height:1;background:transparent;color:var(--dim)}.fold:hover{color:var(--gold)}
-.lu.folded .luSt,.lu.folded .luRow,.lu.folded .luFoot{display:none}#cult.folded>:not(.fhd){display:none}#dbg.folded button:not(.fold){display:none}
+.lu.folded .luSt,.lu.folded .luRow,.lu.folded .luFoot{display:none}#cult.folded>:not(.fhd){display:none}
 .fhd{align-items:center}.lc button.av{display:block;padding:0;border:0;min-height:0;background:none;cursor:pointer;transition:filter .3s}.lc.off .av{filter:grayscale(1) brightness(.6)}.lc button.av:hover{filter:brightness(1.12)}.lc.off button.av:hover{filter:grayscale(1) brightness(.8)}.lc.off b{color:var(--dim)}
 .slu{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:99px}.slu:empty{display:none}
 .slp{position:absolute;inset:0;background:#0009;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:14px;overflow:auto;animation:slpIn .2s ease-out}@keyframes slpIn{from{opacity:0}}.slp[hidden],.slu[hidden]{display:none}
@@ -805,7 +805,6 @@ header .ttlW span{display:none}
 <div id="toast" role="status"></div>
 <div class="modal" id="pop" hidden><div role="dialog" aria-modal="true" aria-labelledby="popH"><h2 id="popH">Đăng nhập</h2><p id="popT"></p><button class="yes" id="popY">Đăng nhập · +0,1%</button><button id="popN">Để sau</button></div></div>
 <div class="modal" id="allM" hidden><div role="dialog" aria-modal="true" aria-labelledby="allH"><button type="button" class="mClose" data-close="allX" aria-label="Đóng">✕</button><h2 id="allH">Đạo lữ</h2><button id="allX">Đóng</button></div></div>
-<div id="dbg" hidden><b>Debug</b><button class="fold" data-fold="dbg"></button><button data-d="full">100% linh khí</button><button data-d="fail">Ép thất bại</button><button data-d="day">Sang ngày mới</button><button data-d="off">Offline +25h</button><button data-d="1">Luyện Khí tầng 2</button><button data-d="13">Trúc Cơ</button><button data-d="17">Kết Đan</button><button data-d="81">Hồng Mông</button><button data-d="stu">Song tu lại</button><button data-d="tht">Thiên tượng</button><button data-d="fav">Thiện cảm 90%</button><button data-d="p1">Thanh Minh Ấn</button><button data-d="p2">Huyền Hoàng Ấn</button><button data-d="p3">Hồng Mông Ấn</button><button data-d="x">Ẩn</button></div>
 <div class="modal" id="meet" hidden><div role="dialog" aria-modal="true" aria-labelledby="meetH"><h2 id="meetH">Đạo lữ xuất hiện</h2><div class="face" id="meetF"></div><p class="meetT" id="meetT"></p><div class="meetG" id="meetG" role="group" aria-label="Chọn hình tượng"></div><p id="meetP"></p><label class="lbl" for="meetI">Tên đạo lữ</label><input id="meetI" maxlength="24"><button class="yes" id="meetY">Kết làm đạo lữ</button></div></div>
 <div class="modal" id="nmM" hidden><div role="dialog" aria-modal="true" aria-labelledby="nmH"><h2 id="nmH">Đạo hiệu nhân vật</h2><p class="lbl">Tên này hiện trên khung nhân vật và trong ô Truyền âm, thay cho tên tài khoản. Từ 2 đến 16 ký tự.</p><input id="nmI" maxlength="16" autocomplete="off" aria-label="Đạo hiệu"><p class="lbl" id="nmS" role="status"></p><button class="yes" id="nmY">Lưu</button><button id="nmX">Thôi</button></div></div>
 <div class="modal" id="ttM" hidden><div role="dialog" aria-modal="true" aria-labelledby="ttH"><button type="button" class="mClose" data-close="ttX" aria-label="Đóng">✕</button><h2 id="ttH">Hệ thống Đạo Lữ</h2><p class="ttS" id="ttS"></p><h3 class="ttSub" id="allSub" hidden>Đạo lữ đã kết duyên</h3><div class="allG" id="allG"></div><h3 class="ttSub">Tam Thập Đại Đạo Lữ</h3><div class="ttG" id="ttG"></div><h3 class="ttSub">Nhị Thập Tân Đạo Lữ</h3><div class="ttG" id="ttG2"></div><h3 class="ttSub">Tứ Cảnh Tiên Duyên</h3><div class="ttG" id="ttG3"></div><h3 class="ttSub">Tam Thập Tiên Cơ</h3><div class="ttG" id="ttG4"></div><button id="ttX">Đóng</button></div></div>
@@ -1331,8 +1330,8 @@ function applyRw(r,sign,noQi){if(r.k&&r.bag&&r.k==='pill')bagPut(r.i,r.p||1,sign
   if(r.st)S.streak=Math.max(0,(S.streak||0)+sign);
   if(r.ms){if(r.ms.k==='book'){applyItem(BOOKS[r.ms.i],sign,noQi);learn(r.ms.i,sign)}else if(r.ms.k==='inc')S.inc=Math.max(0,(S.inc||0)+sign);else if(!noQi)addQi(sign*MS_QI)}}
 const AURA=['#9ee6c6','#9ee6c6','#8fd0ff','#ffe08a','#ffb28a','#d6a8ff','#ffffff'];
-// the game day begins at 7:00 in the morning (player's clock). NOW() is the clock the rules read; the debug panel can move it forward.
-const RESET_H=7,NOW=()=>Date.now()+(S&&S.off||0);
+// the game day begins at 7:00 in the morning (player's clock).
+const RESET_H=7,NOW=()=>Date.now();
 const dayStart=t=>{const d=new Date(t);d.setHours(RESET_H,0,0,0);if(d.getTime()>t)d.setDate(d.getDate()-1);return d.getTime()};
 const fresh=()=>({s:0,qi:0,auto:true,fails:0,day:0,t:Date.now(),acc:0,lus:[],inc:0,tv:0,tc:0,books:[],frag:0,fMaj:0,fKiep:0,streak:0,prime:{},rv:3,sk:[],skv:1,dp:{},bag:{},nk:0,tdo:[],tr:[]});
 // a failed major breakthrough costs no linh khí; instead the rest of that game day is "treo máy": no absorption, no
@@ -1613,8 +1612,80 @@ const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+
 function log(t){}   // the journal was removed at the player's request; events still show as toasts
 function drawLog(){}
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3600)}
-let noSave=false;function save(){if(noSave)return;S.t=NOW();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+// ── Bảo mật dữ liệu lưu (Niêm phong toàn vẹn chống chỉnh sửa DevTools + Kiểm tra giới hạn hợp lý)
+const SEC_SALT='TSTD#9f4a!c8e2@v3$khilinh';
+let secTampered=false;
+function secSign(str){
+  let h1=0x811c9dc5^str.length,h2=0x9e3779b9;
+  const src=SEC_SALT+'|'+str+'|'+str.length;
+  for(let i=0;i<src.length;i++){
+    const ch=src.charCodeAt(i);
+    h1=Math.imul(h1^ch,0x01000193)>>>0;
+    h2=Math.imul(h2^(ch+(i&255)),0x85ebca6b)>>>0;
+  }
+  return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
+}
+function secSanitize(o){
+  if(!o||typeof o!=='object')return o;
+  delete o.off;
+  if(typeof o.s!=='number'||!isFinite(o.s)||o.s<0)o.s=0;
+  o.s=Math.min(120,Math.floor(o.s));
+  if(typeof o.qi!=='number'||!isFinite(o.qi)||o.qi<0)o.qi=0;
+  o.qi=Math.min(cost(o.s),o.qi);
+  if(typeof o.tv==='number')o.tv=Math.max(0,Math.min(500000,Math.floor(o.tv)));
+  if(typeof o.tc==='number')o.tc=Math.max(0,Math.min(500000,Math.floor(o.tc)));
+  if(typeof o.name==='string')o.name=o.name.replace(/[<>"'`]/g,'').trim().slice(0,16);
+  if(o.tw&&typeof o.tw==='object'){
+    const W=o.tw;
+    if(typeof W.stones==='number')W.stones=Math.max(0,Math.min(5e9,Math.floor(W.stones)));
+    if(typeof W.prot==='number')W.prot=Math.max(0,Math.min(9999,Math.floor(W.prot)));
+    if(typeof W.best==='number')W.best=Math.max(0,Math.min(1000,Math.floor(W.best)));
+    if(typeof W.bodyLv==='number')W.bodyLv=Math.max(1,Math.min(500,Math.floor(W.bodyLv)));
+    if(typeof W.petPity==='number')W.petPity=Math.max(0,Math.min(15,Math.floor(W.petPity)));
+    if(Array.isArray(W.enh))W.enh=W.enh.slice(0,4).map(x=>Math.max(0,Math.min(50,x|0)));
+  }
+  return o;
+}
+function secPack(obj){
+  secSanitize(obj);
+  const b=btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  return JSON.stringify({v:3,d:b,s:secSign(b)});
+}
+function secUnpack(rawStr){
+  if(!rawStr)return null;
+  let p=null;try{p=JSON.parse(rawStr)}catch(e){return null}
+  if(!p||typeof p!=='object')return null;
+  if(p.v===3&&typeof p.d==='string'&&typeof p.s==='string'){
+    if(secSign(p.d)!==p.s)return{tampered:true};
+    try{return{ok:true,data:secSanitize(JSON.parse(decodeURIComponent(escape(atob(p.d)))))}}catch(e){return{tampered:true}}
+  }
+  if(typeof p.s==='number')return{ok:true,legacy:true,data:secSanitize(p)};
+  return{tampered:true};
+}
+let noSave=false;
+function save(){
+  if(noSave)return;
+  S.t=NOW();
+  try{
+    const packed=secPack(S);
+    localStorage.setItem(KEY,packed);
+    if(!secTampered)localStorage.setItem(KEY+':m',packed);
+  }catch(e){}
+}
+function load(){
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return null;
+  const r=secUnpack(raw);
+  if(r&&r.ok)return r.data;
+  secTampered=true;
+  const mir=secUnpack(localStorage.getItem(KEY+':m'));
+  if(mir&&mir.ok){
+    setTimeout(()=>toast('⚠ Phát hiện dữ liệu lưu bị chỉnh sửa trái phép — đã khôi phục bản sạch!'),800);
+    return mir.data;
+  }
+  setTimeout(()=>toast('⚠ Dữ liệu lưu có dấu hiệu bị sửa trái phép — đã khóa đồng bộ BXH!'),800);
+  return null;
+}
 
 // ── progression
 function absorb(){if(frozen())return;const c=cost(S.s);S.qi=Math.min(c,S.qi+c*STEP);
@@ -1622,7 +1693,7 @@ function absorb(){if(frozen())return;const c=cost(S.s);S.qi=Math.min(c,S.qi+c*ST
 function advance(silent){S.qi=0;S.s++;setTimeout(meetLu,400);if(!silent){burst(1);log('Tiến vào '+stg(S.s).n);toast(stg(S.s).n)}}
 function tryBreak(){const c=cost(S.s);if(S.qi<c-1e-9||frozen())return;
   if(!isMajor()){advance();render();save();return}
-  const p=chance(),kiep=stg(S.s+1).m>=KIEP,win=!dbgFail&&Math.random()<p;dbgFail=false;if(luInc())S.inc=0;
+  const p=chance(),kiep=stg(S.s+1).m>=KIEP,win=Math.random()<p;if(luInc())S.inc=0;
   (S.tr||[]).filter(t=>trDef(t.k).u==='brk').forEach(t=>trEnd(t.k));   // incense burns and breakthrough trận scatter on every attempt, won or lost
   if(kiep)lightning();
   if(win){S.fails=0;if(p<=.25)S.prime.hh=S.prime.hh||1;advance(true);burst(kiep?3:2);const t=(kiep?'Vượt qua thiên kiếp, bước vào ':'Đột phá thành công: ')+stg(S.s).n;log(t);toast(t);
@@ -1697,11 +1768,11 @@ $('meetG').addEventListener('click',e=>{const b=e.target.closest('[data-img]');i
   if(!v||LU_DEF.some(x=>x.n===v))$('meetI').value=LU_DEF[k]?LU_DEF[k].n:v;meetImg=k;drawMeet()});
 // collapse / expand: the đạo lữ box, the stats block and the debug panel; remembered apart from the save, and hiding never pauses anything
 const UIK='truong-sinh-tu-dao-ui';let UI={};try{UI=JSON.parse(localStorage.getItem(UIK))||{}}catch(e){}
-const FOLD={lu:'lu',cult:'cult',dbg:'dbg',chat:'chat'};
-function applyFold(){document.querySelectorAll('[data-fold]').forEach(b=>{const k=b.dataset.fold,f=!!UI[k];$(FOLD[k]).classList.toggle('folded',f);b.textContent=f?'▸':'▾';b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',f?'Mở rộng':'Thu gọn');b.title=f?'Mở rộng':'Thu gọn'})}
+const FOLD={lu:'lu',cult:'cult',chat:'chat'};
+function applyFold(){document.querySelectorAll('[data-fold]').forEach(b=>{const k=b.dataset.fold,f=!!UI[k];if(!FOLD[k]||!$(FOLD[k]))return;$(FOLD[k]).classList.toggle('folded',f);b.textContent=f?'▸':'▾';b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',f?'Mở rộng':'Thu gọn');b.title=f?'Mở rộng':'Thu gọn'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;UI[b.dataset.fold]=!UI[b.dataset.fold];try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}applyFold()});
 applyFold();
-let ren=-1,luSig='',bdgSig='',dbgFail=false;   // ren: index of the đạo lữ being renamed, -1 when meeting a new one
+let ren=-1,luSig='',bdgSig='';   // ren: index of the đạo lữ being renamed, -1 when meeting a new one
 const realmName=m=>m<MAJ.length?MAJ[m]:'Hồng Mông cảnh thứ '+(m-MAJ.length+1);
 function meetLu(){if(!S.lus||S.lus.length>=luCap()||!$('meet').hidden)return;const n=S.lus.length;ren=-1;
   const free=LU_NAMES.filter(x=>!S.lus.some(l=>l.name===x));
@@ -1879,7 +1950,7 @@ $('stu').addEventListener('click',songTu);
 // a click on one switches her; the first one switched on becomes the one in the corner. Another click on the frame closes it.
 var pickFirst=-1;
 const faceSvg=i=>portrait(imgOf(i)).replace('viewBox="0 0 200 240"',pvb(imgOf(i),'60 60 80 80'));
-const esc=t=>String(t).replace(/[&<">]/g,'');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function mainIdx(){const ids=shownIdx();return ids.includes(S.luMain)?S.luMain:ids.length?ids[0]:-1}
 function drawSlu(){const m=mainIdx();$('slu').innerHTML=m<0?'':'<span title="'+esc(S.lus[m].name)+'">'+faceSvg(m)+'</span>'}
 function drawPick(){const m=mainIdx();$('slp').innerHTML=S.lus.slice(0,luOn()).map((L,i)=>'<button data-pick="'+i+'" class="'+(L.show?'':'off')+(i===m?' main':'')+'" aria-pressed="'+!!L.show+'" title="'+esc(L.name)+'" aria-label="'+esc(L.name)+(L.show?' · đang hiện':' · đang ẩn')+'">'+faceSvg(i)+'</button>').join('')}
@@ -2196,7 +2267,7 @@ $('tcbR').addEventListener('click',e=>{if(e.target.id==='tcbOk')tcNext()});
 document.querySelector('.tcbTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tcTab=b.dataset.tab;tcDraw()});
 $('tcbC').addEventListener('click',e=>{const b=e.target.closest('[data-bx]');if(!b||b.disabled)return;const i=+b.dataset.bx,T=tcOf(),c=TC_RAR[bvR(i)].cost;
   if(!tcOpen(i)||T.it[i]>0||T.sh<c||frozen())return;T.sh-=c;T.it[i]=1;tcHist('Đổi tinh phách',BV[i][0]+' (−'+c+' tinh phách)',null);toast('Đổi được bảo vật '+BV[i][0]+': '+bvFxT(BV[i][2]));tcWSig='';save();tcDraw();render()});
-const BAK='TSTD1:',BAK2='TSTD2:';let bakArm='';
+const BAK='TSTD1:',BAK2='TSTD2:',BAK3='TSTD3:';let bakArm='';
 // Tam Thập Đại Đạo Lữ: the 30 pictured đạo lữ; the ones already met in colour with the name given to them, the rest a dim shadow
 function ttDraw(){const own={};(S.lus||[]).forEach((L,i)=>{own[imgOf(i)]=L});let n=0;
   $('ttG').innerHTML=LU_DEF.slice(0,30).map((d,i)=>{const L=own[i],x=TT_C[i%6]+8,y=TT_R[Math.floor(i/6)]+5;if(L)n++;
@@ -2217,23 +2288,25 @@ const ttOpen=()=>{ttDraw();$('ttM').hidden=false;$('ttM').firstElementChild.scro
 document.addEventListener('click',e=>{if(e.target.closest('[data-tt]'))ttOpen()});
 $('ttX').addEventListener('click',()=>{$('ttM').hidden=true});
 $('ttM').addEventListener('click',e=>{if(e.target===$('ttM'))$('ttM').hidden=true});
-// backup code: TSTD2:<8-hex checksum>:<base64 of the UTF-8 JSON save>. Old TSTD1:<base64> codes (no checksum) still restore.
+// backup code: TSTD3:<16-hex integrity seal>:<base64>. Legacy TSTD2:/TSTD1: codes still restore safely through secSanitize.
 const bakSum=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
-function bakMake(){const b=btoa(unescape(encodeURIComponent(JSON.stringify(S))));return BAK2+bakSum(b)+':'+b}
-// reads a pasted code: drops spaces, line breaks and invisible characters that chat apps add, any text before the code,
-// and keeps only the last code when two were pasted together. → {empty} | {err:'cut'|'bad'} | {d, code}
+function bakMake(){secSanitize(S);const b=btoa(unescape(encodeURIComponent(JSON.stringify(S))));return BAK3+secSign(b)+':'+b}
 function bakParse(raw){let s=String(raw||'').replace(/[\s\u00a0\u180e\u200b-\u200f\u2028\u2029\u202a-\u202e\u2060-\u2064\ufeff]/g,'');
   if(!s)return {empty:true};
-  const i=Math.max(s.lastIndexOf(BAK),s.lastIndexOf(BAK2));let sum=null,b=s;
-  if(i>=0){const v2=s.startsWith(BAK2,i);s=s.slice(i+BAK.length);
-    if(v2){const m=/^([0-9a-fA-F]{8}):(.*)$/.exec(s);if(!m)return {err:'cut'};sum=m[1].toLowerCase();s=m[2]}}
+  const i=Math.max(s.lastIndexOf(BAK),s.lastIndexOf(BAK2),s.lastIndexOf(BAK3));let sum=null,v3=false,b=s;
+  if(i>=0){
+    v3=s.startsWith(BAK3,i);const v2=s.startsWith(BAK2,i);s=s.slice(i+BAK.length);
+    if(v3){const m=/^([0-9a-fA-F]{16}):(.*)$/.exec(s);if(!m)return {err:'cut'};sum=m[1].toLowerCase();s=m[2]}
+    else if(v2){const m=/^([0-9a-fA-F]{8}):(.*)$/.exec(s);if(!m)return {err:'cut'};sum=m[1].toLowerCase();s=m[2]}
+  }
   const m=/^[A-Za-z0-9+/=_-]+/.exec(s);if(!m)return {err:'bad'};b=m[0].replace(/-/g,'+').replace(/_/g,'/');
-  if(sum!==null&&bakSum(b)!==sum)return {err:'cut'};
+  if(v3&&secSign(b)!==sum)return {err:'cut'};
+  if(!v3&&sum!==null&&bakSum(b)!==sum)return {err:'cut'};
   let d=null;try{d=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){}
   if(!d||typeof d!=='object'||typeof d.s!=='number')return {err:i>=0&&sum===null&&b.length%4?'cut':'bad'};
-  return {d,code:b}}
+  return {d:secSanitize(d),code:b}}
 const bakIdle=()=>{bakArm='';if(!bakLocked())$('bakI').textContent='Khôi phục từ mã'};
-$('bakB').addEventListener('click',()=>{save();const c=bakMake();$('bakT').value=c;$('bakL').textContent='Mã dài '+c.length.toLocaleString('vi-VN')+' ký tự, bắt đầu bằng TSTD2: và kết thúc bằng …'+c.slice(-6)+'. Khi dán ở máy kia, kiểm tra đủ hai đầu.';
+$('bakB').addEventListener('click',()=>{save();const c=bakMake();$('bakT').value=c;$('bakL').textContent='Mã dài '+c.length.toLocaleString('vi-VN')+' ký tự (đã niêm phong chống sửa TSTD3:), kết thúc bằng …'+c.slice(-6)+'. Khi dán ở máy kia, kiểm tra đủ hai đầu.';
   $('bakP').value='';$('bakS').textContent='';$('bak').hidden=false;bakIdle();$('bak').firstElementChild.scrollTop=0});
 $('bakX').addEventListener('click',()=>{$('bak').hidden=true});
 $('bakE').addEventListener('click',()=>{$('bakP').value='';$('bakS').textContent='';bakIdle()});
@@ -2259,7 +2332,7 @@ $('bakI').addEventListener('click',()=>{if(bakLocked())return;const st=$('bakS')
   const mine=$('bakT').value.split(':').pop();
   if(r.code===mine){bakIdle();st.textContent='Đây là mã của chính máy này, không cần khôi phục. Hãy dán mã chép từ máy kia.';return}
   if(bakArm!==r.code){bakArm=r.code;$('bakI').textContent='Bấm lần nữa để ghi đè tiến độ hiện tại';st.textContent='Mã hợp lệ: '+stg(r.d.s).n+(r.d.name?' · '+String(r.d.name).slice(0,16):'')+'. Tiến độ đang chơi sẽ bị thay bằng mã này.';return}
-  noSave=true;const js=JSON.stringify(r.d);let ok=false;try{localStorage.setItem(KEY,js);ok=localStorage.getItem(KEY)===js}catch(e){}
+  noSave=true;const js=secPack(r.d);let ok=false;try{localStorage.setItem(KEY,js);localStorage.setItem(KEY+':m',js);ok=localStorage.getItem(KEY)===js}catch(e){}
   if(!ok){noSave=false;save();bakIdle();st.textContent='Trình duyệt không cho ghi tiến độ (bộ nhớ đầy hoặc đang ở chế độ riêng tư/ẩn danh). Tiến độ đang chơi giữ nguyên; hãy mở game ở cửa sổ thường rồi thử lại.';return}
   location.reload()});
 // touch screens have no hover, so a tap on an element whose explanation lives in its title shows it in a box at the bottom
@@ -2290,26 +2363,6 @@ $('bc').addEventListener('click',e=>{e.stopPropagation();bcClaim()});document.ad
   $('meetH').textContent='Đổi tên · chọn hình tượng';$('meetP').textContent='';meetImg=imgOf(ren);$('meetY').textContent='Lưu';$('meetI').value=S.lus[ren].name;drawMeet();$('meet').hidden=false;$('meet').firstElementChild.scrollTop=0;$('meetI').focus({preventScroll:true})});
 // restarting keeps the 24 h period and today's confirmation, so it cannot be used to confirm twice in one day
 $('cfmY').addEventListener('click',()=>{const keep={pk:S.pk,uid:S.uid,name:S.name,day:S.day,checked:S.checked,frozenUntil:S.frozenUntil,frozenAt:S.frozenAt,frozenDay:S.frozenDay,lus:S.lus,inc:S.inc,gday:S.gday,gifts:S.gifts,rw:S.rw,qiGot:S.qiGot,streak:S.streak,prime:S.prime,tmDay:S.tmDay,stu:S.stu,task:S.task,tcb:S.tcb,tw:S.tw,bd:S.bd};S=Object.assign(fresh(),keep);$('cfm').hidden=true;log('Bước lên con đường tu tiên, bắt đầu Luyện Khí tầng 1');lastS=-1;render();save()});
-
-// ── debug panel for testing: Ctrl+Shift+D, the ` key, #debug in the address, or 5 quick clicks on the title
-
-function dbgShift(ms){S.off=(S.off||0)+ms}   // moves the game clock forward
-const dbgToggle=()=>{$('dbg').hidden=!$('dbg').hidden};
-addEventListener('keydown',e=>{if((e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='d')||(e.key==='`'&&!/input/i.test(e.target.tagName))){e.preventDefault();dbgToggle()}});
-{let n=0,t0=0;$('ttl').addEventListener('click',()=>{const t=Date.now();n=t-t0<600?n+1:1;t0=t;if(n>=5){n=0;dbgToggle()}})}
-if(location.hash==='#debug')$('dbg').hidden=false;
-$('dbg').addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.d;if(!d)return;
-  if(d==='x'){$('dbg').hidden=true;return}
-  if(d==='full')S.qi=cost(S.s);
-  else if(d==='fail'){dbgFail=true;toast('Debug: lần đột phá đại cảnh giới kế tiếp chắc chắn thất bại')}
-  else if(d==='day'){dbgShift(S.day+DAY-NOW()+1000);tickDay()}   // to 7:00 of the next day
-  else if(d==='stu')delete S.stu;
-  else if(d==='tht'){delete S.tht;thtStart()}
-  else if(/^p[123]$/.test(d)){const k=['tm','hh','hm'][+d[1]-1];S.prime[k]=S.prime[k]?0:1;toast('Debug: '+PRIME[+d[1]-1].n+(S.prime[k]?' bật':' tắt'))}
-  else if(d==='fav')S.lus.forEach(L=>{if(L.show)L.fav=90});
-  else if(d==='off'){dbgShift(25*36e5);offline(25*3600);tickDay()}
-  else{S.s=+d;S.qi=0;S.fails=0;lastS=-1;setTimeout(meetLu,300)}
-  render();save()});
 
 // ── effects: linh khí motes drift toward the dantian; each absorption sends a visible stream
 const cv=$('fx'),cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2569,8 +2622,8 @@ $('chat').addEventListener('click',e=>{const b=e.target.closest('.stOpt');if(!b)
 // đạo hiệu: the character's own name, chosen by the player; shown on the name plate over the scene and in Truyền âm
 function nmOpen(msg){$('nmI').value=S.name||'';$('nmS').textContent=msg||'';$('nmM').hidden=false;$('nmI').focus();$('nmI').select()}
 $('hn').addEventListener('click',()=>nmOpen());$('nmX').addEventListener('click',()=>{$('nmM').hidden=true});
-async function nmSave(){const n=$('nmI').value.replace(/\s+/g,' ').trim().slice(0,NM_MAX);
-  if(n.length<2){$('nmS').textContent='Đạo hiệu cần từ 2 đến 16 ký tự.';return}
+async function nmSave(){const n=$('nmI').value.replace(/[<>"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,NM_MAX);
+  if(n.length<2){$('nmS').textContent='Đạo hiệu cần từ 2 đến 16 ký tự (không chứa ký tự đặc biệt < >).';return}
   S.name=n;save();render();$('nmM').hidden=true;toast('Đạo hiệu: '+n);
   if(chDb&&chMe){const mine=chDocs[chMe],pm=pmDocs[chMe];chDraw();
     if(mine&&Array.isArray(mine.m)){try{await chDb.doc('chat/'+chMe).set({u:chMe,n,r:stg(S.s).n,m:mine.m.slice(-CH_KEEP)})}catch(e){}}
@@ -3866,7 +3919,7 @@ function aiTipSync(){
   const s=aiStateSummary(),W=twOf(),idle=twIdleCalc();
   let tip=null;
   if(!UI.aiWelcomed){
-    tip={k:'welcome',txt:'<b>✦ Mặc Ngọc:</b> Chào '+s.name+'! Ta là Khí Linh riêng của ngươi — bấm Điểm danh rồi vào Tháp 3D luyện thể nhé.',btn:'Gặp Mặc Ngọc',act:()=>{UI.aiWelcomed=true;uiSave();aiOpen()}};
+    tip={k:'welcome',txt:'<b>✦ Mặc Ngọc:</b> Chào '+esc(s.name)+'! Ta là Khí Linh riêng của ngươi — bấm Điểm danh rồi vào Tháp 3D luyện thể nhé.',btn:'Gặp Mặc Ngọc',act:()=>{UI.aiWelcomed=true;uiSave();aiOpen()}};
   }else if(!S.checked&&!s.fz){
     tip={k:'checkin_'+S.day,txt:'<b>✦ Mặc Ngọc:</b> Chưa điểm danh hôm nay — bấm nhận <b>+0,1% linh khí</b> & giữ chuỗi 7 ngày!',btn:'Điểm danh',act:()=>{if(!$('chk').disabled)$('chk').click()}};
   }else if(W.chest&&!W.chest.opened){
@@ -3945,10 +3998,10 @@ sfxSync();
 // ── BẢNG XẾP HẠNG THIÊN KIÊU (Supabase tstd_rank — append-only)
 let rkTab='floor',rkLastPush=0;
 async function rkPush(force){
-  if(!sbMode)return;
+  if(!sbMode||secTampered)return;
   if(!force&&Date.now()-rkLastPush<30000)return;
   const W=twOf(),ps=twStats(),uid=sbMeId();
-  const nm=(S.name||'Đạo hữu '+uid.slice(-4)).slice(0,24);
+  const nm=(S.name||'Đạo hữu '+uid.slice(-4)).replace(/[<>"'`]/g,'').slice(0,24);
   rkLastPush=Date.now();
   try{
     await sbReq('tstd_rank',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid,name:nm,realm:stg(S.s).n,stage:S.s|0,best_floor:W.best|0,body_lv:W.bodyLv|0,power:Math.max(0,Math.round(ps.power))})});
@@ -4023,13 +4076,13 @@ $('clLoad').addEventListener('click',async()=>{
   st.textContent='Đang tải bản lưu từ Đám Mây…';
   try{
     const{slotKey,aes}=await clDerive(acc,pin);
-    const rows=await sbReq('tstd_cloud_saves?select=id,iv,cipher,meta,created_at&slot_key=eq.'+slotKey+'&order=id.desc&limit=1');
+    const rows=await sbReq('rpc/tstd_get_cloud_save',{method:'POST',body:JSON.stringify({p_slot_key:slotKey})});
     if(!Array.isArray(rows)||!rows.length){st.textContent='Không tìm thấy bản lưu nào khớp Tên tài khoản + Mã PIN này.';return}
     const row=rows[0];
     const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(row.iv)},aes,unb64(row.cipher));
     const obj=JSON.parse(new TextDecoder().decode(pt));
     if(!obj||typeof obj.s!=='number')throw new Error('Invalid save');
-    noSave=true;localStorage.setItem(KEY,JSON.stringify(obj));
+    noSave=true;const packed=secPack(obj);localStorage.setItem(KEY,packed);localStorage.setItem(KEY+':m',packed);
     st.textContent='✓ Khôi phục thành công! Đang tải lại game…';
     setTimeout(()=>location.reload(),450);
   }catch(e){st.textContent='Không giải mã được bản lưu (sai Tên tài khoản hoặc sai Mã PIN).'}
@@ -4305,7 +4358,7 @@ function hfDrawList(reqList,helpsByReq){
   reqList.slice(0,15).forEach(r=>{
     const hs=helpsByReq.get(r.req_id)||[],cnt=Math.min(3,hs.length),isMe=r.uid===me,done=hfHelpedIds.has(r.req_id)||cnt>=3;
     const row=document.createElement('div');row.className='hfRow';
-    row.innerHTML='<div class="info"><b>⚡ '+r.name+(isMe?' (Bạn)':'')+' · '+r.realm+'</b><small>Hộ Pháp: '+cnt+'/3'+(hs.length?' ('+hs.map(x=>x.name).join(', ')+')':'')+'</small></div><button type="button" class="'+(isMe||done?'':'yes')+'" '+(isMe||done?'disabled':'')+'>'+(isMe?'Của bạn':hfHelpedIds.has(r.req_id)?'Đã giúp ✓':cnt>=3?'Đủ 3/3':'⚡ Hộ Pháp (+35 💎)')+'</button>';
+    row.innerHTML='<div class="info"><b>⚡ '+esc(r.name)+(isMe?' (Bạn)':'')+' · '+esc(r.realm)+'</b><small>Hộ Pháp: '+cnt+'/3'+(hs.length?' ('+hs.map(x=>esc(x.name)).join(', ')+')':'')+'</small></div><button type="button" class="'+(isMe||done?'':'yes')+'" '+(isMe||done?'disabled':'')+'>'+(isMe?'Của bạn':hfHelpedIds.has(r.req_id)?'Đã giúp ✓':cnt>=3?'Đủ 3/3':'⚡ Hộ Pháp (+35 💎)')+'</button>';
     row.querySelector('button').onclick=async()=>{
       if(!S.name){nmOpen('Đặt đạo hiệu trước khi Hộ Pháp.');return}
       try{
@@ -4349,7 +4402,7 @@ function twShowSoulOvl(f,st,ex,qp){
   const W=twOf(),ov=$('twOvl');ov.hidden=false;
   const pick=twRankCache.length?twRankCache[f%twRankCache.length]:{name:'Huyền Thiên Lão Tổ',realm:'Nguyên Anh Hậu kỳ',best_floor:f+10};
   const bSt=Math.round(st*0.8+25),bEx=Math.round(ex*0.7+20);
-  ov.innerHTML='<h3 style="font-size:15px">🪦 Cổ Bia Tàn Hồn · Tầng '+f+'</h3><p>Bắt gặp Tàn Hồn tiền bối <b style="color:var(--gold)">'+pick.name+'</b> ('+pick.realm+') lưu dấu giữa đài bát quái!</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px"><button type="button" class="yes" id="twSoulBow">🙏 Bái Kiến Truyền Thừa (+'+twFmt(bSt)+' 💎)</button><button type="button" id="twSoulGo">⚔ Đi tiếp Tầng '+(f+1)+'</button></div>';
+  ov.innerHTML='<h3 style="font-size:15px">🪦 Cổ Bia Tàn Hồn · Tầng '+f+'</h3><p>Bắt gặp Tàn Hồn tiền bối <b style="color:var(--gold)">'+esc(pick.name)+'</b> ('+esc(pick.realm)+') lưu dấu giữa đài bát quái!</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px"><button type="button" class="yes" id="twSoulBow">🙏 Bái Kiến Truyền Thừa (+'+twFmt(bSt)+' 💎)</button><button type="button" id="twSoulGo">⚔ Đi tiếp Tầng '+(f+1)+'</button></div>';
   $('twSoulBow').onclick=()=>{W.stones+=bSt;twGainBodyExp(bEx);twSfx('enh_ok');toast('🙏 Nhận Truyền Thừa từ '+pick.name+': +'+twFmt(bSt)+' 💎 & +'+twFmt(bEx)+' Thể Phách!');save();render();twStartFloor(f+1,false)};
   $('twSoulGo').onclick=()=>twStartFloor(f+1,false);
 }
@@ -4402,7 +4455,7 @@ function cpDrawLobby(){
     if(m){
       const p=BD_PATHS.find(x=>x.id===m.path)||BD_PATHS[0];
       const d=document.createElement('div');d.className='cpSlot'+(m.uid===sbMeId()?' me':'');
-      d.innerHTML='<b>'+(i+1)+'. '+p.ic+' '+m.name+(m.npc?' (Hóa Thân)':'')+'</b><small>'+p.n+' · '+m.realm+' · ⚔ '+twFmt(m.power)+'</small>';
+      d.innerHTML='<b>'+(i+1)+'. '+p.ic+' '+esc(m.name)+(m.npc?' (Hóa Thân)':'')+'</b><small>'+p.n+' · '+esc(m.realm)+' · ⚔ '+twFmt(m.power)+'</small>';
       bx.append(d);
     }else{
       const d=document.createElement('div');d.className='cpSlot empty';d.textContent=(i+1)+'. + Gọi Hóa Thân / Chờ bạn';
@@ -4429,7 +4482,7 @@ async function cpRefreshRooms(){
     recent.slice(0,8).forEach(rm=>{
       const bObj=CP_BOSSES[rm.boss]||CP_BOSSES[0],full=rm.members.length>=4,inRm=cpRoom===rm.code;
       const row=document.createElement('div');row.className='cpRoom';
-      row.innerHTML='<div><b>'+bObj.n+' · #'+rm.code+' ('+rm.members.length+'/4)</b><div class="lbl">Chủ phòng: '+rm.host+'</div></div><button type="button" class="'+(inRm||full?'':'yes')+'" '+(inRm||full?'disabled':'')+'>'+(inRm?'Đang ở đây':full?'Đủ 4/4':'Xin vào')+'</button>';
+      row.innerHTML='<div><b>'+bObj.n+' · #'+esc(rm.code)+' ('+rm.members.length+'/4)</b><div class="lbl">Chủ phòng: '+esc(rm.host)+'</div></div><button type="button" class="'+(inRm||full?'':'yes')+'" '+(inRm||full?'disabled':'')+'>'+(inRm?'Đang ở đây':full?'Đủ 4/4':'Xin vào')+'</button>';
       row.querySelector('button').onclick=()=>cpJoinRoom(rm.code,rm);
       bx.append(row);
     });
@@ -4883,7 +4936,8 @@ function dpBtn(){
 function cpAchReadyCount(){
   const B=bdOf(),ach=B.ach||{};let n=0;
   const tgts=[
-    ['cp_brk',lv=>3+lv*4],['cp_win',lv=>2+lv*3],['hf_help',lv=>2+lv*3],['tm_win',lv=>2+lv*2]
+    ['cp_brk',lv=>[1,3,10,25][lv]||25+(lv-3)*15],['cp_win',lv=>[1,3,10,25][lv]||25+(lv-3)*15],
+    ['hf',lv=>[1,3,10,25][lv]||25+(lv-3)*15],['tm',lv=>[1,3,8,15][lv]||15+(lv-3)*10]
   ];
   tgts.forEach(([k,fn])=>{if((ach[k]||0)>=fn(bdAchLvl(k)))n++});
   return n;
@@ -5094,6 +5148,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.drOpenB')){$('drM').
 $('drX').addEventListener('click',()=>{$('drM').hidden=true});
 setInterval(()=>{dpBtn();cpBtn();if(!$('dpM').hidden&&(dpTab==='build'||dpTab==='garden'||dpTab==='pet'))dpDrawCave()},5000);
 
+[TW_TIERS,TW_PETS,AI_QUES,AI_QUE_COSTS,DP_WARDS,DP_SEEDS,BD_ROOTS,BD_PATHS,BD_CRAFTS].forEach(arr=>{try{Object.freeze(arr);arr.forEach(x=>x&&typeof x==='object'&&Object.freeze(x))}catch(e){}});
 start();chInit();setTimeout(()=>{hfSync();twLoadSouls()},1800);
 }
 </script>
