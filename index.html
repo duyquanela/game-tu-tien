@@ -873,6 +873,24 @@ body.calm .heroMount{visibility:hidden}
 .rbTal{background:#ffffff07;border:1px solid #ffffff1a;border-radius:10px;padding:7px 8px;text-align:left;display:flex;flex-direction:column;gap:3px}
 .rbTal b{font-size:12px;color:#e9d0ff;display:flex;justify-content:space-between}.rbTal small{font-size:10.5px;color:var(--dim);line-height:1.28}
 .rbTal button{min-height:28px;padding:2px 8px;font-size:11px;margin-top:auto}
+.dlGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 10px}
+.dlDay{padding:8px 7px;border-radius:11px;background:rgba(24,18,40,.9);border:1px solid rgba(255,255,255,.14);text-align:center;display:flex;flex-direction:column;gap:3px;position:relative}
+.dlDay.big{grid-column:span 2;background:linear-gradient(135deg,rgba(128,78,20,.42),rgba(42,24,66,.92));border-color:rgba(255,214,102,.65)}
+.dlDay.cur{border-color:#ffe074;box-shadow:0 0 14px rgba(255,212,92,.45);background:linear-gradient(180deg,rgba(116,74,22,.45),rgba(24,18,40,.94))}
+.dlDay.done{border-color:rgba(126,242,166,.45);opacity:.78}
+.dlDay b{font-size:11.5px;color:#ffe49c}.dlDay span.dlIc{font-size:20px;line-height:1.1}.dlDay small{font-size:10px;color:#dad2ec;line-height:1.25}
+.dlDay .dlSt{font-size:9.5px;font-weight:800;margin-top:auto;padding-top:2px;color:#9ef5cf}
+@media (max-width:520px){.dlGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dlDay.big{grid-column:1/-1}}
+.skGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+@media (max-width:520px){.skGrid{grid-template-columns:1fr}}
+.skCard{padding:9px 10px;border-radius:12px;background:linear-gradient(135deg,rgba(26,20,44,.94),rgba(14,11,28,.96));border:1px solid rgba(240,207,125,.32);text-align:left;display:flex;flex-direction:column;gap:4px}
+.skCard.pas{border-color:rgba(112,232,255,.38)}
+.skCardTop{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.skCardTop b{font-size:12.5px;color:#ffe69e}
+.skTag{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(240,207,125,.16);color:#ffe28a;border:1px solid rgba(240,207,125,.4)}
+.skCard.pas .skTag{background:rgba(112,232,255,.14);color:#a4ecff;border-color:rgba(112,232,255,.45)}
+.skCard small{font-size:10.5px;color:#cfc6e3;line-height:1.35;flex:1}
+.skCard button{min-height:28px;padding:2px 8px;font-size:11px;font-weight:700;margin-top:2px}
 .hudP.rb b{color:#e2b8ff}
 /* ── CHẾ ĐỘ ĐỒNG NHẤT 1 MÀN HÌNH CỐ ĐỊNH KHÔNG CUỘN (CẢ PC & ĐIỆN THOẠI NGANG 844×390 / TỰ XOAY 90°) ── */
 .landBar{display:none}
@@ -1402,10 +1420,10 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
     </div>
     <div class="rokEvRow">
       <button type="button" class="rokEv glow" id="rokHuntEvB" title="Săn Yêu Đánh Quái Dã Ngoại 3D">👹<small>Đánh Quái</small></button>
-      <button type="button" class="rokEv" id="rokDailyB" title="Điểm danh hằng ngày">📅<small>Điểm danh</small><b class="rokDot" id="rokDotDaily" hidden>!</b></button>
+      <button type="button" class="rokEv" id="rokDailyB" title="Bảng Điểm Danh 7 Ngày Nhận Thưởng">📅<small>Điểm danh</small><b class="rokDot" id="rokDotDaily" hidden>!</b></button>
+      <button type="button" class="rokEv" id="rokSkEvB" title="Kỹ Năng Nhân Vật (4 Chủ Động · 2 Bị Động)">⚡<small>Kỹ Năng</small></button>
       <button type="button" class="rokEv" id="rokTcbB" title="Thiên Cơ Bàn">☸<small>Thiên Cơ</small><b class="rokDot" id="rokDotTcb" hidden>0</b></button>
       <button type="button" class="rokEv" id="rokAiB" title="Khí Linh Mặc Ngọc AI">✨<small>Mặc Ngọc</small></button>
-      <button type="button" class="rokEv" id="rokTmB" title="Tâm Ma &amp; Hộ Pháp">😈<small>Tâm Ma</small></button>
     </div>
   </div>
   <!-- Cạnh Trái Giữa: Bảng Tu Luyện & AFK Thu Gọn Được (như bảng Nhiệm Vụ RoK) -->
@@ -1501,6 +1519,15 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
   <span class="lbl" id="huntLootTxt">Chiến lợi phẩm phiên này: 💎 0 · 💪 0 EXP · 🔥 0 Thần Hỏa</span>
   <button id="huntX" type="button" style="min-height:28px;padding:2px 12px;font-size:12px">Đóng</button>
 </div>
+</div></div>
+<!-- Modal Điểm Danh 7 Ngày Nhận Thưởng -->
+<div class="modal" id="dailyM" hidden><div role="dialog" aria-modal="true" aria-labelledby="dailyMH" class="khD">
+<button type="button" class="mClose" data-close="dailyMX" aria-label="Đóng">✕</button>
+<h2 id="dailyMH" style="margin:0 0 4px;padding-right:34px;font-size:18px;color:#ffe28a">📅 Bảng Điểm Danh 7 Ngày Nhận Thưởng</h2>
+<p class="lbl" id="dailyMSub" style="margin:0 0 6px">Điểm danh mỗi ngày (reset 7:00 sáng VN) để nhận Tinh Thạch, Đan Dược, Hộ Thạch, Thần Hỏa &amp; Quà Lớn Ngày 7!</p>
+<div class="dlGrid" id="dailyMGrid"></div>
+<button type="button" class="yes" id="dailyMClaimB" style="width:100%;min-height:38px;font-weight:800;margin-bottom:6px">🎁 Điểm Danh Nhận Thưởng Hôm Nay</button>
+<div style="text-align:center"><button id="dailyMX" type="button">Đóng</button></div>
 </div></div>
 <!-- Modal Bảng Hệ Thống Cảnh Giới Chính & Song Hành Hệ Thần Tu -->
 <div class="modal" id="godM" hidden><div role="dialog" aria-modal="true" aria-labelledby="godH" class="khD">
@@ -1853,15 +1880,20 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
 <!-- Modal Nhân Vật · Thú Cưỡi Tiên Gia · Luân Hồi Trùng Sinh -->
 <div class="modal" id="chM" hidden><div role="dialog" aria-modal="true" aria-labelledby="chMH" class="chD">
 <button type="button" class="mClose" data-close="chMX" aria-label="Đóng">✕</button>
-<div class="twHead"><h2 id="chMH">🎭 Hóa Thân · Thú Cưỡi · Trùng Sinh <span class="twTag" id="chRbTag">Kiếp 0</span></h2></div>
+<div class="twHead"><h2 id="chMH">🎭 Nhân Vật · Kỹ Năng · Thú Cưỡi · Trùng Sinh <span class="twTag" id="chRbTag">Kiếp 0</span></h2></div>
 <div class="twTabs" id="chTabs" role="tablist">
   <button type="button" class="on" data-chtab="skin" role="tab">🎭 Nhân Vật</button>
+  <button type="button" data-chtab="skill" role="tab">⚡ Kỹ Năng</button>
   <button type="button" data-chtab="mount" role="tab">🐎 Thú Cưỡi</button>
   <button type="button" data-chtab="rebirth" role="tab">♻ Trùng Sinh</button>
 </div>
 <div id="chPaneSkin">
-  <p class="lbl" style="margin:0 0 6px">Chọn Hóa Thân Nam Tu hiển thị trên Đài Tu Sĩ &amp; Chế độ Tĩnh tâm (mỗi Hóa Thân mở khóa cộng chỉ số vĩnh viễn!).</p>
+  <p class="lbl" style="margin:0 0 6px">Chọn 1 trong <b>8 Hóa Thân Nhân Vật</b> hiển thị trên Đài Tu Sĩ &amp; khi chiến đấu (mỗi Hóa Thân mở khóa tăng chỉ số vĩnh viễn!).</p>
   <div class="chSkinG" id="chSkinG"></div>
+</div>
+<div id="chPaneSkill" hidden>
+  <div class="twSub" style="margin-top:0"><span>⚡ 6 Kỹ Năng Nhân Vật (Nâng Lv.1→10 tăng trực tiếp sức mạnh Đánh Quái · Tháp 3D · 1v1)</span><span class="lbl" id="chSkSt">💎 0</span></div>
+  <div class="skGrid" id="chSkillG"></div>
 </div>
 <div id="chPaneMount" hidden>
   <div class="twSub" style="margin-top:0"><span id="chMtSum">Thú Cưỡi tăng mạnh Quà AFK &amp; Lực Chiến · Tiến hóa tới Bậc 10!</span><span class="lbl" id="chMtSt">💎 0</span></div>
@@ -6308,9 +6340,31 @@ function chMetaOf(){
   if((m.rb.cnt||0)>=1&&!m.mounts.thanhlong)m.mounts.thanhlong=1;
   return m;
 }
+const CH_SKILLS=[
+  {id:'s0',tp:'Chủ động',ic:'⚡',n:'Kiếm Khí Trảm',base:185,step:15,cost:45,d:'Chém luồng kiếm khí xuyên giáp trong Đánh Quái & Lôi Đài 1v1.'},
+  {id:'s1',tp:'Chủ động',ic:'🔥',n:'Hỏa Đạn · Thiên Hỏa Lôi',base:260,step:20,cost:65,d:'Triệu hồi dị hỏa / lôi kiếp bùng nổ, tăng mạnh sát thương chí mạng.'},
+  {id:'s2',tp:'Chủ động',ic:'🛡',n:'Kim Thân Hộ Thể',base:28,step:3,cost:60,d:'Tạo khiên hộ thể, hồi Mệnh & phá chiêu làm choáng kẻ địch.'},
+  {id:'s3',tp:'Đại chiêu',ic:'🌟',n:'Tuyệt Kỹ Bản Mệnh',base:380,step:30,cost:95,d:'Tuyệt kỹ tối thượng đổi tên theo Hướng Tu, gây sát thương hủy diệt.'},
+  {id:'p0',tp:'Bị động',ic:'🌀',n:'Thiên Đạo Tụ Linh',base:4,step:4,cost:75,d:'Tăng vĩnh viễn tốc độ Hấp thu Linh Khí & sản lượng Rương AFK.'},
+  {id:'p1',tp:'Bị động',ic:'🔥',n:'Thần Hỏa Chiến Ý',base:5,step:5,cost:85,d:'Tăng vĩnh viễn Toàn Bộ Công/HP & lượng 🔥 Thần Hỏa rơi khi đánh quái.'}
+];
+function chSkillsOf(){
+  const m=chMetaOf();
+  if(!m.skills||typeof m.skills!=='object')m.skills={s0:1,s1:1,s2:1,s3:1,p0:1,p1:1};
+  CH_SKILLS.forEach(k=>{if(!m.skills[k.id]||m.skills[k.id]<1)m.skills[k.id]=1});
+  return m.skills;
+}
+function chSkillMult(idx){
+  const sk=chSkillsOf(),id='s'+idx,lv=sk[id]||1;
+  return 1+(lv-1)*0.10;
+}
 function chMetaFx(){
-  const m=chMetaOf(),rb=m.rb,tal=rb.tal||{};
-  const o={atkM:1,hpM:1,afkM:1,qiSpdM:1,crit:0,brk:0,luckB:0};
+  const m=chMetaOf(),rb=m.rb,tal=rb.tal||{},sks=chSkillsOf();
+  const o={atkM:1,hpM:1,afkM:1,qiSpdM:1,crit:0,brk:0,luckB:0,fireM:1};
+  // Passive Character Skills bonus
+  const p0=Math.max(0,(sks.p0||1)-1),p1=Math.max(0,(sks.p1||1)-1);
+  o.qiSpdM+=p0*0.04;o.afkM+=p0*0.04;
+  o.atkM+=p1*0.05;o.hpM+=p1*0.05;o.fireM+=p1*0.10;
   // Equipped Skin bonus
   const sk=CH_SKINS.find(x=>x.id===m.skin&&m.skins[x.id])||CH_SKINS[0];
   o.atkM+=sk.atk||0;o.hpM+=sk.hp||0;o.afkM+=sk.afk||0;o.brk+=sk.brk||0;
@@ -6362,7 +6416,9 @@ function chHeroSync(){
 function chSetTab(tab){
   chTab=tab;rbArm=false;
   $('chTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.chtab===tab));
-  $('chPaneSkin').hidden=tab!=='skin';$('chPaneMount').hidden=tab!=='mount';$('chPaneRebirth').hidden=tab!=='rebirth';
+  $('chPaneSkin').hidden=tab!=='skin';
+  if($('chPaneSkill'))$('chPaneSkill').hidden=tab!=='skill';
+  $('chPaneMount').hidden=tab!=='mount';$('chPaneRebirth').hidden=tab!=='rebirth';
   chDraw();
 }
 function chDraw(){
@@ -6385,6 +6441,33 @@ function chDraw(){
         bt.onclick=()=>{if(W.stones<sk.cost)return;W.stones-=sk.cost;m.skins[sk.id]=1;m.skin=sk.id;twSfx('chest');save();render();chDraw();toast('✨ Mở khóa Hóa Thân '+sk.n+'!')};
       }
       d.querySelector('.chSkinB').append(bt);sg.append(d);
+    });
+  }
+  // Tab 2: Character Skills (6 skills Lv.1 -> Lv.10)
+  const skg=$('chSkillG');
+  if(skg){
+    if($('chSkSt'))$('chSkSt').textContent='💎 '+twFmt(W.stones);
+    const sks=chSkillsOf(),B=typeof bdOf==='function'?bdOf():{path:'kiem'};
+    skg.textContent='';
+    CH_SKILLS.forEach(k=>{
+      const lv=sks[k.id]||1,isPas=k.tp==='Bị động',cost=Math.round(k.cost*Math.pow(1.42,lv-1));
+      const val=k.base+(lv-1)*k.step,nxt=val+k.step;
+      const title=k.id==='s3'?(PVP_ULTS[B.path]||'🌟 Tuyệt Kỹ Bản Mệnh'):(k.ic+' '+k.n);
+      const d=document.createElement('div');d.className='skCard'+(isPas?' pas':'');
+      d.innerHTML='<div class="skCardTop"><b>'+title+'</b><span class="skTag">'+k.tp+' · Lv.'+lv+'/10</span></div><small>'+k.d+'<br><b style="color:#9ef5cf">Hiện tại: '+val+'%'+(lv<10?' → Lv.'+(lv+1)+': '+nxt+'%':' (Tối đa)')+'</b></small>';
+      const bt=document.createElement('button');bt.type='button';
+      if(lv>=10){bt.textContent='✓ Đỉnh phong Lv.10';bt.disabled=true}
+      else{
+        bt.className=W.stones>=cost?'yes':'';bt.disabled=W.stones<cost;
+        bt.textContent='⬆ Nâng Lv.'+(lv+1)+' · '+twFmt(cost)+' 💎';
+        bt.onclick=()=>{
+          if(W.stones<cost)return;
+          W.stones-=cost;sks[k.id]=lv+1;twSfx('enh_ok');
+          toast('⚡ Nâng kỹ năng '+title+' lên Lv.'+(lv+1)+'!');
+          save();render();chDraw();
+        };
+      }
+      d.append(bt);skg.append(d);
     });
   }
   // Tab 2: Mounts
@@ -6751,14 +6834,15 @@ function pvpCast(idx){
   b.me.mp-=costs[idx];b.me.cd[idx]=cds[idx];b.me.lung=0.28;
   const cr=Math.random()*100<(b.me.crit+(idx===1?25:0));
   const cm=cr?1.65:1;
+  const sm=typeof chSkillMult==='function'?chSkillMult(idx):1;
   if(idx===0){
     b.fx.push({tp:'slash',from:'me',t:0.45,c:'#7ef7ff'});twSfx('hit');
-    pvpHit('en',b.me.atk*1.85*cm,cr,'⚡','#7ef7ff');
+    pvpHit('en',b.me.atk*1.85*cm*sm,cr,'⚡','#7ef7ff');
   }else if(idx===1){
     b.fx.push({tp:'orb',from:'me',t:0.55,c:'#ff9848'});b.shake=6;twSfx('crit');
-    pvpHit('en',b.me.atk*2.6*cm,cr,'🔥','#ffae5c');
+    pvpHit('en',b.me.atk*2.6*cm*sm,cr,'🔥','#ffae5c');
   }else if(idx===2){
-    const shAdd=Math.round(b.me.maxHp*0.28),heal=Math.round(b.me.maxHp*0.12);
+    const shAdd=Math.round(b.me.maxHp*0.28*sm),heal=Math.round(b.me.maxHp*0.12*sm);
     b.me.sh=Math.min(b.me.maxHp*0.5,b.me.sh+shAdd);
     b.me.hp=Math.min(b.me.maxHp,b.me.hp+heal);
     b.fx.push({tp:'shield',from:'me',t:0.65,c:'#70e8ff'});twSfx('enh_ok');
@@ -6770,7 +6854,7 @@ function pvpCast(idx){
     }
   }else{
     b.fx.push({tp:'ult',from:'me',t:0.75,c:'#ffd866'});b.shake=12;twSfx('crit');
-    pvpHit('en',b.me.atk*3.8*cm,true,b.ultN.split(' ')[0],'#ffe066');
+    pvpHit('en',b.me.atk*3.8*cm*sm,true,b.ultN.split(' ')[0],'#ffe066');
   }
   pvpSyncBars();
 }
@@ -7272,11 +7356,11 @@ function huntCast(idx){
   const costs=[15,28,25,48],cds=[2.6,5.2,7.5,11];
   if(b.me.cd[idx]>0||b.me.mp<costs[idx])return;
   b.me.mp-=costs[idx];b.me.cd[idx]=cds[idx];b.me.lung=0.25;
-  const cr=Math.random()*100<(b.me.crit+(idx===1?20:0)),cm=cr?1.65:1;
-  if(idx===0){b.fx.push({tp:'slash',from:'me',t:0.4,c:'#7ef7ff'});twSfx('hit');huntHitMob(b.me.atk*1.9*cm,cr,'⚡','#7ef7ff')}
-  else if(idx===1){b.fx.push({tp:'orb',from:'me',t:0.5,c:'#ff9848'});b.shake=6;twSfx('crit');huntHitMob(b.me.atk*2.7*cm,cr,'🔥','#ffae5c')}
-  else if(idx===2){const sh=Math.round(b.me.maxHp*0.28),hl=Math.round(b.me.maxHp*0.18);b.me.sh=Math.min(b.me.maxHp*0.5,b.me.sh+sh);b.me.hp=Math.min(b.me.maxHp,b.me.hp+hl);b.fx.push({tp:'shield',from:'me',t:0.6,c:'#70e8ff'});twSfx('enh_ok');b.nums.push({x:0.28,y:0.35,t:1,txt:'🛡 +'+twFmt(hl)+' HP',c:'#8cf7bd',big:true})}
-  else{b.fx.push({tp:'ult',from:'me',t:0.75,c:'#ffd866'});b.shake=11;twSfx('crit');huntHitMob(b.me.atk*4.0*cm,true,'🌟','#ffe066')}
+  const cr=Math.random()*100<(b.me.crit+(idx===1?20:0)),cm=cr?1.65:1,sm=typeof chSkillMult==='function'?chSkillMult(idx):1;
+  if(idx===0){b.fx.push({tp:'slash',from:'me',t:0.4,c:'#7ef7ff'});twSfx('hit');huntHitMob(b.me.atk*1.9*cm*sm,cr,'⚡','#7ef7ff')}
+  else if(idx===1){b.fx.push({tp:'orb',from:'me',t:0.5,c:'#ff9848'});b.shake=6;twSfx('crit');huntHitMob(b.me.atk*2.7*cm*sm,cr,'🔥','#ffae5c')}
+  else if(idx===2){const sh=Math.round(b.me.maxHp*0.28*sm),hl=Math.round(b.me.maxHp*0.18*sm);b.me.sh=Math.min(b.me.maxHp*0.5,b.me.sh+sh);b.me.hp=Math.min(b.me.maxHp,b.me.hp+hl);b.fx.push({tp:'shield',from:'me',t:0.6,c:'#70e8ff'});twSfx('enh_ok');b.nums.push({x:0.28,y:0.35,t:1,txt:'🛡 +'+twFmt(hl)+' HP',c:'#8cf7bd',big:true})}
+  else{b.fx.push({tp:'ult',from:'me',t:0.75,c:'#ffd866'});b.shake=11;twSfx('crit');huntHitMob(b.me.atk*4.0*cm*sm,true,'🌟','#ffe066')}
   huntSyncHud();
 }
 function huntDraw3D(b,now){
@@ -7382,10 +7466,53 @@ $('rokRkB').addEventListener('click',()=>$('rkB').click());
 $('rokBakB').addEventListener('click',()=>$('bakB').click());
 $('rokSfxB').addEventListener('click',()=>{$('sfxB').click();$('rokSfxB').textContent=$('sfxB').textContent});
 $('rokRotB').addEventListener('click',landToggle);
-$('rokDailyB').addEventListener('click',()=>{if($('chk')&&!$('chk').disabled)$('chk').click();else toast('✓ Bạn đã điểm danh nhận quà hôm nay rồi!')});
+// ── BẢNG ĐIỂM DANH 7 NGÀY NHẬN THƯỞNG (MỞ TỪ ICON 📅 ĐIỂM DANH) ──
+const DAILY_RWS=[
+  {d:1,ic:'💎',t:'+60 💎 · Đan I · Tàn Trang',fn:()=>{twOf().stones+=60}},
+  {d:2,ic:'☸',t:'+90 💎 · +1 Thiên Cơ Lệnh',fn:()=>{twOf().stones+=90;const T=tcOf();if(T.l<99)T.l++}},
+  {d:3,ic:'🔰',t:'+120 💎 · +1 Hộ Thạch · Tàn Trang',fn:()=>{twOf().stones+=120;twOf().prot++}},
+  {d:4,ic:'💊',t:'+160 💎 · +1 Đan Nhị Phẩm',fn:()=>{twOf().stones+=160;tcPill(2)}},
+  {d:5,ic:'🔥',t:'+200 💎 · +80 Thần Hỏa · +1 TCL',fn:()=>{twOf().stones+=200;twOf().godFire=(twOf().godFire||0)+80}},
+  {d:6,ic:'⚔',t:'+260 💎 · +2 Hộ Thạch · Tàn Trang',fn:()=>{twOf().stones+=260;twOf().prot+=2}},
+  {d:7,ic:'👑',t:'QUÀ LỚN: +500 💎 · +200 🔥 · +2 TCL · Bí Tịch!',big:true,fn:()=>{twOf().stones+=500;twOf().godFire=(twOf().godFire||0)+200;const T=tcOf();T.l=Math.min(99,(T.l||0)+2)}}
+];
+function dailyDraw(){
+  const needDaily=$('chk')&&!$('chk').disabled;
+  const stk=Math.max(0,(S.streak|0));
+  const doneMod=stk%7,curDay=needDaily?(doneMod+1):(doneMod===0&&stk>0?7:doneMod);
+  if($('dailyMSub'))$('dailyMSub').textContent='Chuỗi đăng nhập: '+stk+' ngày · '+(needDaily?'Hôm nay là Ngày '+curDay+'/7 — bấm nhận thưởng ngay!':'✓ Đã điểm danh hôm nay (reset 7:00 sáng VN).');
+  const g=$('dailyMGrid');
+  if(g){
+    g.textContent='';
+    DAILY_RWS.forEach(r=>{
+      const isDone=needDaily?(r.d<=doneMod):(r.d<=curDay),isCur=needDaily&&r.d===curDay;
+      const el=document.createElement('div');
+      el.className='dlDay'+(r.big?' big':'')+(isCur?' cur':isDone?' done':'');
+      el.innerHTML='<b>Ngày '+r.d+(r.big?' 👑':'')+'</b><span class="dlIc">'+r.ic+'</span><small>'+r.t+'</small><span class="dlSt">'+(isDone?'✓ Đã nhận':isCur?'🎁 Hôm nay':'🔒 Ngày sau')+'</span>';
+      g.append(el);
+    });
+  }
+  const cb=$('dailyMClaimB');
+  if(cb){
+    cb.disabled=!needDaily;
+    cb.textContent=needDaily?('🎁 Điểm Danh Ngày '+curDay+' · Nhận Thưởng Ngay!'):'✓ Đã Điểm Danh Hôm Nay (Quay lại lúc 7:00 sáng)';
+  }
+}
+function dailyOpen(){$('dailyM').hidden=false;dailyDraw()}
+$('rokDailyB').addEventListener('click',dailyOpen);
+$('dailyMX').addEventListener('click',()=>{$('dailyM').hidden=true});
+$('dailyMClaimB').addEventListener('click',()=>{
+  const needDaily=$('chk')&&!$('chk').disabled;if(!needDaily)return;
+  const idx=(S.streak|0)%7,rw=DAILY_RWS[idx]||DAILY_RWS[0];
+  $('chk').click();
+  rw.fn();twSfx('chest');burst(2);
+  toast('📅 Điểm Danh Ngày '+rw.d+' thành công! Nhận thêm: '+rw.t);
+  save();render();dailyDraw();
+});
+if($('rokSkEvB'))$('rokSkEvB').addEventListener('click',()=>chOpen('skill'));
 $('rokTcbB').addEventListener('click',()=>$('tcbB').click());
 $('rokAiB').addEventListener('click',()=>$('aiB').click());
-$('rokTmB').addEventListener('click',()=>$('tmB').click());
+if($('rokTmB'))$('rokTmB').addEventListener('click',()=>$('tmB').click());
 $('rokBrkB').addEventListener('click',()=>$('brk').click());
 $('rokAfkGetB').addEventListener('click',()=>afkClaim(false));
 $('rokAfkFastB').addEventListener('click',()=>afkClaim(true));
