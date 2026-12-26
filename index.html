@@ -1704,6 +1704,52 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   body.rokMode:not(.landForce) .rokMed .lb3{font-size:9.5px!important;bottom:-6px!important}
   body.rokMode:not(.landForce) #rokMorePop{right:8px;left:8px;width:auto;bottom:74px}
 }
+/* ── TỐI ƯU TOÀN BỘ 16 BẢNG / MODAL RIÊNG TRÊN ĐIỆN THOẠI (DỌC & NGANG · PC GIỮ NGUYÊN 100%) ── */
+@media (max-width:720px),(max-height:540px){
+  .modal{padding:8px!important}
+  .modal>div{max-height:84dvh!important;padding:11px 11px 12px!important;border-radius:15px!important;text-align:left}
+  .mClose{width:30px!important;height:30px!important;min-height:30px!important;font-size:13px!important;margin:-2px -2px 0 6px!important}
+  .twHead{padding-right:38px!important;margin-bottom:5px!important;gap:4px!important}
+  .twHead h2,.modal>div>h2{font-size:14.5px!important;line-height:1.25!important;text-align:left!important;padding-right:42px!important;margin:0 0 5px!important;gap:4px!important}
+  .twHead h2{padding-right:0!important;margin-bottom:0!important}
+  .twTag{font-size:10px!important;padding:1px 6px!important}
+  .twTabs,.rkTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:4px!important;margin:0 0 7px!important;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .twTabs::-webkit-scrollbar,.rkTabs::-webkit-scrollbar{display:none}
+  .twTabs button,.rkTabs button{flex:1 0 auto!important;min-height:30px!important;padding:4px 8px!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;border-radius:8px!important}
+  .pvpMeCard{padding:7px 8px!important;margin-bottom:6px!important;gap:5px!important}
+  .pvpMeInfo b{font-size:12.5px!important}
+  .pvpMeInfo small{font-size:10.5px!important}
+  #twM .twStats{gap:4px!important;margin-bottom:5px!important}
+  #twM .twStats>div{padding:4px 6px!important;font-size:10.5px!important}
+  #twM #twAuraBar{padding:4px 7px!important;margin-bottom:5px!important;font-size:10px!important;line-height:1.28!important}
+  #twM .twIdle{padding:4px 7px!important;margin-bottom:5px!important;font-size:10.5px!important}
+  #twM .twCvW{aspect-ratio:16/9!important;min-height:152px!important;max-height:184px!important;margin-bottom:5px!important}
+  #twM .twBars{gap:4px!important;margin:4px 0!important}
+  #twM .twBarH{font-size:10.5px!important}
+  #twM .twSkills.s4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+  #twM .twSkills.s4 .twSk{min-height:40px!important;padding:3px 2px!important}
+  #twM .twSkills.s4 .twSk b{font-size:9.5px!important}
+  #twM .twSkills.s4 .twSk small{font-size:8px!important}
+  #twM .twCtrl{margin-top:5px!important;gap:4px!important}
+}
+@media (max-width:720px) and (orientation:portrait){
+  body.rokMode:not(.landForce) .modal>div{width:min(372px,94vw)!important;max-width:min(372px,94vw)!important;max-height:84dvh!important}
+}
+@media (max-height:540px) and (min-width:560px){
+  .modal>div{width:min(740px,93vw)!important;max-width:min(740px,93vw)!important;max-height:88dvh!important;padding:9px 12px 10px!important}
+  #twM .twCvW{min-height:118px!important;max-height:136px!important}
+  #twM .twSkills.s4 .twSk{min-height:36px!important}
+}
+body.landForce .modal>div{width:min(740px,93dvh)!important;max-width:min(740px,93dvh)!important;max-height:88vw!important;padding:9px 12px 10px!important;text-align:left}
+body.landForce .mClose{width:30px!important;height:30px!important;min-height:30px!important;font-size:13px!important}
+body.landForce .twHead{padding-right:38px!important;margin-bottom:4px!important}
+body.landForce .twHead h2,body.landForce .modal>div>h2{font-size:14px!important;line-height:1.25!important;text-align:left!important;padding-right:42px!important;margin:0 0 4px!important}
+body.landForce .twHead h2{padding-right:0!important;margin-bottom:0!important}
+body.landForce .twTabs,body.landForce .rkTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:4px!important;margin:0 0 6px!important;scrollbar-width:none}
+body.landForce .twTabs button,body.landForce .rkTabs button{flex:1 0 auto!important;min-height:28px!important;padding:3px 7px!important;font-size:10.5px!important;white-space:nowrap!important}
+body.landForce #twM .twCvW{min-height:118px!important;max-height:136px!important}
+body.landForce #twM .twSkills.s4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+body.landForce #twM .twSkills.s4 .twSk{min-height:36px!important}
 </style></head><body class="rokMode">
 <div id="bgArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bgMoon" cx="78%" cy="16%" r="36%"><stop offset="0%" stop-color="#ffe7a8" stop-opacity=".22"/><stop offset="40%" stop-color="#8b6cd6" stop-opacity=".1"/><stop offset="100%" stop-color="#0c0916" stop-opacity="0"/></radialGradient><linearGradient id="bgM1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c214a" stop-opacity=".55"/><stop offset="100%" stop-color="#0c0916" stop-opacity=".95"/></linearGradient><linearGradient id="bgM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2a38" stop-opacity=".6"/><stop offset="100%" stop-color="#0a0714" stop-opacity=".98"/></linearGradient></defs><rect width="1600" height="900" fill="url(#bgMoon)"/><circle cx="1260" cy="145" r="52" fill="#fff2c8" opacity=".14"/><circle cx="1260" cy="145" r="78" fill="none" stroke="#f0cf7d" stroke-opacity=".14" stroke-dasharray="6 10"/><path d="M0 640 Q180 490 360 580 T760 540 T1180 480 T1600 590 L1600 900 L0 900 Z" fill="url(#bgM1)"/><path d="M0 730 Q240 600 480 680 T980 620 T1400 660 L1600 620 L1600 900 L0 900 Z" fill="url(#bgM2)"/><g fill="#f0cf7d" opacity=".18"><path d="M1175 480 l25 -34 l25 34 z M1182 456 l18 -24 l18 24 z M1196 420 h8 v20 h-8 z"/></g><g fill="#ffe8b0" opacity=".28"><circle cx="180" cy="120" r="1.8"/><circle cx="420" cy="80" r="1.4"/><circle cx="690" cy="160" r="2"/><circle cx="940" cy="95" r="1.5"/><circle cx="1430" cy="210" r="1.8"/><circle cx="290" cy="280" r="1.3"/><circle cx="1090" cy="250" r="1.6"/></g></svg></div>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span id="ttlSub">Cảnh giới không giới hạn</span></div><div class="hr"><div class="hudBar" id="hudBar"><button type="button" class="hudP pwr" id="hudPwr" title="Lực chiến hiện tại — bấm mở Thiên Cơ Tháp">⚔ <b id="hudPwrV">0</b></button><button type="button" class="hudP st" id="hudSt" title="Tinh Thạch — bấm mở Kho Tài Nguyên">💎 <b id="hudStV">0</b></button><button type="button" class="hudP pet" id="hudPet" title="Linh Thú 3D — bấm mở Linh Thú Thất">🐾 <b id="hudPetV">0/5</b></button><button type="button" class="hudP rb" id="hudChar" title="Nhân Vật · Thú Cưỡi · Luân Hồi Trùng Sinh">🐎 <b id="hudCharV">Hóa Thân · Kiếp 0</b></button><button type="button" class="hudP" id="hudPvpB" title="Đấu Trường Solo 1 vs 1 — Tiên Giới Luận Kiếm Đài" style="border-color:rgba(255,118,142,.68);color:#ffb3c1">⚔ <b>1v1</b></button><button type="button" class="hudP" id="hudGiftB" title="Nhập Giftcode nhận quà" style="border-color:rgba(255,190,92,.65);color:#ffe49c">🎁 <b>Code</b></button><button type="button" class="hudP landMiniB" id="hudRkB" title="Bảng Xếp Hạng">🏆</button><button type="button" class="hudP landMiniB" id="hudBakB" title="Sao lưu Đám Mây">☁</button><button type="button" class="hudP landMiniB" id="landExitB" title="Đổi Dọc / Ngang">📱</button></div><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
@@ -2279,9 +2325,9 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <button type="button" class="mClose" data-close="shopX" aria-label="Đóng">✕</button>
 <div class="twHead"><h2 id="shopH">🛒 Thương Hội · Cửa Hàng Tiên Giới <span class="twTag" id="shopCurTag">💎 0</span></h2></div>
 <div class="twTabs" id="shopTabs" role="tablist">
-  <button type="button" class="on" data-stab="stone" role="tab">💎 Tiệm Tinh Thạch</button>
-  <button type="button" data-stab="guild" role="tab">🏛 Tiệm Bang Hội</button>
-  <button type="button" data-stab="deal" role="tab">🎁 Ưu Đãi &amp; Miễn Phí</button>
+  <button type="button" class="on" data-stab="stone" role="tab">💎 Tinh Thạch</button>
+  <button type="button" data-stab="guild" role="tab">🏛 Bang Hội</button>
+  <button type="button" data-stab="deal" role="tab">🎁 Ưu Đãi</button>
 </div>
 <div class="pvpShopG" id="shopGrid"></div>
 <div style="text-align:center;margin-top:8px"><button id="shopX" type="button">Đóng</button></div>
@@ -2817,7 +2863,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <!-- Modal Nhập Giftcode (Xác thực máy chủ · 1 lần / tài khoản) -->
 <div class="modal" id="gcM" hidden><div role="dialog" aria-modal="true" aria-labelledby="gcH" class="khD">
 <button type="button" class="mClose" data-close="gcX" aria-label="Đóng">✕</button>
-<h2 id="gcH" style="margin:0 0 6px;padding-right:34px;font-size:18px;color:var(--gold)">🎁 Giftcode Lễ · Tết &amp; Tân Thủ</h2>
+<h2 id="gcH" style="margin:0 0 6px;padding-right:44px;font-size:17px;color:var(--gold);text-align:left">🎁 Giftcode Lễ · Tết &amp; Tân Thủ</h2>
 <p class="lbl" style="margin:0 0 6px">Code Lễ/Tết tự động mở theo <b>lịch thực Việt Nam</b> (1 lần / tài khoản / năm lễ). Các mã Tân Thủ dùng 1 lần / tài khoản.</p>
 <div id="gcHolBox"></div>
 <div class="dpBox" id="gcExp2Box" hidden style="border-color:rgba(126,242,166,.55);background:rgba(126,242,166,.1);color:#a8ffca;font-weight:600"></div>
