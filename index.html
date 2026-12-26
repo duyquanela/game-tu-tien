@@ -1191,7 +1191,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokHeroImg.mounted{width:clamp(124px,16vw,206px);margin-top:-16px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.78)) drop-shadow(0 0 18px rgba(255,218,120,.55))}
 @keyframes rokFloat{50%{transform:translateY(-6px)}}
 .rokPetOrb{position:absolute;right:-30px;top:6px;font-size:clamp(20px,2.4vw,28px);filter:drop-shadow(0 0 10px rgba(255,218,120,.85));animation:rokFloat 2.6s ease-in-out infinite reverse;pointer-events:auto;cursor:pointer}
-.rokDaoOrb{position:absolute;left:-42px;top:8px;width:clamp(34px,4vw,46px);height:clamp(34px,4vw,46px);border-radius:50%;overflow:hidden;border:2px solid #ff9ec4;box-shadow:0 0 16px rgba(255,148,196,.72),0 4px 12px rgba(0,0,0,.65);animation:rokFloat 3.1s ease-in-out infinite reverse;pointer-events:auto;cursor:pointer;background:#1a0f24;z-index:3}
+.rokDaoOrb{position:absolute;left:-46px;top:12px;width:clamp(36px,4.2vw,48px);height:clamp(36px,4.2vw,48px);min-height:0!important;padding:0!important;border-radius:50%;overflow:hidden;border:2px solid #ff9ec4;box-shadow:0 0 16px rgba(255,148,196,.72),0 4px 12px rgba(0,0,0,.65);animation:rokFloat 3.1s ease-in-out infinite reverse;pointer-events:auto;cursor:pointer;background:#1a0f24;z-index:3}
 .rokDaoOrb img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
 .rokDaoOrb::after{content:'💕';position:absolute;right:-2px;bottom:-2px;font-size:11px;line-height:1;filter:drop-shadow(0 1px 3px #000)}
 /* Cửu Thiên Lôi Kiếp & Đấu Trí Tâm Ma Full-Screen Sanctuary Tribulation Overlay */
@@ -8123,8 +8123,8 @@ function rokSync(){
     const nLu=luOn();
     if(nLu>0){
       const idx=Math.min(S.luMain||0,nLu-1),L=S.lus[idx];
-      const tIdx=L?L.t:0;
-      const src=(typeof PHOTO!=='undefined'&&PHOTO[tIdx])?PHOTO[tIdx].src:(tIdx>=50&&tIdx<=53?('dao-lu-'+(tIdx+1)+'.jpg'):'dao-lu-'+((tIdx%10)+1)+'.jpg');
+      const tIdx=Math.abs((L&&typeof L.img==='number'&&isFinite(L.img)?L.img:idx)|0);
+      const src=(tIdx>=0&&tIdx<=9)?('dao-lu-'+(tIdx+1)+'.jpg'):(tIdx>=50&&tIdx<=53?('dao-lu-'+(tIdx+1)+'.jpg'):'dao-lu-'+((tIdx%10)+1)+'.jpg');
       if(daoImg.getAttribute('src')!==src)daoImg.src=src;
       daoOrb.title='💕 Đạo Lữ Đồng Hành: '+(L?L.name:'Đạo Lữ')+' (Song Tu Hợp Kích +18%)';
       daoOrb.hidden=false;
