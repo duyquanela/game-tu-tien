@@ -967,16 +967,14 @@ body.calm #bgArt{visibility:hidden}
 body.calm .heroMount{visibility:hidden}
 .chD{max-width:600px;width:100%}
 .chSkinG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
-@media (max-width:520px){.chSkinG{grid-template-columns:1fr}}
 .chSkin{background:#ffffff07;border:1px solid #ffffff1c;border-radius:12px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
 .chSkin.on{border-color:var(--gold);box-shadow:0 0 14px rgba(240,207,125,.35)}
 .chSkin.lock img{filter:grayscale(.75) brightness(.55)}
-.chSkin img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.chSkin img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 16%;display:block}
 .chSkinB{padding:7px 8px;display:flex;flex-direction:column;gap:4px;flex:1}
 .chSkinB b{font-size:12.5px;color:var(--gold)}.chSkinB small{font-size:10.5px;color:var(--dim);line-height:1.3}
 .chSkinB button{min-height:28px;padding:2px 8px;font-size:11.5px;margin-top:auto}
 .chMountG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
-@media (max-width:460px){.chMountG{grid-template-columns:1fr}}
 .chMt{background:#ffffff07;border:1px solid #ffffff1c;border-radius:12px;padding:8px;display:flex;gap:9px;align-items:center;text-align:left}
 .chMt.on{border-color:var(--gold);background:rgba(240,207,125,.1);box-shadow:0 0 12px rgba(240,207,125,.25)}
 .chMt.lock img{filter:grayscale(.8) brightness(.55)}
@@ -985,6 +983,43 @@ body.calm .heroMount{visibility:hidden}
 .chMtI b{font-size:12.5px;color:var(--gold)}.chMtI small{font-size:10.5px;color:var(--dim);line-height:1.28}
 .chMtActs{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
 .chMtActs button{min-height:26px;padding:2px 8px;font-size:11px}
+/* Mobile-only compact sizing for Nhân Vật · Kỹ Năng · Thú Cưỡi · Trùng Sinh (PC unchanged!) */
+@media (max-width:720px),(max-height:540px){
+  #chM .chD{padding:10px 10px 12px}
+  #chM #chMH{font-size:14px;line-height:1.25}
+  #chM #chTabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:6px 0 8px!important}
+  #chM #chTabs button{min-height:30px!important;padding:3px 2px!important;font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #chM .chSkinG{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:6px 0!important}
+  #chM .chSkin img{aspect-ratio:auto!important;height:86px!important;object-position:center 15%!important}
+  #chM .chSkinB{padding:5px 6px!important;gap:2px!important}
+  #chM .chSkinB b{font-size:11px!important;line-height:1.2}
+  #chM .chSkinB small{font-size:9.5px!important;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #chM .chSkinB button{min-height:24px!important;padding:2px 6px!important;font-size:10.5px!important}
+  #chM .chMountG{grid-template-columns:1fr!important;gap:6px!important;margin:6px 0!important}
+  #chM .chMt{padding:6px 7px!important;gap:8px!important}
+  #chM .chMt img{width:54px!important;height:54px!important;padding:2px!important}
+  #chM .chMtI b{font-size:11.5px!important}
+  #chM .chMtI small{font-size:9.5px!important}
+  #chM .chMtActs button{min-height:24px!important;padding:2px 7px!important;font-size:10.5px!important}
+  #chM .skGrid{gap:6px!important}
+  #chM .skCard{padding:6px 7px!important}
+  #chM .rbHero{padding:8px!important;font-size:11px!important}
+  #chM .rbTalG{gap:5px!important}
+  #chM .rbTal{padding:6px!important}
+}
+@media (max-height:540px) and (min-width:560px){
+  #chM .chSkinG{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #chM .chSkin img{height:68px!important}
+  #chM .chMountG{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #chM .chMt img{width:46px!important;height:46px!important}
+}
+body.landForce #chM .chD{padding:9px 10px!important}
+body.landForce #chM #chTabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+body.landForce #chM #chTabs button{min-height:28px!important;padding:2px!important;font-size:10px!important}
+body.landForce #chM .chSkinG{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+body.landForce #chM .chSkin img{aspect-ratio:auto!important;height:66px!important;object-position:center 15%!important}
+body.landForce #chM .chMountG{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+body.landForce #chM .chMt img{width:46px!important;height:46px!important}
 .rbHero{background:linear-gradient(135deg,rgba(120,62,188,.25),rgba(42,24,58,.65));border:1px solid rgba(212,155,255,.55);border-radius:12px;padding:10px;margin-bottom:8px;text-align:left;font-size:12px}
 .rbHero b{color:#f5d685;font-size:14px}
 .rbTalG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
@@ -1438,11 +1473,31 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokMed .lb3{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:rgba(10,8,20,.9);border:1px solid rgba(240,207,125,.5);color:#fff2cc;font-size:clamp(8.5px,.85vw,10px);font-weight:700;white-space:nowrap;line-height:1.35}
 .rokMed .rokDot{position:absolute;top:-4px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ff304f;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
 .rokMed .rokDot[hidden]{display:none}
-/* Popover Menu for "☰ Thêm" */
-#rokMorePop{position:fixed;right:10px;bottom:76px;z-index:15;width:min(310px,90vw);padding:10px;border-radius:14px;background:rgba(14,10,26,.96);border:1.5px solid rgba(240,207,125,.6);box-shadow:0 10px 36px rgba(0,0,0,.85);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+/* Popover Menu for "☰ Thêm" (Unified Utilities + Features!) */
+#rokMorePop{position:fixed;right:10px;bottom:76px;z-index:18;width:min(334px,92vw);padding:9px;border-radius:14px;background:rgba(14,10,26,.97);border:1.5px solid rgba(240,207,125,.62);box-shadow:0 12px 38px rgba(0,0,0,.88);display:flex;flex-direction:column;gap:7px}
 #rokMorePop[hidden]{display:none}
-#rokMorePop button{min-height:44px;padding:4px 5px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(240,207,125,.28);color:#f3eaff}
+.rokMoreSec{font-size:10px;font-weight:800;letter-spacing:.03em;color:#ffd878;opacity:.88;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.rokMoreUtils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.rokMoreUtils button{position:relative;min-height:34px;padding:3px 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:700;background:rgba(24,44,68,.55);border:1px solid rgba(124,224,255,.4);color:#d8f6ff;white-space:nowrap}
+.rokMoreUtils button.gold{background:linear-gradient(135deg,rgba(122,74,18,.78),rgba(48,26,10,.9));border-color:#ffd56b;color:#ffe9a8}
+.rokMoreUtils button .rokDot{position:absolute;top:-4px;right:-4px;min-width:14px;height:14px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:8.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.rokMoreUtils button .rokDot[hidden]{display:none!important}
+.rokMoreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.rokMoreGrid button{min-height:40px;padding:4px 4px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(240,207,125,.28);color:#f3eaff}
 #rokMorePop button:hover{border-color:var(--gold);background:rgba(240,207,125,.14)}
+/* Compact Đạo Lữ 6-Tier Progress Strip & Fold Toggle */
+.luMileBar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:6px}
+.luMile{text-align:center;padding:2px 1px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:9px;color:#9d93b8;line-height:1.15}
+.luMile.on{background:rgba(255,158,196,.18);border-color:rgba(255,158,196,.6);color:#ffd6e7;font-weight:700}
+.luMile.cur{background:linear-gradient(135deg,rgba(255,158,196,.3),rgba(240,207,125,.24));border-color:#ffe28a;color:#fff2c6;box-shadow:0 0 8px rgba(255,210,120,.3)}
+.luTierTogB{width:100%;min-height:30px;padding:3px 10px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(240,207,125,.32);color:#ffe6a8;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-top:4px}
+.luTierGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}
+@media (max-width:480px){.luTierGrid{grid-template-columns:1fr}}
+.luTierGrid[hidden]{display:none!important}
+.gcHolCard{padding:8px 10px;border-radius:11px;margin:6px 0;background:linear-gradient(135deg,rgba(126,28,58,.42),rgba(34,14,48,.88));border:1px solid rgba(255,212,110,.62);font-size:11.5px;line-height:1.4;color:#ffefc8}
+.gcHolCard.wait{background:rgba(20,16,38,.78);border-color:rgba(156,196,255,.35);color:#cfe4ff}
+.gcHolTop{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.gcCodePill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;background:rgba(255,214,102,.18);border:1px solid #ffd875;color:#fff0b8;font-weight:800;font-size:11px;letter-spacing:.04em}
 /* Compact tuning for short mobile landscape (844x390 & landForce) */
 @media (max-height:460px){
   .rokTL{top:5px!important;left:8px!important;gap:5px!important;max-width:none!important;z-index:16}
@@ -1460,9 +1515,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
   .rokTag.sky{max-width:220px!important;overflow:hidden!important;text-overflow:ellipsis!important}
   .rokTR{top:5px!important;right:8px!important;gap:4px!important;max-width:none!important;z-index:16}
   .rokResRow{gap:3px!important;flex-wrap:nowrap!important;position:relative}
-  .rokUtilTog{display:inline-flex!important}
   .rokUtilTray{display:none!important}
-  .rokTR.openUtil .rokUtilTray{display:flex!important;position:absolute;right:0;top:100%;margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-end;padding:5px 7px;border-radius:11px;background:rgba(12,9,24,.96);border:1px solid rgba(124,224,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.8);z-index:20;width:max-content;max-width:300px}
   .rokRes{min-height:22px!important;padding:1px 6px!important;font-size:10px!important;gap:3px!important}
   .rokRes.ico{padding:1px 5px!important}
   .rokEvWrap{gap:3px!important}
@@ -1497,9 +1550,7 @@ body.landForce .rokVipB,body.landForce .rokTag{min-height:17px!important;padding
 body.landForce .rokTag.sky{max-width:220px!important;overflow:hidden!important;text-overflow:ellipsis!important}
 body.landForce .rokTR{top:5px!important;right:8px!important;gap:4px!important;max-width:none!important;z-index:16}
 body.landForce .rokResRow{gap:3px!important;flex-wrap:nowrap!important;position:relative}
-body.landForce .rokUtilTog{display:inline-flex!important}
 body.landForce .rokUtilTray{display:none!important}
-body.landForce .rokTR.openUtil .rokUtilTray{display:flex!important;position:absolute;right:0;top:100%;margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-end;padding:5px 7px;border-radius:11px;background:rgba(12,9,24,.96);border:1px solid rgba(124,224,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.8);z-index:20;width:max-content;max-width:300px}
 body.landForce .rokRes{min-height:22px!important;padding:1px 6px!important;font-size:10px!important;gap:3px!important}
 body.landForce .rokRes.ico{padding:1px 5px!important}
 body.landForce .rokEvWrap{gap:3px!important}
@@ -1557,9 +1608,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   body.rokMode:not(.landForce) .rokTag.sky{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body.rokMode:not(.landForce) .rokTR{top:6px;right:6px;gap:4px;max-width:49%;z-index:16}
   body.rokMode:not(.landForce) .rokResRow{flex-wrap:wrap;justify-content:flex-end;gap:3px;position:relative}
-  body.rokMode:not(.landForce) .rokUtilTog{display:inline-flex!important}
   body.rokMode:not(.landForce) .rokUtilTray{display:none!important}
-  body.rokMode:not(.landForce) .rokTR.openUtil .rokUtilTray{display:flex!important;position:absolute;right:0;top:100%;margin-top:4px;gap:4px;flex-wrap:wrap;justify-content:flex-end;padding:6px 7px;border-radius:11px;background:rgba(12,9,24,.96);border:1px solid rgba(124,224,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.82);z-index:20;width:max-content;max-width:255px}
   body.rokMode:not(.landForce) .rokRes{min-height:23px;padding:1px 6px;font-size:9.5px}
   body.rokMode:not(.landForce) .rokEvWrap{gap:3px}
   body.rokMode:not(.landForce) .rokEvTog{min-height:28px;padding:2px 5px;font-size:9.5px}
@@ -1758,7 +1807,6 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
       <button type="button" class="rokRes" id="rokAucB" title="Đấu Giá Tiên Phường Liên Server (Tự động theo khung giờ)" style="border-color:rgba(255,186,102,.78);color:#ffe2a8;background:rgba(82,34,18,.92)">🏮 Đấu Giá</button>
       <button type="button" class="rokRes ico" id="rokRkB" title="Bảng Xếp Hạng &amp; Thưởng Top Hằng Ngày">🏆<b class="rokDot" id="rokDotRk" hidden>3</b></button>
       <button type="button" class="rokRes ico" id="rokRotB" title="Xoay Ngang / Dọc">📱</button>
-      <button type="button" class="rokRes ico rokUtilTog" id="rokUtilFoldB" title="Mở / Thu gọn tiện ích (Linh Thú · Code · Lưu · Âm · Cỡ chữ · Tân thủ)">⚙</button>
       <span class="rokUtilTray" id="rokUtilTray">
         <button type="button" class="rokRes" id="rokPetB" title="Linh Thú 3D">🐾 <span id="rokPetV">0/5</span></button>
         <button type="button" class="rokRes gold" id="rokGiftB" title="Nhập Giftcode">🎁 Code</button>
@@ -1818,7 +1866,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     <button type="button" class="rokMed gold" id="rokMedCh" title="Hóa Thân · Thú Cưỡi · Trùng Sinh"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M6 21l2-11 5 4 3-7 3 7 5-4 2 11H6z" fill="#fff5d1" stroke="#472404" stroke-width="1.4" stroke-linejoin="round"/><rect x="6" y="21" width="20" height="4" rx="1.5" fill="#d97f18" stroke="#472404" stroke-width="1.2"/><circle cx="16" cy="15" r="2" fill="#e2435f"/></svg></span><span class="lb3">Hóa Thân</span></button>
     <button type="button" class="rokMed" id="rokMedLu" title="Hệ Thống Đạo Lữ"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M16 26S6 19.8 6 12.6C6 8.8 8.9 6 12.4 6c2 0 3.6 1 3.6 2.6C16 7 17.6 6 19.6 6 23.1 6 26 8.8 26 12.6 26 19.8 16 26 16 26z" fill="#ff8fab" stroke="#2a0f24" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 10l2.2 4.5-2.2 4.5-2.2-4.5L16 10z" fill="#fff3c4"/></svg></span><span class="lb3">Đạo Lữ</span></button>
     <button type="button" class="rokMed" id="rokMedAi" title="Khí Linh Mặc Ngọc AI"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#7ef2c2" stroke-width="3.2" fill="rgba(16,58,52,.7)"/><circle cx="16" cy="16" r="4" stroke="#fff3c4" stroke-width="1.6" fill="none"/><circle cx="16" cy="4" r="1.8" fill="#ffe69c"/><circle cx="28" cy="16" r="1.8" fill="#ffe69c"/><circle cx="16" cy="28" r="1.8" fill="#ffe69c"/><circle cx="4" cy="16" r="1.8" fill="#ffe69c"/></svg></span><span class="lb3">Mặc Ngọc</span></button>
-    <button type="button" class="rokMed" id="rokMedMore" title="Mở thêm tính năng"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="3.4" rx="1.7" fill="#fff3cc"/><rect x="6" y="14.3" width="20" height="3.4" rx="1.7" fill="#fff3cc"/><rect x="6" y="20.6" width="20" height="3.4" rx="1.7" fill="#fff3cc"/></svg></span><span class="lb3">Thêm</span></button>
+    <button type="button" class="rokMed" id="rokMedMore" title="Mở thêm tính năng &amp; cài đặt"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="3.4" rx="1.7" fill="#fff3cc"/><rect x="6" y="14.3" width="20" height="3.4" rx="1.7" fill="#fff3cc"/><rect x="6" y="20.6" width="20" height="3.4" rx="1.7" fill="#fff3cc"/></svg></span><span class="lb3">Thêm</span><b class="rokDot" id="rokMoreDot" hidden>!</b></button>
   </div>
 </div>
 <!-- Modal Hướng Dẫn Tân Thủ 5 Bước (Mọi Lứa Tuổi) -->
@@ -2179,20 +2227,31 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div id="godSubL" class="dpBox" style="font-size:11.5px;line-height:1.55"></div>
 <div style="text-align:center;margin-top:8px"><button id="godX" type="button">Đóng</button></div>
 </div></div>
-<!-- Ngăn Nhỏ "☰ Thêm" cho các tính năng phụ trợ -->
+<!-- Ngăn Hợp Nhất "☰ Thêm & ⚙ Cài Đặt" -->
 <div id="rokMorePop" hidden>
-  <button type="button" id="rokGuildMoreB">🏛<span>Bang Hội</span></button>
-  <button type="button" id="rokWbGoB">🐉<span>Boss Thế Giới</span></button>
-  <button type="button" id="rokLkGoB">⚡<span>Lôi Kiếp</span></button>
-  <button type="button" data-rokclick="aiB">✨<span>Mặc Ngọc AI</span></button>
-  <button type="button" data-rokclick="dlB">🧭<span>Đạo Lộ</span></button>
-  <button type="button" data-rokclick="hfB">⚡<span>Hộ Pháp</span></button>
-  <button type="button" data-rokclick="tkcB">📚<span>Tàng Kinh</span></button>
-  <button type="button" data-rokclick="bagB">💊<span>Túi Đan</span></button>
-  <button type="button" data-rokclick="tmB">😈<span>Tâm Ma</span></button>
-  <button type="button" data-rokclick="tcbB">☸<span>Thiên Cơ</span></button>
-  <button type="button" data-rokclick="calmB">🧘<span>Tĩnh Tâm</span></button>
-  <button type="button" data-rokclick="reset">↻<span>Tu Lại</span></button>
+  <div class="rokMoreSec"><span>⚙ Tiện Ích &amp; Cài Đặt</span><span style="font-size:9px;color:#a8d8ff">1 chạm</span></div>
+  <div class="rokMoreUtils" id="rokMoreUtils">
+    <button type="button" data-rokclick="rokPetB">🐾 <span id="rokMorePetV">Linh Thú</span></button>
+    <button type="button" class="gold" data-rokclick="rokGiftB">🎁 Code<b class="rokDot" id="rokMoreGiftDot" hidden>!</b></button>
+    <button type="button" data-rokclick="rokBakB">☁ Lưu</button>
+    <button type="button" data-rokclick="rokSfxB" data-keep="1" id="rokMoreSfxB">🔊 Âm</button>
+    <button type="button" data-rokclick="rokFontB" data-keep="1" id="rokMoreFontB">A+ Chữ</button>
+    <button type="button" data-rokclick="rokHelpB">❓ Tân thủ</button>
+  </div>
+  <div class="rokMoreSec"><span>✨ Tính Năng Tiên Giới</span></div>
+  <div class="rokMoreGrid">
+    <button type="button" id="rokGuildMoreB">🏛<span>Bang Hội</span></button>
+    <button type="button" id="rokWbGoB">🐉<span>Boss Thế Giới</span></button>
+    <button type="button" id="rokLkGoB">⚡<span>Lôi Kiếp</span></button>
+    <button type="button" data-rokclick="dlB">🧭<span>Đạo Lộ</span></button>
+    <button type="button" data-rokclick="hfB">⚡<span>Hộ Pháp</span></button>
+    <button type="button" data-rokclick="tkcB">📚<span>Tàng Kinh</span></button>
+    <button type="button" data-rokclick="bagB">💊<span>Túi Đan</span></button>
+    <button type="button" data-rokclick="tmB">😈<span>Tâm Ma</span></button>
+    <button type="button" data-rokclick="tcbB">☸<span>Thiên Cơ</span></button>
+    <button type="button" data-rokclick="calmB">🧘<span>Tĩnh Tâm</span></button>
+    <button type="button" data-rokclick="reset">↻<span>Tu Lại</span></button>
+  </div>
 </div>
 <!-- Hoạt Cảnh Cửu Thiên Lôi Kiếp & Đấu Trí Tâm Ma Trực Tiếp Trên Đảo Tiên -->
 <div id="lkOverlay" hidden>
@@ -2217,7 +2276,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="modal" id="allM" hidden><div role="dialog" aria-modal="true" aria-labelledby="allH"><button type="button" class="mClose" data-close="allX" aria-label="Đóng">✕</button><h2 id="allH">Đạo lữ</h2><button id="allX">Đóng</button></div></div>
 <div class="modal" id="meet" hidden><div role="dialog" aria-modal="true" aria-labelledby="meetH"><h2 id="meetH">Đạo lữ xuất hiện</h2><div class="face" id="meetF"></div><p class="meetT" id="meetT"></p><div class="meetG" id="meetG" role="group" aria-label="Chọn hình tượng"></div><p id="meetP"></p><label class="lbl" for="meetI">Tên đạo lữ</label><input id="meetI" maxlength="24"><button class="yes" id="meetY">Kết làm đạo lữ</button></div></div>
 <div class="modal" id="nmM" hidden><div role="dialog" aria-modal="true" aria-labelledby="nmH"><h2 id="nmH">Đạo hiệu nhân vật</h2><p class="lbl">Tên này hiện trên khung nhân vật và trong ô Truyền âm, thay cho tên tài khoản. Từ 2 đến 16 ký tự.</p><input id="nmI" maxlength="16" autocomplete="off" aria-label="Đạo hiệu"><p class="lbl" id="nmS" role="status"></p><button class="yes" id="nmY">Lưu</button><button id="nmX">Thôi</button></div></div>
-<div class="modal" id="ttM" hidden><div role="dialog" aria-modal="true" aria-labelledby="ttH" class="pvpD"><button type="button" class="mClose" data-close="ttX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="ttH">💕 Hệ Thống Đạo Lữ &amp; Thiện Cảm <span class="twTag" id="ttS">Đã kết duyên 0/84</span></h2></div><div class="twTabs" id="ttTabs" role="tablist" style="grid-template-columns:repeat(2,1fr)"><button type="button" class="on" data-tttab="fav" role="tab">💕 Vun Đắp Thiện Cảm</button><button type="button" data-tttab="dex" role="tab">📖 Đồ Giám Đạo Lữ</button></div><div id="ttPaneFav"><div id="luFavHub"></div><div class="khSec"><span>💞 Đạo Lữ Đã Kết Duyên</span><span class="lbl" id="luShownTag">Hiện tối đa 5 vị</span></div><div class="pvpList" id="luMyList" style="margin-bottom:8px"></div><div class="khSec"><span>👑 6 Cấp Bậc Độ Thiện Cảm (Đạo Lữ Đồng Hành Chính)</span></div><div class="raceTiers" id="luTierList"></div></div><div id="ttPaneDex" hidden><h3 class="ttSub" id="allSub" hidden>Đạo lữ đã kết duyên</h3><div class="allG" id="allG"></div><h3 class="ttSub">Tam Thập Đại Đạo Lữ</h3><div class="ttG" id="ttG"></div><h3 class="ttSub">Nhị Thập Tân Đạo Lữ</h3><div class="ttG" id="ttG2"></div><h3 class="ttSub">Tứ Cảnh Tiên Duyên</h3><div class="ttG" id="ttG3"></div><h3 class="ttSub">Tam Thập Tiên Cơ</h3><div class="ttG" id="ttG4"></div></div><div style="text-align:center;margin-top:8px"><button id="ttX" type="button">Đóng</button></div></div></div>
+<div class="modal" id="ttM" hidden><div role="dialog" aria-modal="true" aria-labelledby="ttH" class="pvpD"><button type="button" class="mClose" data-close="ttX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="ttH">💕 Hệ Thống Đạo Lữ &amp; Thiện Cảm <span class="twTag" id="ttS">Đã kết duyên 0/84</span></h2></div><div class="twTabs" id="ttTabs" role="tablist" style="grid-template-columns:repeat(2,1fr)"><button type="button" class="on" data-tttab="fav" role="tab">💕 Vun Đắp Thiện Cảm</button><button type="button" data-tttab="dex" role="tab">📖 Đồ Giám Đạo Lữ</button></div><div id="ttPaneFav"><div id="luFavHub"></div><div class="khSec"><span>💞 Đạo Lữ Đã Kết Duyên</span><span class="lbl" id="luShownTag">Hiện tối đa 5 vị</span></div><div class="pvpList" id="luMyList" style="margin-bottom:8px"></div><button type="button" class="luTierTogB" id="luTierTog"><span>👑 Bảng 6 Cấp Bậc Thiện Cảm (0% → 100%)</span><span id="luTierArr">Xem chi tiết ▾</span></button><div class="luTierGrid" id="luTierList" hidden></div></div><div id="ttPaneDex" hidden><h3 class="ttSub" id="allSub" hidden>Đạo lữ đã kết duyên</h3><div class="allG" id="allG"></div><h3 class="ttSub">Tam Thập Đại Đạo Lữ</h3><div class="ttG" id="ttG"></div><h3 class="ttSub">Nhị Thập Tân Đạo Lữ</h3><div class="ttG" id="ttG2"></div><h3 class="ttSub">Tứ Cảnh Tiên Duyên</h3><div class="ttG" id="ttG3"></div><h3 class="ttSub">Tam Thập Tiên Cơ</h3><div class="ttG" id="ttG4"></div></div><div style="text-align:center;margin-top:8px"><button id="ttX" type="button">Đóng</button></div></div></div>
 <div class="modal" id="tkc" hidden><div role="dialog" aria-modal="true" aria-labelledby="tkcH"><button type="button" class="mClose" data-close="tkcX" aria-label="Đóng">✕</button><h2 id="tkcH">Tàng Kinh Các</h2><div class="tkT" id="tkcT" role="tablist"><button data-tab="b" role="tab">Bí tịch</button><button data-tab="s" role="tab">Thần thông</button></div><p class="lbl" id="tkcS"></p><div class="tkF" id="tkcF" role="group" aria-label="Lọc danh sách"></div><div class="tkG" id="tkcG" role="group" aria-label="Bí tịch"></div><div class="tkD" id="tkcD"></div><button id="tkcX">Đóng</button></div></div>
 <div class="modal" id="dpM" hidden><div role="dialog" aria-modal="true" aria-labelledby="dpH" class="dpD"><button type="button" class="mClose" data-close="dpX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="dpH">🏠 Động Phủ Toàn Năng <span class="twTag" id="dpHeadTag">Mắt Linh Mạch</span></h2></div>
 <div class="twTabs" id="dpTabs" role="tablist">
@@ -2675,8 +2734,9 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <!-- Modal Nhập Giftcode (Xác thực máy chủ · 1 lần / tài khoản) -->
 <div class="modal" id="gcM" hidden><div role="dialog" aria-modal="true" aria-labelledby="gcH" class="khD">
 <button type="button" class="mClose" data-close="gcX" aria-label="Đóng">✕</button>
-<h2 id="gcH" style="margin:0 0 6px;padding-right:34px;font-size:18px;color:var(--gold)">🎁 Nhập Giftcode Tiên Gia</h2>
-<p class="lbl" style="margin:0 0 8px">Mỗi mã chỉ sử dụng <b>1 lần duy nhất cho mỗi tài khoản</b> (xác thực trực tiếp trên máy chủ).</p>
+<h2 id="gcH" style="margin:0 0 6px;padding-right:34px;font-size:18px;color:var(--gold)">🎁 Giftcode Lễ · Tết &amp; Tân Thủ</h2>
+<p class="lbl" style="margin:0 0 6px">Code Lễ/Tết tự động mở theo <b>lịch thực Việt Nam</b> (1 lần / tài khoản / năm lễ). Các mã Tân Thủ dùng 1 lần / tài khoản.</p>
+<div id="gcHolBox"></div>
 <div class="dpBox" id="gcExp2Box" hidden style="border-color:rgba(126,242,166,.55);background:rgba(126,242,166,.1);color:#a8ffca;font-weight:600"></div>
 <form id="gcF" style="display:flex;gap:6px;margin:8px 0">
   <input id="gcI" maxlength="32" placeholder="Nhập mã giftcode…" autocomplete="off" style="margin:0;flex:1;text-align:left;padding:8px 10px">
@@ -4188,12 +4248,14 @@ async function sbEnsureAuth(force){
   return sbAuthP;
 }
 function sbMeId(){if(!S.uid||typeof S.uid!=='string'||S.uid.length<8){S.uid='tu_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);save()}return S.uid}
+let _sbSrvOffset=0;
 async function sbReq(path,opt,retried){
   const tok=await sbEnsureAuth(false);
   const baseH={'apikey':SB_KEY,'Content-Type':'application/json'};
   if(tok)baseH['Authorization']='Bearer '+tok;
   const headers=Object.assign(baseH,(opt&&opt.headers)||{});
   const res=await fetch(SB_URL+'/rest/v1/'+path,Object.assign({},opt,{headers}));
+  try{const sd=res.headers&&res.headers.get('date');if(sd){const st=Date.parse(sd);if(isFinite(st))_sbSrvOffset=st-Date.now();}}catch(_){}
   if(res.status===401&&!retried){
     sbAuthSave(sbAuth?Object.assign({},sbAuth,{at:'',exp:0}):null);
     const tok2=await sbEnsureAuth(true);
@@ -8362,10 +8424,75 @@ $('heroCharB').addEventListener('click',()=>chOpen('rebirth'));
 $('chTabs').addEventListener('click',e=>{const b=e.target.closest('[data-chtab]');if(b)chSetTab(b.dataset.chtab)});
 // ── HỆ THỐNG GIFTCODE XÁC THỰC MÁY CHỦ (up10lv · kinhnghiemx2 · thucuoi3d — 1 lần / tài khoản) ──
 function gcExpMult(){const W=twOf();return(W.exp2Until&&Date.now()<W.exp2Until)?2:1}
+// ── HỆ THỐNG GIFTCODE LỄ · TẾT THEO GIỜ THỰC VIỆT NAM + MÃ TÂN THỦ ──
+const GC_HOLIDAYS=[
+  {code:'giangsinh',ic:'🎄',n:'Giáng Sinh An Lành',rangeTxt:'24/12 – 28/12',match:(y,m,d)=>m===12&&d>=24&&d<=28,startOf:y=>[y,12,24],rwTxt:'+600 💎 · +200 🔥 Thần Hỏa · +2 Hộ Thạch · +300 EXP',grant:W=>{W.stones+=600;W.prot=(W.prot||0)+2;if(typeof godGain==='function')godGain(200);twGainBodyExp(300);return'🎄 Quà Giáng Sinh: +600 💎, +200 🔥 Thần Hỏa, +2 Hộ Thạch & +300 EXP!'}},
+  {code:'nammoi',ic:'🎆',n:'Tết Dương Lịch',rangeTxt:'31/12 – 03/01',match:(y,m,d)=>(m===12&&d===31)||(m===1&&d<=3),startOf:y=>[y,12,31],rwTxt:'+800 💎 · ⚡ ×2 EXP 3 ngày · +3 Hộ Thạch',grant:W=>{W.stones+=800;W.prot=(W.prot||0)+3;W.exp2Until=Math.max(W.exp2Until||0,Date.now()+3*86400000);return'🎆 Quà Tết Dương Lịch: +800 💎, ⚡ ×2 EXP 3 ngày & +3 Hộ Thạch!'}},
+  {code:'tetnguyendan',ic:'🧧',n:'Tết Nguyên Đán',rangeTxt:'27 Tết – Mùng 8',lunar:{2026:[2,14,2,24],2027:[2,3,2,14],2028:[1,23,2,3],2029:[2,10,2,21],2030:[1,31,2,11]},rwTxt:'+1.500 💎 · 🐎 +1 Bậc/Mở Thú Cưỡi · ⚡ ×2 EXP 7 ngày',grant:W=>{W.stones+=1500;W.exp2Until=Math.max(W.exp2Until||0,Date.now()+7*86400000);const m=chMetaOf(),arr=['kiem','holo','kylan','thanhlong'],id=arr.find(k=>!(m.mounts[k]>0))||m.mount||'thanhlong',mt=CH_MOUNTS.find(x=>x.id===id)||CH_MOUNTS[0];m.mounts[mt.id]=Math.min(10,(m.mounts[mt.id]||0)+1);m.mount=mt.id;m.mountOff=0;return'🧧 Quà Tết Nguyên Đán: +1.500 💎, ⚡ ×2 EXP 7 ngày & '+mt.n+' Bậc '+m.mounts[mt.id]+'!'}},
+  {code:'tinhnhan',ic:'💘',n:'Lễ Tình Nhân 14/2',rangeTxt:'14/02 – 16/02',match:(y,m,d)=>m===2&&d>=14&&d<=16,startOf:y=>[y,2,14],rwTxt:'+400 💎 · +25% Thiện Cảm Đạo Lữ · +2 Hộ Thạch',grant:W=>{W.stones+=400;W.prot=(W.prot||0)+2;let extra='';if(typeof luOn==='function'&&luOn()>0){const idx=Math.min(S.luMain||0,luOn()-1),L=S.lus[idx];if(L){L.fav=Math.min(100,(L.fav||0)+25);extra=' & +25% Thiện Cảm '+L.name}}return'💘 Quà Valentine: +400 💎, +2 Hộ Thạch'+extra+'!'}},
+  {code:'tiennu0803',ic:'🌸',n:'Quốc Tế Phụ Nữ 8/3',rangeTxt:'08/03 – 10/03',match:(y,m,d)=>m===3&&d>=8&&d<=10,startOf:y=>[y,3,8],rwTxt:'+500 💎 · +20% Thiện Cảm Đạo Lữ · +150 🔥',grant:W=>{W.stones+=500;if(typeof godGain==='function')godGain(150);let extra='';if(typeof luOn==='function'&&luOn()>0){const idx=Math.min(S.luMain||0,luOn()-1),L=S.lus[idx];if(L){L.fav=Math.min(100,(L.fav||0)+20);extra=' & +20% Thiện Cảm '+L.name}}return'🌸 Quà 8/3: +500 💎, +150 🔥'+extra+'!'}},
+  {code:'daile3004',ic:'🇻🇳',n:'Đại Lễ 30/4 – 1/5',rangeTxt:'28/04 – 03/05',match:(y,m,d)=>(m===4&&d>=28)||(m===5&&d<=3),startOf:y=>[y,4,28],rwTxt:'+888 💎 · +300 🔥 Thần Hỏa · +3 Hộ Thạch',grant:W=>{W.stones+=888;W.prot=(W.prot||0)+3;if(typeof godGain==='function')godGain(300);return'🇻🇳 Quà Đại Lễ 30/4 – 1/5: +888 💎, +300 🔥 Thần Hỏa & +3 Hộ Thạch!'}},
+  {code:'quockhanh',ic:'🇻🇳',n:'Quốc Khánh 2/9',rangeTxt:'01/09 – 04/09',match:(y,m,d)=>m===9&&d>=1&&d<=4,startOf:y=>[y,9,1],rwTxt:'+900 💎 · ⚡ ×2 EXP 5 ngày · +3 Hộ Thạch',grant:W=>{W.stones+=900;W.prot=(W.prot||0)+3;W.exp2Until=Math.max(W.exp2Until||0,Date.now()+5*86400000);return'🇻🇳 Quà Quốc Khánh 2/9: +900 💎, ⚡ ×2 EXP 5 ngày & +3 Hộ Thạch!'}},
+  {code:'trungthu',ic:'🥮',n:'Tết Trung Thu',rangeTxt:'Rằm Tháng 8 Âm Lịch',lunar:{2026:[9,23,9,27],2027:[9,13,9,17],2028:[10,1,10,5],2029:[9,20,9,24],2030:[9,10,9,14]},rwTxt:'+750 💎 · +250 🔥 Thần Hỏa · +20% Thiện Cảm Đạo Lữ',grant:W=>{W.stones+=750;if(typeof godGain==='function')godGain(250);let extra='';if(typeof luOn==='function'&&luOn()>0){const idx=Math.min(S.luMain||0,luOn()-1),L=S.lus[idx];if(L){L.fav=Math.min(100,(L.fav||0)+20);extra=' & +20% Thiện Cảm '+L.name}}return'🥮 Quà Tết Trung Thu: +750 💎, +250 🔥'+extra+'!'}}
+];
+function gcVnNow(){
+  const vn=new Date(Date.now()+(_sbSrvOffset||0)+7*3600000);
+  return{y:vn.getUTCFullYear(),m:vn.getUTCMonth()+1,d:vn.getUTCDate(),ms:vn.getTime()};
+}
+function gcMatchHol(h,y,m,d){
+  if(h.match)return h.match(y,m,d);
+  if(h.lunar&&h.lunar[y]){
+    const[m1,d1,m2,d2]=h.lunar[y],cur=m*100+d;
+    return cur>=m1*100+d1&&cur<=m2*100+d2;
+  }
+  return false;
+}
+function gcHolKey(h,vn){
+  const yr=(h.code==='nammoi'&&vn.m===1)?vn.y-1:vn.y;
+  return h.code+'_'+yr;
+}
+function gcActiveHolidays(){
+  const vn=gcVnNow();
+  return GC_HOLIDAYS.filter(h=>gcMatchHol(h,vn.y,vn.m,vn.d)).map(h=>({h,key:gcHolKey(h,vn),vn}));
+}
+function gcNextHoliday(){
+  const vn=gcVnNow(),curUtc=Date.UTC(vn.y,vn.m-1,vn.d);
+  let best=null;
+  GC_HOLIDAYS.forEach(h=>{
+    [vn.y,vn.y+1].forEach(yr=>{
+      let st=null;
+      if(h.startOf)st=h.startOf(yr);
+      else if(h.lunar&&h.lunar[yr])st=[yr,h.lunar[yr][0],h.lunar[yr][1]];
+      if(!st)return;
+      const t=Date.UTC(st[0],st[1]-1,st[2]);
+      const diff=Math.round((t-curUtc)/86400000);
+      if(diff>0&&(!best||diff<best.days))best={h,days:diff,dateTxt:String(st[2]).padStart(2,'0')+'/'+String(st[1]).padStart(2,'0')+'/'+st[0]};
+    });
+  });
+  return best;
+}
+function gcUnclaimedHolidayCount(){
+  const W=twOf(),used=W.giftsUsed||{};
+  return gcActiveHolidays().filter(x=>!used[x.key]).length;
+}
 function gcDraw(){
   const W=twOf(),used=W.giftsUsed||{};
   const ks=Object.keys(used).filter(k=>used[k]);
   if($('gcUsed'))$('gcUsed').textContent=ks.length?ks.map(k=>k.toUpperCase()).join(' · '):'Chưa sử dụng mã nào.';
+  const hb=$('gcHolBox');
+  if(hb){
+    const acts=gcActiveHolidays();
+    if(acts.length){
+      hb.innerHTML=acts.map(x=>{
+        const done=!!used[x.key];
+        return'<div class="gcHolCard"><div class="gcHolTop"><b>'+x.h.ic+' ĐANG MỞ: '+x.h.n+' ('+x.h.rangeTxt+')</b><span class="gcCodePill">'+x.h.code.toUpperCase()+'</span></div><div style="font-size:11px;color:#f4e6c6;margin-bottom:5px">'+x.h.rwTxt+'</div>'+(done?'<span style="color:#9bf7be;font-weight:700;font-size:11px">✓ Tài khoản này đã nhận quà dịp lễ này!</span>':'<button type="button" class="yes" data-gcfill="'+x.h.code.toUpperCase()+'" style="min-height:26px;padding:2px 10px;font-size:11px;font-weight:700">📋 Điền nhanh mã '+x.h.code.toUpperCase()+'</button>')+'</div>';
+      }).join('');
+      hb.querySelectorAll('[data-gcfill]').forEach(b=>b.onclick=()=>{$('gcI').value=b.dataset.gcfill;$('gcI').focus({preventScroll:true})});
+    }else{
+      const nxt=gcNextHoliday();
+      hb.innerHTML='<div class="gcHolCard wait"><b>⏳ Hiện ngoài khung giờ Lễ / Tết Việt Nam</b><div style="font-size:11px;margin-top:2px">'+(nxt?('Sự kiện kế tiếp: <b>'+nxt.h.ic+' '+nxt.h.n+'</b> (mở ngày '+nxt.dateTxt+' · còn <b>'+nxt.days+' ngày</b>).'):'Code lễ sẽ tự mở vào dịp Lễ/Tết tiếp theo!')+'</div></div>';
+    }
+  }
   const bx=$('gcExp2Box');
   if(bx){
     const left=(W.exp2Until||0)-Date.now();
@@ -8380,6 +8507,27 @@ async function gcRedeem(){
   const code=String(inp.value||'').replace(/\s+/g,'').toLowerCase();
   if(!code){st.textContent='Hãy nhập mã Giftcode trước khi bấm Nhận.';return}
   const W=twOf();W.giftsUsed=W.giftsUsed||{};
+  // 1) Check Real-Time VN Holiday / Tết Giftcodes first
+  const hol=GC_HOLIDAYS.find(h=>h.code===code);
+  if(hol){
+    const vn=gcVnNow();
+    if(!gcMatchHol(hol,vn.y,vn.m,vn.d)){
+      st.textContent='⏳ Mã "'+code.toUpperCase()+'" chỉ mở trong dịp '+hol.ic+' '+hol.n+' ('+hol.rangeTxt+') theo giờ thực Việt Nam!';
+      return;
+    }
+    const key=gcHolKey(hol,vn);
+    if(W.giftsUsed[key]){
+      st.textContent='⚠️ Tài khoản này đã nhận quà '+hol.ic+' '+hol.n+' năm nay rồi!';
+      return;
+    }
+    W.giftsUsed[key]=Date.now();
+    const msg=hol.grant(W);
+    inp.value='';st.textContent=msg;
+    twSfx('chest');burst(3);toast(msg);
+    if(typeof chSysPush==='function')chSysPush(msg,false);
+    save();render();gcDraw();
+    return;
+  }
   if(W.giftsUsed[code]){st.textContent='⚠️ Tài khoản này đã sử dụng mã "'+code.toUpperCase()+'" rồi!';return}
   btn.disabled=true;st.textContent='Đang kiểm tra Giftcode trên máy chủ…';
   let res=null;
@@ -8398,7 +8546,7 @@ async function gcRedeem(){
   btn.disabled=false;
   if(!res.ok){
     if(res.err==='used'){W.giftsUsed[code]=1;save();gcDraw();st.textContent='⚠️ Mã "'+code.toUpperCase()+'" đã được sử dụng trên tài khoản này rồi!'}
-    else st.textContent='❌ Mã Giftcode không tồn tại hoặc nhập sai.';
+    else st.textContent='❌ Mã Giftcode không tồn tại hoặc hiện ngoài kỳ lễ.';
     return;
   }
   W.giftsUsed[code]=Date.now();
@@ -8418,6 +8566,7 @@ async function gcRedeem(){
     const prev=m.mounts[mt.id]||0;
     m.mounts[mt.id]=Math.min(10,prev+1);
     m.mount=mt.id;
+    m.mountOff=0;
     if(prev>0){W.stones+=200;msg='🐎 Nhận Giftcode THUCUOI3D: '+mt.n+' đã có → Tiến hóa lên Bậc '+m.mounts[mt.id]+' & +200 💎!'}
     else msg='🐎 Nhận Giftcode THUCUOI3D: Trúng ngay Thú Cưỡi '+mt.n+' (đã tự động cưỡi lên Đài Tu Sĩ)!';
   }
@@ -9148,10 +9297,15 @@ function rokSync(){
     if(mt){$('rokMtImg').src=mt.img;$('rokMtImg').hidden=false;$('rokMtTxt').textContent=mt.n.replace(/^[^\s]+\s/,'')+' · Bậc '+m.mounts[mt.id]}
     else{$('rokMtImg').hidden=true;$('rokMtTxt').textContent='🐎 Chọn Thú Cưỡi'}
   }
-  // Top-right Resources & Event badges
+  // Top-right Resources & Event badges + Unified More Menu sync
   const petCnt=Object.keys(W.pets||{}).filter(k=>W.pets[k]>0).length;
   if($('rokStV'))$('rokStV').textContent=twFmt(W.stones);
   if($('rokPetV'))$('rokPetV').textContent=petCnt+'/5';
+  if($('rokMorePetV'))$('rokMorePetV').textContent='Linh Thú '+petCnt+'/5';
+  const holCnt=typeof gcUnclaimedHolidayCount==='function'?gcUnclaimedHolidayCount():0;
+  if($('rokMoreGiftDot')){$('rokMoreGiftDot').hidden=!holCnt;if(holCnt)$('rokMoreGiftDot').textContent=holCnt}
+  if($('rokMoreDot')){$('rokMoreDot').hidden=!holCnt;if(holCnt)$('rokMoreDot').textContent=holCnt}
+  if($('rokMoreSfxB')&&$('rokSfxB'))$('rokMoreSfxB').textContent=($('rokSfxB').textContent||'🔊')+' Âm';
   const needDaily=$('chk')&&!$('chk').disabled;
   if($('rokDotDaily'))$('rokDotDaily').hidden=!needDaily;
   if($('rokDailyB'))$('rokDailyB').classList.toggle('glow',!!needDaily);
@@ -10048,19 +10202,10 @@ if($('rokFoldB'))$('rokFoldB').addEventListener('click',()=>{
   $('rokFoldB').textContent=isPort?(f?'▴ Mở':'▾ Ẩn'):(f?'▶':'◀');
 });
 if($('rokTlFoldB'))$('rokTlFoldB').addEventListener('click',()=>{
-  const tl=document.querySelector('.rokTL'),tr=document.querySelector('.rokTR');
+  const tl=document.querySelector('.rokTL');
   if(!tl)return;const on=tl.classList.toggle('openExtra');
   $('rokTlFoldB').textContent=on?'▴':'▾';
-  if(on&&tr)tr.classList.remove('openUtil');
-});
-if($('rokUtilFoldB'))$('rokUtilFoldB').addEventListener('click',()=>{
-  const tr=document.querySelector('.rokTR'),tl=document.querySelector('.rokTL');
-  if(!tr)return;const on=tr.classList.toggle('openUtil');
-  if(on&&tl){tl.classList.remove('openExtra');if($('rokTlFoldB'))$('rokTlFoldB').textContent='▾';}
-});
-if($('rokUtilTray'))$('rokUtilTray').addEventListener('click',e=>{
-  const bt=e.target.closest('button');if(!bt)return;
-  if(bt.id!=='rokSfxB'&&bt.id!=='rokFontB'){const tr=document.querySelector('.rokTR');if(tr)tr.classList.remove('openUtil');}
+  if(on&&$('rokMorePop'))$('rokMorePop').hidden=true;
 });
 if($('rokMetaExtra'))$('rokMetaExtra').addEventListener('click',e=>{
   if(e.target.closest('button')){const tl=document.querySelector('.rokTL');if(tl)tl.classList.remove('openExtra');if($('rokTlFoldB'))$('rokTlFoldB').textContent='▾';}
@@ -10075,9 +10220,8 @@ if($('rokEvFoldB'))$('rokEvFoldB').addEventListener('click',()=>{UI.evFold=!UI.e
 syncEvFoldUI();
 if($('rokWorld'))$('rokWorld').addEventListener('click',e=>{
   if(e.target.closest('button'))return;
-  const tl=document.querySelector('.rokTL'),tr=document.querySelector('.rokTR');
+  const tl=document.querySelector('.rokTL');
   if(tl){tl.classList.remove('openExtra');if($('rokTlFoldB'))$('rokTlFoldB').textContent='▾';}
-  if(tr)tr.classList.remove('openUtil');
   if($('rokMorePop'))$('rokMorePop').hidden=true;
 });
 if($('rokCalmB'))$('rokCalmB').addEventListener('click',()=>$('calmB').click());
@@ -10093,12 +10237,16 @@ if($('rokMedCp'))$('rokMedCp').addEventListener('click',()=>$('cpB').click());
 if($('rokMedDp'))$('rokMedDp').addEventListener('click',()=>$('dpB').click());
 if($('rokMedCh'))$('rokMedCh').addEventListener('click',()=>chOpen('skin'));
 if($('rokMedLu'))$('rokMedLu').addEventListener('click',()=>{const b=document.querySelector('[data-tt]');if(b)b.click()});
-if($('rokMedMore'))$('rokMedMore').addEventListener('click',()=>{$('rokMorePop').hidden=!$('rokMorePop').hidden});
+if($('rokMedMore'))$('rokMedMore').addEventListener('click',()=>{
+  const pop=$('rokMorePop');pop.hidden=!pop.hidden;
+  if(!pop.hidden){const tl=document.querySelector('.rokTL');if(tl){tl.classList.remove('openExtra');if($('rokTlFoldB'))$('rokTlFoldB').textContent='▾';}if(typeof rokSync==='function')rokSync();}
+});
 // Nút Cỡ Chữ Lớn (A+) & Cẩm Nang Tân Thủ (❓) cho mọi lứa tuổi
 function syncBigFont(){
   const on=!!UI.bigFont;
   document.body.classList.toggle('bigFont',on);
   if($('rokFontB'))$('rokFontB').textContent=on?'A-':'A+';
+  if($('rokMoreFontB'))$('rokMoreFontB').textContent=on?'A- Chữ':'A+ Chữ';
 }
 if($('rokFontB'))$('rokFontB').addEventListener('click',()=>{
   UI.bigFont=!UI.bigFont;uiSave();syncBigFont();
@@ -10109,7 +10257,7 @@ if($('tutX'))$('tutX').addEventListener('click',()=>{$('tutM').hidden=true;UI.tu
 syncBigFont();
 $('rokMorePop').addEventListener('click',e=>{
   const bt=e.target.closest('[data-rokclick]');if(!bt)return;
-  $('rokMorePop').hidden=true;
+  if(!bt.dataset.keep)$('rokMorePop').hidden=true;
   const tgt=$(bt.dataset.rokclick);if(tgt)tgt.click();
 });
 // Lock root viewport strictly to (0,0) so claiming rewards NEVER shifts the screen on iOS/Android/PC!
@@ -11979,7 +12127,8 @@ function luFavDraw(){
   const nxt=LU_FAV_TIERS.find(x=>x.min>fav);
   const stuDone=!!(S.stu&&S.stu.day===S.day);
   const talkRem=Math.max(0,2-(intD.talk||0)),giftRem=Math.max(0,3-(intD.gift||0));
-  hub.innerHTML='<div class="luFavHero"><img class="luFavAv" src="'+luImgSrc(L,mIdx)+'" alt="'+esc(L.name)+'"><div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#ffb3d0;font-size:13.5px">⭐ '+esc(L.name)+'</b><span class="qChapTag" style="color:#ffe28a;border-color:rgba(255,214,102,.5)">'+tier.ic+' '+tier.n+' · '+fav+'%</span></div><div class="luFavBar"><i style="width:'+Math.min(100,fav)+'%"></i></div><div class="lbl" style="color:#e6def5">'+tier.d+(nxt?(' · <span style="color:#ffe28a">Mốc kế '+nxt.min+'%: '+nxt.n+'</span>'):' · <b style="color:#ffe28a">✨ Viên Mãn!</b>')+'</div></div></div>';
+  const mileHtml='<div class="luMileBar">'+LU_FAV_TIERS.map(t=>'<div class="luMile'+(fav>=t.min?(tier.min===t.min?' cur':' on'):'')+'">'+t.ic+'<br>'+t.min+'%</div>').join('')+'</div>';
+  hub.innerHTML='<div class="luFavHero"><img class="luFavAv" src="'+luImgSrc(L,mIdx)+'" alt="'+esc(L.name)+'"><div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#ffb3d0;font-size:13.5px">⭐ '+esc(L.name)+'</b><span class="qChapTag" style="color:#ffe28a;border-color:rgba(255,214,102,.5)">'+tier.ic+' '+tier.n+' · '+fav+'%</span></div><div class="luFavBar"><i style="width:'+Math.min(100,fav)+'%"></i></div><div class="lbl" style="color:#e6def5">'+tier.d+(nxt?(' · <span style="color:#ffe28a">Mốc kế '+nxt.min+'%: '+nxt.n+'</span>'):' · <b style="color:#ffe28a">✨ Viên Mãn!</b>')+'</div>'+mileHtml+'</div></div>';
   const acts=document.createElement('div');acts.className='luActRow';
   const bStu=document.createElement('button');bStu.type='button';bStu.className=stuDone?'':'yes';bStu.disabled=stuDone||frozen();
   bStu.textContent=stuDone?'✓ Đã Song Tu hôm nay':'💞 Song Tu (+10% Thiện Cảm)';
@@ -12034,6 +12183,11 @@ function luFavDraw(){
   });
 }
 if($('ttTabs'))$('ttTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tttab]');if(b)ttSetTab(b.dataset.tttab)});
+if($('luTierTog'))$('luTierTog').addEventListener('click',()=>{
+  const box=$('luTierList'),arr=$('luTierArr');if(!box)return;
+  box.hidden=!box.hidden;
+  if(arr)arr.textContent=box.hidden?'Xem chi tiết ▾':'Thu gọn ▴';
+});
 const _origTtDraw=ttDraw;
 ttDraw=function(){_origTtDraw();luFavDraw()};
 
