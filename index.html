@@ -2002,7 +2002,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="modal" id="cfm" hidden><div role="dialog" aria-modal="true" aria-labelledby="cfmH"><h2 id="cfmH">Tu lại từ đầu?</h2><p>Cảnh giới, linh khí, tu vi, thể chất, bí tịch, thần thông, công trình động phủ gốc và tàn trang làm lại từ đầu. Giữ nguyên đạo hiệu, đạo lữ, ấn Prime, Thiên Cơ Bàn, Thông Thiên Tháp 3D, Đạo Lộ, 5 Linh Thú 3D, Dược Viên, Cấm Chế, Thành Tựu, đồng hồ ngày và trạng thái treo máy hôm nay.</p><button class="yes" id="cfmY">Tu lại</button><button id="cfmN">Thôi</button></div></div>
 <div class="modal" id="twM" hidden><div role="dialog" aria-modal="true" aria-labelledby="twH" class="twD">
 <button type="button" class="mClose" data-close="twX" aria-label="Đóng">✕</button>
-<div class="twHead"><h2 id="twH">🗼 Thông Thiên Tháp 3D <span class="twTag" id="twFlTag">Tầng 1</span> <button type="button" class="drOpenB" style="min-height:24px;padding:1px 7px;font-size:11px;border-radius:99px">ⓘ Tỉ lệ rơi</button></h2></div>
+<div class="twHead"><h2 id="twH">🗼 Thông Thiên Tháp 3D <span class="twTag" id="twFlTag">Tầng 1</span> <span class="twTag" style="color:#9ef5cf;border-color:rgba(126,247,212,.4)">🧭 Không tăng Lực Chiến</span> <button type="button" class="drOpenB" style="min-height:24px;padding:1px 7px;font-size:11px;border-radius:99px">ⓘ Tỉ lệ rơi</button></h2></div>
 <div class="twStats" id="twStats"></div>
 <div class="twIdle" id="twIdle" hidden><span id="twIdleT"></span><button type="button" class="yes" id="twIdleB">Thu hoạch</button></div>
 <div class="twTabs" id="twTabs" role="tablist">
@@ -2011,6 +2011,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <button type="button" data-twtab="quest" role="tab">📜 Nhiệm Vụ<span class="twDot" id="twQuestDot" hidden></span></button>
 </div>
 <div id="twPaneFight">
+  <div id="twAuraBar" style="padding:6px 8px;margin-bottom:6px;border-radius:9px;background:linear-gradient(135deg,rgba(26,64,68,.55),rgba(14,12,28,.88));border:1px solid rgba(126,247,212,.38);font-size:11px;line-height:1.4;color:#d6fff2"></div>
   <div class="twCvW">
     <canvas id="twCv"></canvas>
     <div class="twCvTop"><span class="twCvPill" id="twRealmP">Thanh Lâm Yêu Tháp</span><span class="twCvPill" id="twBuffP" hidden></span></div>
@@ -2296,8 +2297,8 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     <button type="button" class="twSk fire rdy" id="wbSk1"><b>🔥 Tuyệt Chiêu</b><small>Bạo kích ×2.8</small></button>
     <button type="button" class="twSk ult rdy" id="wbSk2"><b>🌟 Tuyệt Học</b><small>Đại chiêu ×4.5</small></button>
   </div>
-  <div class="khSec"><span>🎁 Mốc Rương Sát Thương Hằng Ngày</span></div>
-  <div id="wbMiles" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:7px"></div>
+  <div class="khSec" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span>🎁 Mốc Rương Sát Thương Hằng Ngày (6 Mốc)</span><button type="button" class="yes" id="wbClaimAllB" hidden style="min-height:24px;padding:1px 9px;font-size:11px;border-radius:99px">🎁 Nhận Hết Mốc</button></div>
+  <div id="wbMiles" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:7px"></div>
   <div class="khSec"><span>🏆 Top Sát Thương Boss Thế Giới Hôm Nay</span></div>
   <div class="pvpLog" id="wbRankL" style="max-height:110px"></div>
 </div>
@@ -2548,7 +2549,7 @@ const cost=s=>30*1.55**s;
 const isMajor=()=>stg(S.s+1).m!==stg(S.s).m;
 const BASE=[0,.85,.7,.6,.5,.45,.4,.35,.3];
 const chance=()=>{const m=stg(S.s+1).m;return Math.min(.95,(m<BASE.length?BASE[m]:Math.max(.15,.3-.01*(m-8)))+S.fails*.10+luInc()*.05+tvB()+(S.fMaj||0)*.01+(m>=KIEP?tcB()+(S.fKiep||0)*.01:0)
-  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0)+dpL('tt')*.005+(typeof bdFx==='function'?bdFx().brk:0)+(typeof aiFx==='function'?aiFx().brk:0)+(typeof chMetaFx==='function'?chMetaFx().brk:0))};   // +10% Chúc Phúc Đạo Tâm mỗi lần xịt + trận pháp, bảo vật, tĩnh thất, đạo lộ, thiên thời, quẻ, trùng sinh
+  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0)+dpL('tt')*.005+(typeof bdFx==='function'?bdFx().brk:0)+(typeof aiFx==='function'?aiFx().brk:0)+(typeof chMetaFx==='function'?chMetaFx().brk:0)+(typeof twTowerFx==='function'?twTowerFx().brk:0))};   // +10% Chúc Phúc Đạo Tâm mỗi lần xịt + trận pháp, bảo vật, tĩnh thất, đạo lộ, thiên thời, quẻ, trùng sinh, Tháp Ấn Đạo Vận
 // tàn trang: each confirmed login gives one page; 5 pages make a Tàn Quyển, either +1% to major breakthroughs (Phá Cảnh)
 // or +1% to heavenly tribulations (Độ Kiếp). Every 7th day of an unbroken login streak gives a whole bí tịch, or
 // +1 Phá chướng hương when no bí tịch is left, or +0,15% linh khí when the incense is already 3/3.
@@ -3104,7 +3105,7 @@ function healFreeze(){
   twSfx('enh_ok');toast('💊 Đã dùng '+HEAL_COST+' 💎 hóa giải Tĩnh Dưỡng! Có thể tiếp tục tu luyện & đột phá ngay.');
   render();save();
 }
-function absorb(){if(frozen())return;const c=cost(S.s),earlyM=S.s<5?6:S.s<10?3.5:S.s<13?2:1,qm=earlyM*(typeof chMetaFx==='function'?chMetaFx().qiSpdM:1)*(typeof gcExpMult==='function'?gcExpMult():1);S.qi=Math.min(c,S.qi+c*STEP*qm);
+function absorb(){if(frozen())return;const c=cost(S.s),earlyM=S.s<5?6:S.s<10?3.5:S.s<13?2:1,twQ=typeof twTowerFx==='function'?(1+twTowerFx().qiSpd):1,qm=earlyM*(typeof chMetaFx==='function'?chMetaFx().qiSpdM:1)*(typeof gcExpMult==='function'?gcExpMult():1)*twQ;S.qi=Math.min(c,S.qi+c*STEP*qm);
   if(S.qi>=c-1e-9&&S.auto&&!isMajor())advance()}
 function advance(silent){S.qi=0;S.s++;setTimeout(meetLu,400);
   try{const W=twOf();const bSt=25+S.s*6,bEx=45+S.s*18;W.stones=(W.stones||0)+bSt;if(typeof twGainBodyExp==='function')twGainBodyExp(bEx)}catch(e){}
@@ -4485,6 +4486,17 @@ function twMakeGear(slot,floor,minTier,canAscend){
   return{id:W.uid++,slot,tier,floor,name:nm,atk,hp,crit,tc,qiB,ascended};
 }
 
+function twTowerFx(){
+  const best=Math.max(0,(S&&S.tw&&S.tw.best)||0);
+  return{
+    best,
+    qiSpd:Math.min(0.75,best*0.015),
+    brk:Math.min(0.08,Math.floor(best/2)*0.0025),
+    caveFast:Math.min(0.35,best*0.01),
+    luck:Math.min(0.35,best*0.008),
+    afkSt:Math.min(0.60,best*0.012)
+  };
+}
 function twStats(){
   const W=twOf();
   const realmM=1+(S.s||0)*0.08+Math.min(0.6,(S.books||[]).length*0.02+(S.sk||[]).length*0.03);
@@ -4656,7 +4668,7 @@ function twCastBody(){
   }else{
     twAddFloat('🔥 KIM THÂN -'+twFmt(dmg),1.55,2.05,'#ffd27a',1);
   }
-  twGainBodyExp(Math.max(4,Math.round(5+W.cur*0.8)));
+  if(!frozen())tcQi(0.0004*(1+(ps.qiBonus||0)/100));
   if(twB.mHp<=0)twOnWin();
 }
 function twCastFire(){
@@ -4694,51 +4706,48 @@ function twCastUlt(){
 function twOnWin(){
   if(twB.ended)return;
   twB.ended=true;twB.active=false;$('twWarn').hidden=true;
-  const W=twOf(),mon=twB.mon,f=mon.f,ps=twStats();
+  const W=twOf(),mon=twB.mon,f=mon.f,ps=twStats(),tf=twTowerFx();
   const first=f>W.best;if(first)W.best=f;
   W.kills++;if(mon.isBoss)W.bosses++;if(typeof tlHit==='function')tlHit('tower');
   const buffM=W.buff==='qiexp'?1.35:1,bf=ps.bf||{stoneM:1,expM:1,qiM:1},pf=ps.pf||twPetFx();
-  const bm=mon.isBoss?2.5:1,sm=mon.isGrand?4.0:mon.isBoss?2.6:1;
-  const expGain=Math.round((18+f*4.5)*Math.pow(1.10,f-1)*bm*buffM*bf.expM*(typeof aiFx==='function'?aiFx().expM:1)*(typeof gcExpMult==='function'?gcExpMult():1));
-  const stoneGain=Math.round((11+f*3.5)*Math.pow(1.095,f-1)*sm*(first?1.35:1)*buffM*bf.stoneM*pf.stM);
-  const qiPct=(mon.isBoss?0.01:first?0.003:0.0015)*(1+(ps.qiBonus||0)/100)*buffM*bf.qiM;
+  const sm=mon.isGrand?3.2:mon.isBoss?2.2:1;
+  // Thông Thiên Tháp KHÔNG tăng Lực Chiến/BodyLv — thưởng chuyên biệt: Linh Thạch, Linh Khí, Tàn Trang, Linh Đan & Tháp Ấn Đạo Vận!
+  const stoneGain=Math.round((24+f*6+Math.sqrt(f)*14)*sm*(first?1.45:1)*buffM*bf.stoneM*pf.stM);
+  const qiPct=(mon.isBoss?0.012:first?0.0038:0.0018)*(1+(ps.qiBonus||0)/100)*buffM*bf.qiM;
+  const bonusTags=[];
   W.stones+=stoneGain;
-  twGainBodyExp(expGain);
   if(!frozen())tcQi(qiPct);
+  if(f%3===0||(first&&f%2===0)){if(typeof tcFrag==='function'){tcFrag();bonusTags.push('📜 +1 Tàn Trang')}}
+  if(f%5===0&&!mon.isBoss){if(typeof tcPill==='function'){tcPill(f>=20?2:1);bonusTags.push('💊 +1 Linh Đan')}}
+  if(first){bonusTags.push('🧭 Tháp Ấn T'+f)}
   let extraLoot=null,mobRare=null;
   if(!mon.isBoss){
-    const starter=(first&&f===3&&!W.eq[0]);
-    if(starter||Math.random()<0.08*pf.luckM){
-      const slot=starter?0:Math.floor(Math.random()*4);
-      extraLoot=twMakeGear(slot,f,0,!starter);W.bag.unshift(extraLoot);
-      if(W.bag.length>40)W.bag.length=40;
-    }
-    mobRare=twRollRareDrops('mob',1);
+    mobRare=twRollRareDrops('mob',1+tf.luck);
   }
   if(mon.isBoss){
     const items=[];
-    let slot=-1;for(let k=0;k<4;k++)if(!W.eq[k]){slot=k;break}
-    if(slot<0)slot=Math.floor(f/10)%4;
-    const minT=mon.isGrand?Math.min(6,Math.floor(f/25)):0;
-    items.push(twMakeGear(slot,f,minT,true));
-    W.chest={f,isGrand:mon.isGrand,stones:stoneGain,prot:0,qiPct,exp:expGain,items,rareTags:[]};
+    if(typeof tcFrag==='function'){tcFrag();tcFrag()}
+    if(typeof tcPill==='function')tcPill(f>=30?3:2);
+    const bossProt=mon.isGrand?2:1;
+    W.prot=(W.prot||0)+bossProt;
+    W.chest={f,isGrand:mon.isGrand,stones:stoneGain,prot:bossProt,qiPct,exp:0,items,rareTags:['📜 +2 Tàn Trang','💊 +1 Linh Đan Quý','🔰 +'+bossProt+' Hộ Thạch']};
     twB.chestOpen=0;twB.chestOpened=false;
     log('Thông Thiên Tháp: hạ '+mon.name+' (Tầng '+f+'), nhận '+(mon.isGrand?'Rương Hoàng Kim':'Rương Vàng'));
     twShowChestOvl(false);
   }else if(f%10===5&&W.buffFloor<f){
     W.buffFloor=f;twB.needBuff=true;
-    twShowBuffOvl(f,stoneGain,expGain,qiPct,extraLoot);
+    twShowBuffOvl(f,stoneGain,0,qiPct,extraLoot);
   }else if(first&&f%7===0&&typeof twShowSoulOvl==='function'){
-    twShowSoulOvl(f,stoneGain,expGain,qiPct);
+    twShowSoulOvl(f,stoneGain,0,qiPct);
   }else{
     const rTxt=mobRare&&mobRare.tags.length?' · '+mobRare.tags.join(' · '):'';
+    const bTxt=bonusTags.length?' · '+bonusTags.join(' · '):'';
     twAddFloat('CHIẾN THẮNG! +'+twFmt(stoneGain)+' 💎',0,2.25,'#7ef2a6',1);
-    if(extraLoot)toast((extraLoot.ascended?'✨ VƯỢT PHẨM! ':'Nhặt ')+extraLoot.name+' ('+TW_TIERS[extraLoot.tier].n+')!');
-    else if(mobRare&&mobRare.tags.length)toast('Cơ duyên Tháp: '+mobRare.tags.join(' · '));
+    if(mobRare&&mobRare.tags.length)toast('Cơ duyên Tháp: '+mobRare.tags.join(' · '));
     if(W.auto){twB.waitNext=1.15}
     else{
       const ov=$('twOvl');ov.hidden=false;
-      ov.innerHTML='<h3>✦ Vượt Tầng '+f+' Thành Công!</h3><p>+'+twFmt(stoneGain)+' Tinh Thạch · +'+twFmt(expGain)+' Thể Phách · +'+pc(qiPct)+' Linh khí'+(extraLoot?'<br>Nhặt trang bị: <b class="'+TW_TIERS[extraLoot.tier].cls+'">'+extraLoot.name+'</b>':'')+(rTxt?'<br><b style="color:var(--gold)">'+rTxt.slice(3)+'</b>':'')+'</p><div style="display:flex;gap:8px"><button type="button" class="yes" id="twGoN">⚔ Lên Tầng '+(W.farming?f:f+1)+'</button><button type="button" id="twGoR">🔄 Đánh lại</button></div>';
+      ov.innerHTML='<h3>✦ Vượt Tầng '+f+' Thành Công!</h3><p>+'+twFmt(stoneGain)+' 💎 Linh Thạch · +'+pc(qiPct)+' Linh khí'+bTxt+(rTxt?'<br><b style="color:var(--gold)">'+rTxt.slice(3)+'</b>':'')+'<br><small style="color:#9ef5cf">🧭 Tháp 3D tăng Tháp Ấn Đạo Vận &amp; Tài Nguyên (không tăng Lực Chiến)</small></p><div style="display:flex;gap:8px"><button type="button" class="yes" id="twGoN">⚔ Lên Tầng '+(W.farming?f:f+1)+'</button><button type="button" id="twGoR">🔄 Đánh lại</button></div>';
       $('twGoN').onclick=()=>twStartFloor(W.farming?f:f+1,W.farming);
       $('twGoR').onclick=()=>twStartFloor(f,true);
     }
@@ -4751,11 +4760,10 @@ function twOnLose(){
   twB.ended=true;twB.active=false;$('twWarn').hidden=true;
   const W=twOf(),mon=twB.mon,f=mon.f;
   const dmgRatio=Math.max(0.15,Math.min(0.95,1-twB.mHp/twB.mMax));
-  const cExp=Math.round((14+f*3.5)*Math.pow(1.09,Math.max(0,f-1))*dmgRatio*0.5);
-  const cSt=Math.round((8+f*2.5)*Math.pow(1.085,Math.max(0,f-1))*dmgRatio*0.5);
-  W.stones+=cSt;twGainBodyExp(cExp);save();render();twUpdateUi();
+  const cSt=Math.round((12+f*3)*dmgRatio*0.55);
+  W.stones+=cSt;if(!frozen())tcQi(0.0005);save();render();twUpdateUi();
   const ov=$('twOvl');ov.hidden=false;
-  ov.innerHTML='<h3>Chưa Phá Được Tầng '+f+'</h3><p>Không mất đồ hay buff! Nhận thưởng an ủi <b>+'+twFmt(cSt)+' Tinh Thạch</b> & <b>+'+twFmt(cExp)+' Thể Phách</b>.<br>Gợi ý: vào tab <b>🛡 Trang Bị</b> cường hóa hoặc luyện tầng '+(Math.max(1,f-1))+' rồi quay lại phá Boss!</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+(f>1?'<button type="button" class="yes" id="twLoF">🔄 Luyện tầng '+(f-1)+'</button>':'')+'<button type="button" id="twLoG">🛡 Cường hóa đồ</button><button type="button" id="twLoR">⚔ Thử lại</button></div>';
+  ov.innerHTML='<h3>Chưa Phá Được Tầng '+f+'</h3><p>Không mất đồ hay buff! Nhận thưởng an ủi <b>+'+twFmt(cSt)+' 💎 Linh Thạch</b> &amp; <b>+0,05% Linh Khí</b>.<br>Gợi ý: tăng Lực Chiến từ <b>Đột Phá Cảnh Giới, Kỹ Năng Bang Hội, Thú Cưỡi, Cường Hóa</b> rồi quay lại vượt Tháp nhé!</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+(f>1?'<button type="button" class="yes" id="twLoF">🔄 Luyện tầng '+(f-1)+'</button>':'')+'<button type="button" id="twLoG">🛡 Cường hóa đồ</button><button type="button" id="twLoR">⚔ Thử lại</button></div>';
   if($('twLoF'))$('twLoF').onclick=()=>twStartFloor(f-1,true);
   $('twLoG').onclick=()=>twSetTab('gear');
   $('twLoR').onclick=()=>twStartFloor(f,W.farming);
@@ -4764,7 +4772,7 @@ function twOnLose(){
 function twShowBuffOvl(f,st,ex,qp,loot){
   const ov=$('twOvl');ov.hidden=false;
   const picks=[...TW_BUFFS].sort(()=>Math.random()-0.5).slice(0,3);
-  ov.innerHTML='<h3>🔮 Cơ Duyên Tầng '+f+'</h3><p>+'+twFmt(st)+' 💎 · +'+twFmt(ex)+' Thể Phách · +'+pc(qp)+' LK'+(loot?' · Nhặt <b>'+loot.name+'</b>':'')+'<br>Chọn 1 Cơ Duyên chuẩn bị đánh Boss Tầng '+(f+5)+':</p><div class="twCards" id="twBuffCs"></div>';
+  ov.innerHTML='<h3>🔮 Cơ Duyên Tầng '+f+'</h3><p>+'+twFmt(st)+' 💎 · +'+pc(qp)+' LK'+(loot?' · Nhặt <b>'+loot.name+'</b>':'')+'<br>Chọn 1 Cơ Duyên chuẩn bị đánh Boss Tầng '+(f+5)+':</p><div class="twCards" id="twBuffCs"></div>';
   const bx=$('twBuffCs');
   picks.forEach(b=>{
     const el=document.createElement('button');el.type='button';el.className='twCard';
@@ -4954,8 +4962,12 @@ function twUpdateUi(){
     '<div class="twStat"><small>Tinh Thạch</small><b class="gold">💎 '+twFmt(W.stones)+'</b></div>'+
     '<div class="twStat"><small>Hộ Thạch</small><b>🔰 '+W.prot+'</b></div>';
   const idle=twIdleCalc(),idEl=$('twIdle');
-  if(idle.mins>=1){idEl.hidden=false;$('twIdleT').innerHTML='⏳ Rương treo máy ('+idle.mins+'p · T'+W.best+'): <b style="color:var(--gold)">+'+twFmt(idle.stones)+' 💎</b> · +'+twFmt(idle.exp)+' Thể Phách'}
+  if(idle.mins>=1){idEl.hidden=false;$('twIdleT').innerHTML='⏳ Rương treo máy ('+idle.mins+'p · T'+W.best+'): <b style="color:var(--gold)">+'+twFmt(idle.stones)+' 💎</b> · Đan &amp; Tàn Trang'}
   else idEl.hidden=true;
+  if($('twAuraBar')){
+    const tf=twTowerFx();
+    $('twAuraBar').innerHTML='<b style="color:#ffe28a">🧭 Tháp Ấn Đạo Vận (Tầng cao nhất: T'+tf.best+' · Không tăng Lực Chiến)</b><br>⚡ +'+Math.round(tf.qiSpd*100)+'% Hấp Thu Linh Khí · ✨ +'+(tf.brk*100).toFixed(2)+'% Đột Phá · 🌿 -'+Math.round(tf.caveFast*100)+'% Chờ Dược Viên · 🍀 +'+Math.round(tf.luck*100)+'% Vận May · 🎁 +'+Math.round(tf.afkSt*100)+'% AFK 💎';
+  }
   const qCnt=twQuestReadyCount(),qDot=$('twQuestDot');qDot.hidden=!qCnt;if(qCnt)qDot.textContent=qCnt;
   const upCnt=W.bag.filter(it=>twItemScore(it)>twItemScore(W.eq[it.slot])).length,gDot=$('twGearDot');gDot.hidden=!upCnt;if(upCnt)gDot.textContent=upCnt;
   $('twRealmP').textContent=mon.th.n;
@@ -7277,7 +7289,7 @@ function dpDrawCave(){
         d.innerHTML='<b>🟫 Ô Đất #'+(idx+1)+' · Trống</b><small>Chạm để gieo '+DP_SEEDS.find(x=>x.id===dpSelSeed).n+'</small>';
         const bt=document.createElement('button');bt.type='button';bt.textContent='🌱 Gieo hạt';
         bt.onclick=()=>{
-          const sd=DP_SEEDS.find(x=>x.id===dpSelSeed)||DP_SEEDS[0],gm=typeof aiFx==='function'?aiFx().garM:1;
+          const sd=DP_SEEDS.find(x=>x.id===dpSelSeed)||DP_SEEDS[0],gm=(typeof aiFx==='function'?aiFx().garM:1)*(typeof twTowerFx==='function'?(1-twTowerFx().caveFast):1);
           c.plots[idx]={seed:sd.id,start:Date.now(),end:Date.now()+Math.round(sd.min*60000*gm)};
           twSfx('qi');if(typeof tlHit==='function')tlHit('cave');save();render();dpDrawCave();
         };
@@ -7361,12 +7373,13 @@ $('dpMedB').addEventListener('click',()=>{
     twSfx('chest');toast('🧘 Xuất Quan Tĩnh Thất: +'+pc(qp)+' LK · +'+twFmt(st)+' 💎 · +'+twFmt(ex)+' Thể Phách!');
     save();render();dpDrawCave();
   }else if(!c.medEnd||c.medEnd<=now){
-    c.medEnd=now+30*60000;twSfx('qi');toast('🧘 Bắt đầu Bế Quan Tĩnh Thất 30 phút (tắt máy vẫn chạy)!');
+    const cfM=typeof twTowerFx==='function'?(1-twTowerFx().caveFast):1;
+    c.medEnd=now+Math.round(30*60000*cfM);twSfx('qi');toast('🧘 Bắt đầu Bế Quan Tĩnh Thất ('+Math.round(30*cfM)+'p nhờ Tháp Ấn · tắt máy vẫn chạy)!');
     if(typeof tlHit==='function')tlHit('cave');save();render();dpDrawCave();
   }
 });
 $('dpPlantAll').addEventListener('click',()=>{
-  const c=twCave(),sd=DP_SEEDS.find(x=>x.id===dpSelSeed)||DP_SEEDS[0],gm=typeof aiFx==='function'?aiFx().garM:1;let cnt=0;
+  const c=twCave(),sd=DP_SEEDS.find(x=>x.id===dpSelSeed)||DP_SEEDS[0],gm=(typeof aiFx==='function'?aiFx().garM:1)*(typeof twTowerFx==='function'?(1-twTowerFx().caveFast):1);let cnt=0;
   for(let i=0;i<4;i++)if(!c.plots[i]){c.plots[i]={seed:sd.id,start:Date.now(),end:Date.now()+Math.round(sd.min*60000*gm)};cnt++}
   if(!cnt){toast('Tất cả 4 ô đất đều đang trồng rồi!');return}
   twSfx('qi');toast('🌱 Đã gieo '+cnt+' ô '+sd.n+'!');if(typeof tlHit==='function')tlHit('cave');save();render();dpDrawCave();
@@ -7483,8 +7496,9 @@ function afkCalc(forceMins){
   const vLv=typeof vipInfo==='function'?vipInfo().lv:0,maxH=Math.min(24,12+vLv);
   const mins=forceMins!=null?forceMins:Math.min(maxH*60,Math.max(0,Math.floor((NOW()-(W.idleT||NOW()))/60000)));
   const f=Math.max(1,W.best||1),m=stg(S.s).m,am=Math.min(2.6,cf.afkM||1),xm=typeof gcExpMult==='function'?gcExpMult():1;
-  // Polynomial diminishing-return curve (KHÔNG dùng hàm mũ gây nổ 100K/giờ ở tầng cao!)
-  const stHr=Math.round((85+f*16+m*22+Math.sqrt(f)*32)*Math.min(1.8,pf.stM||1)*am);
+  // Polynomial diminishing-return curve (KHÔNG dùng hàm mũ gây nổ 100K/giờ ở tầng cao!) + Tháp Ấn Đạo Vận
+  const twStM=typeof twTowerFx==='function'?(1+twTowerFx().afkSt):1;
+  const stHr=Math.round((85+f*16+m*22+Math.sqrt(f)*32)*Math.min(1.8,pf.stM||1)*am*twStM);
   const needNow=twBodyNeed(W.bodyLv||1);
   const rawExHr=Math.round((135+f*34+m*36)*Math.min(1.6,af.expM||1)*Math.min(2.2,am)*xm);
   const exHr=Math.round(Math.min(needNow*0.22*xm,Math.max(rawExHr,needNow*0.11*Math.min(1.5,am)*xm)));
@@ -9074,6 +9088,10 @@ function rewardHubItems(){
     const qr=qReadyCount();
     items.push({k:'quest',ic:'📜',n:'Nhiệm Vụ Chính Tuyến & Phụ Tuyến',sub:qr?('Có '+qr+' nhiệm vụ đã hoàn thành sẵn sàng nhận!'):'Tiếp tục làm nhiệm vụ nhận 💎 & EXP',rdy:qr>0,claim:()=>{if(typeof qClaimAll==='function')qClaimAll()}});
   }
+  if(typeof wbOf==='function'&&typeof WB_MILES!=='undefined'){
+    const wb=wbOf(),wbR=WB_MILES.filter((m,i)=>(wb.dmg||0)>=m.dmg&&!wb.claimed[i]).length;
+    items.push({k:'wb',ic:'🐉',n:'Mốc Thưởng Boss Thế Giới',sub:wbR?('Có '+wbR+' mốc sát thương Boss sẵn sàng nhận!'):'Đánh Boss Thế Giới (Co-op 4P) mở 6 mốc quà',rdy:wbR>0,claim:()=>{if(typeof wbClaimAll==='function')wbClaimAll()}});
+  }
   return items;
 }
 function lvReadyCount(){
@@ -9853,13 +9871,15 @@ if($('lkDoneB'))$('lkDoneB').addEventListener('click',()=>{
   if(typeof cb==='function')cb(db);
 });
 
-// 4. BOSS THẾ GIỚI TOÀN SERVER — THÁI CỔ MA LONG (CHUNG MÁU REALTIME + 3D RAID CANVAS)
+// 4. BOSS THẾ GIỚI TOÀN SERVER — THÁI CỔ MA LONG (6 MỐC THƯỞNG ĐẲNG CẤP + 3D RAID CANVAS)
 const WB_MAX=50000000;
 const WB_MILES=[
-  {dmg:50000,st:70,fi:25,lbl:'50K'},
-  {dmg:250000,st:130,fi:50,lbl:'250K'},
-  {dmg:1000000,st:220,fi:90,lbl:'1M'},
-  {dmg:3000000,st:380,fi:160,lbl:'3M'}
+  {dmg:25000,lbl:'25K · Sơ Kích',st:120,fi:40,tag:'+120💎 +40🔥 +1💊',extra:()=>{if(typeof tcPill==='function')tcPill(2)}},
+  {dmg:150000,lbl:'150K · Phá Giáp',st:220,fi:75,tag:'+220💎 +75🔥 +1📜',extra:()=>{if(typeof tcFrag==='function')tcFrag()}},
+  {dmg:600000,lbl:'600K · Trọng Thương',st:380,fi:130,tag:'+380💎 +130🔥 +1🔰',extra:()=>{twOf().prot++}},
+  {dmg:2000000,lbl:'2M · Huyết Chiến',st:580,fi:200,tag:'+580💎 +200🔥 +1☸',extra:()=>{const T=tcOf();if(T.l<99)T.l++}},
+  {dmg:8000000,lbl:'8M · Đồ Long',st:880,fi:320,tag:'+880💎 +320🔥 +2🔰 +1🥚',extra:()=>{const W=twOf();W.prot+=2;W.petPity=Math.min(TW_PITY_MAX-1,(W.petPity||0)+1)}},
+  {dmg:25000000,lbl:'25M · Diệt Thế',st:1350,fi:500,tag:'+1.35K💎 +500🔥 +2☸ +2🥚',extra:()=>{const W=twOf(),T=tcOf();T.l=Math.min(99,(T.l||0)+2);W.petPity=Math.min(TW_PITY_MAX-1,(W.petPity||0)+2)}}
 ];
 let wbRun={on:false,t:0,dmg:0,cd:[0,0,0],fx:[],nums:[],shake:0,raf:0,last:0,lung:0};
 function wbOf(){
@@ -9868,6 +9888,17 @@ function wbOf(){
   const v=typeof vipInfo==='function'?vipInfo().lv:0,maxT=3+(v>=10?2:v>=5?1:0);
   if(W.wb.day!==day){W.wb={day,left:maxT,dmg:0,claimed:{}}}
   W.wb.maxT=maxT;return W.wb;
+}
+function wbClaimAll(){
+  const wb=wbOf();let cnt=0;
+  WB_MILES.forEach((m,i)=>{
+    if((wb.dmg||0)>=m.dmg&&!wb.claimed[i]){
+      wb.claimed[i]=1;twOf().stones+=m.st;twOf().godFire=(twOf().godFire||0)+m.fi;
+      if(m.extra)m.extra();cnt++;
+    }
+  });
+  if(cnt){twSfx('chest');burst(2);toast('🎁 Đã nhận '+cnt+' Mốc Rương Boss Thế Giới!');save();render();wbDraw()}
+  return cnt;
 }
 function wbGlobalHp(){
   const d=new Date(),mins=d.getHours()*60+d.getMinutes();
@@ -9883,20 +9914,24 @@ function wbDraw(){
   if($('wbStartB')){$('wbStartB').disabled=wb.left<=0||wbRun.on;$('wbStartB').textContent=wb.left<=0?'✓ Đã hết lượt Boss Thế Giới hôm nay':'🐉 Cưỡi Thú Xung Trận Đánh Boss Thế Giới (20 giây)'}
   if($('wbActsPre'))$('wbActsPre').hidden=wbRun.on;
   if($('wbActsRun'))$('wbActsRun').hidden=!wbRun.on;
+  const rdyCnt=WB_MILES.filter((m,i)=>(wb.dmg||0)>=m.dmg&&!wb.claimed[i]).length;
+  if($('wbClaimAllB')){$('wbClaimAllB').hidden=rdyCnt<=0;$('wbClaimAllB').textContent='🎁 Nhận Hết ('+rdyCnt+' mốc)';$('wbClaimAllB').onclick=wbClaimAll}
   const ml=$('wbMiles');
   if(ml){
     ml.textContent='';
     WB_MILES.forEach((m,i)=>{
-      const done=!!wb.claimed[i],ok=(wb.dmg||0)>=m.dmg&&!done;
+      const curD=wb.dmg||0,done=!!wb.claimed[i],ok=curD>=m.dmg&&!done;
+      const p=Math.min(100,Math.round(curD*100/Math.max(1,m.dmg)));
       const b=document.createElement('button');b.type='button';
       b.className=ok?'yes':'';b.disabled=!ok;
-      b.style.cssText='min-height:42px;padding:3px 4px;font-size:10px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px';
-      b.innerHTML='<b>'+m.lbl+'</b><small>'+(done?'✓ Đã nhận':('+'+m.st+'💎 +'+m.fi+'🔥'))+'</small>';
+      b.style.cssText='min-height:54px;padding:4px 5px;font-size:10px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center'+(done?';border-color:rgba(126,247,212,.45);opacity:.72':'');
+      b.innerHTML='<b style="font-size:10.5px">'+m.lbl+'</b><small style="color:'+(done?'#9ef5cf':'#ffe7a8')+'">'+(done?'✓ Đã nhận':m.tag)+'</small><div class="twTrk" style="width:100%;height:4px;margin-top:1px"><i class="'+(done||ok?'exp':'hp')+'" style="width:'+(done?100:p)+'%"></i></div>';
       b.onclick=()=>{
         if(!ok)return;
         wb.claimed[i]=1;twOf().stones+=m.st;twOf().godFire=(twOf().godFire||0)+m.fi;
-        if(i===3)twOf().prot++;
-        twSfx('chest');burst(2);toast('🎁 Nhận Mốc Boss Thế Giới '+m.lbl+': +'+m.st+' 💎 · +'+m.fi+' 🔥'+(i===3?' · +1 🔰':'')+'!');
+        if(m.extra)m.extra();
+        twSfx('chest');burst(2);toast('🎁 Nhận Mốc Boss '+m.lbl+': '+m.tag+'!');
+        if(typeof chSysPush==='function')chSysPush('🐉 Nhận Mốc Boss Thế Giới ('+m.lbl+'): '+m.tag,false);
         save();render();wbDraw();
       };
       ml.append(b);
@@ -9952,9 +9987,9 @@ function wbLoop(now){
   wbRenderFrame(now);
   if(wbRun.t<=0){
     wbRun.on=false;wbRun.raf=0;
-    const rewardSt=Math.min(160,Math.max(40,Math.round(wbRun.dmg/4500)));
-    const rewardFi=Math.min(70,Math.max(20,Math.round(wbRun.dmg/11000)));
-    const rewardEx=Math.min(1400,Math.max(90,Math.round(wbRun.dmg/2200)));
+    const rewardSt=Math.min(260,Math.max(80,Math.round(wbRun.dmg/3500)));
+    const rewardFi=Math.min(110,Math.max(30,Math.round(wbRun.dmg/8500)));
+    const rewardEx=Math.min(1800,Math.max(150,Math.round(wbRun.dmg/1800)));
     twOf().stones+=rewardSt;twOf().godFire=(twOf().godFire||0)+rewardFi;twGainBodyExp(rewardEx);
     twSfx('chest');burst(2);
     toast('🐉 Kết thúc đợt công Boss Thế Giới! Gây '+twFmt(wbRun.dmg)+' ST · Nhận +'+rewardSt+' 💎 · +'+rewardFi+' 🔥 · +'+twFmt(rewardEx)+' EXP!');
