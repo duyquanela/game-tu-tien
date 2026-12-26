@@ -779,6 +779,18 @@ body.landForce .rokSkyPill{top:74px;padding:2px 9px;min-height:22px;font-size:10
 .karmaPin{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;background:#fff3c4;border:2px solid #1a1026;box-shadow:0 0 10px #ffe28a;transform:translateX(-50%);transition:left .3s}
 .rfRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:9px;background:#ffffff07;border:1px solid #ffffff1a;font-size:11.5px;margin-bottom:5px}
 .rfRow.locked{border-color:rgba(255,214,102,.6);background:rgba(120,82,20,.18)}
+.luFavHero{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:linear-gradient(135deg,rgba(116,28,74,.45),rgba(20,12,34,.94));border:1px solid rgba(255,148,186,.58);margin-bottom:8px;text-align:left}
+.luFavAv{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:center 15%;border:2px solid #ff9ec4;box-shadow:0 0 14px rgba(255,130,176,.55);flex:none}
+.luFavBar{height:8px;border-radius:99px;background:#10091c;border:1px solid rgba(255,148,186,.35);overflow:hidden;margin:4px 0}
+.luFavBar i{display:block;height:100%;background:linear-gradient(90deg,#ff6b9e,#ffd882);transition:width .35s}
+.luActRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}
+.luActRow button{min-height:34px;font-size:11.5px;font-weight:700;padding:3px 7px}
+.luCard{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:#ffffff07;border:1px solid #ffffff1a;text-align:left}
+.luCard.main{border-color:#ff9ec4;background:rgba(124,28,76,.22)}
+.luCard img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 15%;border:1.5px solid rgba(255,160,196,.6);flex:none}
+.luCard .info{min-width:0;flex:1}
+.luCard .acts{display:flex;gap:4px;flex:none}
+.luCard .acts button{min-height:26px;padding:2px 8px;font-size:10.5px}
 .cpSlot b{display:block;font-size:12.5px;color:var(--ink)}.cpSlot small{font-size:11px;color:var(--dim)}
 .cpRooms{display:flex;flex-direction:column;gap:6px;max-height:175px;overflow-y:auto;margin-top:6px}
 .cpRoom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;background:#ffffff06;border:1px solid #ffffff14;font-size:12px}
@@ -2118,7 +2130,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="modal" id="allM" hidden><div role="dialog" aria-modal="true" aria-labelledby="allH"><button type="button" class="mClose" data-close="allX" aria-label="Đóng">✕</button><h2 id="allH">Đạo lữ</h2><button id="allX">Đóng</button></div></div>
 <div class="modal" id="meet" hidden><div role="dialog" aria-modal="true" aria-labelledby="meetH"><h2 id="meetH">Đạo lữ xuất hiện</h2><div class="face" id="meetF"></div><p class="meetT" id="meetT"></p><div class="meetG" id="meetG" role="group" aria-label="Chọn hình tượng"></div><p id="meetP"></p><label class="lbl" for="meetI">Tên đạo lữ</label><input id="meetI" maxlength="24"><button class="yes" id="meetY">Kết làm đạo lữ</button></div></div>
 <div class="modal" id="nmM" hidden><div role="dialog" aria-modal="true" aria-labelledby="nmH"><h2 id="nmH">Đạo hiệu nhân vật</h2><p class="lbl">Tên này hiện trên khung nhân vật và trong ô Truyền âm, thay cho tên tài khoản. Từ 2 đến 16 ký tự.</p><input id="nmI" maxlength="16" autocomplete="off" aria-label="Đạo hiệu"><p class="lbl" id="nmS" role="status"></p><button class="yes" id="nmY">Lưu</button><button id="nmX">Thôi</button></div></div>
-<div class="modal" id="ttM" hidden><div role="dialog" aria-modal="true" aria-labelledby="ttH"><button type="button" class="mClose" data-close="ttX" aria-label="Đóng">✕</button><h2 id="ttH">Hệ thống Đạo Lữ</h2><p class="ttS" id="ttS"></p><h3 class="ttSub" id="allSub" hidden>Đạo lữ đã kết duyên</h3><div class="allG" id="allG"></div><h3 class="ttSub">Tam Thập Đại Đạo Lữ</h3><div class="ttG" id="ttG"></div><h3 class="ttSub">Nhị Thập Tân Đạo Lữ</h3><div class="ttG" id="ttG2"></div><h3 class="ttSub">Tứ Cảnh Tiên Duyên</h3><div class="ttG" id="ttG3"></div><h3 class="ttSub">Tam Thập Tiên Cơ</h3><div class="ttG" id="ttG4"></div><button id="ttX">Đóng</button></div></div>
+<div class="modal" id="ttM" hidden><div role="dialog" aria-modal="true" aria-labelledby="ttH" class="pvpD"><button type="button" class="mClose" data-close="ttX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="ttH">💕 Hệ Thống Đạo Lữ &amp; Thiện Cảm <span class="twTag" id="ttS">Đã kết duyên 0/84</span></h2></div><div class="twTabs" id="ttTabs" role="tablist" style="grid-template-columns:repeat(2,1fr)"><button type="button" class="on" data-tttab="fav" role="tab">💕 Vun Đắp Thiện Cảm</button><button type="button" data-tttab="dex" role="tab">📖 Đồ Giám Đạo Lữ</button></div><div id="ttPaneFav"><div id="luFavHub"></div><div class="khSec"><span>💞 Đạo Lữ Đã Kết Duyên</span><span class="lbl" id="luShownTag">Hiện tối đa 5 vị</span></div><div class="pvpList" id="luMyList" style="margin-bottom:8px"></div><div class="khSec"><span>👑 6 Cấp Bậc Độ Thiện Cảm (Đạo Lữ Đồng Hành Chính)</span></div><div class="raceTiers" id="luTierList"></div></div><div id="ttPaneDex" hidden><h3 class="ttSub" id="allSub" hidden>Đạo lữ đã kết duyên</h3><div class="allG" id="allG"></div><h3 class="ttSub">Tam Thập Đại Đạo Lữ</h3><div class="ttG" id="ttG"></div><h3 class="ttSub">Nhị Thập Tân Đạo Lữ</h3><div class="ttG" id="ttG2"></div><h3 class="ttSub">Tứ Cảnh Tiên Duyên</h3><div class="ttG" id="ttG3"></div><h3 class="ttSub">Tam Thập Tiên Cơ</h3><div class="ttG" id="ttG4"></div></div><div style="text-align:center;margin-top:8px"><button id="ttX" type="button">Đóng</button></div></div></div>
 <div class="modal" id="tkc" hidden><div role="dialog" aria-modal="true" aria-labelledby="tkcH"><button type="button" class="mClose" data-close="tkcX" aria-label="Đóng">✕</button><h2 id="tkcH">Tàng Kinh Các</h2><div class="tkT" id="tkcT" role="tablist"><button data-tab="b" role="tab">Bí tịch</button><button data-tab="s" role="tab">Thần thông</button></div><p class="lbl" id="tkcS"></p><div class="tkF" id="tkcF" role="group" aria-label="Lọc danh sách"></div><div class="tkG" id="tkcG" role="group" aria-label="Bí tịch"></div><div class="tkD" id="tkcD"></div><button id="tkcX">Đóng</button></div></div>
 <div class="modal" id="dpM" hidden><div role="dialog" aria-modal="true" aria-labelledby="dpH" class="dpD"><button type="button" class="mClose" data-close="dpX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="dpH">🏠 Động Phủ Toàn Năng <span class="twTag" id="dpHeadTag">Mắt Linh Mạch</span></h2></div>
 <div class="twTabs" id="dpTabs" role="tablist">
@@ -2703,7 +2715,7 @@ const cost=s=>30*1.55**s;
 const isMajor=()=>stg(S.s+1).m!==stg(S.s).m;
 const BASE=[0,.85,.7,.6,.5,.45,.4,.35,.3];
 const chance=()=>{const m=stg(S.s+1).m;return Math.min(.95,(m<BASE.length?BASE[m]:Math.max(.15,.3-.01*(m-8)))+S.fails*.10+luInc()*.05+tvB()+(S.fMaj||0)*.01+(m>=KIEP?tcB()+(S.fKiep||0)*.01:0)
-  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0)+dpL('tt')*.005+(typeof bdFx==='function'?bdFx().brk:0)+(typeof aiFx==='function'?aiFx().brk:0)+(typeof chMetaFx==='function'?chMetaFx().brk:0)+(typeof twTowerFx==='function'?twTowerFx().brk:0)+(typeof karmaFx==='function'?karmaFx().brk:0))};   // +10% Chúc Phúc Đạo Tâm mỗi lần xịt + trận pháp, bảo vật, tĩnh thất, đạo lộ, thiên thời, quẻ, trùng sinh, Tháp Ấn Đạo Vận, Tâm Cảnh
+  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0)+dpL('tt')*.005+(typeof bdFx==='function'?bdFx().brk:0)+(typeof aiFx==='function'?aiFx().brk:0)+(typeof chMetaFx==='function'?chMetaFx().brk:0)+(typeof twTowerFx==='function'?twTowerFx().brk:0)+(typeof karmaFx==='function'?karmaFx().brk:0)+(typeof luFavFx==='function'?luFavFx().brk:0))};   // +10% Chúc Phúc Đạo Tâm mỗi lần xịt + trận pháp, bảo vật, tĩnh thất, đạo lộ, thiên thời, quẻ, trùng sinh, Tháp Ấn Đạo Vận, Tâm Cảnh, Thiện Cảm Đạo Lữ
 // tàn trang: each confirmed login gives one page; 5 pages make a Tàn Quyển, either +1% to major breakthroughs (Phá Cảnh)
 // or +1% to heavenly tribulations (Độ Kiếp). Every 7th day of an unbroken login streak gives a whole bí tịch, or
 // +1 Phá chướng hương when no bí tịch is left, or +0,15% linh khí when the incense is already 3/3.
@@ -3259,7 +3271,7 @@ function healFreeze(){
   twSfx('enh_ok');toast('💊 Đã dùng '+HEAL_COST+' 💎 hóa giải Tĩnh Dưỡng! Có thể tiếp tục tu luyện & đột phá ngay.');
   render();save();
 }
-function absorb(){if(frozen())return;const c=cost(S.s),earlyM=S.s<5?6:S.s<10?3.5:S.s<13?2:1,twQ=typeof twTowerFx==='function'?(1+twTowerFx().qiSpd):1,skyQ=typeof skyEvFx==='function'?(1+skyEvFx().qiSpd):1,kQ=typeof karmaFx==='function'?(1+karmaFx().qiSpd):1,rQ=typeof rfFx==='function'?(1+rfFx().qiSpd):1,qm=earlyM*(typeof chMetaFx==='function'?chMetaFx().qiSpdM:1)*(typeof gcExpMult==='function'?gcExpMult():1)*twQ*skyQ*kQ*rQ;S.qi=Math.min(c,S.qi+c*STEP*qm);
+function absorb(){if(frozen())return;const c=cost(S.s),earlyM=S.s<5?6:S.s<10?3.5:S.s<13?2:1,twQ=typeof twTowerFx==='function'?(1+twTowerFx().qiSpd):1,skyQ=typeof skyEvFx==='function'?(1+skyEvFx().qiSpd):1,kQ=typeof karmaFx==='function'?(1+karmaFx().qiSpd):1,rQ=typeof rfFx==='function'?(1+rfFx().qiSpd):1,luQ=typeof luFavFx==='function'?(1+luFavFx().qiSpd):1,qm=earlyM*(typeof chMetaFx==='function'?chMetaFx().qiSpdM:1)*(typeof gcExpMult==='function'?gcExpMult():1)*twQ*skyQ*kQ*rQ*luQ;S.qi=Math.min(c,S.qi+c*STEP*qm);
   if(S.qi>=c-1e-9&&S.auto&&!isMajor())advance()}
 function advance(silent){S.qi=0;S.s++;setTimeout(meetLu,400);
   try{const W=twOf();const bSt=25+S.s*6,bEx=45+S.s*18;W.stones=(W.stones||0)+bSt;if(typeof twGainBodyExp==='function')twGainBodyExp(bEx)}catch(e){}
@@ -3874,7 +3886,7 @@ function ttDraw(){const own={};(S.lus||[]).forEach((L,i)=>{own[imgOf(i)]=L});let
   $('ttG3').innerHTML=strip(50,54);$('ttG4').innerHTML=strip(54,84);
   $('ttS').textContent='Đã kết duyên '+n+'/'+LU_DEF.length;$('allSub').hidden=!$('allG').children.length}
 document.addEventListener('click',e=>{const b=e.target.closest('.dnB');if(!b)return;const q=b.nextElementSibling;if(!q)return;q.hidden=!q.hidden;b.setAttribute('aria-expanded',!q.hidden);b.textContent=q.hidden?'✉ Tin nhắn':'✉ Thu lại'});
-const ttOpen=()=>{ttDraw();$('ttM').hidden=false;$('ttM').firstElementChild.scrollTop=0;$('ttX').focus({preventScroll:true})};
+const ttOpen=()=>{ttDraw();if(typeof ttSetTab==='function')ttSetTab('fav');$('ttM').hidden=false;$('ttM').firstElementChild.scrollTop=0;$('ttX').focus({preventScroll:true})};
 document.addEventListener('click',e=>{if(e.target.closest('[data-tt]'))ttOpen()});
 $('ttX').addEventListener('click',()=>{$('ttM').hidden=true});
 $('ttM').addEventListener('click',e=>{if(e.target===$('ttM'))$('ttM').hidden=true});
@@ -4767,7 +4779,8 @@ let twB={active:false,mon:null,pMax:100,pHp:100,pSh:0,mHp:100,mMax:100,qi:40,fir
 function twDaoBonus(){
   const n=luOn();if(!n)return null;
   const idx=Math.min(S.luMain||0,n-1),L=S.lus[idx];if(!L)return null;
-  const fav=L.fav||0;return{name:L.name,heal:0.15+fav*0.001,atkM:1.25+fav*0.002};
+  const t=typeof luFavTierOf==='function'?luFavTierOf(L.fav||0):{atkM:1.25,heal:0.15};
+  return{name:L.name,heal:t.heal||0.15,atkM:t.atkM||1.25,fav:L.fav||0,tier:t};
 }
 
 function twStartFloor(f,farming){
@@ -8024,7 +8037,8 @@ function chMetaFx(){
   const gFx=typeof guildFx==='function'?guildFx():{atkM:0,hpM:0,critB:0,afkM:0,fireM:0,brk:0,stM:0,luckM:0};
   const kFx=typeof karmaFx==='function'?karmaFx():{hpM:0,afkM:0,crit:0,fireM:0,luck:0};
   const rFx=typeof rfFx==='function'?rfFx():{luck:0,defM:0};
-  o.atkM+=gFx.atkM;o.hpM+=gFx.atkM+(gFx.hpM||0)+(kFx.hpM||0)+(rFx.defM||0);o.crit+=(gFx.critB||0)+(kFx.crit||0);o.afkM+=gFx.afkM+(gFx.stM||0)*0.5+(kFx.afkM||0);o.qiSpdM+=gFx.afkM;o.fireM+=gFx.fireM+(kFx.fireM||0);o.brk+=gFx.brk;o.luckB+=(gFx.luckM||0)+(kFx.luck||0)+(rFx.luck||0);
+  const luF=typeof luFavFx==='function'?luFavFx():{afkM:0};
+  o.atkM+=gFx.atkM;o.hpM+=gFx.atkM+(gFx.hpM||0)+(kFx.hpM||0)+(rFx.defM||0);o.crit+=(gFx.critB||0)+(kFx.crit||0);o.afkM+=gFx.afkM+(gFx.stM||0)*0.5+(kFx.afkM||0)+(luF.afkM||0);o.qiSpdM+=gFx.afkM;o.fireM+=gFx.fireM+(kFx.fireM||0);o.brk+=gFx.brk;o.luckB+=(gFx.luckM||0)+(kFx.luck||0)+(rFx.luck||0);
   // Passive Character Skills bonus
   const p0=Math.max(0,(sks.p0||1)-1),p1=Math.max(0,(sks.p1||1)-1);
   o.qiSpdM+=p0*0.04;o.afkM+=p0*0.04;
@@ -11777,6 +11791,128 @@ if($('karmaGoEvil'))$('karmaGoEvil').addEventListener('click',()=>{
   twSfx('bolt');toast('😈 Khai Mở Ma Tâm (-12 điểm Tâm Cảnh)!');
   save();render();trvSyncHud();trvDraw();
 });
+
+// ── 5. HỆ THỐNG ĐỘ THIỆN CẢM ĐẠO LỮ 6 CẤP BẬC (SONG TU · TÂM SỰ · TẶNG QUÀ · ĐỒNG HÀNH CHÍNH) ──
+const LU_FAV_TIERS=[
+  {min:0,ic:'🌱',n:'Sơ Ngộ',atkM:1.10,heal:0.15,qiSpd:0,brk:0,afkM:0,d:'Hợp kích +10% · Hồi 15% HP trợ chiến'},
+  {min:20,ic:'🌸',n:'Quen Biết',atkM:1.14,heal:0.18,qiSpd:0.04,brk:0,afkM:0,d:'Hợp kích +14% · +4% Hấp Thu Linh Khí'},
+  {min:40,ic:'💫',n:'Tri Kỷ',atkM:1.18,heal:0.20,qiSpd:0.08,brk:0.01,afkM:0,d:'Hợp kích +18% · +8% Hấp Thu · +1% Đột Phá'},
+  {min:60,ic:'💞',n:'Tâm Đầu Ý Hợp',atkM:1.22,heal:0.22,qiSpd:0.12,brk:0.02,afkM:0.06,d:'Hợp kích +22% · +12% Hấp Thu · +2% Đột Phá · +6% AFK'},
+  {min:80,ic:'💖',n:'Bạch Thủ Đồng Lão',atkM:1.26,heal:0.25,qiSpd:0.16,brk:0.03,afkM:0.10,d:'Hợp kích +26% · +16% Hấp Thu · +3% Đột Phá · +10% AFK'},
+  {min:100,ic:'👑',n:'Tiên Lữ Vĩnh Hằng',atkM:1.30,heal:0.28,qiSpd:0.20,brk:0.04,afkM:0.14,d:'Hợp kích +30% · +20% Hấp Thu · +4% Đột Phá · +14% AFK'}
+];
+const LU_TALKS=[
+  '“Đường tu tiên dài dằng dặc, có huynh bên cạnh thiếp chẳng ngại phong ba.”',
+  '“Linh khí hôm nay thật dịu êm, chúng ta cùng đả tọa một canh giờ nhé?”',
+  '“Huynh đừng mải đột phá quá sức — mệt rồi cứ về Động Phủ dùng chén Linh Trà cùng thiếp.”',
+  '“Dẫu vạn năm thương hải tang điền, đạo tâm của thiếp vẫn luôn hướng về huynh.”',
+  '“Khi huynh xuất chiêu trên Lôi Đài hay Thiên Cơ Tháp, thiếp sẽ luôn trợ lực phía sau!”'
+];
+let ttCurTab='fav';
+function luFavTierOf(fav){
+  const f=Math.max(0,Math.min(100,fav|0));
+  let cur=LU_FAV_TIERS[0];
+  for(const t of LU_FAV_TIERS)if(f>=t.min)cur=t;
+  return cur;
+}
+function luFavFx(){
+  const n=luOn();if(!n)return{qiSpd:0,brk:0,afkM:0};
+  const idx=Math.min(S.luMain||0,n-1),L=S.lus[idx];
+  if(!L)return{qiSpd:0,brk:0,afkM:0};
+  const t=luFavTierOf(L.fav||0);
+  return{qiSpd:t.qiSpd,brk:t.brk,afkM:t.afkM};
+}
+function luIntOf(){
+  const W=twOf(),day=twVnDay();
+  if(!W.luInt||W.luInt.day!==day)W.luInt={day,talk:0,gift:0};
+  return W.luInt;
+}
+function luImgSrc(L,i){
+  const im=(L&&L.img!=null)?L.img:i;
+  if(im<10)return'dao-lu-'+(im+1)+'.jpg';
+  if(im>=50&&im<=53)return'dao-lu-'+(im+1)+'.jpg';
+  return'dao-lu-'+((im%10)+1)+'.jpg';
+}
+function ttSetTab(tab){
+  ttCurTab=tab;
+  if($('ttTabs'))$('ttTabs').querySelectorAll('[data-tttab]').forEach(b=>b.classList.toggle('on',b.dataset.tttab===tab));
+  if($('ttPaneFav'))$('ttPaneFav').hidden=tab!=='fav';
+  if($('ttPaneDex'))$('ttPaneDex').hidden=tab!=='dex';
+  luFavDraw();
+}
+function luFavDraw(){
+  const hub=$('luFavHub'),list=$('luMyList'),tiers=$('luTierList');
+  if(!hub||!list)return;
+  const n=luOn(),intD=luIntOf(),W=twOf();
+  if($('luShownTag'))$('luShownTag').textContent='Đang hiện '+shownIdx().length+'/5 · Tổng '+n+' đạo lữ';
+  if(tiers){
+    tiers.innerHTML=LU_FAV_TIERS.map(t=>'<div class="raceTierI"><b>'+t.ic+' '+t.n+' ('+t.min+'%):</b> '+t.d+'</div>').join('');
+  }
+  if(!n){
+    hub.innerHTML='<div class="dpBox" style="text-align:center"><b style="color:#ff9ec4">💕 Chưa Kết Duyên Đạo Lữ</b><p class="lbl" style="margin:4px 0 0">Đạt từ <b>Luyện Khí tầng 2</b> trở lên sẽ gặp vị Đạo Lữ đầu tiên đồng hành tu luyện!</p></div>';
+    list.innerHTML='';return;
+  }
+  const mIdx=Math.min(S.luMain||0,n-1),L=S.lus[mIdx],fav=L.fav||0,tier=luFavTierOf(fav);
+  const nxt=LU_FAV_TIERS.find(x=>x.min>fav);
+  const stuDone=!!(S.stu&&S.stu.day===S.day);
+  const talkRem=Math.max(0,2-(intD.talk||0)),giftRem=Math.max(0,3-(intD.gift||0));
+  hub.innerHTML='<div class="luFavHero"><img class="luFavAv" src="'+luImgSrc(L,mIdx)+'" alt="'+esc(L.name)+'"><div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#ffb3d0;font-size:13.5px">⭐ '+esc(L.name)+'</b><span class="qChapTag" style="color:#ffe28a;border-color:rgba(255,214,102,.5)">'+tier.ic+' '+tier.n+' · '+fav+'%</span></div><div class="luFavBar"><i style="width:'+Math.min(100,fav)+'%"></i></div><div class="lbl" style="color:#e6def5">'+tier.d+(nxt?(' · <span style="color:#ffe28a">Mốc kế '+nxt.min+'%: '+nxt.n+'</span>'):' · <b style="color:#ffe28a">✨ Viên Mãn!</b>')+'</div></div></div>';
+  const acts=document.createElement('div');acts.className='luActRow';
+  const bStu=document.createElement('button');bStu.type='button';bStu.className=stuDone?'':'yes';bStu.disabled=stuDone||frozen();
+  bStu.textContent=stuDone?'✓ Đã Song Tu hôm nay':'💞 Song Tu (+10% Thiện Cảm)';
+  bStu.onclick=()=>{songTu();luFavDraw()};
+  const bTalk=document.createElement('button');bTalk.type='button';bTalk.className=talkRem>0?'yes':'';bTalk.disabled=talkRem<=0;
+  bTalk.textContent=talkRem>0?('💬 Tâm Sự miễn phí (+5% · '+talkRem+'/2)'):'✓ Hết lượt Tâm Sự hôm nay';
+  bTalk.onclick=()=>{
+    if(intD.talk>=2)return;
+    intD.talk++;
+    const line=LU_TALKS[Math.floor(Math.random()*LU_TALKS.length)];
+    if((L.fav||0)>=100){twGainBodyExp(150);if(!frozen())tcQi(0.0015);toast('💬 '+L.name+': '+line+' (+150 EXP · +0,15% LK)')}
+    else{L.fav=Math.min(100,(L.fav||0)+5);toast('💬 '+L.name+': '+line+' (+5% Thiện Cảm → '+L.fav+'%)')}
+    twSfx('enh_ok');save();render();luFavDraw();
+  };
+  const bTea=document.createElement('button');bTea.type='button';bTea.disabled=giftRem<=0||W.stones<120;
+  bTea.textContent='🍵 Tặng Linh Trà (120💎 · +8% · '+giftRem+'/3)';
+  bTea.onclick=()=>{
+    if(intD.gift>=3||W.stones<120)return;
+    W.stones-=120;intD.gift++;
+    if((L.fav||0)>=100){twGainBodyExp(180);toast('🍵 Tặng Linh Trà cho '+L.name+' (đã 100%): +180 EXP!')}
+    else{L.fav=Math.min(100,(L.fav||0)+8);toast('🍵 Tặng Linh Trà cho '+L.name+': +8% Thiện Cảm ('+L.fav+'%)!')}
+    twSfx('chest');save();render();luFavDraw();
+  };
+  const bFlw=document.createElement('button');bFlw.type='button';bFlw.disabled=giftRem<=0||W.stones<280;
+  bFlw.style.borderColor='rgba(255,148,186,.55)';bFlw.style.color='#ffc4dc';
+  bFlw.textContent='🌺 Quỳnh Hoa (280💎 · +18% · '+giftRem+'/3)';
+  bFlw.onclick=()=>{
+    if(intD.gift>=3||W.stones<280)return;
+    W.stones-=280;intD.gift++;
+    if((L.fav||0)>=100){twGainBodyExp(320);if(typeof tcFrag==='function')tcFrag();toast('🌺 Tặng Quỳnh Hoa cho '+L.name+': +320 EXP · +1 📜 Tàn Trang!')}
+    else{L.fav=Math.min(100,(L.fav||0)+18);if(!frozen())tcQi(0.002);toast('🌺 Tặng Quỳnh Hoa Tiên Lộ cho '+L.name+': +18% Thiện Cảm ('+L.fav+'%) · +0,2% LK!')}
+    twSfx('chest');burst(1);save();render();luFavDraw();
+  };
+  acts.append(bStu,bTalk,bTea,bFlw);hub.append(acts);
+  // Render all met Dao Lu cards
+  list.textContent='';
+  S.lus.slice(0,n).forEach((it,idx)=>{
+    const f=it.fav||0,tr=luFavTierOf(f),isMain=idx===mIdx;
+    const d=document.createElement('div');d.className='luCard'+(isMain?' main':'');
+    d.innerHTML='<img src="'+luImgSrc(it,idx)+'" alt="'+esc(it.name)+'"><div class="info"><b style="font-size:12px;color:'+(isMain?'#ffb3d0':'#fff')+'">'+(isMain?'⭐ ':'')+esc(it.name)+' <span style="font-size:10.5px;color:#ffe28a">'+tr.ic+' '+tr.n+' ('+f+'%)</span></b><div class="luFavBar" style="height:5px"><i style="width:'+Math.min(100,f)+'%"></i></div></div>';
+    const ac=document.createElement('div');ac.className='acts';
+    if(!isMain){
+      const bm=document.createElement('button');bm.type='button';bm.className='yes';bm.textContent='⭐ Chính';
+      bm.onclick=()=>{S.luMain=idx;if(!it.show&&shownIdx().length<SHOW_MAX)it.show=true;twSfx('enh_ok');toast('💕 Đã chọn '+it.name+' làm Đạo Lữ Đồng Hành Chính!');save();render();luFavDraw()};
+      ac.append(bm);
+    }else{
+      const bm=document.createElement('button');bm.type='button';bm.disabled=true;bm.textContent='✓ Chính';ac.append(bm);
+    }
+    const bs=document.createElement('button');bs.type='button';bs.textContent=it.show?'👁 Hiện':'Ẩn';
+    bs.onclick=()=>{toggleShow(idx);luFavDraw()};
+    ac.append(bs);d.append(ac);list.append(d);
+  });
+}
+if($('ttTabs'))$('ttTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tttab]');if(b)ttSetTab(b.dataset.tttab)});
+const _origTtDraw=ttDraw;
+ttDraw=function(){_origTtDraw();luFavDraw()};
 
 // Shortcuts for new features
 if($('rokDaoOrb'))$('rokDaoOrb').addEventListener('click',()=>{const b=document.querySelector('[data-tt]');if(b)b.click()});
