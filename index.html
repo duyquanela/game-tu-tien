@@ -1383,13 +1383,21 @@ body.rokMode.chatPop .chatW{display:block!important;position:fixed!important;top
 @media (max-width:720px) and (orientation:portrait){body.rokMode.chatPop .chatW{width:min(360px,93vw)!important}}
 @media (max-height:460px){body.rokMode.chatPop .chatW{width:min(430px,54vw)!important}}
 body.landForce.rokMode.chatPop .chatW{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(430px,54dvh)!important;max-width:92dvh!important;border-radius:0 14px 14px 0!important}
-.chDrawer{display:flex;height:100%;min-height:0;overflow:hidden}
-.chRail{width:54px;flex:none;background:linear-gradient(180deg,rgba(16,12,34,.98),rgba(10,8,22,.98));border-right:1px solid rgba(240,207,125,.25);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px}
-.chRail button{position:relative;width:44px;min-height:44px;padding:3px 2px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#d8d0ee;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:all .15s}
-.chRail button small{font-size:8px;line-height:1.05;font-weight:700;white-space:nowrap}
+.chDrawer{display:flex;width:100%;height:100%;flex:1 1 0;min-height:0;overflow:hidden;box-sizing:border-box}
+.chRail{width:54px;flex:none;background:linear-gradient(180deg,rgba(16,12,34,.98),rgba(10,8,22,.98));border-right:1px solid rgba(240,207,125,.25);display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;overflow-y:auto;scrollbar-width:none}
+.chRail::-webkit-scrollbar{display:none}
+.chRail button{position:relative;width:44px;min-height:42px;flex:none;padding:3px 2px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#d8d0ee;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:all .15s}
+.chRail button small{font-size:7.5px;line-height:1.05;font-weight:700;white-space:nowrap}
 .chRail button.on{background:linear-gradient(135deg,#f5d685,#d48e28);border-color:#fff2be;color:#1a1004;box-shadow:0 0 14px rgba(245,204,96,.55)}
 .chRail button.mktB{background:linear-gradient(135deg,rgba(240,148,42,.35),rgba(130,52,18,.65));border-color:rgba(255,190,92,.7);color:#ffe4a8;margin-top:auto}
-.chMainCol{flex:1;min-width:0;display:flex;flex-direction:column;padding:9px 10px;gap:5px;min-height:0}
+.chMainCol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:8px 9px;gap:6px;min-height:0;height:100%;box-sizing:border-box;overflow:hidden}
+.chMainCol>.fhd{flex:none!important;height:auto!important;min-height:28px!important;display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:6px!important;padding:0 0 4px!important;margin:0!important;border-bottom:1px solid rgba(240,207,125,.2)}
+.chMainCol>.fhd .lbl{margin-right:auto;min-width:0;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.rokMode.chatPop .chMainCol>.chL{flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;margin:0!important}
+.chMainCol>.chF{flex:none!important;margin:0!important;gap:5px!important}
+.chMainCol>.chF input{min-height:36px!important;padding:5px 9px!important;font-size:13px!important}
+.chMainCol>.chF button{min-height:36px!important;padding:3px 12px!important;font-size:12.5px!important}
+.chMainCol>#chS{flex:none!important}
 .chSlideClose{position:absolute;right:-24px;top:50%;transform:translateY(-50%);width:24px;height:56px;min-height:0;padding:0;border-radius:0 10px 10px 0;background:rgba(24,18,46,.96);border:1.5px solid rgba(240,207,125,.55);border-left:0;color:#ffe69c;font-size:13px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:4px 0 14px rgba(0,0,0,.5)}
 /* Interactive World Chat Herb Market Card (RoK "Gian Hàng Giá Hôm Nay" style!) */
 .chMktCard{margin-top:4px;border-radius:11px;overflow:hidden;border:1.5px solid #ffb84d;background:#1c1428;box-shadow:0 4px 14px rgba(0,0,0,.45);max-width:255px}
@@ -1435,7 +1443,7 @@ body.landForce .cqMapBox{height:175px}
 .twSk.fire{border-color:rgba(255,148,72,.65);background:linear-gradient(180deg,rgba(98,38,18,.92),rgba(42,16,12,.95))}
 .twSk.ult{border-color:rgba(255,214,92,.85);background:linear-gradient(180deg,rgba(116,74,18,.94),rgba(46,24,10,.96))}
 @media (max-width:520px){.twSkills.s4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-body.rokMode.chatPop #chat{height:100%!important;padding:0!important;border:0!important;background:transparent!important}
+body.rokMode.chatPop #chat{height:100%!important;padding:0!important;border:0!important;background:transparent!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
 body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-height:0!important}
 .modal{z-index:20!important}#toast{z-index:25!important}
 /* Full-bleed Floating Immortal Sanctuary World Map */
@@ -4757,7 +4765,7 @@ function chReportedSet(){if(!Array.isArray(UI.reported))UI.reported=[];return UI
 function chIsSafeMode(){return !!UI.safeChat}
 function chSyncSafeBtn(){
   const b=$('chSafeB');
-  if(b){b.classList.toggle('on',chIsSafeMode());b.textContent=chIsSafeMode()?'🛡️ An toàn: BẬT':'🛡️ An toàn'}
+  if(b){b.classList.toggle('on',chIsSafeMode());b.textContent=chIsSafeMode()?'🛡️ BẬT':'🛡️'}
 }
 // ── HỆ THỐNG BẠN BÈ · TIN NHẮN HỆ THỐNG · THẺ ĐẠO HỮU ──
 let chSysLocal=[],peerCur=null;
