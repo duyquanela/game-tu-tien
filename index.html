@@ -7932,7 +7932,7 @@ function rokSync(){
       rl.textContent='';
       items.forEach(li=>{
         const sp=document.createElement('span');
-        const tmEl=li.querySelector('time'),nmEl=li.querySelector('b'),txEl=li.querySelector('p');
+        const tmEl=li.querySelector('time'),nmEl=li.querySelector('.who'),txEl=li.querySelector('.x');
         if(nmEl&&txEl){
           const hhmm=((tmEl&&tmEl.textContent)||'').trim().split(/\s+/)[0]||'';
           const shortNm=(nmEl.textContent||'').split('·')[0].trim();
