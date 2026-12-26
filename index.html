@@ -1498,9 +1498,10 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <button type="button" class="mClose" data-close="peerX" aria-label="Đóng">✕</button>
   <h2 id="peerH" style="margin:2px 0 4px;font-size:17px">Đạo Hữu</h2>
   <p class="lbl" id="peerSub" style="margin:0 0 8px">Cảnh giới</p>
-  <div class="peerActs">
+  <div class="peerActs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
     <button type="button" class="yes" id="peerFrB">🤝 Kết Bạn</button>
-    <button type="button" class="yes" id="peerPmB" style="background:linear-gradient(135deg,#2a6ba8,#1a4472);color:#e6f6ff;border-color:#7ce8ff">💬 Nhắn Riêng</button>
+    <button type="button" class="yes" id="peerPmB" style="background:linear-gradient(135deg,#2a6ba8,#1a4472);color:#e6f6ff;border-color:#7ce8ff">💬 Nhắn</button>
+    <button type="button" class="yes" id="peerPvpB" style="background:linear-gradient(135deg,#a82a48,#681428);color:#ffe4ea;border-color:#ff8ca6">⚔️ Solo 1v1</button>
   </div>
   <div style="display:flex;gap:6px;justify-content:center;margin-top:6px">
     <button type="button" id="peerBlkB" style="min-height:30px;font-size:11.5px;color:#ff9bb0;border-color:rgba(255,112,138,.4)">🚫 Chặn</button>
@@ -2368,7 +2369,17 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
       <span class="pvpPill" id="pvpHonP">🏅 0 Công Huân</span>
     </div>
   </div>
-  <div class="twSub"><span>Đối thủ ngang tầm (Người chơi BXH &amp; Thiên Kiêu)</span><div style="display:flex;gap:5px"><button type="button" id="pvpPracB" style="min-height:28px;padding:2px 9px;font-size:11.5px;border-color:rgba(126,242,166,.55);color:#a4ffca">⚔ Đấu Thử</button><button type="button" id="pvpRefB" style="min-height:28px;padding:2px 10px;font-size:11.5px">🔄 Đổi</button></div></div>
+  <div class="dpBox" style="border-color:rgba(255,126,150,.55);margin:6px 0;padding:7px 9px">
+    <div class="dpBoxTop"><b>⚡ Phòng Solo 1v1 Trực Tuyến (Người Chơi Đấu Người Chơi)</b><span class="lbl" id="pvpLiveSt">Đấu trực tiếp 2 người online</span></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">
+      <button type="button" class="yes" id="pvpLiveOpenB" style="min-height:30px;padding:2px 10px;font-size:11.5px;font-weight:700">⚔️ Mở Phòng Solo 1v1</button>
+      <input id="pvpLiveCodeI" maxlength="6" placeholder="Mã phòng #…" style="width:92px;margin:0;padding:4px 7px;font-size:11.5px;text-align:center">
+      <button type="button" id="pvpLiveJoinB" style="min-height:30px;padding:2px 9px;font-size:11.5px">Vào Đấu</button>
+      <button type="button" id="pvpLiveRefB" style="min-height:30px;padding:2px 8px;font-size:11.5px;margin-left:auto">🔄</button>
+    </div>
+    <div id="pvpLiveRooms" style="margin-top:5px;display:flex;flex-direction:column;gap:4px"></div>
+  </div>
+  <div class="twSub" style="flex-wrap:wrap;gap:5px"><span>⚔️ Danh Sách Người Chơi Thật (100% PvP)</span><div style="display:flex;gap:5px;align-items:center"><input id="pvpSearchI" maxlength="20" placeholder="🔍 Tìm tên người chơi…" style="width:136px;margin:0;padding:3px 7px;font-size:11px;text-align:left"><button type="button" id="pvpPracB" style="min-height:28px;padding:2px 8px;font-size:11px;border-color:rgba(126,242,166,.55);color:#a4ffca">⚔ Đấu Thử</button><button type="button" id="pvpRefB" style="min-height:28px;padding:2px 8px;font-size:11px">🔄</button></div></div>
   <div class="pvpList" id="pvpList"></div>
 </div>
 <div id="pvpPaneFfa" hidden>
@@ -4003,6 +4014,19 @@ if($('peerPmB'))$('peerPmB').addEventListener('click',()=>{
   if($('rkM'))$('rkM').hidden=true;
   document.body.classList.add('chatPop');
   chGo(uid);
+});
+if($('peerPvpB'))$('peerPvpB').addEventListener('click',async()=>{
+  if(!peerCur)return;
+  const target=peerCur;
+  $('peerPop').hidden=true;
+  if($('rkM'))$('rkM').hidden=true;
+  document.body.classList.remove('chatPop');
+  if(typeof pvpOpen==='function')await pvpOpen();
+  const found=pvpOpps.find(o=>o.realUid===target.uid||(o.name||'').toLowerCase()===(target.name||'').toLowerCase());
+  const st=twStats();
+  const op=found||{id:'u_'+target.uid,real:true,realUid:target.uid,name:target.name,realm:target.realm||'Đạo Hữu Online',path:'Người Chơi Thật',root:'Thách Đấu Trực Tiếp',img:'nv-kiem-ton.jpg',aura:'#7ef2d4',atk:Math.max(18,Math.round(st.atk*0.98)),hp:Math.max(180,Math.round(st.hp*1.02)),crit:22,power:st.power,elo:pvpOf().elo,ult:'🌟 Bản Mệnh Đạo Pháp'};
+  const rwSt=Math.round((45+Math.max(1,twOf().best)*10+S.s*8)*(op.power>=st.power?1.2:1));
+  pvpStart(op,rwSt,pvpOf().left<=0);
 });
 if($('peerBlkB'))$('peerBlkB').addEventListener('click',()=>{
   if(!peerCur)return;
@@ -7751,49 +7775,41 @@ function pvpBadgeSync(){
 async function pvpFetchReal(){
   if(!sbMode)return;
   try{
-    const rows=await sbReq('tstd_rank?select=uid,name,stage,best_floor,body_lv,power&order=power.desc&limit=24');
-    if(Array.isArray(rows))pvpRealCache=rows.filter(r=>r&&r.uid&&r.uid!==S.id&&r.power>0);
+    const rows=await sbReq('tstd_rank?select=id,uid,name,realm,stage,best_floor,body_lv,power&order=id.desc&limit=120');
+    if(Array.isArray(rows)){
+      const me=sbMeId(),normN=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' '),myN=normN(S.name||'');
+      const byName=new Map();
+      rows.forEach(r=>{
+        if(!r||!r.uid||r.uid===me||!(r.power>0))return;
+        const kn=normN(r.name);if(!kn||(myN&&kn===myN))return;
+        const prev=byName.get(kn);
+        if(!prev||(r.power||0)>(prev.power||0)||((r.power||0)===(prev.power||0)&&(r.id||0)>(prev.id||0)))byName.set(kn,r);
+      });
+      pvpRealCache=[...byName.values()];
+    }
   }catch(e){}
 }
 function pvpRollOpps(){
-  const st=twStats(),P=pvpOf();
-  const myPow=Math.max(120,st.power);
+  const st=twStats(),P=pvpOf(),myPow=Math.max(120,st.power);
   const picks=[];
-  // Pull up to 2 real online players from Supabase tstd_rank near player's power
+  // 100% REAL PLAYERS from Supabase tstd_rank (sorted by power proximity, real stats, zero NPC bots!)
   if(pvpRealCache.length){
     const sorted=[...pvpRealCache].sort((a,b)=>Math.abs((a.power||0)-myPow)-Math.abs((b.power||0)-myPow));
-    const pool=sorted.slice(0,Math.min(6,sorted.length)).sort(()=>Math.random()-0.5).slice(0,2);
-    pool.forEach(r=>{
-      const ratio=Math.max(0.75,Math.min(1.28,(r.power||myPow)/myPow));
-      const atk=Math.max(18,Math.round(st.atk*ratio));
-      const hp=Math.max(160,Math.round(st.hp*ratio*1.05));
-      const elo=Math.max(980,Math.round(P.elo+(ratio-1)*260+(Math.random()*60-30)));
-      const imgs=['nhan-vat.jpg','nv-kiem-ton.jpg','nv-tien-de.jpg'];
+    const imgs=['nhan-vat.jpg','nv-kiem-ton.jpg','nv-viem-de.jpg','nv-huyen-bang.jpg','nv-thanh-long.jpg','nv-tien-de.jpg'];
+    sorted.slice(0,12).forEach((r,idx)=>{
+      const rPow=Math.max(120,r.power||myPow);
+      const atk=Math.max(18,Math.round(rPow/10.5));
+      const hp=Math.max(180,Math.round(rPow*0.85));
+      const elo=Math.max(980,Math.round(1000+(r.best_floor||0)*14+(r.stage||0)*12+Math.min(500,rPow/150)));
       const stIdx=Math.max(0,Math.min(120,r.stage||0));
+      const charLv=(r.stage|0)+(r.body_lv|0);
       picks.push({
-        id:'u_'+r.uid,real:true,name:String(r.name||'Đạo Hữu Ẩn Danh').slice(0,18),
-        realm:stg(stIdx).n,path:'Đạo Hữu Online',root:'Tháp T'+(r.best_floor||1),
-        img:imgs[stIdx>=30?2:stIdx>=10?1:0],aura:'#7ef2d4',
+        id:'u_'+r.uid,real:true,realUid:r.uid,name:String(r.name||'Đạo Hữu').slice(0,18),
+        realm:r.realm||stg(stIdx).n,path:'Người Chơi Thật · Lv.'+charLv,root:'Tháp T'+(r.best_floor||1),
+        img:imgs[idx%imgs.length],aura:'#7ef2d4',
         atk,hp,crit:Math.min(55,14+Math.floor((r.body_lv||1)/3)),
-        power:Math.round(atk*5+hp*0.6),elo,ult:'🌟 Bản Mệnh Đạo Pháp'
+        power:rPow,elo,ult:'🌟 Bản Mệnh Đạo Pháp'
       });
-    });
-  }
-  // Fill remaining slots up to 3 opponents with Xianxia Thiên Kiêu bots scaled smoothly to player
-  const mults=[0.88,1.02,1.16];
-  const shuffled=[...PVP_BOTS].sort(()=>Math.random()-0.5);
-  let bi=0;
-  while(picks.length<3&&bi<shuffled.length){
-    const b=shuffled[bi++];
-    const m=mults[picks.length]*(0.95+Math.random()*0.1);
-    const atk=Math.max(16,Math.round(st.atk*m));
-    const hp=Math.max(150,Math.round(st.hp*m*1.04));
-    const elo=Math.max(960,Math.round(P.elo+(m-1)*240+(Math.random()*40-20)));
-    const sStage=Math.max(0,S.s+(m>1.08?2:m<0.94?-1:0));
-    picks.push({
-      id:'b_'+bi+'_'+Date.now(),real:false,name:b.name,realm:stg(sStage).n,
-      path:b.path,root:b.root,img:b.img,aura:b.aura,
-      atk,hp,crit:15+Math.round(m*10),power:Math.round(atk*5+hp*0.6),elo,ult:'🌟 '+b.title
     });
   }
   pvpOpps=picks;
@@ -7831,15 +7847,22 @@ function pvpDraw(){
     $('pvpBuyB').textContent=remB<=0?('Hết lượt mua ('+maxB+'/'+maxB+')'):('+ Mua lượt 220💎 ('+remB+'/'+maxB+')');
   }
   if($('pvpHonP'))$('pvpHonP').textContent='🏅 '+twFmt(P.hon)+' Công Huân';
-  // Match list
+  // Match list (100% Real Players Only + Live Name Search!)
   const list=$('pvpList');
   if(list&&pvpTab==='match'){
     if(!pvpOpps.length)pvpRollOpps();
+    const q=String(($('pvpSearchI')&&$('pvpSearchI').value)||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const shown=pvpOpps.filter(op=>!q||norm(op.name).includes(q)||norm(op.realm).includes(q));
     list.textContent='';
-    pvpOpps.forEach(op=>{
+    if(!shown.length){
+      list.innerHTML='<p class="lbl" style="text-align:center;margin:10px 0">'+(pvpOpps.length?'Không tìm thấy người chơi khớp với "'+esc(q)+'".':'⏳ Đang tải danh sách người chơi thật từ server… bấm 🔄 để làm mới!')+'</p>';
+    }
+    shown.forEach(op=>{
       const d=document.createElement('div');d.className='pvpOpp';
-      const rwSt=Math.round((45+Math.max(1,twOf().best)*10+S.s*8)*(op.power>=st.power?1.2:1));
-      d.innerHTML='<img src="'+op.img+'" alt="'+esc(op.name)+'"><div class="pvpOppI"><b>'+esc(op.name)+(op.real?' <span style="color:#7ef2a6;font-size:10px">[Online]</span>':'')+'</b><small>'+esc(op.realm)+' · '+esc(op.path)+' ('+esc(op.root)+')</small><small style="color:#ffd878">Thắng: +30 🏅 · +'+twFmt(rwSt)+' 💎 · +EXP · +ELO</small></div><div class="pvpOppR"><span>⚔ '+twFmt(op.power)+'</span></div>';
+      d.style.borderColor='rgba(126,242,194,.45)';
+      const rwSt=Math.round((45+Math.max(1,twOf().best)*8+S.s*6)*(op.power>=st.power?1.2:1));
+      d.innerHTML='<img src="'+op.img+'" alt="'+esc(op.name)+'"><div class="pvpOppI"><b>'+esc(op.name)+' <span style="color:#7ef2a6;font-size:10px">[🟢 Người chơi]</span></b><small>'+esc(op.realm)+' · '+esc(op.path)+' ('+esc(op.root)+')</small><small style="color:#ffd878">Thắng: +30 🏅 · +'+twFmt(rwSt)+' 💎 · +EXP · +ELO</small></div><div class="pvpOppR"><span>⚔ '+twFmt(op.power)+'</span></div>';
       const bt=document.createElement('button');bt.type='button';bt.className=P.left>0?'yes':'';
       bt.disabled=P.left<=0;bt.textContent=P.left>0?'⚔ Khiêu Chiến':'Hết lượt';
       bt.onclick=()=>pvpStart(op,rwSt);
@@ -7936,10 +7959,12 @@ function pvpCast(idx){
     b.banner=skObj.ic+' '+skObj.n.toUpperCase()+'!';b.bannerT=0.95;
     b.fx.push({tp:'beam',from:'me',t:0.48,c:kit.c0});twSfx('hit');
     pvpHit('en',b.me.atk*1.85*cm*sm,cr,skObj.ic,kit.c0);
+    if(b.liveCode&&typeof pvpLivePost==='function')pvpLivePost(b.liveCode,{act:'cast',idx:0,dmg:Math.round(b.me.atk*1.85*cm*sm),col:kit.c0,lbl:skObj.ic});
   }else if(idx===1){
     b.banner=skObj.ic+' '+skObj.n.toUpperCase()+'!';b.bannerT=1.05;
     b.fx.push({tp:'orb',from:'me',t:0.55,c:kit.c1});b.shake=7;twSfx('crit');
     pvpHit('en',b.me.atk*2.6*cm*sm,cr,skObj.ic,kit.c1);
+    if(b.liveCode&&typeof pvpLivePost==='function')pvpLivePost(b.liveCode,{act:'cast',idx:1,dmg:Math.round(b.me.atk*2.6*cm*sm),col:kit.c1,lbl:skObj.ic});
   }else if(idx===2){
     b.banner=skObj.ic+' '+skObj.n.toUpperCase()+'!';b.bannerT=1.0;
     const shAdd=Math.round(b.me.maxHp*0.28*sm),heal=Math.round(b.me.maxHp*0.12*sm);
@@ -7947,6 +7972,7 @@ function pvpCast(idx){
     b.me.hp=Math.min(b.me.maxHp,b.me.hp+heal);
     b.fx.push({tp:'shield',from:'me',t:0.65,c:kit.c0});twSfx('enh_ok');
     b.nums.push({x:0.28,y:0.36,t:1,txt:'🛡 +'+twFmt(heal)+' HP',c:'#8cf7bd',big:true});
+    if(b.liveCode&&typeof pvpLivePost==='function')pvpLivePost(b.liveCode,{act:'shield',heal,sh:shAdd});
     if(b.en.cast>0){
       b.en.cast=0;b.en.stun=2.0;b.shake=9;
       b.nums.push({x:0.72,y:0.3,t:1.2,txt:'💥 PHÁ CHIÊU · CHOÁNG!',c:'#ffe270',big:true});
@@ -7963,6 +7989,7 @@ function pvpCast(idx){
     let uDmg=b.me.atk*3.8*cm*sm*(cu?cu.dmgM:1);
     if(dao){uDmg*=1.18;b.nums.push({x:0.5,y:0.22,t:1.2,txt:'💕 SONG TU HỢP KÍCH · '+dao.name,c:'#ff9ec4',big:true})}
     pvpHit('en',uDmg,true,cu?cu.ic:skObj.ic,uCol);
+    if(b.liveCode&&typeof pvpLivePost==='function')pvpLivePost(b.liveCode,{act:'cast',idx:3,dmg:Math.round(uDmg),col:uCol,lbl:uTxt});
   }
   pvpSyncBars();
 }
@@ -10024,6 +10051,113 @@ function ffaRenderCanvas(now){
 if($('ffaStartB'))$('ffaStartB').addEventListener('click',()=>ffaStart(false));
 if($('ffaPracB'))$('ffaPracB').addEventListener('click',()=>ffaStart(true));
 for(let i=0;i<4;i++){const bt=$('ffaSk'+i);if(bt)bt.addEventListener('click',()=>ffaCast(i))}
+
+// 4. PHÒNG SOLO 1V1 TRỰC TUYẾN (LIVE REALTIME PVP 2 NGƯỜI CHƠI THẬT QUA SUPABASE)
+let pvpLiveCode='',pvpLiveLastId=0,pvpLivePoll=0;
+async function pvpLivePost(code,payload){
+  if(!sbMode||!code)return;
+  try{
+    await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:'PVP1_'+code,kind:'signal',uid:sbMeId(),name:S.name||'Đạo hữu',payload})});
+  }catch(e){}
+}
+async function pvpLiveRefresh(){
+  const bx=$('pvpLiveRooms');if(!bx)return;
+  if(!sbMode){bx.innerHTML='<span class="lbl">Đang offline — kết nối mạng để đấu trực tuyến 1v1!</span>';return}
+  try{
+    const rows=await sbReq('tstd_coop?select=id,room_code,uid,name,payload,created_at&room_code=like.PVP1_*&kind=eq.signal&order=id.desc&limit=80');
+    const rooms=new Map(),now=Date.now();
+    (Array.isArray(rows)?rows:[]).slice().reverse().forEach(r=>{
+      const p=r.payload||{},code=String(r.room_code||'').replace(/^PVP1_/,'');
+      if(!code)return;
+      if(p.act==='open')rooms.set(code,{code,hostUid:r.uid,hostName:r.name,realm:p.realm||'',power:p.power||500,atk:p.atk||40,hp:p.hp||400,ts:Date.parse(r.created_at)||0,joined:false});
+      else if(p.act==='join'&&rooms.has(code))rooms.get(code).joined=true;
+    });
+    const openList=[...rooms.values()].filter(rm=>!rm.joined&&now-rm.ts<15*60000).reverse();
+    bx.textContent='';
+    if(!openList.length){
+      bx.innerHTML='<span class="lbl">'+(pvpLiveCode?('⏳ Đang chờ đối thủ vào Phòng Solo 1v1 #'+pvpLiveCode+'…'):'Chưa có phòng Solo 1v1 trực tuyến — bấm ⚔️ Mở Phòng để thách đấu toàn server!')+'</span>';
+      return;
+    }
+    const me=sbMeId();
+    openList.slice(0,5).forEach(rm=>{
+      const isMe=rm.hostUid===me;
+      const row=document.createElement('div');row.className='cpRoom';
+      row.innerHTML='<div><b>⚔️ Phòng #'+esc(rm.code)+' · '+esc(rm.hostName)+'</b><div class="lbl">'+esc(rm.realm)+' · ⚔ '+twFmt(rm.power)+'</div></div>';
+      const bt=document.createElement('button');bt.type='button';bt.className=isMe?'':'yes';bt.disabled=isMe;
+      bt.textContent=isMe?'⏳ Đang chờ…':'⚔️ Chấp Nhận Đấu!';
+      bt.onclick=()=>pvpLiveJoin(rm.code,rm);
+      row.append(bt);bx.append(row);
+    });
+  }catch(e){}
+}
+async function pvpLiveOpen(){
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mở Phòng Solo 1v1.');return}
+  const code=String(1000+Math.floor(Math.random()*9000)),st=twStats();
+  pvpLiveCode=code;pvpLiveLastId=0;
+  await pvpLivePost(code,{act:'open',realm:stg(S.s).n,power:st.power,atk:st.atk,hp:st.hp});
+  if($('pvpLiveSt'))$('pvpLiveSt').textContent='🟢 Đang mở Phòng #'+code+' — chờ người chơi vào đấu!';
+  toast('⚔️ Đã mở Phòng Solo 1v1 #'+code+' & gửi lời thách đấu lên Kênh Thế Giới!');
+  if(sbMode&&chMe)sbReq('tstd_chat',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid:chMe,name:S.name,realm:stg(S.s).n,msg:'⚔️ Ta đang mở Phòng Solo 1v1 #'+code+' (Lực chiến '+twFmt(st.power)+')! Ai dám vào Đấu Trường nhận lời thách đấu?',pub:pkPub||null})}).catch(()=>{});
+  if(pvpLivePoll)clearInterval(pvpLivePoll);
+  pvpLivePoll=setInterval(pvpLiveTick,1800);
+  pvpLiveRefresh();
+}
+async function pvpLiveJoin(code,rmObj){
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi vào Phòng Solo 1v1.');return}
+  code=String(code||'').replace(/[^0-9a-zA-Z]/g,'').slice(0,6);
+  if(!code){toast('Nhập mã phòng Solo 1v1 #4 số trước!');return}
+  let rm=rmObj;
+  if(!rm&&sbMode){
+    try{
+      const rows=await sbReq('tstd_coop?select=id,uid,name,payload&room_code=eq.PVP1_'+encodeURIComponent(code)+'&kind=eq.signal&order=id.asc&limit=20');
+      const opRow=(Array.isArray(rows)?rows:[]).find(r=>r.payload&&r.payload.act==='open');
+      if(!opRow){toast('❌ Không tìm thấy Phòng Solo 1v1 #'+code+'!');return}
+      const p=opRow.payload;rm={code,hostUid:opRow.uid,hostName:opRow.name,realm:p.realm||'',power:p.power||500,atk:p.atk||40,hp:p.hp||400};
+    }catch(e){return}
+  }
+  const st=twStats();
+  pvpLiveCode=code;pvpLiveLastId=0;
+  await pvpLivePost(code,{act:'join',realm:stg(S.s).n,power:st.power,atk:st.atk,hp:st.hp});
+  const op={id:'live_'+rm.hostUid,real:true,realUid:rm.hostUid,name:rm.hostName+' [Live]',realm:rm.realm,path:'Đấu Thật 1v1',root:'#'+code,img:'nv-kiem-ton.jpg',aura:'#ff8ca6',atk:rm.atk,hp:rm.hp,crit:22,power:rm.power,elo:pvpOf().elo,ult:'🌟 Bản Mệnh Đạo Pháp'};
+  pvpStart(op,Math.round(55+Math.max(1,twOf().best)*10),pvpOf().left<=0);
+  if(pvpBattle)pvpBattle.liveCode=code;
+  if(pvpLivePoll)clearInterval(pvpLivePoll);
+  pvpLivePoll=setInterval(pvpLiveTick,1600);
+  toast('⚡ Đã vào Phòng Solo 1v1 #'+code+' đối đầu trực tiếp '+rm.hostName+'!');
+}
+async function pvpLiveTick(){
+  if(!pvpLiveCode||!sbMode){if(pvpLivePoll){clearInterval(pvpLivePoll);pvpLivePoll=0}return}
+  try{
+    const rows=await sbReq('tstd_coop?select=id,uid,name,payload&room_code=eq.PVP1_'+encodeURIComponent(pvpLiveCode)+'&kind=eq.signal'+(pvpLiveLastId?'&id=gt.'+pvpLiveLastId:'')+'&order=id.asc&limit=30');
+    const me=sbMeId();
+    (Array.isArray(rows)?rows:[]).forEach(r=>{
+      if(r.id>pvpLiveLastId)pvpLiveLastId=r.id;
+      if(r.uid===me)return;
+      const p=r.payload||{};
+      if(p.act==='join'&&(!pvpBattle||pvpBattle.over||pvpBattle.liveCode!==pvpLiveCode)){
+        const op={id:'live_'+r.uid,real:true,realUid:r.uid,name:r.name+' [Live]',realm:p.realm||'',path:'Đấu Thật 1v1',root:'#'+pvpLiveCode,img:'nv-kiem-ton.jpg',aura:'#ff8ca6',atk:p.atk||40,hp:p.hp||400,crit:22,power:p.power||500,elo:pvpOf().elo,ult:'🌟 Bản Mệnh Đạo Pháp'};
+        pvpStart(op,Math.round(55+Math.max(1,twOf().best)*10),pvpOf().left<=0);
+        if(pvpBattle)pvpBattle.liveCode=pvpLiveCode;
+        toast('⚡ Đối thủ '+r.name+' đã nhận lời thách đấu Solo 1v1 #'+pvpLiveCode+'!');
+      }else if(p.act==='cast'&&pvpBattle&&!pvpBattle.over&&pvpBattle.liveCode===pvpLiveCode){
+        pvpBattle.en.lung=0.3;
+        pvpBattle.fx.push({tp:p.idx===3?'ult':p.idx===1?'orb':'beam',from:'en',t:0.55,c:p.col||'#ff7a98'});
+        pvpHit('me',p.dmg||pvpBattle.en.atk*1.8,p.idx===3,p.lbl||'⚔',p.col||'#ff7a98');
+        pvpSyncBars();
+      }else if(p.act==='shield'&&pvpBattle&&!pvpBattle.over&&pvpBattle.liveCode===pvpLiveCode){
+        pvpBattle.en.hp=Math.min(pvpBattle.en.maxHp,pvpBattle.en.hp+(p.heal||0));
+        pvpBattle.en.sh=Math.min(pvpBattle.en.maxHp*0.5,pvpBattle.en.sh+(p.sh||0));
+        pvpSyncBars();
+      }
+    });
+  }catch(e){}
+}
+if($('pvpLiveOpenB'))$('pvpLiveOpenB').addEventListener('click',pvpLiveOpen);
+if($('pvpLiveJoinB'))$('pvpLiveJoinB').addEventListener('click',()=>pvpLiveJoin($('pvpLiveCodeI')&&$('pvpLiveCodeI').value));
+if($('pvpLiveRefB'))$('pvpLiveRefB').addEventListener('click',()=>{pvpLiveRefresh();pvpFetchReal().then(()=>{pvpRollOpps();pvpDraw()})});
+if($('pvpSearchI'))$('pvpSearchI').addEventListener('input',()=>pvpDraw());
+if($('rokPinPvp'))$('rokPinPvp').addEventListener('click',()=>{pvpFetchReal().then(()=>{pvpRollOpps();pvpDraw()});pvpLiveRefresh()});
+if($('rokMedPvp'))$('rokMedPvp').addEventListener('click',()=>{pvpFetchReal().then(()=>{pvpRollOpps();pvpDraw()});pvpLiveRefresh()});
 
 // Shortcuts for new features
 if($('rokDaoOrb'))$('rokDaoOrb').addEventListener('click',()=>{const b=document.querySelector('[data-tt]');if(b)b.click()});
