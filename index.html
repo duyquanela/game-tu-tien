@@ -1176,9 +1176,12 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokAv img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block}
 .rokAv span{position:absolute;bottom:0;left:0;right:0;background:rgba(10,8,20,.84);color:#ffe49c;font-size:9px;font-weight:700;text-align:center;line-height:1.3}
 .rokIdBox{display:flex;flex-direction:column;gap:3px}
-.rokPowBar{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;background:linear-gradient(90deg,rgba(14,18,34,.9),rgba(14,18,34,.58));border:1px solid rgba(240,207,125,.45);box-shadow:0 3px 10px rgba(0,0,0,.45)}
-.rokPowBar b{font-size:clamp(12px,1.3vw,15px);color:#ffe38f;letter-spacing:.02em}
+.rokPowBar{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;background:linear-gradient(90deg,rgba(14,18,34,.92),rgba(14,18,34,.62));border:1px solid rgba(240,207,125,.5);box-shadow:0 3px 10px rgba(0,0,0,.48)}
+.rokPowBar b{font-size:clamp(12px,1.35vw,15.5px);color:#ffe38f;letter-spacing:.02em;display:inline-flex;align-items:center;gap:3px}
 .rokPowBar small{font-size:clamp(10px,1vw,12px);color:#dce8ff;font-weight:600}
+.rokLvP{padding:1px 6px;border-radius:6px;background:linear-gradient(135deg,#2a785e,#164538);border:1px solid #7ef2c2;color:#d6ffec;font-size:clamp(9.5px,.95vw,11px);font-weight:800}
+.rokVipB{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;min-height:20px;border-radius:6px;background:linear-gradient(135deg,#ffd666,#b86f14);border:1px solid #fff0b3;color:#1f1102;font-size:clamp(9.5px,.98vw,11.5px);font-weight:900;box-shadow:0 2px 10px rgba(245,188,62,.5);cursor:pointer;letter-spacing:.02em}
+.rokVipB:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .rokMetaRow{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .rokTag{padding:1px 7px;border-radius:6px;background:rgba(16,12,28,.85);border:1px solid rgba(240,207,125,.4);color:#ffd878;font-size:clamp(9.5px,.95vw,11px);font-weight:700;cursor:pointer;min-height:20px}
 .rokTag.x2{border-color:rgba(126,242,166,.65);color:#9bf7be;background:rgba(18,52,38,.88)}
@@ -1195,23 +1198,23 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokEv.glow{border-color:#ffe074;box-shadow:0 0 14px rgba(255,212,92,.65);animation:tlPop 2s ease-in-out infinite}
 .rokEv .rokDot{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .rokEv .rokDot[hidden]{display:none}
-/* MID-LEFT: Collapsible Cultivation & AFK Quest Tracker (like RoK left panel) */
-.rokML{position:absolute;left:10px;top:clamp(64px,11vh,86px);display:flex;align-items:flex-start;gap:0;transition:transform .24s ease}
-.rokML.rokClosed{transform:translateX(calc(-100% + 22px))}
-.rokTrackCard{width:clamp(196px,22vw,258px);padding:8px 9px;border-radius:12px;background:linear-gradient(180deg,rgba(16,12,28,.86),rgba(10,8,20,.9));border:1px solid rgba(240,207,125,.42);box-shadow:0 6px 22px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(6px)}
+/* MID-LEFT: Ultra-Slim Collapsible Cultivation & AFK Tracker (non-blocking, clear of island landmarks!) */
+.rokML{position:absolute;left:10px;top:clamp(62px,10.5vh,84px);display:flex;align-items:flex-start;gap:0;transition:transform .24s ease}
+.rokML.rokClosed{transform:translateX(calc(-100% + 20px))}
+.rokTrackCard{width:clamp(158px,17vw,202px);padding:6px 7px;border-radius:11px;background:linear-gradient(180deg,rgba(14,11,26,.78),rgba(9,7,18,.84));border:1px solid rgba(240,207,125,.42);box-shadow:0 5px 18px rgba(0,0,0,.48);display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(6px)}
 .rokQiRow{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
-.rokQiRow b{font-size:clamp(13px,1.4vw,16px);color:#9ef5cf}
-.rokQiRow small{font-size:10px;color:#cfc4e6}
-.rokBar{height:7px;border-radius:99px;background:#090714;border:1px solid rgba(240,207,125,.3);overflow:hidden}
+.rokQiRow b{font-size:clamp(11.5px,1.2vw,14px);color:#9ef5cf}
+.rokQiRow small{font-size:9.5px;color:#cfc4e6}
+.rokBar{height:6px;border-radius:99px;background:#090714;border:1px solid rgba(240,207,125,.3);overflow:hidden}
 .rokBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#52d6a6,#ffe38f);transition:width .35s}
-.rokBrkB{width:100%;min-height:28px;padding:3px 8px;border-radius:8px;font-size:11.5px;font-weight:700;background:rgba(76,34,30,.9);border:1px solid rgba(240,130,96,.55);color:#ffd6cc}
+.rokBrkB{width:100%;min-height:24px;padding:2px 6px;border-radius:7px;font-size:10.5px;font-weight:700;background:rgba(76,34,30,.88);border:1px solid rgba(240,130,96,.55);color:#ffd6cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rokBrkB.ready{background:linear-gradient(135deg,#e2573f,#e69a2c);border-color:#ffe09c;color:#fff;box-shadow:0 0 14px rgba(245,156,66,.7)}
-.rokSubBox{padding:5px 7px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(240,207,125,.24);display:flex;flex-direction:column;gap:4px}
-.rokSubTop{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#ffe49c;font-weight:700}
-.rokSubTop small{color:#a8f5c8;font-weight:600}
+.rokSubBox{padding:4px 6px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(240,207,125,.22);display:flex;flex-direction:column;gap:3px}
+.rokSubTop{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:#ffe49c;font-weight:700}
+.rokSubTop small{color:#a8f5c8;font-weight:600;font-size:9px}
 .rokSubBtns{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.rokSubBtns button{min-height:24px;padding:2px 4px;font-size:10px;font-weight:700;border-radius:7px}
-.rokFoldB{width:22px;height:36px;min-height:0;padding:0;margin-top:12px;border-radius:0 8px 8px 0;background:rgba(28,88,136,.92);border:1px solid rgba(124,224,255,.65);border-left:0;color:#e6f9ff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.rokSubBtns button{min-height:21px;padding:1px 4px;font-size:9.5px;font-weight:700;border-radius:6px}
+.rokFoldB{width:20px;height:32px;min-height:0;padding:0;margin-top:8px;border-radius:0 8px 8px 0;background:rgba(28,88,136,.92);border:1px solid rgba(124,224,255,.65);border-left:0;color:#e6f9ff;font-size:10px;font-weight:800;display:grid;place-items:center}
 /* BOTTOM-LEFT: Big Round Action Orb + 2-Line Translucent Live Chat Strip */
 .rokBL{position:absolute;left:10px;bottom:8px;display:flex;align-items:flex-end;gap:8px;max-width:48%}
 .rokBigCol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
@@ -1230,8 +1233,10 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokMed:hover{transform:translateY(-3px) scale(1.05)}
 .rokMed.pvp{background:radial-gradient(circle at 35% 28%,#e85674,#8f1d38 68%,#3d0a18);border-color:#ffb0c0}
 .rokMed.gold{background:radial-gradient(circle at 35% 28%,#f6d478,#b8741e 68%,#593108);border-color:#fff0be;color:#1a1004}
-.rokMed .ic3{font-size:clamp(17px,2vw,22px);line-height:1}
-.rokMed .lb3{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:rgba(10,8,20,.88);border:1px solid rgba(240,207,125,.45);color:#fff2cc;font-size:clamp(8.5px,.85vw,10px);font-weight:700;white-space:nowrap;line-height:1.35}
+.rokMed .ic3{display:grid;place-items:center;width:62%;height:62%}
+.rokMed .ic3 svg,.rokBigOrb svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.65))}
+.rokBigOrb .orbIc{width:54%;height:54%;display:grid;place-items:center}
+.rokMed .lb3{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:rgba(10,8,20,.9);border:1px solid rgba(240,207,125,.5);color:#fff2cc;font-size:clamp(8.5px,.85vw,10px);font-weight:700;white-space:nowrap;line-height:1.35}
 .rokMed .rokDot{position:absolute;top:-4px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ff304f;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
 .rokMed .rokDot[hidden]{display:none}
 /* Popover Menu for "☰ Thêm" */
@@ -1242,17 +1247,17 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 /* Compact tuning for short mobile landscape (844x390 & landForce) */
 @media (max-height:460px){
   .rokML{top:56px!important}
-  .rokTrackCard{padding:5px 7px!important;gap:4px!important;width:190px!important}
-  .rokBrkB{min-height:24px!important;font-size:10.5px!important}
-  .rokSubBtns button{min-height:21px!important;font-size:9.5px!important}
+  .rokTrackCard{padding:4px 6px!important;gap:3px!important;width:154px!important}
+  .rokBrkB{min-height:22px!important;font-size:9.5px!important}
+  .rokSubBtns button{min-height:19px!important;font-size:9px!important}
   .rokChatBar{min-height:36px!important;padding:4px 7px!important}
   #rokMorePop{bottom:62px!important}
   body.rokMode.chatPop .chatW{inset:42px 10px 58px!important}
 }
 body.landForce .rokML{top:56px!important}
-body.landForce .rokTrackCard{padding:5px 7px!important;gap:4px!important;width:190px!important}
-body.landForce .rokBrkB{min-height:24px!important;font-size:10.5px!important}
-body.landForce .rokSubBtns button{min-height:21px!important;font-size:9.5px!important}
+body.landForce .rokTrackCard{padding:4px 6px!important;gap:3px!important;width:154px!important}
+body.landForce .rokBrkB{min-height:22px!important;font-size:9.5px!important}
+body.landForce .rokSubBtns button{min-height:19px!important;font-size:9px!important}
 body.landForce .rokChatBar{min-height:36px!important;padding:4px 7px!important}
 body.landForce #rokMorePop{bottom:62px!important}
 body.landForce.rokMode.chatPop .chatW{inset:42px 10px 58px!important}
@@ -1362,19 +1367,20 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
     <span class="rokMtChip" id="rokMtChip" title="Đổi Thú Cưỡi &amp; Trùng Sinh"><img id="rokMtImg" src="cuoi-kiem.jpg" alt="" hidden><span id="rokMtTxt">🐎 Chọn Thú Cưỡi</span></span>
   </div>
   <!-- 5 Công Trình Tương Tác Trực Tiếp Trên Đảo Tiên -->
-  <button type="button" class="rokPin" id="rokPinTw" style="left:31%;top:21%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
+  <button type="button" class="rokPin" id="rokPinTw" style="left:35%;top:20%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
   <button type="button" class="rokPin pvp" id="rokPinPvp" style="left:72%;top:25%">⚔ Lôi Đài 1v1<b class="rokDot" id="rokDotPinPvp">5</b></button>
-  <button type="button" class="rokPin" id="rokPinDp" style="left:33%;top:61%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
+  <button type="button" class="rokPin" id="rokPinDp" style="left:34%;top:64%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
   <button type="button" class="rokPin" id="rokPinCp" style="left:77%;top:55%">🤝 Bí Cảnh 4P<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
-  <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:77%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
+  <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:78%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
 </div>
 <div id="rokHud" aria-label="Bảng điều khiển Tiên Giới">
-  <!-- Góc Trên Trái: Avatar · Lực Chiến · Cảnh Giới · Kiếp / x2 EXP -->
+  <!-- Góc Trên Trái: Avatar · Lực Chiến · Level · Cấp VIP · Cảnh Giới -->
   <div class="rokTL">
     <button type="button" class="rokAv" id="rokAvB" title="Hóa Thân · Thú Cưỡi · Trùng Sinh"><img id="rokAvImg" src="nhan-vat.jpg" alt="Avatar"><span id="rokAvKiep">Kiếp 0</span></button>
     <div class="rokIdBox">
-      <div class="rokPowBar rokPtr" id="rokPowB" title="Bấm đặt Đạo hiệu"><b>⚔ <span id="rokPowV">0</span></b><small id="rokRealmV">Luyện Khí tầng 1</small></div>
+      <div class="rokPowBar rokPtr" id="rokPowB" title="Lực Chiến · Bấm mở Thông Thiên Tháp 3D"><b>⚔ <span id="rokPowV">0</span></b><span class="rokLvP" id="rokLvV">Lv.1</span><small id="rokRealmV">Luyện Khí tầng 1</small></div>
       <div class="rokMetaRow">
+        <button type="button" class="rokVipB" id="rokVipB" title="Đặc Quyền Tiên Tôn VIP (Lên cấp miễn phí bằng cày cuốc!)">👑 VIP <span id="rokVipV">0</span></button>
         <button type="button" class="rokTag" id="rokNameB">Đặt đạo hiệu</button>
         <button type="button" class="rokTag x2" id="rokX2Tag" hidden>⚡ ×2 EXP</button>
         <button type="button" class="rokTag sky" id="rokSkyB">🌙 Thiên Thời</button>
@@ -1420,28 +1426,43 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
     </div>
     <button type="button" class="rokFoldB" id="rokFoldB" title="Thu gọn / Mở bảng Tu Luyện">◀</button>
   </div>
-  <!-- Góc Dưới Trái: Nút Tròn Lớn + Khung Chat Truyền Âm Trong Suốt 2 Dòng -->
+  <!-- Góc Dưới Trái: Nút Tròn Lớn (Icon Game Đúc Kim) + Khung Chat Truyền Âm Trong Suốt 2 Dòng -->
   <div class="rokBL">
     <div class="rokBigCol">
-      <button type="button" class="rokMiniOrb" id="rokCalmB" title="Chế độ Tĩnh Tâm toàn màn hình">🧘</button>
-      <button type="button" class="rokBigOrb" id="rokOrbTw" title="Thông Thiên Tháp 3D">🗼<small>Tháp 3D</small></button>
+      <button type="button" class="rokMiniOrb" id="rokCalmB" title="Chế độ Tĩnh Tâm toàn màn hình"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#d8f5ff" stroke-width="2" stroke-linecap="round"><path d="M12 19c-4.5 0-8-2.2-9-5 3.2 0 6 1.4 9 5 3-3.6 5.8-5 9-5-1 2.8-4.5 5-9 5z"/><path d="M12 14c-2.2-2.4-2.2-6.6 0-10 2.2 3.4 2.2 7.6 0 10z"/></svg></button>
+      <button type="button" class="rokBigOrb" id="rokOrbTw" title="Thông Thiên Tháp 3D"><span class="orbIc"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3l3 4h-6l3-4zM10 9h12l2 3H8l2-3zm1 3h10v3H11v-3zm-4 4h18l2 3H5l2-3zm2 3h14v3H9v-3zm-5 4h24l2 4H2l2-4z" fill="#2c1704" stroke="#fff4cc" stroke-width="1.2" stroke-linejoin="round"/></svg></span><small>Tháp 3D</small></button>
     </div>
     <button type="button" class="rokChatBar" id="rokChatBar" title="Bấm mở Truyền Âm toàn server">
-      <span class="rokChatIco">💬</span>
+      <span class="rokChatIco"><svg viewBox="0 0 24 24" width="18" height="18" fill="#ffe69c"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5v2h10V9H7zm0 4v2h7v-2H7z"/></svg></span>
       <span class="rokChatLines" id="rokChatLines"><span><b>Truyền Âm:</b> Chạm để trò chuyện cùng các đạo hữu…</span></span>
     </button>
   </div>
-  <!-- Góc Dưới Phải: Hàng Nút Tròn Huy Hiệu (Đấu 1v1 · Kho · Co-op · Động Phủ · Hóa Thân · Đạo Lữ · Thêm) -->
+  <!-- Góc Dưới Phải: Hàng Nút Tròn Huy Hiệu Chuẩn Game RPG (Đúc Kim + Chấm Đỏ) -->
   <div class="rokBR">
-    <button type="button" class="rokMed pvp" id="rokMedPvp"><span class="ic3">⚔</span><span class="lb3">Đấu 1v1</span><b class="rokDot" id="rokDotPvp">5</b></button>
-    <button type="button" class="rokMed" id="rokMedKh"><span class="ic3">🎒</span><span class="lb3">Kho Đồ</span></button>
-    <button type="button" class="rokMed" id="rokMedCp"><span class="ic3">🤝</span><span class="lb3">Co-op 4P</span><b class="rokDot" id="rokDotCp" hidden>0</b></button>
-    <button type="button" class="rokMed" id="rokMedDp"><span class="ic3">🏠</span><span class="lb3">Động Phủ</span><b class="rokDot" id="rokDotDp" hidden>0</b></button>
-    <button type="button" class="rokMed gold" id="rokMedCh"><span class="ic3">🎭</span><span class="lb3">Hóa Thân</span></button>
-    <button type="button" class="rokMed" id="rokMedLu"><span class="ic3">💕</span><span class="lb3">Đạo Lữ</span></button>
-    <button type="button" class="rokMed" id="rokMedMore"><span class="ic3">☰</span><span class="lb3">Thêm</span></button>
+    <button type="button" class="rokMed pvp" id="rokMedPvp" title="Đấu Trường Solo 1 vs 1"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M7 5l4 1 11 11 2-2 2 2-3 3 3 3-2 2-3-3-3 3-2-2 2-2L7 10V5z" fill="#fff2d6" stroke="#4a0e1c" stroke-width="1.2" stroke-linejoin="round"/><path d="M25 5l-4 1-11 11-2-2-2 2 3 3-3 3 2 2 3-3 3 3 2-2-2-2 11-11V5z" fill="#ffd478" stroke="#4a0e1c" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span class="lb3">Đấu 1v1</span><b class="rokDot" id="rokDotPvp">5</b></button>
+    <button type="button" class="rokMed" id="rokMedKh" title="Kho Đồ &amp; Hành Trang"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M11 8c0-2.5 2-4 5-4s5 1.5 5 4h3l3 15c.4 2.2-1.2 4-3.5 4h-15C6.2 27 4.6 25.2 5 23L8 8h3z" fill="#f3d284" stroke="#1b2d47" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 12h14v4c0 1.2-1 2-2 2H11c-1 0-2-.8-2-2v-4z" fill="#fff4d2"/><rect x="14" y="14" width="4" height="5" rx="1.2" fill="#d97a1e" stroke="#1b2d47" stroke-width="1"/></svg></span><span class="lb3">Kho Đồ</span></button>
+    <button type="button" class="rokMed" id="rokMedCp" title="Tổ Đội Co-op 4 Người"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4l10 4v8c0 6.5-4.4 10.6-10 12.5C10.4 26.6 6 22.5 6 16V8l10-4z" fill="#9de8ff" stroke="#102944" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 8l6 2.5V16c0 4-2.5 6.8-6 8.2V8z" fill="#ffe28a"/><circle cx="16" cy="14" r="2.6" fill="#fff"/></svg></span><span class="lb3">Co-op 4P</span><b class="rokDot" id="rokDotCp" hidden>0</b></button>
+    <button type="button" class="rokMed" id="rokMedDp" title="Động Phủ Toàn Năng"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4L4 13h4v13h16V13h4L16 4z" fill="#e8d6a8" stroke="#102944" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 13l13-9 13 9-3 1.5L16 8 6 14.5 3 13z" fill="#ffd86b" stroke="#102944" stroke-width="1.1"/><rect x="13" y="17" width="6" height="9" rx="1" fill="#3a6b8c"/></svg></span><span class="lb3">Động Phủ</span><b class="rokDot" id="rokDotDp" hidden>0</b></button>
+    <button type="button" class="rokMed gold" id="rokMedCh" title="Hóa Thân · Thú Cưỡi · Trùng Sinh"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M6 21l2-11 5 4 3-7 3 7 5-4 2 11H6z" fill="#fff5d1" stroke="#472404" stroke-width="1.4" stroke-linejoin="round"/><rect x="6" y="21" width="20" height="4" rx="1.5" fill="#d97f18" stroke="#472404" stroke-width="1.2"/><circle cx="16" cy="15" r="2" fill="#e2435f"/></svg></span><span class="lb3">Hóa Thân</span></button>
+    <button type="button" class="rokMed" id="rokMedLu" title="Hệ Thống Đạo Lữ"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><path d="M16 26S6 19.8 6 12.6C6 8.8 8.9 6 12.4 6c2 0 3.6 1 3.6 2.6C16 7 17.6 6 19.6 6 23.1 6 26 8.8 26 12.6 26 19.8 16 26 16 26z" fill="#ff8fab" stroke="#2a0f24" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 10l2.2 4.5-2.2 4.5-2.2-4.5L16 10z" fill="#fff3c4"/></svg></span><span class="lb3">Đạo Lữ</span></button>
+    <button type="button" class="rokMed" id="rokMedMore" title="Mở thêm tính năng"><span class="ic3"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="3.4" rx="1.7" fill="#fff3cc"/><rect x="6" y="14.3" width="20" height="3.4" rx="1.7" fill="#fff3cc"/><rect x="6" y="20.6" width="20" height="3.4" rx="1.7" fill="#fff3cc"/></svg></span><span class="lb3">Thêm</span></button>
   </div>
 </div>
+<!-- Modal Đặc Quyền Tiên Tôn VIP (0–15 · Lên cấp miễn phí bằng tu luyện) -->
+<div class="modal" id="vipM" hidden><div role="dialog" aria-modal="true" aria-labelledby="vipH" class="khD">
+<button type="button" class="mClose" data-close="vipX" aria-label="Đóng">✕</button>
+<h2 id="vipH" style="margin:0 0 6px;padding-right:34px;font-size:19px;color:#ffe28a">👑 Đặc Quyền Tiên Tôn VIP</h2>
+<div class="rbHero" id="vipBox" style="border-color:rgba(255,214,102,.65);background:linear-gradient(135deg,rgba(128,82,18,.35),rgba(28,18,46,.85))">
+  <b id="vipCur">👑 VIP 0 · 0 Điểm Tiên Tôn</b>
+  <div class="rokBar" style="margin:6px 0;height:9px"><i id="vipBar" style="width:0%"></i></div>
+  <div class="lbl" id="vipNext">Cần thêm 30 điểm để lên VIP 1</div>
+</div>
+<div class="khSec"><span>✨ Đặc quyền đang kích hoạt vĩnh viễn</span></div>
+<div class="dpBox" id="vipPerks" style="font-size:12.5px;line-height:1.6"></div>
+<div class="khSec"><span>📈 Cách tăng cấp VIP 100% miễn phí</span></div>
+<p class="lbl" style="margin:0 0 8px;line-height:1.5">• Đột phá cảnh giới: <b>+12 điểm/tầng</b> · Leo Thông Thiên Tháp: <b>+8 điểm/tầng</b><br>• Luyện Thể: <b>+4 điểm/cấp</b> · Thắng Đấu 1v1: <b>+10 điểm/trận</b><br>• Chuỗi đăng nhập: <b>+15 điểm/ngày</b> · Trùng Sinh: <b>+150 điểm/kiếp</b> · Nhập Giftcode: <b>+40 điểm/mã</b></p>
+<div style="text-align:center;margin-top:8px"><button id="vipX" type="button">Đóng</button></div>
+</div></div>
 <!-- Ngăn Nhỏ "☰ Thêm" cho các tính năng phụ trợ -->
 <div id="rokMorePop" hidden>
   <button type="button" data-rokclick="dlB">🧭<span>Đạo Lộ</span></button>
@@ -6942,18 +6963,40 @@ $('dkChatB').addEventListener('click',()=>document.body.classList.toggle('chatPo
 })();
 
 [TW_TIERS,TW_PETS,AI_QUES,AI_QUE_COSTS,DP_WARDS,DP_SEEDS,BD_ROOTS,BD_PATHS,BD_CRAFTS,CH_SKINS,CH_MOUNTS,RB_TALS].forEach(arr=>{try{Object.freeze(arr);arr.forEach(x=>x&&typeof x==='object'&&Object.freeze(x))}catch(e){}});
+// ── HỆ THỐNG CẤP VIP TIÊN TÔN (0–15 · CÀY CHAY LÊN CẤP) & LEVEL NHÂN VẬT ──
+const VIP_STEPS=[0,30,80,160,280,450,680,980,1360,1850,2500,3300,4300,5600,7200,9200];
+function vipInfo(){
+  const W=twOf(),rb=chMetaOf().rb,P=pvpOf();
+  const pts=(S.s|0)*12+(W.best|0)*8+(W.bodyLv|0)*4+(rb.cnt|0)*150+(S.streak|0)*15+(P.w|0)*10+Object.keys(W.giftsUsed||{}).filter(k=>W.giftsUsed[k]).length*40;
+  let lv=0;
+  for(let i=1;i<VIP_STEPS.length;i++)if(pts>=VIP_STEPS[i])lv=i;
+  const curBase=VIP_STEPS[lv],nextReq=lv<15?VIP_STEPS[lv+1]:VIP_STEPS[15];
+  const pct=lv>=15?100:Math.min(100,Math.round((pts-curBase)*100/Math.max(1,nextReq-curBase)));
+  const charLv=(S.s|0)+(W.bodyLv|0);
+  return{lv,pts,nextReq,pct,charLv,afkB:lv*0.03,powB:lv*0.02,pvpExtra:lv>=10?2:lv>=5?1:0};
+}
+function vipOpen(){
+  const v=vipInfo();
+  if($('vipCur'))$('vipCur').textContent='👑 VIP '+v.lv+' · '+twFmt(v.pts)+' Điểm Tiên Tôn (Nhân vật Lv.'+v.charLv+')';
+  if($('vipBar'))$('vipBar').style.width=v.pct+'%';
+  if($('vipNext'))$('vipNext').textContent=v.lv>=15?'🌟 Đã đạt Đỉnh Phong Tiên Tôn VIP 15!':('Cần thêm '+twFmt(v.nextReq-v.pts)+' điểm để thăng cấp VIP '+(v.lv+1)+' ('+v.pct+'%)');
+  if($('vipPerks'))$('vipPerks').innerHTML='• 🎁 Sản lượng Rương Treo Máy AFK: <b style="color:#ffe28a">+'+Math.round(v.afkB*100)+'%</b><br>• ⚔ Toàn bộ Công & HP (Tháp 3D · Đấu 1v1 · Co-op): <b style="color:#9ef5cf">+'+Math.round(v.powB*100)+'%</b><br>• 🎫 Lượt Solo 1v1 mỗi ngày: <b style="color:#a8ecff">'+(5+v.pvpExtra)+' lượt/ngày</b>'+(v.lv<5?' (VIP 5 +1 lượt · VIP 10 +2 lượt)':'');
+  $('vipM').hidden=false;
+}
 // ── ĐỒNG BỘ HUD TOÀN CẢNH TIÊN GIỚI (RISE OF KINGDOMS × TIÊN HIỆP — PC & MOBILE) ──
 function rokSync(){
-  const W=twOf(),st=twStats(),m=chMetaOf(),pf=twPetFx(),P=pvpOf(),d=afkCalc();
+  const W=twOf(),st=twStats(),m=chMetaOf(),pf=twPetFx(),P=pvpOf(),d=afkCalc(),v=vipInfo();
   const sk=CH_SKINS.find(x=>x.id===m.skin&&m.skins[x.id])||CH_SKINS[0];
   const mt=CH_MOUNTS.find(x=>x.id===m.mount&&m.mounts[x.id]>0);
   const sInfo=stg(S.s);
   const qpTxt=$('qp')?$('qp').textContent:'0,00%';
   const pct=Math.max(0,Math.min(100,parseFloat(String(qpTxt).replace(',','.'))||0));
-  // Top-left Avatar, Power, Realm, Name, x2 EXP, Sky
+  // Top-left Avatar, Power, Level, VIP, Realm, Name, x2 EXP, Sky
   if($('rokAvImg')&&$('rokAvImg').getAttribute('src')!==sk.img)$('rokAvImg').src=sk.img;
   if($('rokAvKiep'))$('rokAvKiep').textContent='Kiếp '+(m.rb.cnt||0);
-  if($('rokPowV'))$('rokPowV').textContent=twFmt(st.power);
+  if($('rokPowV'))$('rokPowV').textContent=twFmt(Math.round(st.power*(1+v.powB)));
+  if($('rokLvV'))$('rokLvV').textContent='Lv.'+v.charLv;
+  if($('rokVipV'))$('rokVipV').textContent=v.lv;
   if($('rokRealmV'))$('rokRealmV').textContent=sInfo.n;
   if($('rokNameB'))$('rokNameB').textContent=S.name||'Đặt đạo hiệu';
   if($('rokHeroTag'))$('rokHeroTag').textContent=(S.name||'Tu Sĩ')+' · '+sInfo.n;
@@ -7027,6 +7070,8 @@ function rokSync(){
 }
 // Wire all RoK HUD interactions cleanly
 $('rokAvB').addEventListener('click',()=>chOpen('skin'));
+$('rokVipB').addEventListener('click',vipOpen);
+$('vipX').addEventListener('click',()=>{$('vipM').hidden=true});
 $('rokHeroSpr').addEventListener('click',()=>chOpen('skin'));
 $('rokHeroTag').addEventListener('click',()=>$('hn').click());
 $('rokNameB').addEventListener('click',()=>$('hn').click());
