@@ -7068,8 +7068,8 @@ $('dkChatB').addEventListener('click',()=>document.body.classList.toggle('chatPo
 // ── HỆ THỐNG CẤP VIP TIÊN TÔN (0–15 · CÀY CHAY LÊN CẤP) & LEVEL NHÂN VẬT ──
 const VIP_STEPS=[0,30,80,160,280,450,680,980,1360,1850,2500,3300,4300,5600,7200,9200];
 function vipInfo(){
-  const W=twOf(),rb=chMetaOf().rb,P=pvpOf();
-  const pts=(S.s|0)*12+(W.best|0)*8+(W.bodyLv|0)*4+(rb.cnt|0)*150+(S.streak|0)*15+(P.w|0)*10+Object.keys(W.giftsUsed||{}).filter(k=>W.giftsUsed[k]).length*40;
+  const W=twOf(),rb=chMetaOf().rb,pvpW=(W.pvp&&W.pvp.w)|0;
+  const pts=(S.s|0)*12+(W.best|0)*8+(W.bodyLv|0)*4+(rb.cnt|0)*150+(S.streak|0)*15+pvpW*10+Object.keys(W.giftsUsed||{}).filter(k=>W.giftsUsed[k]).length*40;
   let lv=0;
   for(let i=1;i<VIP_STEPS.length;i++)if(pts>=VIP_STEPS[i])lv=i;
   const curBase=VIP_STEPS[lv],nextReq=lv<15?VIP_STEPS[lv+1]:VIP_STEPS[15];
