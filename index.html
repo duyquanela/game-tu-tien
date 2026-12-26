@@ -5141,7 +5141,9 @@ async function rkPush(force){
   const nm=(S.name||'Đạo hữu '+uid.slice(-4)).replace(/[<>"'`]/g,'').slice(0,24);
   rkLastPush=Date.now();
   try{
-    await sbReq('rpc/tstd_submit_rank',{method:'POST',body:JSON.stringify({p_uid:uid,p_name:nm,p_realm:stg(S.s).n,p_stage:S.s|0,p_best_floor:W.best|0,p_body_lv:W.bodyLv|0,p_power:Math.max(0,Math.round(ps.power))})});
+    const vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
+    const totalPow=Math.max(0,Math.round(ps.power*(1+vB+gB)));
+    await sbReq('rpc/tstd_submit_rank',{method:'POST',body:JSON.stringify({p_uid:uid,p_name:nm,p_realm:stg(S.s).n,p_stage:S.s|0,p_best_floor:W.best|0,p_body_lv:W.bodyLv|0,p_power:totalPow})});
   }catch(e){}
 }
 // ── THƯỞNG TOP HẰNG NGÀY (3 BẢNG: ⚔️ TOP LÔI ĐÀI · 🗼 TOP THÁP 3D · 🤝 TOP BÍ CẢNH 4P) ──
@@ -5206,21 +5208,32 @@ function rkBuildBoard(board,rows){
   }
   const byUid=new Map();
   (Array.isArray(rows)?rows:[]).forEach(r=>{const cur=byUid.get(r.uid);if(!cur||r.id>cur.id)byUid.set(r.uid,r)});
-  const myLv=(S.s|0)+(W.bodyLv|0);
-  // Always ensure current player is represented accurately
-  byUid.set(me,{uid:me,name:S.name||'Bạn',realm:stg(S.s).n,stage:S.s|0,best_floor:W.best|0,body_lv:W.bodyLv|0,charLv:myLv,power:Math.round(st.power),elo:P.elo|0,cpScore:Math.round(st.power+cpWins*450),cpWins,isMe:1});
-  let list=[...byUid.values()].map(r=>{
-    if(!r.isMe){
-      r.charLv=(r.stage|0)+(r.body_lv|0);
-      r.elo=Math.max(980,Math.round(1000+(r.best_floor||0)*14+(r.stage||0)*12+Math.min(500,(r.power||0)/150)));
-      r.cpScore=Math.round((r.power||0)+(r.best_floor||0)*280);
+  const myLv=(S.s|0)+(W.bodyLv|0),vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
+  const myTotalPow=Math.round(st.power*(1+vB+gB));
+  const normN=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+  const myName=String(S.name||'Bạn').trim(),myKey=normN(myName);
+  // Deduplicate strictly by Character Name (never duplicate same character name; keep latest/highest power, always prefer live self!)
+  const byName=new Map();
+  byName.set(myKey,{uid:me,name:myName,realm:stg(S.s).n,stage:S.s|0,best_floor:W.best|0,body_lv:W.bodyLv|0,charLv:myLv,power:myTotalPow,elo:P.elo|0,cpScore:Math.round(myTotalPow+cpWins*450),cpWins,isMe:1});
+  [...byUid.values()].forEach(r=>{
+    if(!r||r.uid===me)return;
+    const k=normN(r.name);if(!k||k===myKey)return;
+    const prev=byName.get(k);
+    if(!prev||(r.power||0)>(prev.power||0)||((r.power||0)===(prev.power||0)&&(r.id||0)>(prev.id||0))){
+      byName.set(k,Object.assign({},r,{
+        charLv:(r.stage|0)+(r.body_lv|0),
+        elo:Math.max(980,Math.round(1000+(r.best_floor||0)*14+(r.stage||0)*12+Math.min(500,(r.power||0)/150))),
+        cpScore:Math.round((r.power||0)+(r.best_floor||0)*280)
+      }));
     }
-    return r;
   });
+  let list=[...byName.values()];
   if(board==='pvp'){
     if(typeof PVP_BOTS!=='undefined'){
       PVP_BOTS.forEach((b,i)=>{
-        list.push({uid:'bot_'+i,name:b.name,realm:b.path+' · '+b.root,stage:0,best_floor:0,body_lv:0,charLv:10+i*4,power:Math.round(st.power*b.mult),elo:b.elo,cpScore:0,isBot:1});
+        if(!byName.has(normN(b.name))){
+          list.push({uid:'bot_'+i,name:b.name,realm:b.path+' · '+b.root,stage:0,best_floor:0,body_lv:0,charLv:10+i*4,power:Math.round(myTotalPow*b.mult),elo:b.elo,cpScore:0,isBot:1});
+        }
       });
     }
     list.sort((a,b)=>(b.elo-a.elo)||(b.power-a.power));
