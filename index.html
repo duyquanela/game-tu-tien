@@ -1197,7 +1197,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokEv .rokDot[hidden]{display:none}
 /* MID-LEFT: Collapsible Cultivation & AFK Quest Tracker (like RoK left panel) */
 .rokML{position:absolute;left:10px;top:clamp(64px,11vh,86px);display:flex;align-items:flex-start;gap:0;transition:transform .24s ease}
-.rokML.fold{transform:translateX(calc(-100% + 22px))}
+.rokML.rokClosed{transform:translateX(calc(-100% + 22px))}
 .rokTrackCard{width:clamp(196px,22vw,258px);padding:8px 9px;border-radius:12px;background:linear-gradient(180deg,rgba(16,12,28,.86),rgba(10,8,20,.9));border:1px solid rgba(240,207,125,.42);box-shadow:0 6px 22px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(6px)}
 .rokQiRow{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
 .rokQiRow b{font-size:clamp(13px,1.4vw,16px);color:#9ef5cf}
@@ -1364,7 +1364,7 @@ body.landForce{position:fixed!important;top:0!important;left:100vw!important;wid
   <!-- 5 Công Trình Tương Tác Trực Tiếp Trên Đảo Tiên -->
   <button type="button" class="rokPin" id="rokPinTw" style="left:31%;top:21%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
   <button type="button" class="rokPin pvp" id="rokPinPvp" style="left:72%;top:25%">⚔ Lôi Đài 1v1<b class="rokDot" id="rokDotPinPvp">5</b></button>
-  <button type="button" class="rokPin" id="rokPinDp" style="left:21%;top:55%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
+  <button type="button" class="rokPin" id="rokPinDp" style="left:33%;top:61%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
   <button type="button" class="rokPin" id="rokPinCp" style="left:77%;top:55%">🤝 Bí Cảnh 4P<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
   <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:77%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
 </div>
@@ -6886,31 +6886,28 @@ $('pvpRetB').addEventListener('click',()=>{if(pvpBattle&&!pvpBattle.over)pvpFini
 $('pvpAutoB').addEventListener('click',()=>{pvpAuto=!pvpAuto;$('pvpAutoB').classList.toggle('on',pvpAuto);$('pvpAutoB').innerHTML='🤖<span>'+(pvpAuto?'Tự Động':'Thủ Công')+'</span>'});
 for(let i=0;i<4;i++)$('pvpSk'+i).addEventListener('click',()=>pvpCast(i));
 // ── TỰ ĐỘNG XOAY MÀN HÌNH NGANG TRÊN ĐIỆN THOẠI (Hardware Screen Orientation Lock + CSS Virtual Landscape Fallback) ──
-async function landEnter(fromAuto){
+function landEnter(fromAuto){
   const isMobile=Math.min(window.innerWidth,window.innerHeight)<=650;
   if(!isMobile)return;
-  let locked=false;
-  try{
-    if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
-      await document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
-    }
-    if(screen.orientation&&screen.orientation.lock){
-      await screen.orientation.lock('landscape');
-      locked=true;
-    }
-  }catch(e){locked=false}
-  if(!locked&&window.innerHeight>window.innerWidth){
+  if(window.innerHeight>window.innerWidth){
     document.body.classList.add('landForce');
-    UI.land=true;try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}
-  }else if(locked){
-    document.body.classList.remove('landForce');
   }
-  if(!fromAuto)toast('📱 Đã bật chế độ Màn Hình Ngang 1 trang không cần cuộn!');
+  if(!fromAuto){
+    try{
+      if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
+        document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>{
+          if(screen.orientation&&screen.orientation.lock){
+            screen.orientation.lock('landscape').then(()=>document.body.classList.remove('landForce')).catch(()=>{});
+          }
+        }).catch(()=>{});
+      }
+    }catch(e){}
+    toast('📱 Đã bật chế độ Màn Hình Ngang 1 trang!');
+  }
 }
 function landToggle(){
   if(document.body.classList.contains('landForce')){
     document.body.classList.remove('landForce','chatPop');
-    UI.land=false;try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}
     toast('📱 Đã chuyển về màn hình dọc');
   }else if(document.fullscreenElement){
     document.exitFullscreen().catch(()=>{});
@@ -6925,11 +6922,11 @@ $('hudRkB').addEventListener('click',()=>$('rkB').click());
 $('hudBakB').addEventListener('click',()=>$('bakB').click());
 $('dkChB').addEventListener('click',()=>chOpen('skin'));
 $('dkChatB').addEventListener('click',()=>document.body.classList.toggle('chatPop'));
-// Auto-enter landscape smoothly on mobile (respects user preference if they explicitly turned it off)
+// Auto-enter landscape immediately on portrait mobile
 (function initAutoLand(){
-  const isTouch=matchMedia('(pointer: coarse)').matches||Math.min(window.innerWidth,window.innerHeight)<=600;
-  if(!isTouch)return;
-  if(window.innerHeight>window.innerWidth&&UI.land!==false){
+  const isMobile=Math.min(window.innerWidth,window.innerHeight)<=650;
+  if(!isMobile)return;
+  if(window.innerHeight>window.innerWidth){
     document.body.classList.add('landForce');
     const once=()=>{
       if(document.body.classList.contains('landForce')&&screen.orientation&&screen.orientation.lock){
@@ -6950,7 +6947,9 @@ function rokSync(){
   const W=twOf(),st=twStats(),m=chMetaOf(),pf=twPetFx(),P=pvpOf(),d=afkCalc();
   const sk=CH_SKINS.find(x=>x.id===m.skin&&m.skins[x.id])||CH_SKINS[0];
   const mt=CH_MOUNTS.find(x=>x.id===m.mount&&m.mounts[x.id]>0);
-  const sInfo=stg(S.s),cap=need(S.s),pct=Math.min(100,cap>0?(S.qi/cap*100):0);
+  const sInfo=stg(S.s);
+  const qpTxt=$('qp')?$('qp').textContent:'0,00%';
+  const pct=Math.max(0,Math.min(100,parseFloat(String(qpTxt).replace(',','.'))||0));
   // Top-left Avatar, Power, Realm, Name, x2 EXP, Sky
   if($('rokAvImg')&&$('rokAvImg').getAttribute('src')!==sk.img)$('rokAvImg').src=sk.img;
   if($('rokAvKiep'))$('rokAvKiep').textContent='Kiếp '+(m.rb.cnt||0);
@@ -7058,7 +7057,7 @@ $('rokTlBtn').addEventListener('click',()=>{
   toast('🎁 Mở Rương Tiên Lộ '+ch.n+': '+txt);save();render();
 });
 $('rokFoldB').addEventListener('click',()=>{
-  const ml=$('rokML'),f=ml.classList.toggle('fold');
+  const ml=$('rokML'),f=ml.classList.toggle('rokClosed');
   $('rokFoldB').textContent=f?'▶':'◀';
 });
 $('rokCalmB').addEventListener('click',()=>$('calmB').click());
