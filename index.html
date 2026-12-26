@@ -874,124 +874,194 @@ body.calm .heroMount{visibility:hidden}
 .rbTal b{font-size:12px;color:#e9d0ff;display:flex;justify-content:space-between}.rbTal small{font-size:10.5px;color:var(--dim);line-height:1.28}
 .rbTal button{min-height:28px;padding:2px 8px;font-size:11px;margin-top:auto}
 .hudP.rb b{color:#e2b8ff}
-/* ── CHẾ ĐỘ MÀN HÌNH NGANG 1 TRANG KHÔNG CUỘN TRÊN ĐIỆN THOẠI (844×390 & TỰ XOAY 90°) ── */
+/* ── CHẾ ĐỘ ĐỒNG NHẤT 1 MÀN HÌNH CỐ ĐỊNH KHÔNG CUỘN (CẢ PC & ĐIỆN THOẠI NGANG 844×390 / TỰ XOAY 90°) ── */
 .landBar{display:none}
 @media (max-width:650px) and (orientation:portrait){
   .landBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 12px 6px;padding:6px 10px;border-radius:11px;background:linear-gradient(90deg,rgba(240,207,125,.18),rgba(110,232,196,.12));border:1px solid rgba(240,207,125,.5);font-size:11.5px;color:#ffecc0}
   .landBar button{min-height:28px;padding:2px 10px;font-size:11.5px;font-weight:700;border-radius:8px;flex:none}
 }
 body.landForce .landBar{display:none!important}
-.landMiniB{display:none}
-.dkChatB{display:none}
-/* Mobile Landscape 1-Screen Zero-Scroll HUD (Native Landscape OR Forced 90deg CSS Rotation) */
+.landMiniB{display:inline-flex!important}
+#landExitB{display:none!important}
+@media (max-width:900px),(pointer:coarse){#landExitB{display:inline-flex!important}}
+#ttl::before,#ttl::after{display:none!important}
+#pvpB{border-color:rgba(255,112,138,.6);background:linear-gradient(180deg,rgba(190,42,74,.24),rgba(52,18,32,.32));color:#ffd2dc}
+.dkB.pvp{background:linear-gradient(180deg,rgba(196,46,78,.38),rgba(82,20,38,.5));border:1px solid rgba(255,126,152,.65)!important;color:#ffe0e6}
+.chatCloseB{min-height:24px!important;padding:1px 8px!important;font-size:11.5px!important;border-radius:8px!important;margin-left:4px;border-color:rgba(255,140,160,.45)!important;color:#ffb8c6!important}
+/* UNIFIED FIXED 1-SCREEN ZERO-SCROLL LAYOUT — PC (>=901px) */
+@media (min-width:901px){
+  html,body{height:100%!important;overflow:hidden!important}
+  body{height:100dvh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+  header{flex:none!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:7px clamp(14px,1.8vw,24px)!important;gap:10px!important;max-width:1720px!important;width:100%!important;margin:0 auto!important;flex-wrap:nowrap!important}
+  .ttlW{flex:none!important;display:flex!important;align-items:baseline!important;gap:8px!important}
+  #ttl{font-size:clamp(18px,1.7vw,24px)!important;white-space:nowrap!important;line-height:1.1!important}
+  #ttlSub,.badges{display:none!important}
+  .hr{width:auto!important;flex-wrap:nowrap!important;gap:6px!important}
+  .hudBar{flex-wrap:nowrap!important;gap:5px!important}
+  .hudP{min-height:28px!important;padding:2px 9px!important;font-size:11.5px!important;white-space:nowrap!important}
+  main{flex:1 1 0!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.82fr) minmax(350px,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:12px!important;padding:4px clamp(14px,1.8vw,24px) 6px!important;max-width:1720px!important;width:100%!important;margin:0 auto!important;overflow:hidden!important}
+  .left{display:grid!important;grid-template-columns:.82fr 1.18fr!important;grid-template-rows:minmax(0,1fr) auto!important;gap:10px!important;min-height:0!important;height:100%!important;align-self:stretch!important}
+  .left>.scene{grid-column:1!important;grid-row:1!important;aspect-ratio:auto!important;height:100%!important;min-height:0!important;align-self:stretch!important}
+  .left>#daily{grid-column:1!important;grid-row:2!important;padding:6px 10px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;font-size:12px!important;text-align:left!important}
+  .left>#daily #rwT,.left>#daily #gfT{display:none!important}
+  .left>#daily #dailyT{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .left>#daily #chk{min-height:30px!important;padding:3px 11px!important;font-size:12px!important;white-space:nowrap!important;flex:none!important}
+  .left>.midCol{grid-column:2!important;grid-row:1/span 2!important;min-height:0!important;height:100%!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow-y:auto!important;scrollbar-width:none}
+  .afkCard,.tlCard{padding:9px 11px!important;gap:6px!important;flex:none!important}
+  .panel{height:100%!important;min-height:0!important;overflow-y:auto!important;scrollbar-width:none;padding:9px 12px!important;gap:6px!important;justify-content:flex-start!important}
+  .panel .big{font-size:21px!important}
+  .panel #brk{min-height:36px!important;font-size:15px!important;padding:4px 10px!important}
+  .panel .note{min-height:0!important;font-size:12px!important}
+  .panel .aiTip{padding:4px 8px!important;margin-bottom:0!important;font-size:11.5px!important}
+  .panel #cult{padding:6px 9px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px 8px!important}
+  .panel #cult>.fhd,.panel #cult>.cultBtns,.panel #cult>#books,.panel #cult>#frg,.panel #cult>#tq{grid-column:1/-1!important}
+  .panel .cultBtns{margin:2px 0!important;gap:5px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .panel .cultBtns .tkcB{min-height:26px!important;padding:2px 4px!important;font-size:11px!important;justify-content:center!important}
+  .panel #cult>.st{font-size:12px!important;padding:2px 0!important}
+  .panel #cult>.st .stat{font-size:14.5px!important}
+  .panel #cult>.st .lbl{font-size:10.5px!important;margin-left:0!important}
+  .panel #todo{padding:6px 9px!important;gap:5px!important;margin-top:0!important}
+  .panel #todo>.fhd{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;align-items:stretch!important}
+  .panel #todo>.fhd>.lbl{grid-column:1/-1!important;margin-bottom:0!important}
+  .panel #todo .tkcB{min-height:28px!important;padding:2px 5px!important;font-size:11px!important;margin:0!important;justify-content:center!important}
+  .chatW,footer{display:none!important}
+  body.chatPop .chatW{display:block!important;position:fixed!important;top:50px!important;bottom:56px!important;left:50%!important;transform:translateX(-50%)!important;width:min(760px,92vw)!important;max-width:none!important;z-index:5!important;padding:0!important;margin:0!important;background:rgba(12,9,22,.97)!important;border-radius:14px!important;box-shadow:0 12px 40px rgba(0,0,0,.85)!important}
+  body.chatPop #chat{height:100%!important;padding:10px 14px!important}
+  body.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-height:0!important}
+  #mobDock{position:static!important;flex:none!important;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important;max-width:1720px!important;width:100%!important;margin:0 auto!important;padding:5px clamp(14px,1.8vw,24px) 7px!important;background:linear-gradient(180deg,rgba(24,18,40,.92),rgba(12,9,22,.96))!important;border-top:1px solid rgba(240,207,125,.35)!important}
+  .dkB{position:relative;min-height:38px!important;flex-direction:row!important;gap:6px!important;font-size:12px!important;font-weight:600;padding:4px 8px!important;border-radius:11px!important;border:1px solid rgba(240,207,125,.24)!important;background:rgba(255,255,255,.045)!important;color:#dfd6f2!important;display:flex!important;align-items:center!important;justify-content:center!important}
+  .dkB:hover{border-color:var(--gold)!important;color:var(--gold)!important}
+  .dkB span.ic2{font-size:16px!important}
+  .dkB.mid{margin-top:0!important;min-height:38px!important;border-radius:11px!important;background:linear-gradient(135deg,#f5d685,#c98c2b)!important;color:#1a1208!important;border:1px solid #fff0be!important;font-weight:700!important}
+  .dkDot{position:absolute;top:-5px!important;right:4px!important;min-width:16px!important;height:16px!important;padding:0 4px!important;border-radius:99px!important;background:#ff4d6d!important;color:#fff!important;font-size:10px!important;font-weight:700!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  .dkDot[hidden]{display:none!important}
+  .dkChatB{display:flex!important}
+  #dkHomeB{display:none!important}
+}
+/* UNIFIED FIXED 1-SCREEN ZERO-SCROLL LAYOUT — MOBILE LANDSCAPE (844×390 NATIVE) */
 @media (max-height:540px) and (min-width:560px){
-  html,body{height:100%;overflow:hidden!important}
-  body{height:100dvh;display:flex;flex-direction:column;overflow:hidden!important}
+  html,body{height:100%!important;overflow:hidden!important}
+  body{height:100dvh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
   .landBar{display:none!important}
   .landMiniB{display:inline-flex!important}
-  header{flex:none!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:3px 10px!important;gap:8px!important;max-width:none!important;width:100%!important;text-align:left!important}
-  #ttl{font-size:15px!important;white-space:nowrap!important}
+  header{flex:none!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:3px 10px!important;gap:6px!important;max-width:none!important;width:100%!important;text-align:left!important;flex-wrap:nowrap!important}
+  .ttlW{flex:none!important}
+  #ttl{font-size:14.5px!important;white-space:nowrap!important}
   #ttlSub,.badges{display:none!important}
-  .hr{width:auto!important;gap:5px!important}
+  .hr{width:auto!important;gap:4px!important;flex-wrap:nowrap!important}
   .hudBar{width:auto!important;flex-wrap:nowrap!important;gap:4px!important}
-  .hudP{min-height:24px!important;padding:1px 7px!important;font-size:10.5px!important}
-  main{flex:1 1 0!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.82fr) minmax(245px,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:7px!important;padding:3px 10px 4px!important;max-width:none!important;width:100%!important;overflow:hidden!important}
-  .left{display:grid!important;grid-template-columns:.78fr 1.22fr!important;grid-template-rows:minmax(0,1fr) auto!important;gap:7px!important;min-height:0!important;height:100%!important;align-self:stretch!important}
+  .hudP{min-height:24px!important;padding:1px 6px!important;font-size:10px!important;white-space:nowrap!important}
+  main{flex:1 1 0!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.82fr) minmax(250px,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:6px!important;padding:2px 10px 3px!important;max-width:none!important;width:100%!important;overflow:hidden!important}
+  .left{display:grid!important;grid-template-columns:.76fr 1.24fr!important;grid-template-rows:minmax(0,1fr) auto!important;gap:6px!important;min-height:0!important;height:100%!important;align-self:stretch!important}
   .left>.scene{grid-column:1!important;grid-row:1!important;aspect-ratio:auto!important;height:100%!important;min-height:0!important;align-self:stretch!important}
-  .left>.scene .realm{font-size:15px!important}.left>.scene .hn{font-size:11px!important;min-height:22px!important;padding:1px 8px!important}.left>.scene .tag{padding:12px 8px 6px!important;gap:4px!important}.left>.scene .tag small{font-size:10px!important;padding:1px 6px!important}
-  .left>.scene .calmB{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;top:6px!important;right:6px!important}
-  .heroOrbs{top:38px!important;right:6px!important;gap:4px!important}.heroOrb{width:28px!important;height:28px!important;min-height:28px!important;font-size:13px!important}
-  .heroMount{top:6px!important;left:6px!important;font-size:10px!important;padding:2px 7px 2px 3px!important}.heroMount img{width:18px!important;height:18px!important}
-  .left>#daily{grid-column:1!important;grid-row:2!important;padding:4px 7px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;font-size:10px!important;text-align:left!important}
+  .left>.scene .realm{font-size:14px!important}.left>.scene .hn{font-size:10.5px!important;min-height:20px!important;padding:1px 7px!important}.left>.scene .tag{padding:10px 7px 5px!important;gap:3px!important}.left>.scene .tag small{font-size:9.5px!important;padding:1px 5px!important}
+  .left>.scene .calmB{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;top:5px!important;right:5px!important}
+  .heroOrbs{top:34px!important;right:5px!important;gap:3px!important}.heroOrb{width:26px!important;height:26px!important;min-height:26px!important;font-size:12px!important}
+  .heroMount{top:5px!important;left:5px!important;font-size:9.5px!important;padding:2px 6px 2px 3px!important;max-width:calc(100% - 42px)!important}.heroMount img{width:17px!important;height:17px!important}
+  .left>#daily{grid-column:1!important;grid-row:2!important;padding:3px 6px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;font-size:9.5px!important;text-align:left!important}
   .left>#daily #rwT,.left>#daily #gfT{display:none!important}
-  .left>#daily #chk{min-height:24px!important;padding:2px 8px!important;font-size:10.5px!important;white-space:nowrap!important}
-  .left>.midCol{grid-column:2!important;grid-row:1/span 2!important;min-height:0!important;height:100%!important;overflow-y:auto!important;gap:5px!important;scrollbar-width:none}
-  .afkCard,.tlCard{padding:6px 8px!important;gap:4px!important;border-radius:10px!important}
-  .afkIco{width:28px!important;height:28px!important;font-size:15px!important}.afkBrand b,.tlHead b{font-size:12px!important}.afkBrand small{font-size:9.5px!important}
-  .afkChip,.tlChip{font-size:9.5px!important;padding:1px 6px!important}
-  .afkActs button{min-height:26px!important;font-size:10.5px!important;padding:2px 5px!important}
-  .tlCh{min-height:30px!important;padding:2px!important;font-size:9.5px!important}.tlCh b{font-size:11px!important}
-  .hubTile{min-height:38px!important;padding:4px 6px!important}.hubTile b{font-size:10.5px!important}.hubTile small{font-size:9.5px!important}
-  .midCol>.lu0{padding:6px 8px!important;font-size:10.5px!important;gap:4px!important}.midCol>.lu0 .ttB{min-height:24px!important;font-size:10.5px!important;padding:2px 8px!important}
-  .panel{height:100%!important;min-height:0!important;overflow-y:auto!important;padding:6px 8px!important;gap:4px!important;scrollbar-width:none}
-  .panel .big{font-size:17px!important}.panel .lbl{font-size:10.5px!important}.panel .bar{height:10px!important}
-  .skyPill{font-size:10px!important;padding:2px 7px!important;min-height:22px!important}
-  .panel #brk{min-height:30px!important;font-size:13px!important;padding:3px 8px!important}
-  .panel .note{font-size:10.5px!important;min-height:0!important}
-  .panel .aiTip{padding:4px 6px!important;font-size:10px!important;margin-bottom:0!important}.aiTip .aiTipGo{min-height:22px!important;font-size:10px!important;padding:1px 6px!important}
-  #cult{padding:5px 7px!important}#cult>.fhd .lbl{font-size:11.5px!important}.cultBtns{gap:4px!important;margin:2px 0!important}.cultBtns .tkcB{min-height:24px!important;font-size:10.5px!important;padding:1px 5px!important}
-  #cult>.st{font-size:11px!important;padding:2px 0!important}#cult>.st .stat{font-size:13px!important}#cult>.st .lbl{font-size:9.5px!important;margin-left:18px!important}
-  #todo{padding:5px 7px!important;gap:4px!important;margin-top:2px!important}#todo .tkcB{min-height:25px!important;font-size:10.5px!important;padding:2px 5px!important}
-  .chatW{display:none!important}
-  body.chatPop .chatW{display:block!important;position:fixed!important;inset:38px 10px 44px!important;z-index:5!important;padding:0!important;margin:0!important;background:rgba(12,9,22,.96)!important;border-radius:12px!important;box-shadow:0 8px 32px rgba(0,0,0,.8)!important}
-  body.chatPop #chat{height:100%!important;padding:8px 10px!important}
+  .left>#daily #dailyT{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+  .left>#daily #chk{min-height:22px!important;padding:1px 6px!important;font-size:9px!important;white-space:nowrap!important;flex:none!important}
+  .left>.midCol{grid-column:2!important;grid-row:1/span 2!important;min-height:0!important;height:100%!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:5px!important}
+  .afkCard,.tlCard{padding:5px 7px!important;gap:3px!important;border-radius:10px!important}
+  .afkIco{width:24px!important;height:24px!important;font-size:13px!important}.afkBrand b,.tlHead b{font-size:11.5px!important}.afkBrand small,.tlChips,.midCol>.lu0,.midCol>.lu{display:none!important}
+  .afkChip{font-size:9px!important;padding:1px 5px!important}
+  .afkActs button{min-height:24px!important;font-size:10px!important;padding:1px 4px!important}
+  .tlCh{min-height:24px!important;padding:1px 2px!important;font-size:9px!important;flex-direction:row!important;gap:3px!important}.tlCh b{font-size:10.5px!important}
+  .hubTile{min-height:30px!important;padding:3px 6px!important;gap:1px!important}.hubTile b{font-size:10px!important}.hubTile small{font-size:9px!important}
+  .panel{height:100%!important;min-height:0!important;overflow:hidden!important;padding:5px 7px!important;gap:3px!important;justify-content:space-between!important}
+  .panel .big{font-size:15.5px!important}.panel .lbl{font-size:9.5px!important}.panel .bar{height:8px!important}
+  .skyPill{font-size:9.5px!important;padding:1px 6px!important;min-height:20px!important}
+  .panel #brk{min-height:26px!important;font-size:12px!important;padding:2px 6px!important}
+  .panel .note,.panel .aiTip,#cult>#books,#cult>#frg,#cult>#tq,#todo .tdR{display:none!important}
+  #cult{padding:4px 6px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px 6px!important}
+  #cult>.fhd,#cult>.cultBtns{grid-column:1/-1!important}
+  #cult>.fhd{display:none!important}
+  .cultBtns{gap:3px!important;margin:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}.cultBtns .tkcB{min-height:22px!important;font-size:9.5px!important;padding:1px 3px!important;justify-content:center!important}
+  #cult>.st{font-size:10px!important;padding:0!important}#cult>.st .stat{font-size:12px!important}#cult>.st .lbl,#cult>.st .pg{display:none!important}
+  #todo{padding:4px 6px!important;gap:3px!important;margin-top:0!important}
+  #todo>.fhd{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important}
+  #todo>.fhd>.lbl{display:none!important}
+  #todo .tkcB{min-height:23px!important;font-size:9.5px!important;padding:1px 3px!important;margin:0!important;justify-content:center!important}
+  .chatW,footer{display:none!important}
+  body.chatPop .chatW{display:block!important;position:fixed!important;inset:38px 10px 42px!important;z-index:5!important;padding:0!important;margin:0!important;background:rgba(12,9,22,.97)!important;border-radius:12px!important;box-shadow:0 8px 32px rgba(0,0,0,.85)!important}
+  body.chatPop #chat{height:100%!important;padding:7px 10px!important}
   body.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-height:0!important}
-  footer{display:none!important}
-  #mobDock{position:static!important;flex:none!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;padding:3px 10px!important;gap:4px!important;box-shadow:0 -4px 14px rgba(0,0,0,.45)!important}
-  .dkB{min-height:34px!important;flex-direction:row!important;gap:4px!important;font-size:10.5px!important;padding:2px 4px!important}
-  .dkB span.ic2{font-size:14px!important}
-  .dkB.mid{margin-top:0!important;min-height:34px!important;border-radius:10px!important;border-width:1px!important}
-  .dkB.mid span.ic2{font-size:15px!important}
+  #mobDock{position:static!important;flex:none!important;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;padding:3px 10px!important;gap:4px!important;box-shadow:0 -4px 14px rgba(0,0,0,.45)!important}
+  .dkB{min-height:32px!important;flex-direction:row!important;gap:3px!important;font-size:10px!important;padding:2px 3px!important;border-radius:9px!important}
+  .dkB span.ic2{font-size:13px!important}
+  .dkB.mid{margin-top:0!important;min-height:32px!important;border-radius:9px!important;border-width:1px!important}
+  .dkB.mid span.ic2{font-size:13.5px!important}
   .dkDot{top:-3px!important;right:2px!important;min-width:14px!important;height:14px!important;font-size:9px!important}
   .dkChatB{display:flex!important}
   #dkHomeB{display:none!important}
   .modal>div{max-height:92dvh!important;padding:12px!important}
 }
-/* Forced 90deg CSS Virtual Landscape (for iPhone / Rotation-Locked Phones!) */
-body.landForce{position:fixed!important;top:0!important;left:0!important;width:100dvh!important;height:100vw!important;transform-origin:top left!important;transform:rotate(90deg) translateY(-100%)!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+/* FORCED 90deg CSS VIRTUAL LANDSCAPE (FIXED EXACT VIEWPORT MATH: left:100vw + rotate(90deg) = 100% ONSCREEN!) */
+body.landForce{position:fixed!important;top:0!important;left:100vw!important;width:100dvh!important;height:100vw!important;transform-origin:0 0!important;transform:rotate(90deg)!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
 body.landForce .landMiniB{display:inline-flex!important}
-body.landForce header{flex:none!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:3px 10px!important;gap:8px!important;max-width:none!important;width:100%!important;text-align:left!important}
-body.landForce #ttl{font-size:15px!important;white-space:nowrap!important}
+body.landForce header{flex:none!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:3px 10px!important;gap:6px!important;max-width:none!important;width:100%!important;text-align:left!important;flex-wrap:nowrap!important}
+body.landForce .ttlW{flex:none!important}
+body.landForce #ttl{font-size:14.5px!important;white-space:nowrap!important}
 body.landForce #ttlSub,body.landForce .badges{display:none!important}
-body.landForce .hr{width:auto!important;gap:5px!important}
+body.landForce .hr{width:auto!important;gap:4px!important;flex-wrap:nowrap!important}
 body.landForce .hudBar{width:auto!important;flex-wrap:nowrap!important;gap:4px!important}
-body.landForce .hudP{min-height:24px!important;padding:1px 7px!important;font-size:10.5px!important}
-body.landForce main{flex:1 1 0!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.82fr) minmax(245px,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:7px!important;padding:3px 10px 4px!important;max-width:none!important;width:100%!important;overflow:hidden!important}
-body.landForce .left{display:grid!important;grid-template-columns:.78fr 1.22fr!important;grid-template-rows:minmax(0,1fr) auto!important;gap:7px!important;min-height:0!important;height:100%!important;align-self:stretch!important}
+body.landForce .hudP{min-height:24px!important;padding:1px 6px!important;font-size:10px!important;white-space:nowrap!important}
+body.landForce main{flex:1 1 0!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.82fr) minmax(250px,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:6px!important;padding:2px 10px 3px!important;max-width:none!important;width:100%!important;overflow:hidden!important}
+body.landForce .left{display:grid!important;grid-template-columns:.76fr 1.24fr!important;grid-template-rows:minmax(0,1fr) auto!important;gap:6px!important;min-height:0!important;height:100%!important;align-self:stretch!important}
 body.landForce .left>.scene{grid-column:1!important;grid-row:1!important;aspect-ratio:auto!important;height:100%!important;min-height:0!important;align-self:stretch!important}
-body.landForce .left>.scene .realm{font-size:15px!important}
-body.landForce .left>.scene .hn{font-size:11px!important;min-height:22px!important;padding:1px 8px!important}
-body.landForce .left>.scene .tag{padding:12px 8px 6px!important;gap:4px!important}
-body.landForce .left>.scene .calmB{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;top:6px!important;right:6px!important}
-body.landForce .heroOrbs{top:38px!important;right:6px!important;gap:4px!important}
-body.landForce .heroOrb{width:28px!important;height:28px!important;min-height:28px!important;font-size:13px!important}
-body.landForce .heroMount{top:6px!important;left:6px!important;font-size:10px!important;padding:2px 7px 2px 3px!important}
-body.landForce .heroMount img{width:18px!important;height:18px!important}
-body.landForce .left>#daily{grid-column:1!important;grid-row:2!important;padding:4px 7px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;font-size:10px!important;text-align:left!important}
+body.landForce .left>.scene .realm{font-size:14px!important}
+body.landForce .left>.scene .hn{font-size:10.5px!important;min-height:20px!important;padding:1px 7px!important}
+body.landForce .left>.scene .tag{padding:10px 7px 5px!important;gap:3px!important}
+body.landForce .left>.scene .calmB{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;top:5px!important;right:5px!important}
+body.landForce .heroOrbs{top:34px!important;right:5px!important;gap:3px!important}
+body.landForce .heroOrb{width:26px!important;height:26px!important;min-height:26px!important;font-size:12px!important}
+body.landForce .heroMount{top:5px!important;left:5px!important;font-size:9.5px!important;padding:2px 6px 2px 3px!important;max-width:calc(100% - 42px)!important}
+body.landForce .heroMount img{width:17px!important;height:17px!important}
+body.landForce .left>#daily{grid-column:1!important;grid-row:2!important;padding:3px 6px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;font-size:9.5px!important;text-align:left!important}
 body.landForce .left>#daily #rwT,body.landForce .left>#daily #gfT{display:none!important}
-body.landForce .left>#daily #chk{min-height:24px!important;padding:2px 8px!important;font-size:10.5px!important;white-space:nowrap!important}
-body.landForce .left>.midCol{grid-column:2!important;grid-row:1/span 2!important;min-height:0!important;height:100%!important;overflow-y:auto!important;gap:5px!important;scrollbar-width:none}
-body.landForce .afkCard,body.landForce .tlCard{padding:6px 8px!important;gap:4px!important;border-radius:10px!important}
-body.landForce .afkIco{width:28px!important;height:28px!important;font-size:15px!important}
-body.landForce .afkBrand b,body.landForce .tlHead b{font-size:12px!important}
-body.landForce .afkBrand small{font-size:9.5px!important}
-body.landForce .afkChip,body.landForce .tlChip{font-size:9.5px!important;padding:1px 6px!important}
-body.landForce .afkActs button{min-height:26px!important;font-size:10.5px!important;padding:2px 5px!important}
-body.landForce .tlCh{min-height:30px!important;padding:2px!important;font-size:9.5px!important}
-body.landForce .hubTile{min-height:38px!important;padding:4px 6px!important}
-body.landForce .hubTile b{font-size:10.5px!important}
-body.landForce .hubTile small{font-size:9.5px!important}
-body.landForce .panel{height:100%!important;min-height:0!important;overflow-y:auto!important;padding:6px 8px!important;gap:4px!important;scrollbar-width:none}
-body.landForce .panel .big{font-size:17px!important}
-body.landForce .panel .lbl{font-size:10.5px!important}
-body.landForce .panel .bar{height:10px!important}
-body.landForce .panel #brk{min-height:30px!important;font-size:13px!important;padding:3px 8px!important}
-body.landForce #cult{padding:5px 7px!important}
-body.landForce .cultBtns .tkcB{min-height:24px!important;font-size:10.5px!important}
-body.landForce #todo{padding:5px 7px!important;gap:4px!important}
-body.landForce #todo .tkcB{min-height:25px!important;font-size:10.5px!important}
+body.landForce .left>#daily #dailyT{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+body.landForce .left>#daily #chk{min-height:22px!important;padding:1px 6px!important;font-size:9px!important;white-space:nowrap!important;flex:none!important}
+body.landForce .left>.midCol{grid-column:2!important;grid-row:1/span 2!important;min-height:0!important;height:100%!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:5px!important}
+body.landForce .afkCard,body.landForce .tlCard{padding:5px 7px!important;gap:3px!important;border-radius:10px!important}
+body.landForce .afkIco{width:24px!important;height:24px!important;font-size:13px!important}
+body.landForce .afkBrand b,body.landForce .tlHead b{font-size:11.5px!important}
+body.landForce .afkBrand small,body.landForce .tlChips,body.landForce .midCol>.lu0,body.landForce .midCol>.lu{display:none!important}
+body.landForce .afkChip{font-size:9px!important;padding:1px 5px!important}
+body.landForce .afkActs button{min-height:24px!important;font-size:10px!important;padding:1px 4px!important}
+body.landForce .tlCh{min-height:24px!important;padding:1px 2px!important;font-size:9px!important;flex-direction:row!important;gap:3px!important}
+body.landForce .hubTile{min-height:30px!important;padding:3px 6px!important;gap:1px!important}
+body.landForce .hubTile b{font-size:10px!important}
+body.landForce .hubTile small{font-size:9px!important}
+body.landForce .panel{height:100%!important;min-height:0!important;overflow:hidden!important;padding:5px 7px!important;gap:3px!important;justify-content:space-between!important}
+body.landForce .panel .big{font-size:15.5px!important}
+body.landForce .panel .lbl{font-size:9.5px!important}
+body.landForce .panel .bar{height:8px!important}
+body.landForce .panel #brk{min-height:26px!important;font-size:12px!important;padding:2px 6px!important}
+body.landForce .panel .note,body.landForce .panel .aiTip,body.landForce #cult>#books,body.landForce #cult>#frg,body.landForce #cult>#tq,body.landForce #todo .tdR{display:none!important}
+body.landForce #cult{padding:4px 6px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px 6px!important}
+body.landForce #cult>.fhd{display:none!important}
+body.landForce #cult>.cultBtns{grid-column:1/-1!important;gap:3px!important;margin:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.landForce .cultBtns .tkcB{min-height:22px!important;font-size:9.5px!important;padding:1px 3px!important;justify-content:center!important}
+body.landForce #cult>.st{font-size:10px!important;padding:0!important}
+body.landForce #cult>.st .stat{font-size:12px!important}
+body.landForce #cult>.st .lbl,body.landForce #cult>.st .pg{display:none!important}
+body.landForce #todo{padding:4px 6px!important;gap:3px!important;margin-top:0!important}
+body.landForce #todo>.fhd{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important}
+body.landForce #todo>.fhd>.lbl{display:none!important}
+body.landForce #todo .tkcB{min-height:23px!important;font-size:9.5px!important;padding:1px 3px!important;margin:0!important;justify-content:center!important}
 body.landForce .chatW,body.landForce footer{display:none!important}
-body.landForce.chatPop .chatW{display:block!important;position:fixed!important;inset:38px 10px 44px!important;z-index:5!important;padding:0!important;margin:0!important;background:rgba(12,9,22,.96)!important;border-radius:12px!important}
-body.landForce.chatPop #chat{height:100%!important;padding:8px 10px!important}
+body.landForce.chatPop .chatW{display:block!important;position:fixed!important;inset:38px 10px 42px!important;z-index:5!important;padding:0!important;margin:0!important;background:rgba(12,9,22,.97)!important;border-radius:12px!important}
+body.landForce.chatPop #chat{height:100%!important;padding:7px 10px!important}
 body.landForce.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-height:0!important}
-body.landForce #mobDock{position:static!important;flex:none!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;padding:3px 10px!important;gap:4px!important}
-body.landForce .dkB{min-height:34px!important;flex-direction:row!important;gap:4px!important;font-size:10.5px!important;padding:2px 4px!important}
-body.landForce .dkB span.ic2{font-size:14px!important}
-body.landForce .dkB.mid{margin-top:0!important;min-height:34px!important;border-radius:10px!important;border-width:1px!important}
+body.landForce #mobDock{position:static!important;flex:none!important;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;padding:3px 10px!important;gap:4px!important}
+body.landForce .dkB{min-height:32px!important;flex-direction:row!important;gap:3px!important;font-size:10px!important;padding:2px 3px!important;border-radius:9px!important}
+body.landForce .dkB span.ic2{font-size:13px!important}
+body.landForce .dkB.mid{margin-top:0!important;min-height:32px!important;border-radius:9px!important;border-width:1px!important}
 body.landForce .dkChatB{display:flex!important}
 body.landForce #dkHomeB{display:none!important}
 body.landForce .modal{position:fixed!important;inset:0!important;width:100%!important;height:100%!important}
-body.landForce .modal>div{max-height:90vw!important;padding:12px!important}
+body.landForce .modal>div{max-height:92vw!important;padding:11px!important}
 .afkCard{padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;gap:7px;background:linear-gradient(135deg,rgba(48,32,74,.92),rgba(22,16,38,.94));border:1px solid rgba(240,207,125,.5)!important;box-shadow:0 6px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,232,165,.22)}
 .afkTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .afkBrand{display:flex;align-items:center;gap:8px;min-width:0}
@@ -1007,9 +1077,68 @@ body.landForce .modal>div{max-height:90vw!important;padding:12px!important}
 .afkActs button{min-height:36px;padding:4px 8px;font-size:12px;font-weight:700;border-radius:10px}
 #afkClaimB.rdy{background:linear-gradient(135deg,#f5d685,#d89028);color:#1a1106;border:0;box-shadow:0 0 16px rgba(240,192,80,.48)}
 #afkFastB:not(:disabled){border-color:rgba(109,224,255,.55);background:linear-gradient(180deg,rgba(46,120,165,.28),rgba(20,42,68,.38));color:#b8f1ff}
+/* ── ĐẤU TRƯỜNG SOLO 1 VS 1 (TIÊN GIỚI LUẬN KIẾM ĐÀI · PHÀM NHÂN TU TIÊN STYLE) ── */
+.pvpD{width:min(680px,96vw);max-height:92vh;overflow-y:auto;padding:16px 16px 14px}
+.pvpMeCard{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(45,28,72,.92),rgba(18,22,42,.95));border:1px solid rgba(240,207,125,.45);margin-bottom:10px}
+.pvpMeInfo b{display:block;font-size:15px;color:#ffe59a}
+.pvpMeInfo small{display:block;font-size:11.5px;color:#cfc5e6;margin-top:2px}
+.pvpStatPills{display:flex;gap:5px;flex-wrap:wrap}
+.pvpPill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(240,207,125,.35);color:#ffe4a0}
+.pvpPill.jade{border-color:rgba(126,242,166,.45);color:#9bf7be}
+.pvpPill.cyan{border-color:rgba(109,224,255,.45);color:#a7ecff}
+.pvpList{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.pvpOpp{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:linear-gradient(135deg,rgba(24,18,40,.92),rgba(15,12,28,.95));border:1px solid rgba(255,255,255,.12);transition:border-color .18s,transform .18s}
+.pvpOpp:hover{border-color:rgba(240,207,125,.55);transform:translateY(-1px)}
+.pvpOpp img{width:48px;height:48px;border-radius:11px;object-fit:cover;object-position:center 18%;border:1.5px solid rgba(240,207,125,.55);flex:none}
+.pvpOppI{flex:1;min-width:0}
+.pvpOppI b{display:block;font-size:13.5px;color:#fff2cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvpOppI small{display:block;font-size:11px;color:#bfb4da;line-height:1.3}
+.pvpOppR{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.pvpOppR span{font-size:11px;color:#ffd878;font-weight:700}
+.pvpOppR button{min-height:32px;padding:3px 12px;font-size:12px;font-weight:700;border-radius:9px}
+.pvpVsBar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:7px 9px;border-radius:11px;background:rgba(12,9,24,.9);border:1px solid rgba(240,207,125,.3);margin-bottom:6px}
+.pvpSide{min-width:0}
+.pvpSide.r{text-align:right}
+.pvpSide b{display:block;font-size:12.5px;color:#ffe6a2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvpSide.r b{color:#ff9bb0}
+.pvpSide small{display:block;font-size:10px;color:#bfb4da;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvpHpTrk,.pvpMpTrk{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;position:relative;margin-bottom:3px}
+.pvpMpTrk{height:5px;margin-bottom:0}
+.pvpHpTrk i{display:block;height:100%;background:linear-gradient(90deg,#e0435f,#ff8266);transition:width .15s}
+.pvpSide.l .pvpHpTrk i{background:linear-gradient(90deg,#39c782,#95f7b4)}
+.pvpMpTrk i{display:block;height:100%;background:linear-gradient(90deg,#2e86ff,#7ce8ff);transition:width .15s}
+.pvpVsMid{text-align:center;padding:0 4px}
+.pvpVsMid b{display:block;font-family:"Noto Serif",Georgia,serif;font-size:16px;color:#ffd875;text-shadow:0 0 12px rgba(255,204,88,.6)}
+.pvpVsMid span{display:block;font-size:10.5px;color:#b8f0ff;font-weight:700}
+.pvpCvW{position:relative;width:100%;aspect-ratio:16/9;max-height:310px;border-radius:12px;overflow:hidden;border:1px solid rgba(240,207,125,.38);background:#090714;margin-bottom:7px}
+.pvpCvW canvas{width:100%;height:100%;display:block}
+.pvpSkBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:6px;align-items:stretch}
+.pvpSk{position:relative;overflow:hidden;min-height:54px;padding:5px 6px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,rgba(36,28,60,.94),rgba(18,14,34,.96));border:1px solid rgba(240,207,125,.42);color:#fff2cc;cursor:pointer;text-align:center}
+.pvpSk.ult{border-color:rgba(255,190,72,.8);background:linear-gradient(180deg,rgba(78,42,20,.94),rgba(34,16,12,.96))}
+.pvpSk.def{border-color:rgba(109,224,255,.6);background:linear-gradient(180deg,rgba(20,54,76,.94),rgba(12,26,42,.96))}
+.pvpSk:disabled{opacity:.52;cursor:not-allowed}
+.pvpSk .pvpCd{position:absolute;inset:0;background:rgba(8,6,16,.72);display:grid;place-items:center;font-size:13px;font-weight:800;color:#ffe28a}
+.pvpSk b{font-size:11.5px;line-height:1.15;position:relative;z-index:1}
+.pvpSk small{font-size:9.5px;color:#b5e8ff;position:relative;z-index:1}
+.pvpAutoB{min-width:64px;padding:4px 8px;border-radius:11px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid rgba(255,255,255,.22)}
+.pvpAutoB.on{background:linear-gradient(135deg,#f5d685,#d89028);color:#1a1106;border:0;box-shadow:0 0 12px rgba(240,192,80,.5)}
+.pvpShopG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.pvpShopI{padding:9px 10px;border-radius:11px;background:rgba(20,15,34,.92);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:4px}
+.pvpShopI b{font-size:12.5px;color:#ffe6a2}
+.pvpShopI small{font-size:10.5px;color:#bfb4da;flex:1}
+.pvpShopI button{min-height:30px;font-size:11.5px;font-weight:700;border-radius:8px}
+.pvpLog{display:flex;flex-direction:column;gap:5px}
+.pvpLogI{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:11.5px}
+.pvpLogI.win{border-color:rgba(126,242,166,.35)}
+.pvpLogI.lose{border-color:rgba(255,112,138,.3)}
+@media (max-width:560px){.pvpSkBar{grid-template-columns:repeat(2,minmax(0,1fr))}.pvpAutoB{grid-column:1/-1;flex-direction:row;min-height:34px}.pvpShopG{grid-template-columns:1fr}}
+@media (max-height:540px) and (min-width:560px){.pvpD{padding:10px 12px}.pvpCvW{max-height:175px;margin-bottom:5px}.pvpSk{min-height:40px;padding:3px 4px}.pvpSk b{font-size:10.5px}.pvpVsBar{padding:4px 8px;margin-bottom:4px}}
+body.landForce .pvpD{padding:10px 12px!important}
+body.landForce .pvpCvW{max-height:175px!important;margin-bottom:5px!important}
+body.landForce .pvpSk{min-height:40px!important;padding:3px 4px!important}
 </style></head><body>
 <div id="bgArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bgMoon" cx="78%" cy="16%" r="36%"><stop offset="0%" stop-color="#ffe7a8" stop-opacity=".22"/><stop offset="40%" stop-color="#8b6cd6" stop-opacity=".1"/><stop offset="100%" stop-color="#0c0916" stop-opacity="0"/></radialGradient><linearGradient id="bgM1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c214a" stop-opacity=".55"/><stop offset="100%" stop-color="#0c0916" stop-opacity=".95"/></linearGradient><linearGradient id="bgM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2a38" stop-opacity=".6"/><stop offset="100%" stop-color="#0a0714" stop-opacity=".98"/></linearGradient></defs><rect width="1600" height="900" fill="url(#bgMoon)"/><circle cx="1260" cy="145" r="52" fill="#fff2c8" opacity=".14"/><circle cx="1260" cy="145" r="78" fill="none" stroke="#f0cf7d" stroke-opacity=".14" stroke-dasharray="6 10"/><path d="M0 640 Q180 490 360 580 T760 540 T1180 480 T1600 590 L1600 900 L0 900 Z" fill="url(#bgM1)"/><path d="M0 730 Q240 600 480 680 T980 620 T1400 660 L1600 620 L1600 900 L0 900 Z" fill="url(#bgM2)"/><g fill="#f0cf7d" opacity=".18"><path d="M1175 480 l25 -34 l25 34 z M1182 456 l18 -24 l18 24 z M1196 420 h8 v20 h-8 z"/></g><g fill="#ffe8b0" opacity=".28"><circle cx="180" cy="120" r="1.8"/><circle cx="420" cy="80" r="1.4"/><circle cx="690" cy="160" r="2"/><circle cx="940" cy="95" r="1.5"/><circle cx="1430" cy="210" r="1.8"/><circle cx="290" cy="280" r="1.3"/><circle cx="1090" cy="250" r="1.6"/></g></svg></div>
-<header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span id="ttlSub">Cảnh giới không giới hạn</span></div><div class="hr"><div class="hudBar" id="hudBar"><button type="button" class="hudP pwr" id="hudPwr" title="Lực chiến hiện tại — bấm mở Thông Thiên Tháp 3D">⚔ <b id="hudPwrV">0</b></button><button type="button" class="hudP st" id="hudSt" title="Tinh Thạch — bấm mở Kho Tài Nguyên">💎 <b id="hudStV">0</b></button><button type="button" class="hudP pet" id="hudPet" title="Linh Thú 3D — bấm mở Linh Thú Thất">🐾 <b id="hudPetV">0/5</b></button><button type="button" class="hudP rb" id="hudChar" title="Nhân Vật · Thú Cưỡi · Luân Hồi Trùng Sinh">🐎 <b id="hudCharV">Hóa Thân · Kiếp 0</b></button><button type="button" class="hudP" id="hudGiftB" title="Nhập Giftcode nhận quà" style="border-color:rgba(255,190,92,.65);color:#ffe49c">🎁 <b>Code</b></button><button type="button" class="hudP landMiniB" id="hudRkB" title="Bảng Xếp Hạng">🏆</button><button type="button" class="hudP landMiniB" id="hudBakB" title="Sao lưu Đám Mây">☁</button><button type="button" class="hudP landMiniB" id="landExitB" title="Đổi Dọc / Ngang">📱</button></div><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
+<header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span id="ttlSub">Cảnh giới không giới hạn</span></div><div class="hr"><div class="hudBar" id="hudBar"><button type="button" class="hudP pwr" id="hudPwr" title="Lực chiến hiện tại — bấm mở Thông Thiên Tháp 3D">⚔ <b id="hudPwrV">0</b></button><button type="button" class="hudP st" id="hudSt" title="Tinh Thạch — bấm mở Kho Tài Nguyên">💎 <b id="hudStV">0</b></button><button type="button" class="hudP pet" id="hudPet" title="Linh Thú 3D — bấm mở Linh Thú Thất">🐾 <b id="hudPetV">0/5</b></button><button type="button" class="hudP rb" id="hudChar" title="Nhân Vật · Thú Cưỡi · Luân Hồi Trùng Sinh">🐎 <b id="hudCharV">Hóa Thân · Kiếp 0</b></button><button type="button" class="hudP" id="hudPvpB" title="Đấu Trường Solo 1 vs 1 — Tiên Giới Luận Kiếm Đài" style="border-color:rgba(255,118,142,.68);color:#ffb3c1">⚔ <b>1v1</b></button><button type="button" class="hudP" id="hudGiftB" title="Nhập Giftcode nhận quà" style="border-color:rgba(255,190,92,.65);color:#ffe49c">🎁 <b>Code</b></button><button type="button" class="hudP landMiniB" id="hudRkB" title="Bảng Xếp Hạng">🏆</button><button type="button" class="hudP landMiniB" id="hudBakB" title="Sao lưu Đám Mây">☁</button><button type="button" class="hudP landMiniB" id="landExitB" title="Đổi Dọc / Ngang">📱</button></div><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
 <div class="landBar" id="landBar"><span>📱 Chế độ <b>Màn Hình Ngang 1 trang</b> — chơi không cần cuộn!</span><button type="button" class="yes" id="landGoB">↻ Xoay Ngang</button></div>
 <main>
 <div class="left">
@@ -1079,19 +1208,20 @@ body.landForce .modal>div{max-height:90vw!important;padding:12px!important}
 <label class="chk" hidden><input type="checkbox" id="auto" checked> Tự động đột phá tiểu cảnh giới</label>
 
 <div class="gift orn" id="cult"><div class="row fhd"><span class="lbl">Chỉ số &amp; bí tịch</span><button class="fold" data-fold="cult"></button></div><div class="cultBtns"><button id="dlB" class="tkcB" title="Đạo Lộ 3 Lớp · Chọn Linh Căn, Hướng Tu, Nghề Phụ & Pháp Bảo Bản Mệnh">🧭 Đạo Lộ</button><button id="hfB" class="tkcB" title="Cầu Viện Hộ Pháp Độ Thiên Kiếp Toàn Server">⚡ Hộ Pháp<b id="hfN" hidden>0</b></button><button id="dpB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Động phủ<b id="dpN" hidden>0</b></button><button id="tkcB" class="tkcB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>Tàng Kinh Các</button></div><div class="st tv">Tu vi <b class="stat" id="tv">0</b> <span class="lbl" id="tvB"></span><span class="pg" id="tvG"><i id="tvP"></i></span><span class="lbl pgT" id="tvN"></span></div><div class="st tc">Thể chất <b class="stat" id="tc">0</b> <span class="lbl" id="tcB"></span><span class="pg" id="tcG"><i id="tcP"></i></span><span class="lbl pgT" id="tcN"></span></div><span class="lbl" id="books"></span><span class="lbl" id="frg"></span><span class="lbl" id="tq"></span></div>
-<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="cpB" class="tkcB" title="Tổ Đội Co-op 4 Người · Mở Thế Giới, Ghép Trận & Hợp Kích Phá Giáp">🤝 Co-op 4P<b id="cpN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI<i class="aiDot" id="aiDot" hidden></i></button><button id="tmB" class="tkcB" title="Thử Thách Tâm Ma AI · Đấu bản sao Hắc Hóa nhận Đạo Tâm Vô Cấu">😈 Tâm Ma</button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button><button id="khB" class="tkcB" title="Kho chứa toàn bộ tài nguyên, đan dược, tàn trang, bảo vật, trang bị &amp; linh thú">🎒 Kho tài nguyên<b id="khN">💎 0</b></button></div>
+<div class="gift orn" id="todo"><div class="row fhd"><span class="lbl">Hôm nay</span><button id="twB" class="tkcB" title="Thông Thiên Tháp 3D · đánh quái, Boss tầng 10-20-30, luyện thể & rương vàng">🗼 Leo Tháp 3D<b id="twN" hidden>0</b></button><button id="pvpB" class="tkcB" title="Đấu Trường Solo 1 vs 1 · So tài thực lực toàn server, leo hạng & đổi Công Huân">⚔ Đấu 1v1<b id="pvpN">5</b></button><button id="cpB" class="tkcB" title="Tổ Đội Co-op 4 Người · Mở Thế Giới, Ghép Trận & Hợp Kích Phá Giáp">🤝 Co-op 4P<b id="cpN" hidden>0</b></button><button id="aiB" class="tkcB" title="Khí Linh Mặc Ngọc · Quân Sư Cẩu Đạo & Tri Kỷ Nghìn Năm (riêng tư của bạn)">✨ Khí Linh AI<i class="aiDot" id="aiDot" hidden></i></button><button id="tmB" class="tkcB" title="Thử Thách Tâm Ma AI · Đấu bản sao Hắc Hóa nhận Đạo Tâm Vô Cấu">😈 Tâm Ma</button><button id="bagB" class="tkcB" title="Túi đan · luyện đan ở Động phủ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v4L6 13a6 6 0 1 0 12 0l-4-6V3"/></svg>Túi đan<b id="bagN">0</b></button><button id="tcbB" class="tkcB" title="Thiên Cơ Bàn · quay bằng Thiên cơ lệnh và Thiên cơ phù nhận từ Đăng nhập">☸ Thiên Cơ Bàn<b id="tcbN">0</b></button><button id="khB" class="tkcB" title="Kho chứa toàn bộ tài nguyên, đan dược, tàn trang, bảo vật, trang bị &amp; linh thú">🎒 Kho tài nguyên<b id="khN">💎 0</b></button></div>
 <div class="tdR" id="stkR"><span class="lbl">Chuỗi đăng nhập</span><span class="dots" id="stkD" aria-hidden="true"></span><span id="stkT"></span></div>
 <div class="tdR" id="tskR"><span class="lbl">Nhiệm vụ đạo lữ</span><span id="tskT"></span></div>
 <div class="tdR" id="trR" hidden><span class="lbl">Trận pháp</span><span id="trT"></span><button class="tkcB" id="trGo" type="button">Bày trận</button></div></div>
 
 </section>
 </main>
-<section class="chatW" aria-label="Truyền âm"><div class="gift orn" id="chat"><div class="row fhd"><span class="lbl">Truyền âm <i class="chInfo" tabindex="0" title="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ." aria-label="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ.">ⓘ</i></span><span class="chTabs"><button type="button" class="chT on" id="chTR" aria-pressed="true">Phòng chung</button><button type="button" class="chT" id="chTP" aria-pressed="false">Tin riêng</button></span><button class="fold" data-fold="chat"></button></div><ul class="chL" id="chL" aria-live="polite" aria-label="Tin nhắn giữa các đạo hữu"></ul><p class="lbl" id="chS" role="status"></p><div class="stS" id="stS" hidden aria-label="Gợi ý sticker"></div><div class="stP" id="stP" hidden aria-label="Bảng sticker"></div><form class="chF" id="chF"><input id="chI" maxlength="200" placeholder="Nhắn cho các đạo hữu…" autocomplete="off" disabled aria-label="Nội dung tin nhắn"><button type="button" class="stB" id="stB" disabled aria-label="Mở bảng sticker" aria-expanded="false" title="Sticker tu tiên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button id="chB" disabled>Gửi</button></form></div></section>
+<section class="chatW" aria-label="Truyền âm"><div class="gift orn" id="chat"><div class="row fhd"><span class="lbl">Truyền âm <i class="chInfo" tabindex="0" title="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ." aria-label="Tin nhắn hiện đạo hiệu nhân vật và cảnh giới của bạn, không hiện tên tài khoản. Bấm vào tên một đạo hữu để nhắn riêng. Tin riêng được mã hóa đầu-cuối: chỉ hai người đọc được, kể cả chủ game cũng không. Khóa nằm trong trình duyệt và trong mã sao lưu; đổi máy mà không có mã sao lưu thì không mở lại được tin riêng cũ.">ⓘ</i></span><span class="chTabs"><button type="button" class="chT on" id="chTR" aria-pressed="true">Phòng chung</button><button type="button" class="chT" id="chTP" aria-pressed="false">Tin riêng</button></span><button class="fold" data-fold="chat"></button><button type="button" class="chatCloseB" id="chatCloseB" aria-label="Đóng Truyền âm">✕</button></div><ul class="chL" id="chL" aria-live="polite" aria-label="Tin nhắn giữa các đạo hữu"></ul><p class="lbl" id="chS" role="status"></p><div class="stS" id="stS" hidden aria-label="Gợi ý sticker"></div><div class="stP" id="stP" hidden aria-label="Bảng sticker"></div><form class="chF" id="chF"><input id="chI" maxlength="200" placeholder="Nhắn cho các đạo hữu…" autocomplete="off" disabled aria-label="Nội dung tin nhắn"><button type="button" class="stB" id="stB" disabled aria-label="Mở bảng sticker" aria-expanded="false" title="Sticker tu tiên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button id="chB" disabled>Gửi</button></form></div></section>
 <footer><span class="ftx">Tự bế quan · <span id="cloudS">🛡️ Bảo mật Auth JWT + Server Anti-Cheat</span></span><button id="rkB" title="Bảng Xếp Hạng Thiên Kiêu">🏆 Xếp hạng</button><button id="sfxB" title="Bật / Tắt âm thanh tu tiên">🔊</button><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
 <nav id="mobDock" aria-label="Điều hướng nhanh">
   <button type="button" class="dkB on" id="dkHomeB"><span class="ic2">🧘</span><span>Tu Luyện</span></button>
   <button type="button" class="dkB" id="dkDpB"><span class="ic2">🏠</span><span>Động Phủ</span><b class="dkDot" id="dkDpN" hidden>0</b></button>
   <button type="button" class="dkB mid" id="dkTwB"><span class="ic2">🗼</span><span>Tháp 3D</span><b class="dkDot" id="dkTwN" hidden>0</b></button>
+  <button type="button" class="dkB pvp dkChatB" id="dkPvpB"><span class="ic2">⚔</span><span>Đấu 1v1</span><b class="dkDot" id="dkPvpN">5</b></button>
   <button type="button" class="dkB" id="dkCpB"><span class="ic2">🤝</span><span>Co-op 4P</span><b class="dkDot" id="dkCpN" hidden>0</b></button>
   <button type="button" class="dkB" id="dkKhB"><span class="ic2">🎒</span><span>Kho Đồ</span></button>
   <button type="button" class="dkB dkChatB" id="dkChB"><span class="ic2">🎭</span><span>Hóa Thân</span></button>
@@ -1461,6 +1591,66 @@ body.landForce .modal>div{max-height:90vw!important;padding:12px!important}
 <div class="khSec"><span>📜 Giftcode đã sử dụng trên tài khoản này</span></div>
 <div id="gcUsed" class="lbl" style="margin-bottom:8px">Chưa sử dụng mã nào.</div>
 <div style="text-align:center;margin-top:8px"><button id="gcX" type="button">Đóng</button></div>
+</div></div>
+<!-- Đấu Trường Solo 1 vs 1 · Tiên Giới Luận Kiếm Đài -->
+<div class="modal" id="pvpM" hidden><div role="dialog" aria-modal="true" aria-labelledby="pvpH" class="pvpD">
+<button type="button" class="mClose" data-close="pvpX" aria-label="Đóng">✕</button>
+<div class="twHead"><h2 id="pvpH">⚔️ Đấu Trường Solo 1 vs 1 <span class="twTag" id="pvpTierTag">Kiếm Khách</span></h2></div>
+<div class="twTabs" id="pvpTabs" role="tablist">
+  <button type="button" class="on" data-pvptab="match" role="tab">⚔️ Khiêu Chiến</button>
+  <button type="button" data-pvptab="arena" role="tab">🏟️ Lôi Đài 3D</button>
+  <button type="button" data-pvptab="shop" role="tab">🏅 Công Huân &amp; Lịch Sử</button>
+</div>
+<div id="pvpPaneMatch">
+  <div class="pvpMeCard">
+    <div class="pvpMeInfo">
+      <b id="pvpMeTier">⚔ Phàm Nhân Đệ Tử · 1000 Điểm</b>
+      <small id="pvpMeSub">Thắng 0 · Thua 0 · Chuỗi thắng 0 · Lực chiến ⚔ 0</small>
+    </div>
+    <div class="pvpStatPills">
+      <span class="pvpPill jade" id="pvpTickP">🎫 5/5 lượt</span>
+      <span class="pvpPill" id="pvpHonP">🏅 0 Công Huân</span>
+    </div>
+  </div>
+  <div class="twSub"><span>Đối thủ ngang tầm (Người chơi BXH &amp; Thiên Kiêu)</span><button type="button" id="pvpRefB" style="min-height:28px;padding:2px 10px;font-size:11.5px">🔄 Đổi đối thủ</button></div>
+  <div class="pvpList" id="pvpList"></div>
+</div>
+<div id="pvpPaneArena" hidden>
+  <div class="pvpVsBar">
+    <div class="pvpSide l">
+      <b id="pvpLName">Đạo Hữu</b>
+      <small id="pvpLSub">HP 0/0 · Pháp 0/100</small>
+      <div class="pvpHpTrk"><i id="pvpLHp" style="width:100%"></i></div>
+      <div class="pvpMpTrk"><i id="pvpLMp" style="width:50%"></i></div>
+    </div>
+    <div class="pvpVsMid"><b>VS</b><span id="pvpTimer">60s</span></div>
+    <div class="pvpSide r">
+      <b id="pvpRName">Đối Thủ</b>
+      <small id="pvpRSub">HP 0/0 · Pháp 0/100</small>
+      <div class="pvpHpTrk"><i id="pvpRHp" style="width:100%"></i></div>
+      <div class="pvpMpTrk"><i id="pvpRMp" style="width:50%"></i></div>
+    </div>
+  </div>
+  <div class="pvpCvW"><canvas id="pvpCv"></canvas><div class="twOvl" id="pvpOvl" hidden></div></div>
+  <div class="pvpSkBar">
+    <button type="button" class="pvpSk" id="pvpSk0"><b>⚡ Kiếm Khí Trảm</b><small>15 Pháp · 185%</small><span class="pvpCd" id="pvpCd0" hidden></span></button>
+    <button type="button" class="pvpSk" id="pvpSk1"><b>🔥 Thiên Hỏa Lôi</b><small>30 Pháp · 260%</small><span class="pvpCd" id="pvpCd1" hidden></span></button>
+    <button type="button" class="pvpSk def" id="pvpSk2"><b>🛡 Hộ Thân Phá Chiêu</b><small>25 Pháp · Khiên+Choáng</small><span class="pvpCd" id="pvpCd2" hidden></span></button>
+    <button type="button" class="pvpSk ult" id="pvpSk3"><b id="pvpUltN">🌟 Tuyệt Kỹ Bản Mệnh</b><small>50 Pháp · 380%</small><span class="pvpCd" id="pvpCd3" hidden></span></button>
+    <button type="button" class="pvpAutoB on" id="pvpAutoB">🤖<span>Tự Động</span></button>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;gap:8px">
+    <span class="lbl" id="pvpTipTxt">Mẹo: Khi đối thủ tụ chiêu đỏ, bấm 🛡 Hộ Thân Phá Chiêu để cắt chiêu &amp; làm choáng!</span>
+    <button type="button" id="pvpRetB" style="min-height:28px;padding:2px 10px;font-size:11.5px;flex:none">← Về Danh Sách</button>
+  </div>
+</div>
+<div id="pvpPaneShop" hidden>
+  <div class="twSub"><span>🏅 Tiệm Đổi Công Huân Luận Kiếm</span><span class="twPityTag" id="pvpShopHon">🏅 0 Công Huân</span></div>
+  <div class="pvpShopG" id="pvpShopG"></div>
+  <div class="khSec"><span>📜 Lịch Sử 6 Trận Solo Gần Nhất</span></div>
+  <div class="pvpLog" id="pvpLog"></div>
+</div>
+<div style="text-align:center;margin-top:10px"><button id="pvpX" type="button">Đóng</button></div>
 </div></div>
 
 <script>
@@ -5637,6 +5827,7 @@ function uiHudSync(){
   if($('dkDpN')){$('dkDpN').hidden=!dpCnt;if(dpCnt)$('dkDpN').textContent=dpCnt}
   if($('dkTwN')){$('dkTwN').hidden=!twCnt;if(twCnt)$('dkTwN').textContent=twCnt}
   if($('dkCpN')){$('dkCpN').hidden=!cpCnt;if(cpCnt)$('dkCpN').textContent=cpCnt}
+  if(typeof pvpBadgeSync==='function')pvpBadgeSync();
   if(typeof chHeroSync==='function')chHeroSync();
   if(typeof afkDraw==='function')afkDraw();
 }
@@ -6003,6 +6194,469 @@ $('gcX').addEventListener('click',()=>{$('gcM').hidden=true});
 $('gcF').addEventListener('submit',e=>{e.preventDefault();gcRedeem()});
 
 $('chMX').addEventListener('click',()=>{$('chM').hidden=true});
+// ── ĐẤU TRƯỜNG SOLO 1 VS 1 · TIÊN GIỚI LUẬN KIẾM ĐÀI (3D 60FPS · PHÀM NHÂN TU TIÊN STYLE) ──
+const PVP_TIERS=[
+  {elo:0,n:'⚔ Phàm Nhân Đệ Tử',c:'#b7c8e8'},
+  {elo:1100,n:'🗡 Trúc Cơ Kiếm Khách',c:'#8cf2c2'},
+  {elo:1250,n:'🔥 Kết Đan Cao Thủ',c:'#7cdbff'},
+  {elo:1450,n:'⚡ Nguyên Anh Thiên Kiêu',c:'#d8a6ff'},
+  {elo:1700,n:'👑 Hóa Thần Kiếm Tôn',c:'#ffd875'},
+  {elo:2000,n:'🌟 Tiên Đế Vô Song',c:'#ff8c78'}
+];
+const PVP_BOTS=[
+  {name:'Hàn Lập · Phàm Nhân',path:'Kiếm Tu',root:'Mộc',img:'nhan-vat.jpg',aura:'#6ff0b8',elo:1020,mult:0.86,title:'Thanh Trúc Phong Vân Kiếm'},
+  {name:'Nam Cung Uyển',path:'Phật Tu',root:'Thủy',img:'nhan-vat.jpg',aura:'#79d8ff',elo:1080,mult:0.93,title:'Tố Nữ Luân Hồi Công'},
+  {name:'Lệ Phi Vũ',path:'Thể Tu',root:'Hỏa',img:'nv-kiem-ton.jpg',aura:'#ff8b66',elo:1140,mult:0.98,title:'Bất Diệt Kim Thân'},
+  {name:'Thanh Nguyên Kiếm Tôn',path:'Kiếm Tu',root:'Lôi',img:'nv-kiem-ton.jpg',aura:'#b996ff',elo:1240,mult:1.05,title:'Cửu Tiêu Lôi Kiếm'},
+  {name:'Huyết Ma Lão Tổ',path:'Ma Tu',root:'Hỏa',img:'nv-tien-de.jpg',aura:'#ff5e84',elo:1360,mult:1.12,title:'Huyết Sát Ma Trảm'},
+  {name:'Mặc Phụng Vũ',path:'Cổ Tu',root:'Băng',img:'nhan-vat.jpg',aura:'#9ce8ff',elo:1180,mult:1.00,title:'Hàn Băng Cổ Trận'},
+  {name:'Thái Hư Đạo Quân',path:'Song Tu',root:'Không Gian',img:'nv-tien-de.jpg',aura:'#ffe07d',elo:1520,mult:1.18,title:'Thái Hư Kiếm Ý'},
+  {name:'Vạn Kiếm Tiên Đế',path:'Kiếm Tu',root:'Kim',img:'nv-tien-de.jpg',aura:'#ffd466',elo:1750,mult:1.25,title:'Vạn Kiếm Quy Tông'}
+];
+const PVP_ULTS={
+  kiem:'🌟 Vạn Kiếm Quy Tông',the:'🌟 Bất Diệt Thần Quyền',phat:'🌟 Vạn Phật Triều Tông',
+  ma:'🌟 Huyết Ma Trảm Thiên',co:'🌟 Vạn Cổ Phệ Hồn',song:'🌟 Âm Dương Hợp Kích'
+};
+const PVP_SHOP=[
+  {id:'stone',n:'💎 Túi Tinh Thạch (+220 💎)',d:'Bổ sung Tinh Thạch cường hóa & thuần hóa Thú Cưỡi.',cost:40,lim:5,fn:()=>{twOf().stones+=220;return'+220 💎 Tinh Thạch'}},
+  {id:'frag',n:'📜 Tàn Trang Bí Tịch (×3)',d:'Ghép mở Bí Tịch & Thần Thông mới trong Tàng Kinh Các.',cost:55,lim:3,fn:()=>{for(let i=0;i<3;i++)tcFrag();return'+3 Tàn Trang Bí Tịch'}},
+  {id:'prot',n:'🔰 Hộ Thạch Cường Hóa (×1)',d:'Bảo vệ cấp cường hóa +11 trở lên không bị tụt.',cost:65,lim:3,fn:()=>{twOf().prot++;return'+1 🔰 Hộ Thạch'}},
+  {id:'pill',n:'💊 Đan Dược Tam Phẩm (×1)',d:'Nhận ngay 1 viên Đan Dược Tam Phẩm vào Túi Đan.',cost:70,lim:3,fn:()=>{tcPill(3);return'+1 Đan Tam Phẩm'}},
+  {id:'tcl',n:'☸ Thiên Cơ Lệnh (×1)',d:'Dùng quay Thiên Cơ Bàn săn Bảo Vật vĩnh viễn.',cost:90,lim:2,fn:()=>{const T=tcOf();if(T.l<99)T.l++;return'+1 ☸ Thiên Cơ Lệnh'}},
+  {id:'pity',n:'🥚 Mảnh Trứng Linh Thú (+2 Cơ Duyên)',d:'Tăng +2 điểm Cơ Duyên 0/15 (chạm 15 chắc chắn nổ Linh Thú).',cost:120,lim:2,fn:()=>{const W=twOf();W.petPity=Math.min(TW_PITY_MAX-1,(W.petPity||0)+2);return'+2 Cơ Duyên Linh Thú ('+W.petPity+'/'+TW_PITY_MAX+')'}}
+];
+let pvpTab='match',pvpOpps=[],pvpBattle=null,pvpRaf=0,pvpLastT=0,pvpAuto=true,pvpRealCache=[];
+function pvpOf(){
+  const W=twOf(),day=twVnDay();
+  if(!W.pvp||typeof W.pvp!=='object')W.pvp={elo:1000,w:0,l:0,st:0,hon:0,day,left:5,shop:{},log:[]};
+  const P=W.pvp;
+  if(P.day!==day){P.day=day;P.left=5;P.shop={}}
+  if(!P.shop)P.shop={};
+  if(!Array.isArray(P.log))P.log=[];
+  return P;
+}
+function pvpTierOf(elo){
+  let cur=PVP_TIERS[0];
+  for(const t of PVP_TIERS)if(elo>=t.elo)cur=t;
+  return cur;
+}
+function pvpBadgeSync(){
+  const P=pvpOf();
+  if($('pvpN')){$('pvpN').textContent=P.left;$('pvpN').hidden=P.left<=0}
+  if($('dkPvpN')){$('dkPvpN').textContent=P.left;$('dkPvpN').hidden=P.left<=0}
+}
+async function pvpFetchReal(){
+  if(!sbMode)return;
+  try{
+    const rows=await sbReq('tstd_rank?select=uid,name,stage,best_floor,body_lv,power&order=power.desc&limit=24');
+    if(Array.isArray(rows))pvpRealCache=rows.filter(r=>r&&r.uid&&r.uid!==S.id&&r.power>0);
+  }catch(e){}
+}
+function pvpRollOpps(){
+  const st=twStats(),P=pvpOf();
+  const myPow=Math.max(120,st.power);
+  const picks=[];
+  // Pull up to 2 real online players from Supabase tstd_rank near player's power
+  if(pvpRealCache.length){
+    const sorted=[...pvpRealCache].sort((a,b)=>Math.abs((a.power||0)-myPow)-Math.abs((b.power||0)-myPow));
+    const pool=sorted.slice(0,Math.min(6,sorted.length)).sort(()=>Math.random()-0.5).slice(0,2);
+    pool.forEach(r=>{
+      const ratio=Math.max(0.75,Math.min(1.28,(r.power||myPow)/myPow));
+      const atk=Math.max(18,Math.round(st.atk*ratio));
+      const hp=Math.max(160,Math.round(st.hp*ratio*1.05));
+      const elo=Math.max(980,Math.round(P.elo+(ratio-1)*260+(Math.random()*60-30)));
+      const imgs=['nhan-vat.jpg','nv-kiem-ton.jpg','nv-tien-de.jpg'];
+      const stIdx=Math.max(0,Math.min(120,r.stage||0));
+      picks.push({
+        id:'u_'+r.uid,real:true,name:String(r.name||'Đạo Hữu Ẩn Danh').slice(0,18),
+        realm:stg(stIdx).n,path:'Đạo Hữu Online',root:'Tháp T'+(r.best_floor||1),
+        img:imgs[stIdx>=30?2:stIdx>=10?1:0],aura:'#7ef2d4',
+        atk,hp,crit:Math.min(55,14+Math.floor((r.body_lv||1)/3)),
+        power:Math.round(atk*5+hp*0.6),elo,ult:'🌟 Bản Mệnh Đạo Pháp'
+      });
+    });
+  }
+  // Fill remaining slots up to 3 opponents with Xianxia Thiên Kiêu bots scaled smoothly to player
+  const mults=[0.88,1.02,1.16];
+  const shuffled=[...PVP_BOTS].sort(()=>Math.random()-0.5);
+  let bi=0;
+  while(picks.length<3&&bi<shuffled.length){
+    const b=shuffled[bi++];
+    const m=mults[picks.length]*(0.95+Math.random()*0.1);
+    const atk=Math.max(16,Math.round(st.atk*m));
+    const hp=Math.max(150,Math.round(st.hp*m*1.04));
+    const elo=Math.max(960,Math.round(P.elo+(m-1)*240+(Math.random()*40-20)));
+    const sStage=Math.max(0,S.s+(m>1.08?2:m<0.94?-1:0));
+    picks.push({
+      id:'b_'+bi+'_'+Date.now(),real:false,name:b.name,realm:stg(sStage).n,
+      path:b.path,root:b.root,img:b.img,aura:b.aura,
+      atk,hp,crit:15+Math.round(m*10),power:Math.round(atk*5+hp*0.6),elo,ult:'🌟 '+b.title
+    });
+  }
+  pvpOpps=picks;
+}
+function pvpSetTab(tab){
+  pvpTab=tab;
+  $('pvpTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.pvptab===tab));
+  $('pvpPaneMatch').hidden=tab!=='match';
+  $('pvpPaneArena').hidden=tab!=='arena';
+  $('pvpPaneShop').hidden=tab!=='shop';
+  if(tab!=='arena'&&pvpRaf){cancelAnimationFrame(pvpRaf);pvpRaf=0}
+  pvpDraw();
+}
+function pvpDraw(){
+  const P=pvpOf(),st=twStats(),tr=pvpTierOf(P.elo);
+  if($('pvpTierTag')){$('pvpTierTag').textContent=tr.n;$('pvpTierTag').style.color=tr.c}
+  if($('pvpMeTier'))$('pvpMeTier').textContent=tr.n+' · '+P.elo+' Điểm Luận Kiếm';
+  if($('pvpMeSub'))$('pvpMeSub').textContent='Thắng '+P.w+' · Thua '+P.l+' · Chuỗi thắng '+P.st+' · Lực chiến ⚔ '+twFmt(st.power);
+  if($('pvpTickP'))$('pvpTickP').textContent='🎫 '+P.left+'/5 lượt hôm nay';
+  if($('pvpHonP'))$('pvpHonP').textContent='🏅 '+twFmt(P.hon)+' Công Huân';
+  // Match list
+  const list=$('pvpList');
+  if(list&&pvpTab==='match'){
+    if(!pvpOpps.length)pvpRollOpps();
+    list.textContent='';
+    pvpOpps.forEach(op=>{
+      const d=document.createElement('div');d.className='pvpOpp';
+      const rwSt=Math.round((45+Math.max(1,twOf().best)*10+S.s*8)*(op.power>=st.power?1.2:1));
+      d.innerHTML='<img src="'+op.img+'" alt="'+esc(op.name)+'"><div class="pvpOppI"><b>'+esc(op.name)+(op.real?' <span style="color:#7ef2a6;font-size:10px">[Online]</span>':'')+'</b><small>'+esc(op.realm)+' · '+esc(op.path)+' ('+esc(op.root)+')</small><small style="color:#ffd878">Thắng: +30 🏅 · +'+twFmt(rwSt)+' 💎 · +EXP · +ELO</small></div><div class="pvpOppR"><span>⚔ '+twFmt(op.power)+'</span></div>';
+      const bt=document.createElement('button');bt.type='button';bt.className=P.left>0?'yes':'';
+      bt.disabled=P.left<=0;bt.textContent=P.left>0?'⚔ Khiêu Chiến':'Hết lượt';
+      bt.onclick=()=>pvpStart(op,rwSt);
+      d.querySelector('.pvpOppR').append(bt);
+      list.append(d);
+    });
+  }
+  // Honor shop & history
+  if(pvpTab==='shop'){
+    if($('pvpShopHon'))$('pvpShopHon').textContent='🏅 '+twFmt(P.hon)+' Công Huân';
+    const sg=$('pvpShopG');
+    if(sg){
+      sg.textContent='';
+      PVP_SHOP.forEach(it=>{
+        const bought=P.shop[it.id]||0,left=Math.max(0,it.lim-bought);
+        const d=document.createElement('div');d.className='pvpShopI';
+        d.innerHTML='<b>'+it.n+'</b><small>'+it.d+' (Còn '+left+'/'+it.lim+' hôm nay)</small>';
+        const b=document.createElement('button');b.type='button';
+        b.className=(left>0&&P.hon>=it.cost)?'yes':'';b.disabled=left<=0||P.hon<it.cost;
+        b.textContent=left<=0?'✓ Đã mua hết hôm nay':('Đổi · '+it.cost+' 🏅');
+        b.onclick=()=>{
+          if(left<=0||P.hon<it.cost)return;
+          P.hon-=it.cost;P.shop[it.id]=bought+1;
+          const got=it.fn();twSfx('chest');
+          toast('🏅 Đổi Công Huân thành công: '+got+'!');
+          save();render();pvpDraw();
+        };
+        d.append(b);sg.append(d);
+      });
+    }
+    const lg=$('pvpLog');
+    if(lg){
+      lg.textContent='';
+      if(!P.log.length){lg.innerHTML='<p class="lbl">Chưa có trận luận kiếm nào. Hãy khiêu chiến đối thủ đầu tiên!</p>'}
+      else P.log.slice(0,6).forEach(x=>{
+        const r=document.createElement('div');r.className='pvpLogI '+(x.win?'win':'lose');
+        r.innerHTML='<span>'+(x.win?'🏆 Thắng ':'💀 Thua ')+'<b>'+esc(x.opp)+'</b></span><span style="color:'+(x.win?'#8bf7b8':'#ff9bb0')+';font-weight:700">'+(x.de>=0?'+':'')+x.de+' điểm · +'+x.hon+' 🏅</span>';
+        lg.append(r);
+      });
+    }
+  }
+  pvpBadgeSync();
+}
+function pvpStart(op,rwSt){
+  const P=pvpOf();
+  if(P.left<=0){toast('Bạn đã hết 5 lượt Solo 1v1 hôm nay (reset 7:00 sáng VN)!');return}
+  P.left--;save();
+  const st=twStats(),B=typeof bdOf==='function'?bdOf():{path:'kiem'};
+  const myMaxHp=Math.max(220,Math.round(st.hp*2.2)),opMaxHp=Math.max(220,Math.round(op.hp*2.2));
+  const ultN=PVP_ULTS[B.path]||'🌟 Tuyệt Kỹ Bản Mệnh';
+  if($('pvpUltN'))$('pvpUltN').textContent=ultN;
+  pvpBattle={
+    op,rwSt,ultN,t:60,over:false,shake:0,
+    me:{name:S.name||'Tu Sĩ',hp:myMaxHp,maxHp:myMaxHp,mp:45,sh:0,atk:st.atk,crit:st.crit,cd:[0,0,0,0],atkT:0.8,stun:0,lung:0,flash:0},
+    en:{name:op.name,hp:opMaxHp,maxHp:opMaxHp,mp:40,sh:0,atk:op.atk,crit:op.crit,atkT:1.0,skT:3.5,cast:0,stun:0,lung:0,flash:0},
+    fx:[],nums:[],petAng:0
+  };
+  $('pvpOvl').hidden=true;
+  if($('pvpLName'))$('pvpLName').textContent=pvpBattle.me.name;
+  if($('pvpRName'))$('pvpRName').textContent=op.name;
+  pvpSetTab('arena');
+  pvpSyncBars();
+  pvpLastT=performance.now();
+  if(pvpRaf)cancelAnimationFrame(pvpRaf);
+  pvpRaf=requestAnimationFrame(pvpLoop);
+}
+function pvpHit(side,rawDmg,isCrit,lbl,col){
+  const b=pvpBattle;if(!b||b.over)return;
+  const tgt=side==='en'?b.en:b.me;
+  let d=Math.max(1,Math.round(rawDmg));
+  if(tgt.sh>0){
+    const abs=Math.min(tgt.sh,d);tgt.sh-=abs;d-=abs;
+  }
+  tgt.hp=Math.max(0,tgt.hp-d);tgt.flash=0.22;
+  const x=side==='en'?0.72:0.28,y=0.42+(Math.random()*0.08-0.04);
+  b.nums.push({x,y,t:1,txt:(lbl?lbl+' ':'')+'-'+twFmt(d)+(isCrit?'!':''),c:col||(isCrit?'#ffe066':'#ffffff'),big:!!isCrit||!!lbl});
+  if(tgt.hp<=0)pvpFinish(side==='en');
+}
+function pvpCast(idx){
+  const b=pvpBattle;if(!b||b.over||b.me.stun>0)return;
+  const costs=[15,30,25,50],cds=[3,6,8,12];
+  if(b.me.cd[idx]>0||b.me.mp<costs[idx])return;
+  b.me.mp-=costs[idx];b.me.cd[idx]=cds[idx];b.me.lung=0.28;
+  const cr=Math.random()*100<(b.me.crit+(idx===1?25:0));
+  const cm=cr?1.65:1;
+  if(idx===0){
+    b.fx.push({tp:'slash',from:'me',t:0.45,c:'#7ef7ff'});twSfx('hit');
+    pvpHit('en',b.me.atk*1.85*cm,cr,'⚡','#7ef7ff');
+  }else if(idx===1){
+    b.fx.push({tp:'orb',from:'me',t:0.55,c:'#ff9848'});b.shake=6;twSfx('crit');
+    pvpHit('en',b.me.atk*2.6*cm,cr,'🔥','#ffae5c');
+  }else if(idx===2){
+    const shAdd=Math.round(b.me.maxHp*0.28),heal=Math.round(b.me.maxHp*0.12);
+    b.me.sh=Math.min(b.me.maxHp*0.5,b.me.sh+shAdd);
+    b.me.hp=Math.min(b.me.maxHp,b.me.hp+heal);
+    b.fx.push({tp:'shield',from:'me',t:0.65,c:'#70e8ff'});twSfx('enh_ok');
+    b.nums.push({x:0.28,y:0.36,t:1,txt:'🛡 +'+twFmt(heal)+' HP',c:'#8cf7bd',big:true});
+    if(b.en.cast>0){
+      b.en.cast=0;b.en.stun=2.0;b.shake=8;
+      b.nums.push({x:0.72,y:0.3,t:1.2,txt:'💥 PHÁ CHIÊU · CHOÁNG!',c:'#ffe270',big:true});
+      pvpHit('en',b.me.atk*1.4,true,'Phản kích','#ffe270');
+    }
+  }else{
+    b.fx.push({tp:'ult',from:'me',t:0.75,c:'#ffd866'});b.shake=12;twSfx('crit');
+    pvpHit('en',b.me.atk*3.8*cm,true,b.ultN.split(' ')[0],'#ffe066');
+  }
+  pvpSyncBars();
+}
+function pvpSyncBars(){
+  const b=pvpBattle;if(!b)return;
+  if($('pvpLHp'))$('pvpLHp').style.width=(100*b.me.hp/b.me.maxHp).toFixed(1)+'%';
+  if($('pvpLMp'))$('pvpLMp').style.width=Math.min(100,b.me.mp).toFixed(1)+'%';
+  if($('pvpLSub'))$('pvpLSub').textContent='Mệnh '+twFmt(b.me.hp)+'/'+twFmt(b.me.maxHp)+(b.me.sh>0?' (+'+twFmt(b.me.sh)+'🛡)':'')+' · Pháp '+Math.floor(b.me.mp);
+  if($('pvpRHp'))$('pvpRHp').style.width=(100*b.en.hp/b.en.maxHp).toFixed(1)+'%';
+  if($('pvpRMp'))$('pvpRMp').style.width=Math.min(100,b.en.mp).toFixed(1)+'%';
+  if($('pvpRSub'))$('pvpRSub').textContent='Mệnh '+twFmt(b.en.hp)+'/'+twFmt(b.en.maxHp)+(b.en.stun>0?' · 💫 Choáng':'')+' · Pháp '+Math.floor(b.en.mp);
+  if($('pvpTimer'))$('pvpTimer').textContent=Math.ceil(Math.max(0,b.t))+'s';
+  const costs=[15,30,25,50];
+  for(let i=0;i<4;i++){
+    const bt=$('pvpSk'+i),cd=$('pvpCd'+i);
+    if(bt)bt.disabled=b.over||b.me.cd[i]>0||b.me.mp<costs[i]||b.me.stun>0;
+    if(cd){cd.hidden=b.me.cd[i]<=0;if(b.me.cd[i]>0)cd.textContent=b.me.cd[i].toFixed(1)+'s'}
+  }
+}
+function pvpFinish(win){
+  const b=pvpBattle;if(!b||b.over)return;
+  b.over=true;
+  const P=pvpOf(),W=twOf();
+  let de=0,hon=0,stGain=0,expGain=0,extra='';
+  if(win){
+    P.w++;P.st++;
+    de=Math.min(40,24+Math.min(10,P.st*2)+(b.op.elo>P.elo?6:0));
+    P.elo+=de;hon=30+(P.st>=3?8:0);P.hon+=hon;
+    stGain=b.rwSt;W.stones+=stGain;
+    expGain=Math.round((85+S.s*18+Math.max(1,W.best)*16)*(typeof gcExpMult==='function'?gcExpMult():1));
+    twGainBodyExp(expGain);
+    if(Math.random()<0.18){tcFrag();extra=' · 📜 +1 Tàn Trang'}
+    if(typeof tlHit==='function')tlHit('tower');
+    twSfx('chest');
+  }else{
+    P.l++;P.st=0;
+    const prev=P.elo;P.elo=Math.max(1000,P.elo-12);de=P.elo-prev;
+    hon=10;P.hon+=hon;stGain=Math.round(b.rwSt*0.4);W.stones+=stGain;
+    twSfx('fail');
+  }
+  P.log.unshift({win,opp:b.op.name,de,hon,ts:Date.now()});
+  if(P.log.length>12)P.log.length=12;
+  pvpRollOpps();
+  save();render();pvpBadgeSync();
+  const ov=$('pvpOvl');
+  if(ov){
+    ov.hidden=false;
+    ov.innerHTML='<div style="text-align:center;padding:12px 16px;border-radius:14px;background:rgba(12,9,24,.94);border:1.5px solid '+(win?'#f0cf7d':'#ff6b84')+';max-width:92%"><b style="display:block;font-size:18px;color:'+(win?'#ffe28a':'#ff8fa4')+';margin-bottom:4px">'+(win?'🏆 CHIẾN THẮNG LÔI ĐÀI!':'💀 THẤT BẠI ĐÁNG TIẾC')+'</b><div style="font-size:12.5px;color:#efe8ff;margin-bottom:8px">'+(de>=0?'+':'')+de+' Điểm Luận Kiếm (Hiện tại: '+P.elo+')<br>+'+hon+' 🏅 Công Huân · +'+twFmt(stGain)+' 💎'+(expGain?' · +'+twFmt(expGain)+' EXP':'')+extra+'</div><button type="button" class="yes" id="pvpDoneB" style="min-height:34px;padding:4px 16px;font-weight:700">Tiếp tục</button></div>';
+    $('pvpDoneB').onclick=()=>{ov.hidden=true;pvpSetTab('match')};
+  }
+  pvpSyncBars();
+}
+function pvpDrawCanvas(b,now){
+  const cv=$('pvpCv');if(!cv)return;
+  const w=cv.clientWidth||560,h=cv.clientHeight||280;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const g=cv.getContext('2d');
+  g.save();
+  if(b.shake>0){g.translate((Math.random()-.5)*b.shake,(Math.random()-.5)*b.shake)}
+  // Celestial Cloud Arena background (inspired by Phàm Nhân Tu Tiên)
+  const bg=g.createLinearGradient(0,0,0,h);
+  bg.addColorStop(0,'#17223e');bg.addColorStop(0.55,'#11132b');bg.addColorStop(1,'#090714');
+  g.fillStyle=bg;g.fillRect(0,0,w,h);
+  // Glowing golden celestial sun / rift at top center
+  const sun=g.createRadialGradient(w*0.5,h*0.18,6,w*0.5,h*0.18,w*0.42);
+  sun.addColorStop(0,'rgba(255,228,148,.32)');sun.addColorStop(0.5,'rgba(98,178,255,.12)');sun.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=sun;g.fillRect(0,0,w,h);
+  // 3D Perspective Arena Platform + rotating Bagua Ring
+  const py=h*0.74,rx=w*0.42,ry=h*0.18;
+  g.save();g.translate(w*0.5,py);
+  const pl=g.createRadialGradient(0,0,10,0,0,rx);
+  pl.addColorStop(0,'rgba(72,112,165,.36)');pl.addColorStop(0.75,'rgba(36,28,68,.7)');pl.addColorStop(1,'rgba(240,207,125,.5)');
+  g.fillStyle=pl;g.beginPath();g.ellipse(0,0,rx,ry,0,0,Math.PI*2);g.fill();
+  g.strokeStyle='rgba(240,207,125,.58)';g.lineWidth=2;g.stroke();
+  // Inner rotating sacred ring
+  g.scale(1,ry/rx);g.rotate(now*0.0005);
+  g.strokeStyle='rgba(124,232,255,.35)';g.lineWidth=1.5;g.setLineDash([10,8]);
+  g.beginPath();g.arc(0,0,rx*0.64,0,Math.PI*2);g.stroke();g.setLineDash([]);
+  g.restore();
+  // Fighter positions
+  const lx=w*0.26+Math.sin(b.me.lung*Math.PI)*w*0.12;
+  const rxPos=w*0.74-Math.sin(b.en.lung*Math.PI)*w*0.12;
+  const fy=py-ry*0.15;
+  const drawFighter=(x,y,flip,aura,isMe,stun,cast,sh,flash)=>{
+    g.save();g.translate(x,y);
+    // Ground aura
+    const ag=g.createRadialGradient(0,12,4,0,12,44);
+    ag.addColorStop(0,aura);ag.addColorStop(1,'rgba(0,0,0,0)');
+    g.globalAlpha=0.38;g.fillStyle=ag;g.beginPath();g.ellipse(0,12,44,14,0,0,Math.PI*2);g.fill();
+    g.globalAlpha=1;
+    // Telegraph warning ring if enemy is charging skill!
+    if(cast>0){
+      g.strokeStyle='#ff4c6e';g.lineWidth=3;
+      g.beginPath();g.arc(0,-34,42+Math.sin(now*0.02)*4,0,Math.PI*2);g.stroke();
+      g.fillStyle='#ff8fa4';g.font='bold 11px sans-serif';g.textAlign='center';
+      g.fillText('⚠ TỤ CHIÊU! Bấm 🛡 Phá!',0,-88);
+    }
+    if(sh>0){
+      g.strokeStyle='rgba(112,232,255,.85)';g.lineWidth=2.5;
+      g.beginPath();g.arc(0,-34,46,0,Math.PI*2);g.stroke();
+    }
+    // Draw cultivator sprite (reusing preloaded thap-tu-si.png when available, else glowing silhouette)
+    const spr=typeof TW_SPRITES!=='undefined'&&TW_SPRITES.hero&&TW_SPRITES.hero.complete&&TW_SPRITES.hero.naturalWidth?TW_SPRITES.hero:null;
+    const bob=Math.sin(now*0.005+(isMe?0:2))*3;
+    g.save();g.translate(0,bob);
+    if(flip)g.scale(-1,1);
+    if(flash>0)g.filter='brightness(2.2)';
+    if(spr){
+      const shH=Math.min(110,h*0.42),shW=shH*(spr.naturalWidth/spr.naturalHeight);
+      if(!isMe)g.filter=(flash>0?'brightness(2.2) ':'')+'hue-rotate(155deg) saturate(1.25)';
+      g.drawImage(spr,-shW/2,-shH+14,shW,shH);
+    }else{
+      g.fillStyle=isMe?'#e8f0ff':'#ffd0dc';
+      g.beginPath();g.arc(0,-58,13,0,Math.PI*2);g.fill();
+      g.beginPath();g.moveTo(0,-44);g.lineTo(-20,8);g.lineTo(20,8);g.closePath();g.fill();
+    }
+    g.restore();
+    if(stun>0){
+      g.fillStyle='#ffe270';g.font='bold 12px sans-serif';g.textAlign='center';
+      g.fillText('💫 CHOÁNG',0,-86);
+    }
+    g.restore();
+  };
+  drawFighter(lx,fy,false,'#78f0c8',true,b.me.stun,0,b.me.sh,b.me.flash);
+  drawFighter(rxPos,fy,true,b.op.aura||'#ff6b8a',false,b.en.stun,b.en.cast,b.en.sh,b.en.flash);
+  // Active Spirit Pet hovering behind player!
+  const pf=twPetFx();
+  if(pf&&pf.active){
+    const px=lx-42+Math.cos(b.petAng)*8,py2=fy-58+Math.sin(b.petAng*1.5)*7;
+    g.font='20px sans-serif';g.textAlign='center';g.fillText(pf.active.ic,px,py2);
+  }
+  // Skill visual effects
+  b.fx.forEach(f=>{
+    const p=1-f.t/0.75,sx=f.from==='me'?lx:rxPos,ex=f.from==='me'?rxPos:lx;
+    const cx=sx+(ex-sx)*Math.min(1,p*1.4),cy=fy-38;
+    g.save();
+    if(f.tp==='slash'){
+      g.strokeStyle=f.c;g.lineWidth=4;g.shadowColor=f.c;g.shadowBlur=12;
+      g.beginPath();g.arc(cx,cy,26,f.from==='me'?-1:2.1,f.from==='me'?1:4.2);g.stroke();
+    }else if(f.tp==='orb'){
+      g.fillStyle=f.c;g.shadowColor=f.c;g.shadowBlur=18;
+      g.beginPath();g.arc(cx,cy,14,0,Math.PI*2);g.fill();
+    }else if(f.tp==='ult'){
+      g.strokeStyle=f.c;g.lineWidth=5;g.shadowColor=f.c;g.shadowBlur=22;
+      for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(ex+i*20,0);g.lineTo(ex+i*12,fy);g.stroke()}
+    }
+    g.restore();
+  });
+  // Floating damage numbers
+  b.nums.forEach(n=>{
+    g.save();g.globalAlpha=Math.min(1,n.t*1.4);
+    g.font=(n.big?'bold 15px':'bold 12px')+' sans-serif';g.textAlign='center';
+    g.fillStyle='#000';g.fillText(n.txt,n.x*w+1,n.y*h+1);
+    g.fillStyle=n.c;g.fillText(n.txt,n.x*w,n.y*h);
+    g.restore();
+  });
+  g.restore();
+}
+function pvpLoop(now){
+  const b=pvpBattle;if(!b)return;
+  const dt=Math.min(0.08,(now-pvpLastT)/1000);pvpLastT=now;
+  if(!b.over){
+    b.t=Math.max(0,b.t-dt);b.petAng+=dt*2.4;
+    if(b.shake>0)b.shake=Math.max(0,b.shake-dt*26);
+    b.me.mp=Math.min(100,b.me.mp+dt*11);b.en.mp=Math.min(100,b.en.mp+dt*10);
+    for(let i=0;i<4;i++)if(b.me.cd[i]>0)b.me.cd[i]=Math.max(0,b.me.cd[i]-dt);
+    b.me.lung=Math.max(0,b.me.lung-dt);b.en.lung=Math.max(0,b.en.lung-dt);
+    b.me.flash=Math.max(0,b.me.flash-dt);b.en.flash=Math.max(0,b.en.flash-dt);
+    b.me.stun=Math.max(0,b.me.stun-dt);b.en.stun=Math.max(0,b.en.stun-dt);
+    // Basic attacks
+    if(b.me.stun<=0){
+      b.me.atkT-=dt;
+      if(b.me.atkT<=0){
+        b.me.atkT=1.05;b.me.lung=0.22;
+        const cr=Math.random()*100<b.me.crit;
+        b.fx.push({tp:'slash',from:'me',t:0.35,c:'#c9f5ff'});
+        pvpHit('en',b.me.atk*(cr?1.6:1),cr);
+      }
+      // Smart Auto-Battle (uses shield to interrupt enemy telegraph, otherwise cycles ult > fire > sword)
+      if(pvpAuto&&!b.over){
+        if(b.en.cast>0&&b.me.cd[2]<=0&&b.me.mp>=25)pvpCast(2);
+        else if(b.me.cd[3]<=0&&b.me.mp>=50)pvpCast(3);
+        else if(b.me.cd[1]<=0&&b.me.mp>=30)pvpCast(1);
+        else if(b.me.cd[0]<=0&&b.me.mp>=15)pvpCast(0);
+      }
+    }
+    if(b.en.stun<=0&&!b.over){
+      if(b.en.cast>0){
+        b.en.cast-=dt;
+        if(b.en.cast<=0){
+          b.en.mp=Math.max(0,b.en.mp-40);b.en.lung=0.3;b.shake=9;
+          b.fx.push({tp:'ult',from:'en',t:0.7,c:'#ff5e84'});twSfx('hit');
+          pvpHit('me',b.en.atk*2.55,true,'💥','#ff7894');
+        }
+      }else{
+        b.en.atkT-=dt;b.en.skT-=dt;
+        if(b.en.skT<=0&&b.en.mp>=40){
+          b.en.cast=1.35;b.en.skT=5.2;
+        }else if(b.en.atkT<=0){
+          b.en.atkT=1.12;b.en.lung=0.22;
+          const cr=Math.random()*100<b.en.crit;
+          b.fx.push({tp:'slash',from:'en',t:0.35,c:'#ff98b0'});
+          pvpHit('me',b.en.atk*(cr?1.55:1),cr);
+        }
+      }
+    }
+    if(b.t<=0&&!b.over)pvpFinish((b.me.hp/b.me.maxHp)>=(b.en.hp/b.en.maxHp));
+  }
+  b.fx=b.fx.filter(f=>{f.t-=dt;return f.t>0});
+  b.nums=b.nums.filter(n=>{n.t-=dt;n.y-=dt*0.14;return n.t>0});
+  pvpDrawCanvas(b,now);
+  pvpSyncBars();
+  if(!$('pvpM').hidden&&pvpTab==='arena')pvpRaf=requestAnimationFrame(pvpLoop);
+  else pvpRaf=0;
+}
+async function pvpOpen(){
+  $('pvpM').hidden=false;$('pvpM').firstElementChild.scrollTop=0;
+  pvpSetTab('match');
+  await pvpFetchReal();
+  if(!pvpOpps.length)pvpRollOpps();
+  pvpDraw();
+}
+$('hudPvpB').addEventListener('click',pvpOpen);
+$('pvpB').addEventListener('click',pvpOpen);
+if($('dkPvpB'))$('dkPvpB').addEventListener('click',pvpOpen);
+if($('chatCloseB'))$('chatCloseB').addEventListener('click',()=>document.body.classList.remove('chatPop'));
+$('pvpX').addEventListener('click',()=>{$('pvpM').hidden=true;if(pvpRaf){cancelAnimationFrame(pvpRaf);pvpRaf=0}});
+$('pvpTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pvptab]');if(b)pvpSetTab(b.dataset.pvptab)});
+$('pvpRefB').addEventListener('click',()=>{pvpRollOpps();pvpDraw();twSfx('click')});
+$('pvpRetB').addEventListener('click',()=>{if(pvpBattle&&!pvpBattle.over)pvpFinish(false);pvpSetTab('match')});
+$('pvpAutoB').addEventListener('click',()=>{pvpAuto=!pvpAuto;$('pvpAutoB').classList.toggle('on',pvpAuto);$('pvpAutoB').innerHTML='🤖<span>'+(pvpAuto?'Tự Động':'Thủ Công')+'</span>'});
+for(let i=0;i<4;i++)$('pvpSk'+i).addEventListener('click',()=>pvpCast(i));
 // ── TỰ ĐỘNG XOAY MÀN HÌNH NGANG TRÊN ĐIỆN THOẠI (Hardware Screen Orientation Lock + CSS Virtual Landscape Fallback) ──
 async function landEnter(fromAuto){
   const isMobile=Math.min(window.innerWidth,window.innerHeight)<=650;
