@@ -6473,7 +6473,7 @@ const CP_BOSSES=[
   {id:0,n:'👹 Hỗn Độn Ma Đế · Trùm Co-op',hpMult:14,rewSt:160,tierMin:1},
   {id:1,n:'🌀 Thái Cổ Yêu Hoàng · Bí Cảnh',hpMult:18,rewSt:230,tierMin:2}
 ];
-const cpIsReservedCode=c=>!c||c==='GUILD'||c==='CAVE'||c==='COOP_INV'||String(c).startsWith('PVP1_')||String(c).startsWith('GCHAT_');
+const cpIsReservedCode=c=>!c||c==='GUILD'||c==='CAVE'||c==='COOP_INV'||c==='GCHAT'||String(c).startsWith('PVP1_')||String(c).startsWith('GCHAT_');
 let cpTab='lobby',cpRoom='',cpIsHost=false,cpBossIdx=0,cpMembers=[],cpLastId=0,cpRaf=0,cpLastT=0,cpPoll=0;
 let cpPlCache=[],cpPlLoadedAt=0,cpInvitedSet={},cpDismissInv={};
 let cpF={on:false,t:0,bMax:50000,bHp:50000,sh:3,stun:0,shake:0,qiCd:0,brkCd:0,projs:[],waves:[],floats:[],lunges:[0,0,0,0],win:false,autoT:0,dmgBy:{},lastHitAt:{}};
@@ -9345,16 +9345,15 @@ function guildOf(){
   else if(G.bossDone&&!G.bossMap.gb1){G.bossMap.gb1=1}
   return G;
 }
-function guildChatRoom(){
+function guildChatSlug(){
   const G=guildOf();if(!G.name)return'';
-  const slug=String(G.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').slice(0,18)||'tongmon';
-  return'GCHAT_'+slug;
+  return String(G.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').slice(0,24)||'tongmon';
 }
 async function guildChatFetch(){
-  const rm=guildChatRoom();if(!rm||!sbMode){guildChatRender();return}
+  const slug=guildChatSlug();if(!slug||!sbMode){guildChatRender();return}
   try{
-    const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.'+encodeURIComponent(rm)+'&kind=eq.signal&order=id.desc&limit=40');
-    guildChatCache=(Array.isArray(rows)?rows:[]).filter(r=>r&&r.payload&&r.payload.act==='gchat'&&r.payload.txt).reverse();
+    const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.GCHAT&kind=eq.signal&order=id.desc&limit=80');
+    guildChatCache=(Array.isArray(rows)?rows:[]).filter(r=>r&&r.payload&&r.payload.act==='gchat'&&r.payload.g===slug&&r.payload.txt).slice(0,40).reverse();
     guildChatRender();
   }catch(e){}
 }
@@ -9379,18 +9378,18 @@ function guildChatRender(){
   if(atBot)ul.scrollTop=ul.scrollHeight;
 }
 async function guildChatSend(txt,isSys){
-  const rm=guildChatRoom();if(!rm)return;
+  const slug=guildChatSlug();if(!slug)return;
   const clean=String(txt||'').trim().slice(0,180);if(!clean)return;
   if(!isSys&&safeHasBadWord(clean)){toast('🛡️ Vui lòng dùng lời lẽ văn minh trong Chat Bang!');return}
   if(!isSys&&!S.name){nmOpen('Đặt đạo hiệu trước khi nhắn Chat Bang.');return}
   if(guildChatBusy&&!isSys)return;
   if(!isSys)guildChatBusy=true;
-  const row={id:Date.now(),uid:sbMeId(),name:S.name||'Đạo hữu',payload:{act:'gchat',realm:stg(S.s).n,txt:clean,sys:!!isSys},created_at:new Date().toISOString()};
+  const row={id:Date.now(),uid:sbMeId(),name:S.name||'Đạo hữu',payload:{act:'gchat',g:slug,realm:stg(S.s).n,txt:clean,sys:!!isSys},created_at:new Date().toISOString()};
   guildChatCache.push(row);if(guildChatCache.length>45)guildChatCache.shift();
   guildChatRender();
   if(sbMode){
     try{
-      await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:rm,kind:'signal',uid:row.uid,name:row.name,payload:row.payload})});
+      await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:'GCHAT',kind:'signal',uid:row.uid,name:row.name,payload:row.payload})});
       guildChatFetch();
     }catch(e){}
   }
