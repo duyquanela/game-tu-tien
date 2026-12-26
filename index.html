@@ -742,6 +742,46 @@ body.landForce .rokMainQ{display:none!important}
 body.landForce .rokSkyPill{top:8px!important;padding:2px 9px;min-height:21px;font-size:9.5px;max-width:34dvh}
 @media (max-width:720px) and (orientation:portrait){body.rokMode:not(.landForce) .rokSkyPill{top:118px!important;bottom:auto!important;max-width:86vw;font-size:10px;min-height:23px;padding:2px 10px}}
 .rokSkyFx{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+/* ── KỲ NGỘ SỐNG BẤT NGỜ NGAY TRÊN ĐẢO TIÊN (LIVE MAP EVENTS) ── */
+#rokLiveLayer{position:fixed;inset:0;z-index:13;pointer-events:none;overflow:hidden}
+@keyframes liveGlide{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
+@keyframes liveSweep{0%{left:28%}50%{left:72%}100%{left:28%}}
+@keyframes liveHit{0%{transform:translate(-50%,0) scale(1)}35%{transform:translate(-50%,-6px) scale(1.14);filter:brightness(1.7)}100%{transform:translate(-50%,0) scale(1)}}
+@keyframes liveHbFall{0%,100%{transform:translate(-50%,0) rotate(-3deg)}50%{transform:translate(-50%,12px) rotate(3deg)}}
+@keyframes liveSwordFly{0%{opacity:1;transform:translate(-50%,0) scale(.8)}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-140px)) scale(1.25)}}
+@keyframes livePopUp{0%{opacity:1;transform:translate(-50%,0) scale(.9)}100%{opacity:0;transform:translate(-50%,-44px) scale(1.15)}}
+.liveEnt{position:absolute;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;user-select:none;-webkit-tap-highlight-color:transparent}
+.liveRaid{top:20%;left:50%;animation:liveSweep 9s ease-in-out infinite,liveGlide 2.2s ease-in-out infinite}
+.liveRaid.hit{animation:liveSweep 9s ease-in-out infinite,liveHit .22s ease}
+.liveRaidOrb{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#ff6b8b,#9e1738 62%,#2e0712);border:2.5px solid #ffd47a;box-shadow:0 0 24px rgba(255,70,110,.82),0 6px 16px rgba(0,0,0,.7)}
+.liveRaidTag{padding:2px 8px;border-radius:99px;background:rgba(46,10,20,.94);border:1px solid #ff8aa0;color:#ffe6ec;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.65)}
+.liveRaidHp{width:88px;height:6px;border-radius:99px;background:rgba(12,6,18,.9);border:1px solid rgba(255,150,170,.65);overflow:hidden}
+.liveRaidHp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b5c,#ffb444);transition:width .14s}
+.liveMerch{left:14%;top:66%;animation:liveGlide 3s ease-in-out infinite}
+.liveMerchOrb{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:25px;background:radial-gradient(circle at 35% 30%,#7ef7d4,#1b7a68 62%,#0a2e2a);border:2px solid #ffe494;box-shadow:0 0 20px rgba(110,240,200,.72),0 5px 14px rgba(0,0,0,.68)}
+.liveMerchTag{padding:2px 8px;border-radius:99px;background:rgba(12,38,36,.94);border:1px solid #7ef7d4;color:#dcfff5;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.65)}
+.liveHb{left:74%;top:24%;animation:liveHbFall 2.4s ease-in-out infinite}
+.liveHbOrb{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#ff4d5a,#b51428 65%,#630814);border:2.5px solid #ffe47a;box-shadow:0 0 24px rgba(255,204,72,.88),0 6px 16px rgba(0,0,0,.7)}
+.liveHbTag{padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,rgba(128,22,34,.95),rgba(52,12,18,.96));border:1px solid #ffe074;color:#fff2bd;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.65)}
+.liveSword{position:absolute;pointer-events:none;font-size:22px;filter:drop-shadow(0 0 10px #7ef7ff);animation:liveSwordFly .28s ease-out forwards;z-index:15}
+.livePop{position:absolute;pointer-events:none;font-size:12.5px;font-weight:900;color:#ffe680;text-shadow:0 2px 6px #000,0 0 10px rgba(255,180,60,.85);animation:livePopUp .65s ease-out forwards;white-space:nowrap;z-index:15}
+@media (max-width:720px) and (orientation:portrait){
+  body.rokMode:not(.landForce) .liveRaid{top:19.5%}
+  body.rokMode:not(.landForce) .liveMerch{left:19%;top:57.5%}
+  body.rokMode:not(.landForce) .liveHb{left:50%;top:20%}
+}
+@media (max-height:460px){
+  .liveRaid{top:17%}.liveRaidOrb{width:46px;height:46px;font-size:24px}
+  .liveMerch{left:14%;top:69%}.liveMerchOrb{width:42px;height:42px;font-size:21px}
+  .liveHb{left:50%;top:17%}.liveHbOrb{width:44px;height:44px;font-size:23px}
+}
+body.landForce .liveRaid{top:17%}body.landForce .liveRaidOrb{width:46px;height:46px;font-size:24px}
+body.landForce .liveMerch{left:14%;top:69%}body.landForce .liveMerchOrb{width:42px;height:42px;font-size:21px}
+body.landForce .liveHb{left:50%;top:17%}body.landForce .liveHbOrb{width:44px;height:44px;font-size:23px}
+.merGrid{display:grid;grid-template-columns:1fr;gap:7px;margin:8px 0}
+.merItem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:linear-gradient(135deg,rgba(24,52,58,.55),rgba(14,12,28,.92));border:1px solid rgba(126,247,212,.4)}
+.merItem.sold{opacity:.58;border-color:rgba(255,255,255,.14)}
+.merDisc{display:inline-block;padding:1px 6px;border-radius:99px;background:rgba(255,82,110,.22);border:1px solid #ff7e96;color:#ffb8c6;font-size:10px;font-weight:800;margin-left:4px}
 @keyframes skyFall{0%{transform:translate(0,0) rotate(-32deg);opacity:0}12%{opacity:.95}80%{opacity:.85}100%{transform:translate(-260px,220px) rotate(-32deg);opacity:0}}
 .skyStreak{position:absolute;width:90px;height:2px;border-radius:99px;background:linear-gradient(90deg,rgba(255,244,195,1),rgba(255,210,110,0));box-shadow:0 0 8px #ffe494;animation:skyFall 3.2s linear infinite}
 .aucGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:7px 0}
@@ -1778,6 +1818,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:78%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
   </div>
 </div>
+<div id="rokLiveLayer" aria-label="Kỳ Ngộ Sống Trên Đảo Tiên"></div>
 <div id="rokHud" aria-label="Bảng điều khiển Tiên Giới">
   <!-- Đỉnh Giữa: Thanh Thiên Tượng & Bí Cảnh Hạn Giờ Theo Giờ Thực -->
   <button type="button" class="rokSkyPill" id="rokSkyPill" title="Thiên Tượng &amp; Bí Cảnh Hạn Giờ Theo Giờ Thực">☄️ Thiên Tượng · Đang tải…</button>
@@ -2023,6 +2064,8 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="twHead"><h2 id="skyEvH">☄️ Thiên Tượng &amp; Bí Cảnh Hạn Giờ <span class="twTag" id="skyEvTag">Giờ Thực VN</span></h2></div>
 <div class="rbHero" id="skyEvHero" style="border-color:rgba(255,212,110,.6);background:linear-gradient(135deg,rgba(68,26,96,.62),rgba(16,12,32,.94))"></div>
 <div id="skyEvPlay"></div>
+<div class="khSec"><span>⚡ Kỳ Ngộ Sống Bất Ngờ Ngay Trên Đảo Tiên</span><span class="lbl" id="skyLiveCd">Tự xuất hiện</span></div>
+<div class="dpBox" id="skyLiveBox" style="border-color:rgba(126,247,212,.42)"></div>
 <div class="khSec"><span>📅 Lịch Thiên Tượng Theo Giờ Thực (Giờ Việt Nam)</span></div>
 <div class="dpBox" style="font-size:11.5px;line-height:1.5">
   <div>• <b>Giờ Chẵn (00g, 02g, 04g… · phút :00–:19 &amp; :30–:49):</b> <b style="color:#ffe28a">☄️ Mưa Sao Băng Linh Khí</b> — +35% tốc độ Hấp Thu Linh Khí &amp; Hứng 5 Sao Băng nhận 💎/EXP/Tàn Trang!</div>
@@ -2030,6 +2073,15 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <div>• <b>🌟 Khung Giờ Vàng (12g–13g &amp; 19g–21g hằng ngày):</b> Mở <b>liên tục 60 phút</b> &amp; nhân <b>×1,35 Cơ Duyên thưởng</b>!</div>
 </div>
 <div style="text-align:center;margin-top:8px"><button id="skyEvX" type="button">Đóng</button></div>
+</div></div>
+<!-- Modal Thương Nhân Hành Cước Thần Bí (Ghé Đảo Tiên 5 Phút · Giảm Giá 40-55%) -->
+<div class="modal" id="merM" hidden><div role="dialog" aria-modal="true" aria-labelledby="merH" class="khD">
+<button type="button" class="mClose" data-close="merX" aria-label="Đóng">✕</button>
+<div class="twHead"><h2 id="merH">🧳 Thương Nhân Hành Cước Thần Bí <span class="twTag" id="merCdTag">05:00</span></h2></div>
+<p class="lbl" style="margin:0 0 6px">Lão thương nhân cưỡi mây ghé qua Đảo Tiên trong <b>5 phút</b>, mang theo 3 bảo vật hiếm ưu đãi cực sâu (mỗi món mua 1 lần).</p>
+<div class="dpBoxTop" style="margin-bottom:4px"><span class="lbl">Hành trang hiện có:</span><b id="merStTag" style="color:#9ef5ff">💎 0</b></div>
+<div class="merGrid" id="merGrid"></div>
+<div style="text-align:center;margin-top:8px"><button id="merX" type="button">Rời Quầy</button></div>
 </div></div>
 <!-- Modal Nhiệm Vụ Chính Tuyến & Phụ Tuyến -->
 <div class="modal" id="qM" hidden><div role="dialog" aria-modal="true" aria-labelledby="qH" class="pvpD">
@@ -3443,6 +3495,7 @@ async function tryBreak(){const c=cost(S.s);if(brkBusy||S.qi<c-1e-9||frozen())re
     if(kiep)lightning();
     if(win){S.fails=0;if(p<=.25)S.prime.hh=S.prime.hh||1;advance(true);burst(kiep?3:2);const t=(kiep?'Vượt qua Cửu Thiên Lôi Kiếp, bước vào ':'Đột phá thành công: ')+stg(S.s).n+(daoBonus?' (Đạo Tâm +15%)':'');log(t);toast(t);
       if(typeof chSysPush==='function')chSysPush('⚡ Chúc mừng '+(S.name||'Đạo hữu')+' vượt Lôi Kiếp đột phá thành công lên '+stg(S.s).n+'!',true);
+      if(typeof liveEmitHongbao==='function')liveEmitHongbao(S.name||'Đạo hữu',stg(S.s).n);
       const sk=skGain(stg(S.s).m);if(sk>=0){const u='Lĩnh ngộ thần thông: '+SK[sk][0]+' ('+fxTxt(skFx(sk))+')';log(u);setTimeout(()=>toast(u),2600)}}
     else{tickDay();S.fails++;shake=14;S.frozenAt=NOW();S.frozenUntil=NOW()+REST_MS;
       // Nhân văn cho mọi lứa tuổi: KHÔNG thu hồi quà đăng nhập, KHÔNG thu hồi 0,1% linh khí, KHÔNG tụt kỳ!
@@ -6850,7 +6903,7 @@ const CP_BOSSES=[
   {id:1,n:'👹 Tầng Giữa · Hỗn Độn Ma Đế',hpMult:14,rewSt:200,tierMin:1},
   {id:2,n:'🌀 Tầng Sâu · Thái Cổ Yêu Hoàng',hpMult:18,rewSt:260,tierMin:2}
 ];
-const cpIsReservedCode=c=>!c||c==='GUILD'||c==='CAVE'||c==='COOP_INV'||c==='GCHAT'||c==='AUCT'||String(c).startsWith('PVP1_')||String(c).startsWith('GCHAT_');
+const cpIsReservedCode=c=>!c||c==='GUILD'||c==='CAVE'||c==='COOP_INV'||c==='GCHAT'||c==='AUCT'||c==='HONGBAO'||String(c).startsWith('PVP1_')||String(c).startsWith('GCHAT_');
 let cpTab='lobby',cpRoom='',cpIsHost=false,cpBossIdx=0,cpMembers=[],cpLastId=0,cpRaf=0,cpLastT=0,cpPoll=0;
 let cpPlCache=[],cpPlLoadedAt=0,cpInvitedSet={},cpDismissInv={};
 let cpF={on:false,t:0,bMax:50000,bHp:50000,sh:3,stun:0,shake:0,qiCd:0,brkCd:0,projs:[],waves:[],floats:[],lunges:[0,0,0,0],win:false,autoT:0,dmgBy:{},lastHitAt:{}};
@@ -11812,7 +11865,7 @@ function skyEvDraw(){
 }
 function skyEvOpen(){
   if($('skyEvM')){$('skyEvM').hidden=false;$('skyEvM').firstElementChild.scrollTop=0}
-  skyEvDraw();
+  skyEvDraw();if(typeof liveDrawPanel==='function')liveDrawPanel();
 }
 if($('rokSkyPill'))$('rokSkyPill').addEventListener('click',skyEvOpen);
 if($('skyEvX'))$('skyEvX').addEventListener('click',()=>{$('skyEvM').hidden=true});
@@ -12195,6 +12248,216 @@ ttDraw=function(){_origTtDraw();luFavDraw()};
 if($('rokDaoOrb'))$('rokDaoOrb').addEventListener('click',()=>{const b=document.querySelector('[data-tt]');if(b)b.click()});
 if($('rokWbGoB'))$('rokWbGoB').addEventListener('click',()=>{$('rokMorePop').hidden=true;$('cpB').click();setTimeout(()=>cpSetTab('wboss'),60)});
 if($('rokLkGoB'))$('rokLkGoB').addEventListener('click',()=>{$('rokMorePop').hidden=true;lkLaunch(false,null)});
+
+// ── KỲ NGỘ SỐNG BẤT NGỜ NGAY TRÊN ĐẢO TIÊN (YÊU THÚ TẬP KÍCH · THƯƠNG NHÂN HÀNH CƯỚC · MƯA LÌ XÌ ĐẠI ĐẾ) ──
+const LIVE_RAIDS=[
+  {ic:'🐉',n:'Hỏa Diễm Yêu Long',hp:10},
+  {ic:'🦊',n:'Cửu Vĩ Yêu Hồ',hp:10},
+  {ic:'🦅',n:'Kim Bằng Ma Điểu',hp:10}
+];
+const LIVE_MERCH_POOL=[
+  {id:'prot3',ic:'🔰',n:'Túi 3 Hộ Thạch Bảo Hộ',d:'Bảo vệ trang bị khi cường hóa không rớt cấp',orig:300,cost:165,disc:'-45%',buy:W=>{W.prot=(W.prot||0)+3;return'+3 🔰 Hộ Thạch'}},
+  {id:'fire280',ic:'🔥',n:'Lò Dị Hỏa Tinh Túy (+280 🔥)',d:'Bồi dưỡng Hệ Thần Tu tăng mạnh Công/HP',orig:360,cost:190,disc:'-47%',buy:W=>{if(typeof godGain==='function')godGain(280);else W.godFire=(W.godFire||0)+280;return'+280 🔥 Thần Hỏa'}},
+  {id:'flw15',ic:'🌺',n:'Quỳnh Hoa Tiên Lộ (+15% Thiện Cảm)',d:'Tặng thẳng Đạo Lữ đồng hành chính (+15%)',orig:320,cost:175,disc:'-45%',buy:W=>{if(typeof luOn==='function'&&luOn()>0){const i=Math.min(S.luMain||0,luOn()-1),L=S.lus[i];if(L){L.fav=Math.min(100,(L.fav||0)+15);return'+15% Thiện Cảm '+L.name}}twGainBodyExp(320);return'+320 EXP (chưa có Đạo Lữ)'}},
+  {id:'qiDan',ic:'💊',n:'Ngưng Linh Kim Đan (+3,5% Linh Khí)',d:'Hấp thu tức thì 3,5% Linh Khí cảnh giới',orig:380,cost:210,disc:'-45%',buy:W=>{if(!frozen())tcQi(0.035);else twGainBodyExp(400);return'+3,5% Linh Khí'}},
+  {id:'exp500',ic:'⚡',n:'Luyện Thể Thần Tủy (+550 EXP)',d:'Tăng nhanh Cấp Luyện Thể & điểm Đạo Hạnh',orig:320,cost:170,disc:'-47%',buy:W=>{twGainBodyExp(550);return'+550 EXP Thể Phách'}},
+  {id:'gearR',ic:'🎁',n:'Rương Pháp Bảo Hiếm (Địa/Thiên)',d:'Mở ngay 1 trang bị Địa hoặc Thiên phẩm ngẫu nhiên',orig:520,cost:260,disc:'-50%',buy:W=>{const r=Math.random()<0.28?3:2;if(typeof twDropItem==='function'){const it=twDropItem(r);if(it)return'Nhận '+it.n}W.stones+=300;return'+300 💎'}}
+];
+let liveCur=null,liveNextAt=Date.now()+45000,liveSeq=0,liveHbLastId=0;
+function liveOf(){
+  const W=twOf(),day=twVnDay();
+  if(!W.liveEv||W.liveEv.day!==day)W.liveEv={day,raids:0,merch:0,hb:0,summons:0,hbIds:{}};
+  if(!W.liveEv.hbIds)W.liveEv.hbIds={};
+  return W.liveEv;
+}
+function liveHasModalOpen(){
+  return !!document.querySelector('.modal:not([hidden])')||document.body.classList.contains('chatPop')||document.body.classList.contains('calm');
+}
+function liveFxPop(x,y,txt,col){
+  const lay=$('rokLiveLayer');if(!lay)return;
+  const p=document.createElement('span');p.className='livePop';
+  p.style.left=x+'px';p.style.top=y+'px';if(col)p.style.color=col;
+  p.textContent=txt;lay.append(p);setTimeout(()=>p.remove(),680);
+}
+function liveFxSword(tx,ty){
+  const lay=$('rokLiveLayer');if(!lay)return;
+  const hx=window.innerWidth*0.5,hy=window.innerHeight*0.48;
+  const s=document.createElement('span');s.className='liveSword';
+  s.textContent='🗡️';s.style.left=hx+'px';s.style.top=hy+'px';
+  s.style.setProperty('--dx',(tx-hx)+'px');s.style.setProperty('--dy',(ty-hy)+'px');
+  lay.append(s);setTimeout(()=>s.remove(),300);
+}
+function liveClear(){
+  liveCur=null;
+  const lay=$('rokLiveLayer');if(lay)lay.textContent='';
+  if($('merM')&&!$('merM').hidden)$('merM').hidden=true;
+  if(typeof liveDrawPanel==='function')liveDrawPanel();
+}
+function liveScheduleNext(){liveNextAt=Date.now()+(12+Math.floor(Math.random()*4))*60000}
+function liveSpawn(kind,meta){
+  if(liveCur&&kind!=='hongbao')return false;
+  const L=liveOf();
+  if(kind==='raid'&&L.raids>=6){toast('🐉 Hôm nay đã đánh lui tối đa 6/6 đợt Yêu Thú Tập Kích!');return false}
+  if(kind==='merch'&&L.merch>=4){toast('🧳 Thương Nhân Hành Cước hôm nay đã đủ 4/4 lượt ghé thăm!');return false}
+  if(kind==='hongbao'&&L.hb>=8){if(!meta||!meta.silent)toast('🧧 Hôm nay đã nhặt đủ 8/8 bao Lì Xì Đại Đế!');return false}
+  if(kind==='hongbao'&&liveCur&&liveCur.type==='raid')return false;
+  liveClear();
+  const lay=$('rokLiveLayer');if(!lay)return false;
+  if(kind==='raid'){
+    const b=LIVE_RAIDS[Math.floor(Math.random()*LIVE_RAIDS.length)];
+    liveCur={type:'raid',b,hp:b.hp,maxHp:b.hp,endAt:Date.now()+15000};
+    const el=document.createElement('div');el.className='liveEnt liveRaid';el.id='liveRaidEl';
+    el.innerHTML='<div class="liveRaidOrb">'+b.ic+'</div><div class="liveRaidHp"><i id="liveRaidHpI" style="width:100%"></i></div><div class="liveRaidTag" id="liveRaidTag">⚔️ '+b.n+' · 15s (Chạm bắn!)</div>';
+    el.onclick=ev=>{
+      if(!liveCur||liveCur.type!=='raid')return;
+      const crit=Math.random()<0.25,dmg=crit?2:1;
+      liveCur.hp=Math.max(0,liveCur.hp-dmg);
+      const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      liveFxSword(cx,cy);liveFxPop(cx,cy-18,crit?'💥 Phi Kiếm Bạo -2!':'⚔️ Kiếm Khí -1',crit?'#ff9ec4':'#8cf7ff');
+      el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
+      twSfx('bolt');
+      const bar=$('liveRaidHpI');if(bar)bar.style.width=Math.round(liveCur.hp/liveCur.maxHp*100)+'%';
+      if(liveCur.hp<=0){
+        const st=liveOf();st.raids++;
+        const W=twOf(),gSt=120+Math.floor(Math.random()*121),gFi=60+Math.floor(Math.random()*51),gotProt=Math.random()<0.25;
+        W.stones+=gSt;if(typeof godGain==='function')godGain(gFi);else W.godFire=(W.godFire||0)+gFi;
+        twGainBodyExp(120);if(gotProt)W.prot=(W.prot||0)+1;
+        const msg='🐉 Hạ gục '+b.n+' tập kích Đảo Tiên: +'+gSt+' 💎 · +'+gFi+' 🔥 · +120 EXP'+(gotProt?' · +1 🔰 Hộ Thạch':'')+'!';
+        twSfx('chest');burst(2);toast(msg);
+        if(typeof chSysPush==='function')chSysPush(msg,false);
+        liveClear();liveScheduleNext();save();render();
+      }
+    };
+    lay.append(el);
+    toast('⚠️ '+b.n+' đang tập kích Hộ Đảo! Chạm liên tục phóng Phi Kiếm bắn hạ trong 15 giây!');
+  }else if(kind==='merch'){
+    const pool=LIVE_MERCH_POOL.slice().sort(()=>Math.random()-0.5).slice(0,3).map(it=>Object.assign({},it,{sold:false}));
+    liveCur={type:'merch',items:pool,endAt:Date.now()+300000};
+    L.merch++;save();
+    const el=document.createElement('div');el.className='liveEnt liveMerch';el.id='liveMerchEl';
+    el.innerHTML='<div class="liveMerchOrb">🧳</div><div class="liveMerchTag" id="liveMerchTag">🧳 Thương Nhân -50% · 05:00</div>';
+    el.onclick=()=>{if($('merM')){$('merM').hidden=false;merDraw()}};
+    lay.append(el);
+    toast('🧳 Thương Nhân Hành Cước Thần Bí vừa cưỡi mây ghé Đảo Tiên (5 phút · 3 món hiếm giảm 50%)!');
+  }else if(kind==='hongbao'){
+    const hbId=(meta&&meta.id)||('local_'+Date.now());
+    if(L.hbIds[hbId])return false;
+    const from=(meta&&meta.from)||'Thiên Đạo',realm=(meta&&meta.realm)||'';
+    liveCur={type:'hongbao',id:hbId,from,realm,endAt:Date.now()+30000};
+    const el=document.createElement('div');el.className='liveEnt liveHb';el.id='liveHbEl';
+    el.innerHTML='<div class="liveHbOrb">🧧</div><div class="liveHbTag" id="liveHbTag">🧧 Lì Xì '+(from==='Thiên Đạo'?'Thiên Giáng':esc(from))+' · 30s</div>';
+    el.onclick=()=>{
+      if(!liveCur||liveCur.type!=='hongbao')return;
+      const st=liveOf();st.hb++;st.hbIds[liveCur.id]=1;
+      const W=twOf(),gSt=80+Math.floor(Math.random()*101),gFi=40+Math.floor(Math.random()*41);
+      W.stones+=gSt;if(typeof godGain==='function')godGain(gFi);else W.godFire=(W.godFire||0)+gFi;
+      const r=el.getBoundingClientRect();liveFxPop(r.left+r.width/2,r.top,'🧧 +'+gSt+' 💎 · +'+gFi+' 🔥','#ffe47a');
+      const msg='🧧 Chụp trúng Lì Xì '+(liveCur.from==='Thiên Đạo'?'Thiên Giáng':('Đại Đế '+liveCur.from+(liveCur.realm?' ('+liveCur.realm+')':'')))+': +'+gSt+' 💎 · +'+gFi+' 🔥 Thần Hỏa!';
+      twSfx('chest');burst(2);toast(msg);
+      if(typeof chSysPush==='function')chSysPush(msg,false);
+      liveClear();liveScheduleNext();save();render();
+    };
+    lay.append(el);
+    toast('🧧 '+(from==='Thiên Đạo'?'Cơn Mưa Lì Xì Thiên Giáng':'Cao thủ '+from+' vừa đột phá '+realm+' phát Lì Xì Đại Đế')+'! Chạm nhanh trong 30 giây!');
+  }
+  if(typeof liveDrawPanel==='function')liveDrawPanel();
+  return true;
+}
+function merDraw(){
+  const g=$('merGrid'),W=twOf();if(!g)return;
+  if($('merStTag'))$('merStTag').textContent='💎 '+twFmt(W.stones);
+  if(!liveCur||liveCur.type!=='merch'){g.innerHTML='<p class="lbl" style="text-align:center">Thương nhân đã cưỡi mây rời đi.</p>';return}
+  g.textContent='';
+  liveCur.items.forEach(it=>{
+    const d=document.createElement('div');d.className='merItem'+(it.sold?' sold':'');
+    d.innerHTML='<div style="min-width:0;flex:1"><b style="font-size:12.5px;color:#ffe69c">'+it.ic+' '+it.n+'<span class="merDisc">'+it.disc+'</span></b><div class="lbl" style="margin-top:2px">'+it.d+' · <s style="opacity:.6">'+it.orig+' 💎</s></div></div>';
+    const b=document.createElement('button');b.type='button';b.style.flex='none';b.style.minHeight='32px';b.style.padding='2px 10px';b.style.fontSize='11.5px';b.style.fontWeight='700';
+    if(it.sold){b.textContent='✓ Đã mua';b.disabled=true}
+    else{
+      b.className=W.stones>=it.cost?'yes':'';b.disabled=W.stones<it.cost;b.textContent=it.cost+' 💎';
+      b.onclick=()=>{
+        if(it.sold||W.stones<it.cost)return;
+        W.stones-=it.cost;it.sold=true;
+        const rw=it.buy(W);twSfx('chest');burst(1);
+        toast('🧳 Mua thành công '+it.n+': '+rw+'!');
+        save();render();merDraw();
+        if(liveCur&&liveCur.items.every(x=>x.sold)){toast('🧳 Đã mua trọn 3 bảo vật hiếm! Thương nhân hoan hỉ rời đi.');setTimeout(liveClear,700)}
+      };
+    }
+    d.append(b);g.append(d);
+  });
+}
+if($('merX'))$('merX').addEventListener('click',()=>{$('merM').hidden=true});
+function liveDrawPanel(){
+  const bx=$('skyLiveBox'),cd=$('skyLiveCd');if(!bx)return;
+  const L=liveOf(),remSum=Math.max(0,3-(L.summons||0)),isFree=(L.summons||0)===0;
+  const remSec=Math.max(0,Math.ceil((liveNextAt-Date.now())/1000));
+  if(cd)cd.textContent=liveCur?'🟢 Đang diễn ra trên Đảo!':('Kỳ ngộ kế sau '+Math.floor(remSec/60)+'p'+String(remSec%60).padStart(2,'0')+'s');
+  bx.innerHTML='<div class="lbl" style="margin-bottom:6px">Hôm nay: <b>🐉 Yêu Thú '+L.raids+'/6</b> · <b>🧳 Thương Nhân '+L.merch+'/4</b> · <b>🧧 Lì Xì '+L.hb+'/8</b></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="'+(remSum>0?'yes':'')+'" id="liveSumRaidB" '+(remSum<=0||liveCur?'disabled':'')+' style="flex:1;min-height:30px;font-size:11px;font-weight:700">🐉 Yêu Thú</button><button type="button" class="'+(remSum>0?'yes':'')+'" id="liveSumMerchB" '+(remSum<=0||liveCur?'disabled':'')+' style="flex:1;min-height:30px;font-size:11px;font-weight:700">🧳 Thương Nhân</button><button type="button" class="'+(remSum>0?'yes':'')+'" id="liveSumHbB" '+(remSum<=0||liveCur?'disabled':'')+' style="flex:1;min-height:30px;font-size:11px;font-weight:700">🧧 Lì Xì</button></div><div class="lbl" style="margin-top:4px;font-size:10.5px">'+(liveCur?'✨ Đang có Kỳ Ngộ Sống ngay trên Đảo Tiên — đóng bảng để chạm nhận ngay!':(remSum>0?('⚡ Triệu hồi ngay: <b>'+(isFree?'Miễn phí lần đầu/ngày':'80 💎 / lần')+'</b> (còn '+remSum+'/3 lượt hôm nay)'):'✓ Đã dùng hết 3/3 lượt triệu hồi hôm nay (Kỳ ngộ vẫn tự xuất hiện ngẫu nhiên!).'))+'</div>';
+  const doSum=kind=>{
+    const st=liveOf(),W=twOf();if(liveCur||(st.summons||0)>=3)return;
+    const cost=(st.summons||0)===0?0:80;
+    if(cost>0&&W.stones<cost){toast('Cần '+cost+' 💎 để triệu hồi Kỳ Ngộ!');return}
+    if($('skyEvM'))$('skyEvM').hidden=true;
+    if(liveSpawn(kind,{})){
+      if(cost>0)W.stones-=cost;
+      st.summons=(st.summons||0)+1;save();render();
+    }
+  };
+  if($('liveSumRaidB'))$('liveSumRaidB').onclick=()=>doSum('raid');
+  if($('liveSumMerchB'))$('liveSumMerchB').onclick=()=>doSum('merch');
+  if($('liveSumHbB'))$('liveSumHbB').onclick=()=>doSum('hongbao');
+}
+async function liveEmitHongbao(from,realm){
+  const id='hb_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  liveSpawn('hongbao',{id,from,realm,silent:true});
+  if(!sbMode||secTampered)return;
+  try{await sbReq('tstd_coop',{method:'POST',body:JSON.stringify({room_code:'HONGBAO',kind:'signal',uid:sbMeId(),payload:{id,from,realm,ts:Date.now()}})})}catch(_){}
+}
+async function livePollHongbao(){
+  if(!sbMode||document.hidden||liveCur)return;
+  try{
+    const rows=await sbReq('tstd_coop?room_code=eq.HONGBAO&select=id,uid,payload,created_at&order=id.desc&limit=1');
+    if(!Array.isArray(rows)||!rows.length)return;
+    const r=rows[0];if(!r||r.id<=liveHbLastId)return;
+    liveHbLastId=r.id;
+    const p=r.payload||{};if(!p.id||!p.ts)return;
+    if(Date.now()-Number(p.ts)>45000)return;
+    if(liveOf().hbIds[p.id])return;
+    liveSpawn('hongbao',{id:p.id,from:p.from||'Đại Đế',realm:p.realm||'',silent:true});
+  }catch(_){}
+}
+setInterval(()=>{
+  if(liveCur){
+    const rem=Math.max(0,Math.ceil((liveCur.endAt-Date.now())/1000));
+    const mm=String(Math.floor(rem/60)).padStart(2,'0'),ss=String(rem%60).padStart(2,'0');
+    if(liveCur.type==='raid'){
+      const t=$('liveRaidTag');if(t)t.textContent='⚔️ '+liveCur.b.n+' · '+rem+'s ('+liveCur.hp+'/'+liveCur.maxHp+')';
+      if(rem<=0){
+        const W=twOf();W.stones+=40;toast('🐉 '+liveCur.b.n+' đã chạy thoát! Nhận +40 💎 công sức hộ đảo.');
+        liveClear();liveScheduleNext();save();render();
+      }
+    }else if(liveCur.type==='merch'){
+      const t=$('liveMerchTag');if(t)t.textContent='🧳 Thương Nhân -50% · '+mm+':'+ss;
+      const mc=$('merCdTag');if(mc)mc.textContent=mm+':'+ss;
+      if(rem<=0){toast('🧳 Thương Nhân Hành Cước đã cưỡi mây rời khỏi Đảo Tiên.');liveClear();liveScheduleNext()}
+    }else if(liveCur.type==='hongbao'){
+      const t=$('liveHbTag');if(t)t.textContent='🧧 Lì Xì '+(liveCur.from==='Thiên Đạo'?'Thiên Giáng':liveCur.from)+' · '+rem+'s';
+      if(rem<=0){liveClear();liveScheduleNext()}
+    }
+  }else if(Date.now()>=liveNextAt&&!document.hidden&&!liveHasModalOpen()){
+    const L=liveOf(),pool=[];
+    if(L.raids<6)pool.push('raid');
+    if(L.merch<4)pool.push('merch');
+    if(L.hb<8)pool.push('hongbao');
+    if(pool.length){
+      const pick=pool[liveSeq++%pool.length];
+      liveSpawn(pick,{});
+    }else liveScheduleNext();
+  }
+  if($('skyEvM')&&!$('skyEvM').hidden)liveDrawPanel();
+},1000);
+setInterval(livePollHongbao,18000);
 
 start();chInit();skyEvSyncHud();setTimeout(()=>{hfSync();twLoadSouls();rokSync();skyEvSyncHud();if(typeof chSyncArenaSkillLabels==='function')chSyncArenaSkillLabels();if(typeof guildSyncCloud==='function')guildSyncCloud(false);if(typeof guildFetchCloud==='function')guildFetchCloud(false);const tutWait=setInterval(()=>{if(UI.tutDone||!$('tutM')){clearInterval(tutWait);return}if($('meet').hidden&&$('pop').hidden){clearInterval(tutWait);$('tutM').hidden=false}},900)},1800);
 }
