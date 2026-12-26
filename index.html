@@ -4844,7 +4844,7 @@ function twEqTc(){
   if(!S||!S.tw||!Array.isArray(S.tw.eq))return 0;
   let t=0;S.tw.eq.forEach((g,i)=>{if(g&&g.tc)t+=Math.round(g.tc*(1+(S.tw.enh[i]||0)*0.14))});return t;
 }
-const twBodyNeed=lv=>Math.round(60+Math.pow(Math.max(1,lv),2.35)*22+Math.max(0,lv-35)*420);
+const twBodyNeed=lv=>Math.round(60+Math.pow(Math.max(1,lv),2.22)*22+Math.max(0,lv-40)*320);
 const twBodyName=lv=>{const idx=Math.floor((lv-1)/5);return idx<TW_BODY_TIERS.length?TW_BODY_TIERS[idx]+' Lv.'+lv:'Hồng Mông Đạo Thể Tầng '+(idx-TW_BODY_TIERS.length+1)+' (Lv.'+lv+')'};
 const twAuraCol=lv=>TW_AURA_COL[Math.min(TW_AURA_COL.length-1,Math.floor((lv-1)/5))];
 const twEnhCost=e=>Math.round(80*Math.pow(1.32,e));
@@ -4855,11 +4855,11 @@ const twTheme=f=>TW_THEMES[Math.floor((f-1)/10)%TW_THEMES.length];
 
 function twMonster(f){
   const th=twTheme(f),isBoss=f%10===0,isGrand=f%50===0;
-  // Đánh Theo Thực Lực (Thiên Đạo Áp Chế): quái & Boss tự căn chuẩn theo thực lực + độ khó leo tầng (không còn dạng dễ thắng 1 hit!)
+  // Đánh Theo Thực Lực (Thiên Đạo Áp Chế): đường cong mượt đồng bộ 100% với twStats() mới
   const ps=(typeof twStats==='function'&&S&&typeof S==='object')?twStats():{power:2000,atk:120,hp:1200};
-  const fCurve=1800*Math.pow(1.145,Math.max(0,f-1));
+  const fCurve=480+(f-1)*180+Math.pow(Math.max(0,f-1),1.45)*26;
   const adaptMult=0.72+Math.min(0.55,(f-1)*0.036)+(isGrand?0.35:isBoss?0.22:0);
-  const eff=Math.max(fCurve,Math.max(1200,ps.power)*adaptMult);
+  const eff=Math.max(fCurve,Math.max(900,ps.power)*adaptMult);
   const hp=Math.round(eff*(isGrand?2.65:isBoss?2.05:0.88));
   const atk=Math.round(eff*(isGrand?0.135:isBoss?0.112:0.068));
   const rec=Math.round(eff*(isGrand?1.32:isBoss?1.15:0.96));
@@ -4874,12 +4874,12 @@ function twMakeGear(slot,floor,minTier,canAscend){
   let maxT=0;for(let i=TW_TIERS.length-1;i>=0;i--)if(floor>=TW_TIERS[i].min){maxT=i;break}
   let tier=Math.max(minTier||0,maxT),ascended=false;
   if(canAscend&&tier<TW_TIERS.length-1&&Math.random()<0.03*pf.luckM){tier++;ascended=true}
-  const tm=Math.pow(1.18,tier),fs=Math.pow(1.108,Math.max(0,floor-1)),jit=0.95+Math.random()*0.12;
+  const tm=1+tier*0.24,fs=1+(Math.max(1,floor)-1)*0.12+Math.pow(Math.max(0,floor-1),1.32)*0.035,jit=0.95+Math.random()*0.12;
   let atk=0,hp=0,crit=0,tc=0,qiB=0;
-  if(slot===0){atk=Math.round(10.5*tm*fs*jit);crit=3+tier*2}
-  else if(slot===1){hp=Math.round(78*tm*fs*jit);tc=1+tier}
-  else if(slot===2){atk=Math.round(7.5*tm*fs*jit);qiB=5+tier*3}
-  else{hp=Math.round(62*tm*fs*jit);crit=2+tier;tc=1+tier}
+  if(slot===0){atk=Math.round(14*tm*fs*jit);crit=3+tier*2}
+  else if(slot===1){hp=Math.round(96*tm*fs*jit);tc=1+tier}
+  else if(slot===2){atk=Math.round(10*tm*fs*jit);qiB=5+tier*3}
+  else{hp=Math.round(76*tm*fs*jit);crit=2+tier;tc=1+tier}
   const names=TW_SLOTS[slot].names;
   const nm=(ascended?'✨ ':'')+names[Math.min(names.length-1,Math.floor(tier*names.length/TW_TIERS.length))]+' (T'+floor+')';
   if(ascended){log('✨ Nổ hào quang vàng! Nhận Trang Bị Vượt Phẩm: '+nm+' ('+TW_TIERS[tier].n+')');twAnnounceRare('✦ Đạo hữu '+(S.name||'Tu Sĩ')+' nổ hào quang vàng, nhặt Trang Bị Vượt Phẩm '+nm+' ('+TW_TIERS[tier].n+')!')}
@@ -4899,23 +4899,28 @@ function twTowerFx(){
 }
 function twStats(){
   const W=twOf();
-  const realmM=1+(S.s||0)*0.08+Math.min(0.6,(S.books||[]).length*0.02+(S.sk||[]).length*0.03);
-  const lv=W.bodyLv;
-  let atk=16+(lv-1)*7*Math.pow(1.06,lv-1)+(tvAll()*0.5);
-  let hp=150+(lv-1)*48*Math.pow(1.06,lv-1)+(tcAll()*4);
+  // Đường cong Lực Chiến thực tế (đa thức mượt, KHÔNG hàm mũ nổ số · đồng bộ HUD = Tháp = 1v1 = BXH!)
+  const realmM=1+(S.s||0)*0.12+Math.min(0.6,(S.books||[]).length*0.02+(S.sk||[]).length*0.03);
+  const lv=Math.max(1,W.bodyLv|0);
+  let atk=22+(lv-1)*10+Math.pow(lv-1,1.42)*2.2+(tvAll()*0.6);
+  let hp=180+(lv-1)*68+Math.pow(lv-1,1.42)*15+(tcAll()*5);
   let crit=10+Math.min(35,Math.floor(lv/2));
   let qiBonus=0,minT=99,eqCnt=0;
   for(let i=0;i<4;i++){
-    const g=W.eq[i],e=W.enh[i]||0,em=1+e*0.14;
+    const g=W.eq[i],e=W.enh[i]||0,em=1+e*0.12;
     if(g){eqCnt++;if(g.tier<minT)minT=g.tier;atk+=g.atk*em;hp+=g.hp*em;crit+=g.crit||0;qiBonus+=g.qiB||0}
     else{atk+=e*3;hp+=e*18}
   }
   const hasSet=eqCnt===4&&minT>=1;
-  if(hasSet){const sm=1+0.12+(minT-1)*0.04;atk*=sm;hp*=sm}
+  if(hasSet){const sm=1+0.10+(minT-1)*0.04;atk*=sm;hp*=sm}
   if(W.buff==='shield')atk*=1.15;
   const bf=typeof bdFx==='function'?bdFx():{atkM:1,hpM:1,crit:0,qiB:0,shStart:0,spdM:1,skM:1,dot:0,eAtkM:1,selfBurn:0,hitHeal:0,pet:0};
   const pf=twPetFx(),af=typeof aiFx==='function'?aiFx():{atkM:1,cd:0},cf=typeof chMetaFx==='function'?chMetaFx():{atkM:1,hpM:1,crit:0};
-  atk*=realmM*bf.atkM*pf.atkM*(af.atkM||1)*(cf.atkM||1);hp*=realmM*bf.hpM*pf.hpM*(cf.hpM||1);crit+=bf.crit+pf.crit+(cf.crit||0);qiBonus+=bf.qiB+pf.qiB;
+  const vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
+  // Cộng gộp hệ số phụ trợ thay vì nhân chồng 7 tầng (chống lạm phát lực chiến)
+  const totAtkM=realmM*(1+Math.max(0,(bf.atkM-1)+(pf.atkM-1)+((af.atkM||1)-1)+(cf.atkM-1)+vB+gB));
+  const totHpM=realmM*(1+Math.max(0,(bf.hpM-1)+(pf.hpM-1)+(cf.hpM-1)+vB+gB));
+  atk*=totAtkM;hp*=totHpM;crit+=bf.crit+pf.crit+(cf.crit||0);qiBonus+=bf.qiB+pf.qiB;
   const rf=typeof rfFx==='function'?rfFx():{critDmg:0,leech:0};
   let critDmg=1.65+pf.cd+(af.cd||0)+(rf.critDmg||0);
   if(W.buff==='crit'){crit+=25;critDmg+=0.2}
@@ -4942,13 +4947,8 @@ function twQuestReadyCount(){
   return n;
 }
 function twIdleCalc(){
-  const W=twOf();if(W.best<1)return{mins:0,stones:0,exp:0};
-  const mins=Math.min(24*60,Math.floor((NOW()-(W.idleT||NOW()))/60000));
-  if(mins<1)return{mins:0,stones:0,exp:0};
-  const f=W.best;
-  const sPerMin=(2.5+f*0.75)*Math.pow(1.075,f-1);
-  const ePerMin=(3.5+f*0.9)*Math.pow(1.075,f-1);
-  return{mins,stones:Math.round(sPerMin*mins),exp:Math.round(ePerMin*mins)};
+  if(typeof afkCalc==='function'){const d=afkCalc();return{mins:d.mins,stones:d.stones,exp:d.exp}}
+  return{mins:0,stones:0,exp:0};
 }
 function twBtn(){
   const W=twOf(),q=twQuestReadyCount(),idle=twIdleCalc(),has=q+(W.chest?1:0)+(idle.mins>=10?1:0);
@@ -6199,8 +6199,7 @@ async function rkPush(force){
   const nm=(S.name||'Đạo hữu '+uid.slice(-4)).replace(/[<>"'`]/g,'').slice(0,24);
   rkLastPush=Date.now();
   try{
-    const vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
-    const totalPow=Math.max(0,Math.round(ps.power*(1+vB+gB)));
+    const totalPow=Math.max(0,Math.round(ps.power));
     await sbReq('rpc/tstd_submit_rank',{method:'POST',body:JSON.stringify({p_uid:uid,p_name:nm,p_realm:stg(S.s).n,p_stage:S.s|0,p_best_floor:W.best|0,p_body_lv:W.bodyLv|0,p_power:totalPow})});
   }catch(e){}
 }
@@ -6334,8 +6333,8 @@ function rkBuildBoard(board,rows){
   }
   const byUid=new Map();
   (Array.isArray(rows)?rows:[]).forEach(r=>{const cur=byUid.get(r.uid);if(!cur||r.id>cur.id)byUid.set(r.uid,r)});
-  const myLv=(S.s|0)+(W.bodyLv|0),vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
-  const myTotalPow=Math.round(st.power*(1+vB+gB));
+  const myLv=(S.s|0)+(W.bodyLv|0);
+  const myTotalPow=Math.round(st.power);
   const normN=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
   const myName=String(S.name||'Bạn').trim(),myKey=normN(myName);
   // Deduplicate strictly by Character Name (never duplicate same character name; keep latest/highest power, always prefer live self!)
@@ -6513,8 +6512,8 @@ async function rkOpenTab(tab){
 // Background real-time auto-push whenever player's Power / Level / Floor / Stage changes (every 20s)
 setInterval(()=>{
   if(!sbMode||!S||!S.name)return;
-  const W=twOf(),ps=twStats(),vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
-  const sig=[S.name,S.s|0,W.best|0,W.bodyLv|0,Math.round(ps.power*(1+vB+gB))].join('|');
+  const W=twOf(),ps=twStats();
+  const sig=[S.name,S.s|0,W.best|0,W.bodyLv|0,Math.round(ps.power)].join('|');
   if(sig!==rkLastSig){rkLastSig=sig;rkPush(false)}
 },20000);
 rkTab='race';
@@ -8009,17 +8008,17 @@ function uiHudSync(){
 // ── RƯƠNG TREO MÁY AFK ARENA (Cân bằng chống lạm phát · Tích lũy 12g→24g theo bậc Đạo Hạnh) ──
 function afkCalc(forceMins){
   const W=twOf(),pf=twPetFx(),af=typeof aiFx==='function'?aiFx():{expM:1},cf=typeof chMetaFx==='function'?chMetaFx():{afkM:1};
-  const vLv=typeof vipInfo==='function'?vipInfo().lv:0,maxH=Math.min(24,12+vLv);
+  const vInf=typeof vipInfo==='function'?vipInfo():{lv:0,afkB:0},vLv=vInf.lv,vAfkM=1+(vInf.afkB||0),maxH=Math.min(24,12+vLv);
   const mins=forceMins!=null?forceMins:Math.min(maxH*60,Math.max(0,Math.floor((NOW()-(W.idleT||NOW()))/60000)));
   const f=Math.max(1,W.best||1),m=stg(S.s).m,am=Math.min(2.6,cf.afkM||1),xm=typeof gcExpMult==='function'?gcExpMult():1;
-  // Polynomial diminishing-return curve (KHÔNG dùng hàm mũ gây nổ 100K/giờ ở tầng cao!) + Tháp Ấn Đạo Vận
+  // Polynomial diminishing-return curve (KHÔNG dùng hàm mũ gây nổ 100K/giờ ở tầng cao!) + Đạo Hạnh + Tháp Ấn Đạo Vận
   const twStM=typeof twTowerFx==='function'?(1+twTowerFx().afkSt):1;
-  const stHr=Math.round((85+f*16+m*22+Math.sqrt(f)*32)*Math.min(1.8,pf.stM||1)*am*twStM);
+  const stHr=Math.round((85+f*16+m*22+Math.sqrt(f)*32)*Math.min(1.8,pf.stM||1)*am*twStM*vAfkM);
   const needNow=twBodyNeed(W.bodyLv||1);
-  const rawExHr=Math.round((135+f*34+m*36)*Math.min(1.6,af.expM||1)*Math.min(2.2,am)*xm);
-  const exHr=Math.round(Math.min(needNow*0.22*xm,Math.max(rawExHr,needNow*0.11*Math.min(1.5,am)*xm)));
+  const rawExHr=Math.round((135+f*34+m*36)*Math.min(1.6,af.expM||1)*Math.min(2.2,am)*vAfkM*xm);
+  const exHr=Math.round(Math.min(needNow*0.24*xm,Math.max(rawExHr,needNow*0.11*Math.min(1.5,am)*xm)));
   const stones=Math.round(stHr*mins/60),exp=Math.round(exHr*mins/60);
-  const qiPct=Math.min(0.048,(mins/60)*0.0022);
+  const qiPct=Math.min(0.065,(mins/60)*0.0028);
   const pills=Math.min(8,Math.floor(mins/60)),frags=Math.min(6,Math.floor(mins/90)),gears=Math.min(4,Math.floor(mins/120));
   const prots=mins>=360?Math.min(2,Math.floor(mins/360)):0;
   return{mins,maxH,stHr,exHr,stones,exp,qiPct,pills,frags,gears,prots};
@@ -8257,12 +8256,12 @@ function chMetaFx(){
     o.atkM+=mt.atk+lv*(mt.sAtk||0);o.hpM+=mt.hp+lv*(mt.sHp||0);
     o.afkM+=mt.afk+lv*(mt.sAfk||0);o.crit+=mt.crit||0;o.brk+=mt.brk||0;o.luckB+=mt.luck||0;
   }
-  // Rebirth permanent multipliers + 4 Rebirth Talents
+  // Rebirth permanent multipliers (có trần chống nổ lực chiến!) + 4 Rebirth Talents
   const rc=rb.cnt||0;
-  o.qiSpdM+=rc*0.15+(tal.qi||0)*0.10;
-  o.afkM+=rc*0.20+(tal.afk||0)*0.15;
-  o.atkM+=rc*0.15+(tal.pow||0)*0.12;
-  o.hpM+=rc*0.15+(tal.pow||0)*0.12;
+  o.qiSpdM+=Math.min(1.20,rc*0.08)+(tal.qi||0)*0.10;
+  o.afkM+=Math.min(1.20,rc*0.08)+(tal.afk||0)*0.15;
+  o.atkM+=Math.min(1.50,rc*0.08)+(tal.pow||0)*0.12;
+  o.hpM+=Math.min(1.50,rc*0.08)+(tal.pow||0)*0.12;
   o.brk+=Math.min(0.20,rc*0.02)+(tal.brk||0)*0.01;
   o.luckB+=(tal.afk||0)*0.03;
   return o;
@@ -9316,7 +9315,7 @@ function rokSync(){
   const gInfo=typeof godInfo==='function'?godInfo():{n:'Phàm Thai',b:0};
   if($('rokAvImg')&&$('rokAvImg').getAttribute('src')!==sk.img)$('rokAvImg').src=sk.img;
   if($('rokAvKiep'))$('rokAvKiep').textContent='Kiếp '+(m.rb.cnt||0);
-  if($('rokPowV'))$('rokPowV').textContent=twFmt(Math.round(st.power*(1+v.powB+gInfo.b)));
+  if($('rokPowV'))$('rokPowV').textContent=twFmt(Math.round(st.power));
   if($('rokLvV'))$('rokLvV').textContent='Lv.'+v.charLv;
   if($('rokVipV'))$('rokVipV').textContent=v.lv;
   if($('rokGodB'))$('rokGodB').textContent='🔥 '+gInfo.n;
@@ -9981,8 +9980,8 @@ let guildCloudCache=[],guildCloudFetchAt=0,guildCloudPushSig='';
 async function guildSyncCloud(force){
   if(!sbMode||secTampered)return;
   const G=guildOf();if(!G.name)return;
-  const st=twStats(),vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
-  const myPow=Math.round(st.power*(1+vB+gB));
+  const st=twStats();
+  const myPow=Math.round(st.power);
   const sig=[G.name,G.ic,G.lv,G.mem,G.bio||'',S.name||''].join('|');
   if(!force&&sig===guildCloudPushSig)return;
   guildCloudPushSig=sig;
@@ -11572,7 +11571,8 @@ const AUC_POOL=[
   {id:'a_fire',ic:'🔥',n:'Lò Tinh Hoa Thần Hỏa',d:'Cộng ngay +220 🔥 Thần Hỏa đột phá Hệ Thần Tu.',base:520,buy:1500,grant:()=>{twOf().godFire=(twOf().godFire||0)+220;return'+220 🔥 Thần Hỏa'}},
   {id:'a_gear',ic:'⚔️',n:'Rương Thần Binh Tiên Phẩm',d:'Mở ngay 1 Trang Bị phẩm cao theo tầng hiện tại (Vượt Phẩm).',base:700,buy:1950,grant:()=>{const W=twOf(),it=twMakeGear(Math.floor(Math.random()*4),Math.max(10,W.best||S.s+3),1,true);W.bag.unshift(it);if(W.bag.length>40)W.bag.length=40;return'⚔ '+it.name}},
   {id:'a_dan',ic:'💊',n:'Cửu Chuyển Kim Đan',d:'Nhận ×2 Đan Tam Phẩm + 0,5% Linh Khí cảnh giới.',base:500,buy:1400,grant:()=>{if(typeof tcPill==='function'){tcPill(3);tcPill(3)}if(!frozen())tcQi(0.005);return'+2 💊 Đan III · +0,5% LK'}},
-  {id:'a_gld',ic:'🏛️',n:'Lệnh Bài Cống Hiến Bang',d:'Cộng +280 🏅 Cống Hiến Bang & +240 EXP nâng cấp Bang.',base:480,buy:1380,grant:()=>{const G=guildOf();G.pts+=280;if(G.name)guildAddExp(240);return'+280 🏅 Cống Hiến · +240 EXP Bang'}}
+  {id:'a_gld',ic:'🏛️',n:'Lệnh Bài Cống Hiến Bang',d:'Cộng +280 🏅 Cống Hiến Bang & +240 EXP nâng cấp Bang.',base:480,buy:1380,grant:()=>{const G=guildOf();G.pts+=280;if(G.name)guildAddExp(240);return'+280 🏅 Cống Hiến · +240 EXP Bang'}},
+  {id:'a_flw',ic:'🌺',n:'Bó Quỳnh Hoa Tuyệt Thế (+30% Thiện Cảm)',d:'Độc quyền Đấu Giá! Cộng thẳng +30% Thiện Cảm Đạo Lữ chính & +1 💊 Đan III.',base:450,buy:1200,grant:()=>{if(typeof tcPill==='function')tcPill(3);let extra='';if(typeof luOn==='function'&&luOn()>0){const i=Math.min(S.luMain||0,luOn()-1),L=S.lus[i];if(L){L.fav=Math.min(100,(L.fav||0)+30);extra=' · +30% Thiện Cảm '+L.name}}return'+1 💊 Đan III'+extra}}
 ];
 let aucState={},aucFeedRows=[],aucPoll=0,aucTick=0,aucBusy=false;
 function aucVnNow(){return new Date(Date.now()+7*3600*1000)}
@@ -12256,12 +12256,12 @@ const LIVE_RAIDS=[
   {ic:'🦅',n:'Kim Bằng Ma Điểu',hp:10}
 ];
 const LIVE_MERCH_POOL=[
-  {id:'prot3',ic:'🔰',n:'Túi 3 Hộ Thạch Bảo Hộ',d:'Bảo vệ trang bị khi cường hóa không rớt cấp',orig:300,cost:165,disc:'-45%',buy:W=>{W.prot=(W.prot||0)+3;return'+3 🔰 Hộ Thạch'}},
-  {id:'fire280',ic:'🔥',n:'Lò Dị Hỏa Tinh Túy (+280 🔥)',d:'Bồi dưỡng Hệ Thần Tu tăng mạnh Công/HP',orig:360,cost:190,disc:'-47%',buy:W=>{if(typeof godGain==='function')godGain(280);else W.godFire=(W.godFire||0)+280;return'+280 🔥 Thần Hỏa'}},
-  {id:'flw15',ic:'🌺',n:'Quỳnh Hoa Tiên Lộ (+15% Thiện Cảm)',d:'Tặng thẳng Đạo Lữ đồng hành chính (+15%)',orig:320,cost:175,disc:'-45%',buy:W=>{if(typeof luOn==='function'&&luOn()>0){const i=Math.min(S.luMain||0,luOn()-1),L=S.lus[i];if(L){L.fav=Math.min(100,(L.fav||0)+15);return'+15% Thiện Cảm '+L.name}}twGainBodyExp(320);return'+320 EXP (chưa có Đạo Lữ)'}},
-  {id:'qiDan',ic:'💊',n:'Ngưng Linh Kim Đan (+3,5% Linh Khí)',d:'Hấp thu tức thì 3,5% Linh Khí cảnh giới',orig:380,cost:210,disc:'-45%',buy:W=>{if(!frozen())tcQi(0.035);else twGainBodyExp(400);return'+3,5% Linh Khí'}},
-  {id:'exp500',ic:'⚡',n:'Luyện Thể Thần Tủy (+550 EXP)',d:'Tăng nhanh Cấp Luyện Thể & điểm Đạo Hạnh',orig:320,cost:170,disc:'-47%',buy:W=>{twGainBodyExp(550);return'+550 EXP Thể Phách'}},
-  {id:'gearR',ic:'🎁',n:'Rương Pháp Bảo Hiếm (Địa/Thiên)',d:'Mở ngay 1 trang bị Địa hoặc Thiên phẩm ngẫu nhiên',orig:520,cost:260,disc:'-50%',buy:W=>{const r=Math.random()<0.28?3:2;if(typeof twDropItem==='function'){const it=twDropItem(r);if(it)return'Nhận '+it.n}W.stones+=300;return'+300 💎'}}
+  {id:'prot2',ic:'🔰',n:'Túi 2 Hộ Thạch Bảo Hộ',d:'Bảo vệ trang bị cường hóa +11+ (Shop 550 💎/viên)',orig:1100,cost:620,disc:'-44%',buy:W=>{W.prot=(W.prot||0)+2;return'+2 🔰 Hộ Thạch'}},
+  {id:'fire160',ic:'🔥',n:'Lò Dị Hỏa Tinh Túy (+160 🔥)',d:'Bồi dưỡng Hệ Thần Tu tăng Công/HP (Shop 480 💎/80 🔥)',orig:960,cost:560,disc:'-42%',buy:W=>{if(typeof godGain==='function')godGain(160);else W.godFire=(W.godFire||0)+160;return'+160 🔥 Thần Hỏa'}},
+  {id:'flw15',ic:'🌺',n:'Quỳnh Hoa Tiên Lộ (+15% Thiện Cảm)',d:'Tặng thẳng Đạo Lữ đồng hành chính (+15%)',orig:320,cost:210,disc:'-35%',buy:W=>{if(typeof luOn==='function'&&luOn()>0){const i=Math.min(S.luMain||0,luOn()-1),L=S.lus[i];if(L){L.fav=Math.min(100,(L.fav||0)+15);return'+15% Thiện Cảm '+L.name}}twGainBodyExp(320);return'+320 EXP (chưa có Đạo Lữ)'}},
+  {id:'qiDan',ic:'💊',n:'Ngưng Linh Kim Đan (+3,5% Linh Khí)',d:'Hấp thu tức thì 3,5% Linh Khí cảnh giới',orig:520,cost:320,disc:'-38%',buy:W=>{if(!frozen())tcQi(0.035);else twGainBodyExp(400);return'+3,5% Linh Khí'}},
+  {id:'exp550',ic:'⚡',n:'Luyện Thể Thần Tủy (+550 EXP)',d:'Tăng nhanh Cấp Luyện Thể & điểm Đạo Hạnh',orig:460,cost:280,disc:'-39%',buy:W=>{twGainBodyExp(550);return'+550 EXP Thể Phách'}},
+  {id:'gearR',ic:'🎁',n:'Rương Pháp Bảo Hiếm (Địa/Thiên)',d:'Mở ngay 1 trang bị Địa hoặc Thiên phẩm (Shop 850 💎)',orig:850,cost:490,disc:'-42%',buy:W=>{const r=Math.random()<0.28?3:2;if(typeof twDropItem==='function'){const it=twDropItem(r);if(it)return'Nhận '+it.n}W.stones+=500;return'+500 💎'}}
 ];
 let liveCur=null,liveNextAt=Date.now()+45000,liveSeq=0,liveHbLastId=0;
 function liveOf(){
