@@ -10278,7 +10278,7 @@ async function guildLoadCandidates(force){
   // 3) Live server players from tstd_ranks
   if(sbMode){
     try{
-      const rows=await sbReq('tstd_ranks?select=uid,name,realm,power&order=updated_at.desc&limit=40');
+      const rows=await sbReq('tstd_rank?select=uid,name,realm,power&order=updated_at.desc&limit=40');
       (Array.isArray(rows)?rows:[]).forEach(r=>{
         if(!r||!r.uid||r.uid===me)return;
         const prev=map.get(r.uid);
@@ -10286,7 +10286,13 @@ async function guildLoadCandidates(force){
       });
     }catch(_){}
   }
-  guildInvCandCache=[...map.values()];
+  const seenN=new Set(),dedup=[];
+  [...map.values()].forEach(c=>{
+    if(!c||!c.n||String(c.uid||'').startsWith('npc_'))return;
+    const nk=String(c.n).trim().toLowerCase();
+    if(seenN.has(nk))return;seenN.add(nk);dedup.push(c);
+  });
+  guildInvCandCache=dedup;
   return guildInvCandCache;
 }
 function guildDrawInvBox(){
