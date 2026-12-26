@@ -696,11 +696,20 @@ header .ttlW span{display:none}
 .cpSlots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
 .cpSlot{background:#ffffff07;border:1px solid #ffffff1a;border-radius:10px;padding:7px 8px;font-size:12px}
 .cpSlot.me{border-color:var(--gold);background:rgba(240,207,125,.1)}
+.cpSlot.rdy{border-color:rgba(126,247,212,.58);box-shadow:inset 0 0 0 1px rgba(126,247,212,.18)}
 .cpSlot.empty{border-style:dashed;color:var(--dim);display:flex;align-items:center;justify-content:center;min-height:54px;cursor:pointer}
 .cpSlot b{display:block;font-size:12.5px;color:var(--ink)}.cpSlot small{font-size:11px;color:var(--dim)}
 .cpRooms{display:flex;flex-direction:column;gap:6px;max-height:175px;overflow-y:auto;margin-top:6px}
 .cpRoom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;background:#ffffff06;border:1px solid #ffffff14;font-size:12px}
 .cpRoom button{min-height:30px;padding:2px 10px;font-size:11.5px;flex:none}
+.cpInvBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin-bottom:8px;border-radius:10px;background:linear-gradient(135deg,rgba(46,120,96,.28),rgba(20,44,38,.45));border:1px solid rgba(126,247,212,.55);font-size:12px}
+.cpInvBar[hidden]{display:none}
+.cpPlBox{margin-top:8px;padding:8px 9px;border-radius:10px;background:rgba(120,210,255,.05);border:1px solid rgba(120,210,255,.22)}
+.cpPlList{display:flex;flex-direction:column;gap:5px;max-height:150px;overflow-y:auto;margin-top:6px}
+.cpDmgBar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.cpDmgPill{font-size:10.5px;padding:2px 8px;border-radius:99px;background:#ffffff0c;border:1px solid #ffffff1f;color:#e6f6ff;font-weight:700}
+.cpDmgPill.me{border-color:rgba(240,207,125,.55);color:#ffe7a8}
+.chJoinB{margin-left:5px;padding:1px 7px;min-height:22px;font-size:10.5px;font-weight:700;border-radius:99px;background:linear-gradient(135deg,#2a8a68,#175842);color:#e6fff6;border:1px solid rgba(126,247,212,.6);cursor:pointer;vertical-align:middle}
 .cpShRow{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:4px 0 8px}
 .cpShSeg{height:8px;border-radius:99px;background:#0a0714;border:1px solid #ffffff1c;overflow:hidden}
 .cpShSeg.on{background:linear-gradient(90deg,#f59e0b,#fde68a);border-color:#ffd27a;box-shadow:0 0 8px rgba(255,204,92,.45)}
@@ -1498,10 +1507,11 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <button type="button" class="mClose" data-close="peerX" aria-label="Đóng">✕</button>
   <h2 id="peerH" style="margin:2px 0 4px;font-size:17px">Đạo Hữu</h2>
   <p class="lbl" id="peerSub" style="margin:0 0 8px">Cảnh giới</p>
-  <div class="peerActs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="peerActs" style="grid-template-columns:repeat(2,minmax(0,1fr))">
     <button type="button" class="yes" id="peerFrB">🤝 Kết Bạn</button>
     <button type="button" class="yes" id="peerPmB" style="background:linear-gradient(135deg,#2a6ba8,#1a4472);color:#e6f6ff;border-color:#7ce8ff">💬 Nhắn</button>
     <button type="button" class="yes" id="peerPvpB" style="background:linear-gradient(135deg,#a82a48,#681428);color:#ffe4ea;border-color:#ff8ca6">⚔️ Solo 1v1</button>
+    <button type="button" class="yes" id="peerCpB" style="background:linear-gradient(135deg,#258062,#144d3b);color:#e6fff6;border-color:#7ef7d4">🤝 Mời Co-op</button>
   </div>
   <div style="display:flex;gap:6px;justify-content:center;margin-top:6px">
     <button type="button" id="peerBlkB" style="min-height:30px;font-size:11.5px;color:#ff9bb0;border-color:rgba(255,112,138,.4)">🚫 Chặn</button>
@@ -2176,9 +2186,10 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   <button type="button" data-cptab="ach" role="tab">🏅 Thành Tựu</button>
 </div>
 <div id="cpPaneLobby">
+  <div class="cpInvBar" id="cpInvBar" hidden></div>
   <div class="hfCard">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-      <div><b style="color:var(--gold)" id="cpMyRoomH">Thế Giới Của Bạn</b><div class="lbl" id="cpSynTxt">Hào Quang Tổ Đội · Đủ 4 hệ phái mở Đại Trận Tứ Tượng!</div><div style="margin-top:4px"><span class="twPityTag" id="cpLuckTag">🌟 Lượt Hoàng Kim: 3/3 · 🥚 Cơ Duyên: 0/15</span></div></div>
+      <div><b style="color:var(--gold)" id="cpMyRoomH">🌐 Ghép Đội Co-op 4 Người (100% Người Chơi Thật)</b><div class="lbl" id="cpSynTxt">Tổ Đội 4P chỉ xuất hiện sau khi ghép ít nhất 2 người chơi thật!</div><div style="margin-top:4px"><span class="twPityTag" id="cpLuckTag">🌟 Lượt Hoàng Kim: 3/3 · 🥚 Cơ Duyên: 0/15</span></div></div>
       <select id="cpBossSel" style="background:#100c1c;color:var(--ink);border:1px solid rgba(240,207,125,.4);border-radius:8px;padding:4px 7px;font-size:12px">
         <option value="0">👹 Cửa Trùm · Hỗn Độn Ma Đế</option>
         <option value="1">🌀 Bí Cảnh · Thái Cổ Yêu Hoàng</option>
@@ -2190,16 +2201,31 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
       <button type="button" id="cpQuickB" class="yes">🔍 Ghép Nhanh</button>
       <button type="button" id="cpInvB">📨 Mời Thế Giới</button>
     </div>
-    <button type="button" class="yes" id="cpGoB" style="width:100%;min-height:36px;margin-top:6px;font-weight:800" hidden>⚔ Vào Sân Đấu 4P Đánh Trùm</button>
+    <div id="cpRoomCtrl" hidden style="display:flex;gap:6px;margin-top:6px">
+      <button type="button" id="cpReadyB" style="flex:1;min-height:34px;font-size:12px;font-weight:700">✅ Sẵn Sàng</button>
+      <button type="button" id="cpQuitRoomB" style="min-height:34px;font-size:12px;color:#ff9bb0;border-color:rgba(255,112,138,.45)">🚪 Rời Phòng</button>
+    </div>
+    <button type="button" class="yes" id="cpGoB" style="width:100%;min-height:36px;margin-top:6px;font-weight:800" hidden>⚔ Khởi Chiến Cả Đội 4P</button>
   </div>
-  <div class="twSub" style="flex-wrap:wrap;gap:6px"><span>🚪 Sảnh Ghép Trận</span><div style="display:flex;gap:4px"><input id="cpJoinCode" maxlength="6" placeholder="Mã #4 số" style="width:76px;padding:3px 6px;border-radius:7px;background:#0c0916;border:1px solid #ffffff22;color:var(--ink);font-size:12px"><button type="button" id="cpJoinCodeB" style="min-height:28px;padding:2px 8px;font-size:11.5px">Vào</button><button type="button" id="cpRefB" style="min-height:28px;padding:2px 8px;font-size:11.5px">🔄</button></div></div>
+  <div class="twSub" style="flex-wrap:wrap;gap:6px"><span>🚪 Phòng Người Chơi Đang Mở</span><div style="display:flex;gap:4px"><input id="cpJoinCode" maxlength="6" placeholder="Mã #4 số" style="width:76px;padding:3px 6px;border-radius:7px;background:#0c0916;border:1px solid #ffffff22;color:var(--ink);font-size:12px"><button type="button" id="cpJoinCodeB" style="min-height:28px;padding:2px 8px;font-size:11.5px">Vào</button><button type="button" id="cpRefB" style="min-height:28px;padding:2px 8px;font-size:11.5px">🔄</button></div></div>
   <div class="cpRooms" id="cpRooms"></div>
+  <div class="cpPlBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+      <b style="font-size:12px;color:#9ef5cf">🧑‍🤝‍🧑 Mời Đạo Hữu Thật &amp; Bạn Bè Vào Đội</b>
+      <div style="display:flex;gap:4px;align-items:center">
+        <input id="cpPlSearch" maxlength="20" placeholder="🔍 Tìm tên..." style="width:105px;padding:2px 7px;border-radius:99px;background:#0c0916;border:1px solid #ffffff22;color:var(--ink);font-size:11px">
+        <button type="button" id="cpPlRefB" style="min-height:24px;padding:1px 7px;font-size:11px">🔄</button>
+      </div>
+    </div>
+    <div class="cpPlList" id="cpPlList"><p class="lbl" style="margin:4px 0">Đang tải danh sách đạo hữu thật...</p></div>
+  </div>
 </div>
 <div id="cpPaneArena" hidden>
   <div class="twBarH" style="flex-wrap:wrap;gap:2px 8px;white-space:normal"><b id="cpBossN" style="color:#ff94a8">👹 Hỗn Độn Ma Đế · Trùm Co-op</b><span id="cpBossHpT">0/0</span></div>
   <div class="twTrk" style="margin-bottom:5px"><i class="ehp" id="cpBossHp" style="width:100%"></i></div>
   <div class="twBarH" style="flex-wrap:wrap;gap:2px 8px;white-space:normal"><span id="cpShTxt" style="color:var(--gold);font-size:11.5px">⚠ Khiên Phá Chiêu: 3/3</span><span id="cpBuffTxt" style="color:#7ef7d4;font-size:11px"></span></div>
   <div class="cpShRow"><div class="cpShSeg on" id="cpSh1"></div><div class="cpShSeg on" id="cpSh2"></div><div class="cpShSeg on" id="cpSh3"></div></div>
+  <div class="cpDmgBar" id="cpDmgBar"></div>
   <div class="cpCvW"><canvas id="cpCv"></canvas><div class="twOvl" id="cpOvl" hidden></div></div>
   <div class="twSkills s4">
     <button type="button" class="twSk rdy" id="cpSkQi"><span class="twFill" id="cpSkQiF" style="width:100%"></span><b>⚡ Kiếm Khí Trảm</b><small>Đánh Trùm + gửi đội</small></button>
@@ -4028,6 +4054,15 @@ if($('peerPvpB'))$('peerPvpB').addEventListener('click',async()=>{
   const rwSt=Math.round((45+Math.max(1,twOf().best)*10+S.s*8)*(op.power>=st.power?1.2:1));
   pvpStart(op,rwSt,pvpOf().left<=0);
 });
+if($('peerCpB'))$('peerCpB').addEventListener('click',async()=>{
+  if(!peerCur)return;
+  const target=peerCur;
+  $('peerPop').hidden=true;
+  if($('rkM'))$('rkM').hidden=true;
+  document.body.classList.remove('chatPop');
+  if($('cpM')){$('cpM').hidden=false;$('cpM').firstElementChild.scrollTop=0}
+  if(typeof cpInvitePlayer==='function')await cpInvitePlayer(target.uid,target.name);
+});
 if($('peerBlkB'))$('peerBlkB').addEventListener('click',()=>{
   if(!peerCur)return;
   if(!chBlockedSet().includes(peerCur.uid)){chBlockedSet().push(peerCur.uid);uiSave();chDraw();toast('🚫 Đã chặn tin nhắn từ '+peerCur.name+'.')}
@@ -4040,7 +4075,22 @@ function chItem(m,col,rl){const li=document.createElement('li');if(m.id===chMe)l
   if(col==='chat'&&m.id!==chMe&&chMe){w=document.createElement('button');w.type='button';w.className='who whoB';w.dataset.peer=m.id;w.dataset.pnm=chName(m.id);w.dataset.prl=rl||'';w.title='Bấm để Kết Bạn hoặc Nhắn Riêng với '+chName(m.id)}else{w=document.createElement('span');w.className='who'}
   w.textContent=(isF?'💚 ':'')+(m.id===chMe?(S.name||chName(m.id)):chName(m.id));li.append(w);
   if(rl){const r=document.createElement('span');r.className='rl';r.textContent=' · '+rl;li.append(r)}
-  const st=stOf(m.x);if(st)li.append(stChip(st));else{const x=document.createElement('span');x.className='x';x.textContent=safeCleanChat(m.x);li.append(x)}
+  const st=stOf(m.x);if(st)li.append(stChip(st));else{
+    const cleaned=safeCleanChat(m.x);
+    const x=document.createElement('span');x.className='x';x.textContent=cleaned;li.append(x);
+    if(col==='chat'){
+      const cpMch=/Co-op\s*#(\d{4})/i.exec(cleaned);
+      const pvMch=!cpMch&&/Solo\s*1v1\s*#(\d{4})/i.exec(cleaned);
+      if(cpMch){
+        const jb=document.createElement('button');jb.type='button';jb.className='chJoinB';jb.dataset.cpjoin=cpMch[1];
+        jb.textContent='🤝 Vào #'+cpMch[1];li.append(jb);
+      }else if(pvMch){
+        const jb=document.createElement('button');jb.type='button';jb.className='chJoinB';jb.dataset.pvpjoin=pvMch[1];
+        jb.style.background='linear-gradient(135deg,#a82a48,#681428)';jb.style.borderColor='rgba(255,140,166,.65)';
+        jb.textContent='⚔️ Đấu #'+pvMch[1];li.append(jb);
+      }
+    }
+  }
   if(m.id!==chMe&&col==='chat'){
     const frB=document.createElement('button');frB.type='button';frB.className='chAct chFrBtn';frB.textContent=isF?'💚':'🤝';frB.dataset.peer=m.id;frB.dataset.pnm=chName(m.id);frB.dataset.prl=rl||'';frB.title=isF?'Đã là bạn bè (bấm xem)':'Kết bạn nhanh với '+chName(m.id);
     const rp=document.createElement('button');rp.type='button';rp.className='chAct chRep';rp.textContent='⚑';rp.dataset.mid=m.id+':'+m.t;rp.title='Ẩn & báo cáo tin nhắn không phù hợp';
@@ -4121,6 +4171,23 @@ $('chTR').addEventListener('click',()=>chGo('room'));$('chTP').addEventListener(
 if($('chTS'))$('chTS').addEventListener('click',()=>chGo('sys'));
 if($('chSafeB'))$('chSafeB').addEventListener('click',()=>{UI.safeChat=!UI.safeChat;uiSave();chDraw();toast(UI.safeChat?'🛡️ Đã bật Chế Độ An Toàn Chat (chỉ Sticker & tắt tin lạ).':'Đã tắt Chế Độ An Toàn Chat.')});
 $('chL').addEventListener('click',async e=>{
+  const cpJB=e.target.closest('[data-cpjoin]');
+  if(cpJB){
+    const code=cpJB.dataset.cpjoin;
+    document.body.classList.remove('chatPop');
+    if($('cpM')){$('cpM').hidden=false;$('cpM').firstElementChild.scrollTop=0}
+    if(typeof cpSetTab==='function')cpSetTab('lobby');
+    if(typeof cpJoinRoom==='function')cpJoinRoom(code,null);
+    return;
+  }
+  const pvpJB=e.target.closest('[data-pvpjoin]');
+  if(pvpJB){
+    const code=pvpJB.dataset.pvpjoin;
+    document.body.classList.remove('chatPop');
+    if(typeof pvpOpen==='function')await pvpOpen();
+    if(typeof pvpLiveJoin==='function')pvpLiveJoin(code);
+    return;
+  }
   const repB=e.target.closest('.chRep');
   if(repB){const mid=repB.dataset.mid;if(mid&&!chReportedSet().includes(mid)){chReportedSet().push(mid);uiSave();chDraw();toast('⚑ Đã ẩn & ghi nhận báo cáo tin nhắn không phù hợp.')}return}
   const frB=e.target.closest('.chFrBtn');
@@ -6270,23 +6337,20 @@ function twShowSoulOvl(f,st,ex,qp){
   $('twSoulGo').onclick=()=>twStartFloor(f+1,false);
 }
 
-// ── GIAI ĐOẠN 3: CO-OP TỔ ĐỘI 4 NGƯỜI (Supabase tstd_coop + Sân 3D 4 Tu Sĩ + Thành Tựu) ──
+// ── GIAI ĐOẠN 3: CO-OP TỔ ĐỘI 4 NGƯỜI (100% NGƯỜI CHƠI VỚI NGƯỜI CHƠI · Supabase tstd_coop) ──
 const CP_BOSSES=[
   {id:0,n:'👹 Hỗn Độn Ma Đế · Trùm Co-op',hpMult:14,rewSt:160,tierMin:1},
   {id:1,n:'🌀 Thái Cổ Yêu Hoàng · Bí Cảnh',hpMult:18,rewSt:230,tierMin:2}
 ];
-const CP_FALLBACK_AVATARS=[
-  {uid:'npc_1',name:'Lâm Phong',path:'the',root:'tho',realm:'Trúc Cơ',power:1200,npc:1},
-  {uid:'npc_2',name:'Tử Nguyệt',path:'phat',root:'thuy',realm:'Trúc Cơ',power:1350,npc:1},
-  {uid:'npc_3',name:'Bạch Hạc',path:'co',root:'moc',realm:'Kết Đan',power:1500,npc:1},
-  {uid:'npc_4',name:'Thanh Long',path:'kiem',root:'loi',realm:'Kết Đan',power:1650,npc:1}
-];
+const cpIsReservedCode=c=>!c||c==='GUILD'||c==='CAVE'||c==='COOP_INV'||String(c).startsWith('PVP1_');
 let cpTab='lobby',cpRoom='',cpIsHost=false,cpBossIdx=0,cpMembers=[],cpLastId=0,cpRaf=0,cpLastT=0,cpPoll=0;
-let cpF={on:false,t:0,bMax:50000,bHp:50000,sh:3,stun:0,shake:0,qiCd:0,brkCd:0,projs:[],waves:[],floats:[],lunges:[0,0,0,0],win:false,autoT:0};
+let cpPlCache=[],cpPlLoadedAt=0,cpInvitedSet={},cpDismissInv={};
+let cpF={on:false,t:0,bMax:50000,bHp:50000,sh:3,stun:0,shake:0,qiCd:0,brkCd:0,projs:[],waves:[],floats:[],lunges:[0,0,0,0],win:false,autoT:0,dmgBy:{},lastHitAt:{}};
 
 function cpMeMember(){
   const B=bdOf(),ps=twStats();
-  return{uid:sbMeId(),name:S.name||'Tu Sĩ',path:B.path,root:B.root,realm:stg(S.s).n,power:ps.power,host:cpIsHost};
+  const prev=cpMembers.find(m=>m.uid===sbMeId());
+  return{uid:sbMeId(),name:S.name||'Tu Sĩ',path:B.path,root:B.root,realm:stg(S.s).n,power:ps.power,host:cpIsHost,ready:cpIsHost?true:!!(prev&&prev.ready)};
 }
 function cpSynergy(){
   const cnt=Math.max(1,cpMembers.length),paths=new Set(cpMembers.map(m=>m.path));
@@ -6298,74 +6362,210 @@ function cpSynergy(){
 function cpMatched(){return !!(cpRoom&&cpMembers.length>=2)}
 function cpSetTab(tab){
   if(tab==='arena'&&!cpMatched()){
-    toast('🤝 Sân Đấu Tổ Đội 4P chỉ xuất hiện khi đã ghép ít nhất 2 đạo hữu trong phòng!');
+    toast('🤝 Sân Đấu Tổ Đội 4P chỉ xuất hiện khi đã ghép ít nhất 2 người chơi thật trong phòng!');
     tab='lobby';
   }
   cpTab=tab;
   $('cpTabs').querySelectorAll('[data-cptab]').forEach(b=>b.classList.toggle('on',b.dataset.cptab===tab));
   $('cpPaneLobby').hidden=tab!=='lobby';$('cpPaneArena').hidden=tab!=='arena';$('cpPaneAch').hidden=tab!=='ach';
   if($('cpPaneWboss'))$('cpPaneWboss').hidden=tab!=='wboss';
-  if(tab==='lobby')cpDrawLobby();
+  if(tab==='lobby'){cpDrawLobby();cpDrawPlayers()}
   if(tab==='ach')cpDrawAch();
   if(tab==='wboss'&&typeof wbDraw==='function')wbDraw();
-  if(tab==='arena'){if(!cpF.on){cpStartBattle();return}cpLastT=performance.now();if(!cpRaf)cpRaf=requestAnimationFrame(cpLoop)}
+  if(tab==='arena'){if(!cpF.on){cpStartBattle(false);return}cpLastT=performance.now();if(!cpRaf)cpRaf=requestAnimationFrame(cpLoop)}
 }
 function cpDrawLobby(){
   if(!cpMembers.length)cpMembers=[cpMeMember()];
-  const syn=cpSynergy(),W=twOf(),today=twVnDay(),matched=cpMatched();
+  const syn=cpSynergy(),W=twOf(),today=twVnDay(),matched=cpMatched(),meId=sbMeId();
   if(W.cpDay!==today){W.cpDay=today;W.cpRuns=0}
   const rem=Math.max(0,3-(W.cpRuns||0));
+  const meObj=cpMembers.find(m=>m.uid===meId);
   if($('cpArenaTabB'))$('cpArenaTabB').hidden=!matched;
-  if($('cpGoB')){$('cpGoB').hidden=!matched;$('cpGoB').textContent='⚔ Vào Sân Đấu 4P Đánh Trùm ('+cpMembers.length+'/4 Đạo Hữu)'}
+  if($('cpRoomCtrl'))$('cpRoomCtrl').hidden=!cpRoom;
+  if($('cpReadyB')){
+    if(cpIsHost){$('cpReadyB').textContent='👑 Bạn là Chủ Phòng';$('cpReadyB').disabled=true;$('cpReadyB').className=''}
+    else{
+      const rdy=!!(meObj&&meObj.ready);
+      $('cpReadyB').disabled=false;
+      $('cpReadyB').textContent=rdy?'✅ Đã Sẵn Sàng (bấm hủy)':'⏳ Bấm Sẵn Sàng';
+      $('cpReadyB').className=rdy?'':'yes';
+    }
+  }
+  if($('cpQuitRoomB'))$('cpQuitRoomB').textContent=cpIsHost?'❌ Đóng Phòng':'🚪 Rời Phòng';
+  if($('cpGoB')){
+    $('cpGoB').hidden=!matched;
+    const rdyCnt=cpMembers.filter(m=>m.host||m.ready).length;
+    $('cpGoB').textContent=(cpIsHost?'⚔ Khởi Chiến Cả Đội 4P':'⚔ Vào Sân Đấu 4P')+' ('+cpMembers.length+'/4 · '+rdyCnt+' sẵn sàng)';
+  }
   $('cpRoomTag').textContent=cpRoom?('Phòng #'+cpRoom+' ('+cpMembers.length+'/4)'):'Chưa ghép đội';
-  $('cpMyRoomH').textContent=cpRoom?('🌐 Phòng Co-op #'+cpRoom+(cpIsHost?' (Chủ phòng)':'')):'🌐 Ghép Đội Co-op 4 Người';
+  $('cpMyRoomH').textContent=cpRoom?('🌐 Phòng Co-op #'+cpRoom+(cpIsHost?' · 👑 Chủ Phòng':' · 🟢 Đã Ghép')):'🌐 Ghép Đội Co-op 4 Người (100% Người Chơi Thật)';
   $('cpSynTxt').textContent=matched
-    ?(syn.tuTuong?'🌟 ĐẠI TRẬN TỨ TƯỢNG KÍCH HOẠT! (+'+Math.round((syn.dmgM-1)*100)+'% Công · +25% Vận May Rơi Đồ)':'Đã ghép '+cpMembers.length+'/4 đạo hữu · +'+Math.round((syn.dmgM-1)*100)+'% Công · +'+syn.dropB+'% Tinh Thạch')
-    :'Tổ Đội 4P chỉ xuất hiện sau khi ghép ít nhất 2 người — bấm 🔍 Ghép Nhanh hoặc chọn phòng bên dưới!';
+    ?(syn.tuTuong?'🌟 ĐẠI TRẬN TỨ TƯỢNG KÍCH HOẠT! (+'+Math.round((syn.dmgM-1)*100)+'% Công · +25% Vận May Rơi Đồ)':'Đã ghép '+cpMembers.length+'/4 người chơi thật · +'+Math.round((syn.dmgM-1)*100)+'% Công · +'+syn.dropB+'% Tinh Thạch')
+    :'Tổ Đội 4P chỉ xuất hiện sau khi ghép ít nhất 2 người chơi thật — bấm 🔍 Ghép Nhanh, chọn phòng hoặc mời đạo hữu bên dưới!';
   if($('cpLuckTag'))$('cpLuckTag').textContent='🌟 Lượt Vàng: '+rem+'/3 · 🥚 Cơ Duyên: '+(W.petPity||0)+'/'+TW_PITY_MAX;
   const bx=$('cpSlots');bx.textContent='';
   if(!matched){
     const info=document.createElement('div');info.className='cpSlot empty';info.style.gridColumn='1/-1';
     info.innerHTML=cpRoom
-      ?('⏳ Đang mở Phòng <b>#'+esc(cpRoom)+'</b> (1/4 — <b>'+esc(cpMembers[0].name)+'</b>). Bấm <b>📨 Mời Thế Giới</b> để đồng đội vào — khi có ≥2 người Sân Đấu 4P sẽ tự hiện ra!')
-      :'🤝 Chưa ghép đội. Bấm <b>🔍 Ghép Nhanh</b> để tự vào phòng có người, hoặc <b>🌐 Mở Phòng</b> để tạo đội mới!';
+      ?('⏳ Đang mở Phòng <b>#'+esc(cpRoom)+'</b> (1/4 — <b>'+esc(cpMembers[0].name)+'</b>). Bấm <b>📨 Mời Thế Giới</b> hoặc mời trực tiếp đạo hữu bên dưới — khi có ≥2 người chơi thật, Tổ Đội 4P sẽ tự mở!')
+      :'🤝 Chưa ghép đội. Bấm <b>🔍 Ghép Nhanh</b> để tự vào phòng người chơi đang mở, hoặc <b>🌐 Mở Phòng</b> để mời đạo hữu!';
     bx.append(info);
     return;
   }
   cpMembers.forEach((m,i)=>{
     const p=BD_PATHS.find(x=>x.id===m.path)||BD_PATHS[0];
-    const d=document.createElement('div');d.className='cpSlot'+(m.uid===sbMeId()?' me':'');
-    d.innerHTML='<b>'+(i+1)+'. '+p.ic+' '+esc(m.name)+'</b><small>'+p.n+' · '+esc(m.realm)+' · ⚔ '+twFmt(m.power)+'</small>';
+    const isMe=m.uid===meId,isRdy=!!(m.host||m.ready);
+    const d=document.createElement('div');d.className='cpSlot'+(isMe?' me':'')+(isRdy?' rdy':'');
+    const roleTag=m.host?'<span style="color:#ffe28a;font-size:10px">👑 Chủ phòng</span>':'<span style="color:#8cf7bd;font-size:10px">'+(isRdy?'✅ Sẵn sàng':'⏳ Đang chờ')+'</span>';
+    d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:4px"><b>'+(i+1)+'. '+p.ic+' '+esc(m.name)+'</b>'+roleTag+'</div><small>'+p.n+' · '+esc(m.realm||'Đạo hữu')+' · ⚔ '+twFmt(m.power)+'</small>';
     bx.append(d);
   });
 }
+function cpBuildRoomsFromRows(rows){
+  const rooms=new Map();
+  (Array.isArray(rows)?rows:[]).slice().reverse().forEach(r=>{
+    if(!r||cpIsReservedCode(r.room_code))return;
+    if(r.kind==='open'){
+      rooms.set(r.room_code,{code:r.room_code,hostUid:r.uid,host:r.name,boss:(r.payload&&r.payload.boss)||0,members:[{uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'kiem',root:(r.payload&&r.payload.root)||'loi',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500,host:true,ready:true}],ts:Date.parse(r.created_at)||0});
+    }else if(r.kind==='join'&&rooms.has(r.room_code)){
+      const rm=rooms.get(r.room_code);
+      if(rm.members.length<4&&!rm.members.some(x=>x.uid===r.uid))rm.members.push({uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'the',root:(r.payload&&r.payload.root)||'tho',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500,host:false,ready:false});
+    }else if(r.kind==='signal'&&rooms.has(r.room_code)&&r.payload){
+      const rm=rooms.get(r.room_code);
+      if(r.payload.act==='leave'){
+        rm.members=rm.members.filter(x=>x.uid!==r.uid);
+        if(!rm.members.length)rooms.delete(r.room_code);
+      }else if(r.payload.act==='ready'){
+        const mm=rm.members.find(x=>x.uid===r.uid);
+        if(mm)mm.ready=!!r.payload.ready;
+      }
+    }else if(r.kind==='close'){rooms.delete(r.room_code)}
+  });
+  return[...rooms.values()].filter(rm=>rm.members.length>0&&Date.now()-rm.ts<3600000*4).reverse();
+}
 async function cpRefreshRooms(){
-  const bx=$('cpRooms');if(!sbMode){bx.innerHTML='<p class="lbl">Đang ở chế độ offline — kết nối mạng để mở Thế Giới và ghép tổ đội cùng đạo hữu!</p>';return}
+  const bx=$('cpRooms');if(!sbMode){bx.innerHTML='<p class="lbl">Đang ở chế độ offline — kết nối mạng để ghép tổ đội cùng người chơi thật!</p>';return}
   try{
-    const rows=await sbReq('tstd_coop?select=id,room_code,kind,uid,name,payload,created_at&order=id.desc&limit=120');
-    const rooms=new Map();
-    (Array.isArray(rows)?rows:[]).slice().reverse().forEach(r=>{
-      if(r.kind==='open'){
-        rooms.set(r.room_code,{code:r.room_code,host:r.name,boss:(r.payload&&r.payload.boss)||0,members:[{uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'kiem',root:(r.payload&&r.payload.root)||'loi',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500}],ts:Date.parse(r.created_at)||0});
-      }else if(r.kind==='join'&&rooms.has(r.room_code)){
-        const rm=rooms.get(r.room_code);
-        if(rm.members.length<4&&!rm.members.some(x=>x.uid===r.uid))rm.members.push({uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'the',root:(r.payload&&r.payload.root)||'tho',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500});
-      }else if(r.kind==='close')rooms.delete(r.room_code);
-    });
-    const recent=[...rooms.values()].filter(rm=>Date.now()-rm.ts<3600000*6).reverse();
+    const rows=await sbReq('tstd_coop?select=id,room_code,kind,uid,name,payload,created_at&order=id.desc&limit=160');
+    const recent=cpBuildRoomsFromRows(rows);
     bx.textContent='';
-    if(!recent.length){bx.innerHTML='<p class="lbl" style="text-align:center;margin:6px 0">Chưa có phòng nào mở — bấm <b>🌐 Mở Thế Giới</b> rồi <b>📨 Mời Chat Thế Giới</b> để rủ đạo hữu cùng đánh Trùm!</p>';return}
+    if(!recent.length){bx.innerHTML='<p class="lbl" style="text-align:center;margin:6px 0">Chưa có phòng người chơi nào mở — bấm <b>🌐 Mở Phòng</b> rồi mời đạo hữu bên dưới hoặc <b>📨 Mời Thế Giới</b>!</p>';return}
     recent.slice(0,8).forEach(rm=>{
       const bObj=CP_BOSSES[rm.boss]||CP_BOSSES[0],full=rm.members.length>=4,inRm=cpRoom===rm.code;
+      const names=rm.members.map(m=>m.name).join(', ');
       const row=document.createElement('div');row.className='cpRoom';
-      row.innerHTML='<div><b>'+bObj.n+' · #'+esc(rm.code)+' ('+rm.members.length+'/4)</b><div class="lbl">Chủ phòng: '+esc(rm.host)+'</div></div><button type="button" class="'+(inRm||full?'':'yes')+'" '+(inRm||full?'disabled':'')+'>'+(inRm?'Đang ở đây':full?'Đủ 4/4':'Xin vào')+'</button>';
+      row.innerHTML='<div style="min-width:0;flex:1"><b>'+bObj.n+' · #'+esc(rm.code)+' <span style="color:#8cf7bd">('+rm.members.length+'/4)</span></b><div class="lbl" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🟢 Người chơi: '+esc(names)+'</div></div><button type="button" class="'+(inRm||full?'':'yes')+'" '+(inRm||full?'disabled':'')+'>'+(inRm?'Đang ở đây':full?'Đủ 4/4':'🤝 Vào Đội')+'</button>';
       row.querySelector('button').onclick=()=>cpJoinRoom(rm.code,rm);
       bx.append(row);
     });
   }catch(e){bx.innerHTML='<p class="lbl">Không tải được danh sách phòng — bấm 🔄 để thử lại.</p>'}
 }
+async function cpLoadPlayers(force){
+  if(!sbMode){cpDrawPlayers();return}
+  if(!force&&cpPlCache.length&&Date.now()-cpPlLoadedAt<25000){cpDrawPlayers();return}
+  const me=sbMeId(),meName=(S.name||'').trim().toLowerCase(),frs=typeof chFriendsOf==='function'?chFriendsOf():{};
+  const map=new Map(),seenNm=new Set();
+  if(meName)seenNm.add(meName);
+  const add=(uid,name,realm,power,onl)=>{
+    if(!uid||uid===me)return;
+    const nm=String(name||'').trim();if(!nm)return;
+    const nk=nm.toLowerCase();
+    if(map.has(uid)){const cur=map.get(uid);cur.onl=cur.onl||onl;if(power>cur.power)cur.power=power;return}
+    if(seenNm.has(nk))return;seenNm.add(nk);
+    map.set(uid,{uid,name:nm,realm:realm||'Tu Sĩ',power:power||0,onl:!!onl,friend:!!frs[uid]});
+  };
+  Object.entries(frs).forEach(([u,inf])=>add(u,inf&&inf.n,inf&&inf.r,0,!!chDocs[u]));
+  Object.entries(chDocs||{}).forEach(([u,v])=>add(u,v&&v.n,v&&v.r,0,true));
+  try{
+    const rows=await sbReq('tstd_rank?select=uid,name,realm,power,best_floor&order=id.desc&limit=80');
+    (Array.isArray(rows)?rows:[]).forEach(r=>add(r.uid,r.name,r.realm,Number(r.power)||0,!!chDocs[r.uid]));
+  }catch(e){}
+  cpPlCache=[...map.values()].sort((a,b)=>(b.friend-a.friend)||(b.onl-a.onl)||(b.power-a.power));
+  cpPlLoadedAt=Date.now();
+  cpDrawPlayers();
+}
+function cpDrawPlayers(){
+  const bx=$('cpPlList');if(!bx)return;
+  const q=($('cpPlSearch')?$('cpPlSearch').value:'').trim().toLowerCase();
+  const list=cpPlCache.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.realm||'').toLowerCase().includes(q));
+  bx.textContent='';
+  if(!list.length){
+    bx.innerHTML='<p class="lbl" style="margin:4px 0;text-align:center">'+(q?'Không tìm thấy đạo hữu khớp "'+esc(q)+'".':'Chưa tải được danh sách người chơi — bấm 🔄 thử lại!')+'</p>';
+    return;
+  }
+  list.slice(0,12).forEach(p=>{
+    const inTeam=cpMembers.some(m=>m.uid===p.uid);
+    const invKey=cpRoom+':'+p.uid;
+    const sent=!!(cpRoom&&cpInvitedSet[invKey]);
+    const row=document.createElement('div');row.className='cpRoom';row.style.padding='5px 8px';
+    const badge=(p.friend?'💚 Bạn bè':'🟢 Người chơi')+(p.onl?' · Online':'');
+    row.innerHTML='<div style="min-width:0;flex:1"><b style="font-size:12px">'+esc(p.name)+' <span style="font-size:10px;color:'+(p.friend?'#9ef5cf':'#7ce8ff')+'">['+badge+']</span></b><div class="lbl" style="font-size:10.5px">'+esc(p.realm)+(p.power?(' · ⚔ '+twFmt(p.power)):'')+'</div></div>';
+    const btn=document.createElement('button');btn.type='button';
+    btn.className=(inTeam||sent)?'':'yes';
+    btn.disabled=inTeam||sent;
+    btn.textContent=inTeam?'✓ Trong đội':(sent?'✓ Đã mời':'📨 Mời Đội');
+    btn.onclick=()=>cpInvitePlayer(p.uid,p.name);
+    row.append(btn);bx.append(row);
+  });
+}
+async function cpInvitePlayer(uid,name){
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mời đồng đội Co-op 4P.');return}
+  if(!cpRoom){const ok=await cpOpenWorld();if(!ok)return}
+  if(cpMembers.length>=4){toast('Phòng #'+cpRoom+' đã đủ 4/4 người chơi!');return}
+  if(cpMembers.some(m=>m.uid===uid)){toast(name+' đã ở trong phòng của bạn rồi!');return}
+  const me=cpMeMember(),bObj=CP_BOSSES[cpBossIdx]||CP_BOSSES[0];
+  cpInvitedSet[cpRoom+':'+uid]=Date.now();
+  if(sbMode){
+    try{
+      await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:'COOP_INV',kind:'signal',uid:me.uid,name:me.name,payload:{act:'inv',to:uid,toName:name,code:cpRoom,boss:cpBossIdx,bossName:bObj.n,cnt:cpMembers.length}})});
+    }catch(e){toast('⚠️ Chưa gửi được lời mời trực tiếp, thử lại nhé!');return}
+  }
+  twSfx('enh_ok');
+  toast('📨 Đã gửi lời mời Co-op #'+cpRoom+' trực tiếp tới '+name+'!');
+  cpDrawLobby();cpDrawPlayers();
+}
+async function cpPollInvites(){
+  const bar=$('cpInvBar');if(!bar||!sbMode)return;
+  const me=sbMeId();
+  try{
+    const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.COOP_INV&kind=eq.signal&order=id.desc&limit=25');
+    const fresh=(Array.isArray(rows)?rows:[]).find(r=>{
+      if(!r||!r.payload||r.payload.act!=='inv'||r.payload.to!==me||r.uid===me)return false;
+      const code=String(r.payload.code||'');
+      if(!code||code===cpRoom||cpDismissInv[r.id])return false;
+      return Date.now()-(Date.parse(r.created_at)||0)<900000;
+    });
+    if(!fresh){bar.hidden=true;return}
+    const p=fresh.payload,code=String(p.code||'');
+    bar.hidden=false;
+    bar.innerHTML='<div style="min-width:0;flex:1"><b style="color:#9ef5cf">📩 '+esc(fresh.name)+' mời bạn ghép Co-op 4P #'+esc(code)+'</b><div class="lbl">'+esc(p.bossName||'Đánh Trùm Tổ Đội')+' ('+(p.cnt||1)+'/4 người)</div></div><div style="display:flex;gap:5px;flex:none"><button type="button" class="yes" id="cpAccInvB" style="min-height:30px;padding:2px 10px;font-size:11.5px">🤝 Vào Ngay</button><button type="button" id="cpDisInvB" style="min-height:30px;padding:2px 8px;font-size:11.5px">✕</button></div>';
+    $('cpAccInvB').onclick=()=>{cpDismissInv[fresh.id]=1;bar.hidden=true;cpJoinRoom(code,null)};
+    $('cpDisInvB').onclick=()=>{cpDismissInv[fresh.id]=1;bar.hidden=true};
+  }catch(e){}
+}
+async function cpToggleReady(){
+  if(!cpRoom||cpIsHost)return;
+  const me=cpMembers.find(m=>m.uid===sbMeId());
+  if(!me)return;
+  me.ready=!me.ready;
+  await cpPostEv('signal',{act:'ready',ready:me.ready});
+  twSfx('qi');cpDrawLobby();
+}
+async function cpLeaveRoom(){
+  if(!cpRoom)return;
+  const oldRoom=cpRoom,wasHost=cpIsHost;
+  if(sbMode){
+    if(wasHost)await cpPostEv('close',{by:S.name||'Chủ phòng'});
+    else await cpPostEv('signal',{act:'leave'});
+  }
+  cpRoom='';cpIsHost=false;cpMembers=[cpMeMember()];cpLastId=0;cpF.on=false;
+  if(cpPoll){clearInterval(cpPoll);cpPoll=0}
+  toast(wasHost?('❌ Đã đóng Phòng Co-op #'+oldRoom+'.'):('🚪 Đã rời khỏi Phòng Co-op #'+oldRoom+'.'));
+  cpSetTab('lobby');cpRefreshRooms();cpDrawPlayers();
+}
 async function cpOpenWorld(){
-  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mở Thế Giới Co-op.');return false}
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi mở Phòng Co-op 4P.');return false}
+  if(cpRoom){await cpLeaveRoom()}
   cpRoom=String(1000+Math.floor(Math.random()*9000));cpIsHost=true;cpBossIdx=+$('cpBossSel').value||0;
   cpMembers=[cpMeMember()];cpLastId=0;
   let ok=false;
@@ -6374,39 +6574,47 @@ async function cpOpenWorld(){
     try{
       await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:cpRoom,kind:'open',uid:m.uid,name:m.name,payload:{boss:cpBossIdx,path:m.path,root:m.root,realm:m.realm,power:m.power}})});
       ok=true;
-    }catch(e){toast('⚠️ Lỗi mở phòng trên server, thử lại sau 2 giây nhé!');return false}
+    }catch(e){toast('⚠️ Lỗi mở phòng trên server, thử lại sau 2 giây nhé!');cpRoom='';cpIsHost=false;return false}
   }
-  if(!cpPoll)cpPoll=setInterval(cpSyncEvents,2500);
-  toast('🌐 Đã mở Thế Giới Co-op #'+cpRoom+(ok?' (Đã đồng bộ lên Sảnh Server!)':'')+' — bấm 📨 Mời Chat Thế Giới để gọi đồng đội!');
-  cpDrawLobby();cpRefreshRooms();
+  if(!cpPoll)cpPoll=setInterval(cpSyncEvents,1500);
+  toast('🌐 Đã mở Phòng Co-op #'+cpRoom+(ok?' (Đã đồng bộ lên Sảnh Server!)':'')+' — mời đạo hữu thật vào đội nhé!');
+  cpDrawLobby();cpRefreshRooms();cpDrawPlayers();
   return true;
 }
 async function cpJoinRoom(code,rmObj){
   if(!S.name){nmOpen('Đặt đạo hiệu trước khi vào tổ đội.');return}
   code=String(code||'').replace(/[^0-9a-zA-Z]/g,'').slice(0,8);
-  if(!code){toast('Hãy nhập mã phòng #4 số trước khi bấm Vào!');return}
+  if(!code||cpIsReservedCode(code)){toast('Hãy nhập mã phòng #4 số hợp lệ trước khi bấm Vào!');return}
   let members=rmObj?rmObj.members.slice():[];
   let boss=rmObj?rmObj.boss:0;
   if(!rmObj&&sbMode){
     try{
-      const rows=await sbReq('tstd_coop?select=id,kind,uid,name,payload&room_code=eq.'+encodeURIComponent(code)+'&order=id.asc&limit=40');
-      if(!Array.isArray(rows)||!rows.some(r=>r.kind==='open')){toast('❌ Không tìm thấy Thế Giới #'+code+' đang mở!');return}
+      const rows=await sbReq('tstd_coop?select=id,kind,uid,name,payload&room_code=eq.'+encodeURIComponent(code)+'&order=id.asc&limit=80');
+      if(!Array.isArray(rows)||!rows.some(r=>r.kind==='open')){toast('❌ Không tìm thấy Phòng Co-op #'+code+' đang mở!');return}
+      let closed=false;
       rows.forEach(r=>{
-        if(r.kind==='open'){boss=(r.payload&&r.payload.boss)||0;members=[{uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'kiem',root:(r.payload&&r.payload.root)||'loi',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500}]}
-        else if(r.kind==='join'&&members.length<4&&!members.some(x=>x.uid===r.uid)){members.push({uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'the',root:(r.payload&&r.payload.root)||'tho',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500})}
+        if(r.kind==='open'){closed=false;boss=(r.payload&&r.payload.boss)||0;members=[{uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'kiem',root:(r.payload&&r.payload.root)||'loi',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500,host:true,ready:true}]}
+        else if(r.kind==='join'&&!closed&&members.length<4&&!members.some(x=>x.uid===r.uid)){members.push({uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'the',root:(r.payload&&r.payload.root)||'tho',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500,host:false,ready:false})}
+        else if(r.kind==='signal'&&r.payload){
+          if(r.payload.act==='leave')members=members.filter(x=>x.uid!==r.uid);
+          else if(r.payload.act==='ready'){const mm=members.find(x=>x.uid===r.uid);if(mm)mm.ready=!!r.payload.ready}
+        }else if(r.kind==='close'){closed=true;members=[]}
       });
+      if(closed||!members.length){toast('❌ Phòng Co-op #'+code+' đã đóng!');return}
     }catch(e){toast('⚠️ Không kết nối được Sảnh Ghép Trận!');return}
   }
-  if(members.length>=4&&!members.some(x=>x.uid===sbMeId())){toast('Phòng #'+code+' đã đủ 4/4 đạo hữu!');return}
-  cpRoom=code;cpIsHost=false;cpLastId=0;cpBossIdx=boss;cpMembers=members;
+  const meId=sbMeId();
+  if(members.length>=4&&!members.some(x=>x.uid===meId)){toast('Phòng #'+code+' đã đủ 4/4 người chơi!');return}
+  cpRoom=code;cpIsHost=!!(members[0]&&members[0].uid===meId);cpLastId=0;cpBossIdx=boss;cpMembers=members;
+  if($('cpBossSel'))$('cpBossSel').value=String(boss);
   const me=cpMeMember();
   if(!cpMembers.some(x=>x.uid===me.uid)&&cpMembers.length<4)cpMembers.push(me);
   if(sbMode){
     try{await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:cpRoom,kind:'join',uid:me.uid,name:me.name,payload:{path:me.path,root:me.root,realm:me.realm,power:me.power}})})}catch(e){}
   }
-  if(!cpPoll)cpPoll=setInterval(cpSyncEvents,2500);
-  toast('🤝 Đã vào Thế Giới Co-op #'+cpRoom+' ('+cpMembers.length+'/4 người)!');
-  cpDrawLobby();cpRefreshRooms();
+  if(!cpPoll)cpPoll=setInterval(cpSyncEvents,1500);
+  toast('🤝 Đã vào Phòng Co-op #'+cpRoom+' ('+cpMembers.length+'/4 người chơi thật)!');
+  cpDrawLobby();cpRefreshRooms();cpDrawPlayers();
 }
 function cpAddFloat(txt,x,y,col,big){cpF.floats.push({txt,x,y,col:col||'#fff',big:!!big,life:1.15,max:1.15})}
 function cpUpdateArenaHud(){
@@ -6416,24 +6624,36 @@ function cpUpdateArenaHud(){
   $('cpBossHp').style.width=Math.max(0,cpF.bHp/Math.max(1,cpF.bMax)*100)+'%';
   $('cpSh1').classList.toggle('on',cpF.sh>=1);$('cpSh2').classList.toggle('on',cpF.sh>=2);$('cpSh3').classList.toggle('on',cpF.sh>=3);
   $('cpShTxt').textContent=cpF.stun>0?'💫 ĐÃ PHÁ GIÁP! Trùm choáng (×2,5 ST)':'⚠ Khiên Phá Chiêu: '+cpF.sh+'/3';
-  $('cpBuffTxt').textContent=syn.tuTuong?'🌟 Đại Trận Tứ Tượng':'Tổ đội '+syn.cnt+'/4';
+  $('cpBuffTxt').textContent=syn.tuTuong?'🌟 Đại Trận Tứ Tượng':'Tổ đội '+syn.cnt+'/4 thật';
   $('cpSkQiF').style.width=Math.max(0,100-cpF.qiCd/2.2*100)+'%';$('cpSkQi').classList.toggle('rdy',cpF.qiCd<=0);
   if($('cpSkFireF')){$('cpSkFireF').style.width=Math.max(0,100-(cpF.fireCd||0)/4.5*100)+'%';$('cpSkFire').classList.toggle('rdy',(cpF.fireCd||0)<=0)}
   $('cpSkBrkF').style.width=Math.max(0,100-cpF.brkCd/3.5*100)+'%';$('cpSkBrk').classList.toggle('rdy',cpF.brkCd<=0);
   if($('cpSkUltF')){$('cpSkUltF').style.width=Math.max(0,100-(cpF.ultCd||0)/8.0*100)+'%';$('cpSkUlt').classList.toggle('rdy',(cpF.ultCd||0)<=0)}
+  const dm=$('cpDmgBar');
+  if(dm&&cpF.dmgBy){
+    const tot=Math.max(1,Object.values(cpF.dmgBy).reduce((a,b)=>a+b,0));
+    const meId=sbMeId();
+    dm.innerHTML=cpMembers.slice(0,4).map(m=>{
+      const v=cpF.dmgBy[m.uid]||0,pct=Math.round(v/tot*100);
+      return'<span class="cpDmgPill'+(m.uid===meId?' me':'')+'">'+(m.uid===meId?'⭐ ':'🟢 ')+esc(m.name)+': '+pct+'% ('+twFmt(v)+')</span>';
+    }).join('');
+  }
 }
-function cpStartBattle(){
+function cpStartBattle(fromRemote,remoteBoss,remoteMax){
   if(!cpMatched()){
-    toast('🤝 Cần ghép ít nhất 2 đạo hữu trong phòng để mở Sân Đấu Tổ Đội 4P!');
+    toast('🤝 Cần ghép ít nhất 2 người chơi thật trong phòng để mở Sân Đấu Tổ Đội 4P!');
     cpDrawLobby();return;
   }
-  cpBossIdx=+$('cpBossSel').value||0;
+  cpBossIdx=fromRemote?(remoteBoss|0):(+$('cpBossSel').value||0);
   const bObj=CP_BOSSES[cpBossIdx]||CP_BOSSES[0];
   const avgP=cpMembers.reduce((s,m)=>s+m.power,0)/cpMembers.length;
-  cpF={on:true,t:0,bMax:Math.round(Math.max(2400,avgP*bObj.hpMult)),bHp:0,sh:3,stun:0,shake:0,bolt:0,qiCd:0,fireCd:0,brkCd:0,ultCd:0,projs:[],waves:[],floats:[],lunges:[0,0,0,0],win:false,autoT:0};
-  cpF.bHp=cpF.bMax;$('cpOvl').hidden=true;
+  const bMax=fromRemote&&remoteMax>0?remoteMax:Math.round(Math.max(2400,avgP*bObj.hpMult));
+  const dmgBy={},lastHitAt={};cpMembers.forEach(m=>{dmgBy[m.uid]=0;lastHitAt[m.uid]=Date.now()});
+  cpF={on:true,t:0,bMax,bHp:bMax,sh:3,stun:0,shake:0,bolt:0,qiCd:0,fireCd:0,brkCd:0,ultCd:0,projs:[],waves:[],floats:[],lunges:[0,0,0,0],win:false,autoT:0,dmgBy,lastHitAt};
+  $('cpOvl').hidden=true;
+  if(!fromRemote)cpPostEv('signal',{act:'start',boss:cpBossIdx,bMax});
   cpSetTab('arena');cpUpdateArenaHud();
-  if(cpRoom&&sbMode&&!cpPoll)cpPoll=setInterval(cpSyncEvents,2500);
+  if(cpRoom&&sbMode&&!cpPoll)cpPoll=setInterval(cpSyncEvents,1500);
 }
 async function cpPostEv(kind,payload){
   if(!cpRoom||!sbMode)return;
@@ -6441,57 +6661,82 @@ async function cpPostEv(kind,payload){
   try{await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({room_code:cpRoom,kind,uid:me.uid,name:me.name,payload})})}catch(e){}
 }
 async function cpSyncEvents(){
-  if(!cpRoom||!sbMode||$('cpM').hidden)return;
+  if($('cpM').hidden)return;
+  if(!cpRoom){cpPollInvites();return}
+  if(!sbMode)return;
   try{
-    const rows=await sbReq('tstd_coop?select=id,kind,uid,name,payload&room_code=eq.'+encodeURIComponent(cpRoom)+(cpLastId?'&id=gt.'+cpLastId:'')+'&order=id.asc&limit=40');
-    const me=sbMeId();let joined=false;
+    const rows=await sbReq('tstd_coop?select=id,kind,uid,name,payload&room_code=eq.'+encodeURIComponent(cpRoom)+(cpLastId?'&id=gt.'+cpLastId:'')+'&order=id.asc&limit=50');
+    const me=sbMeId();let lobbyChg=false;
     (Array.isArray(rows)?rows:[]).forEach(r=>{
       if(r.id>cpLastId)cpLastId=r.id;
       if(r.uid===me)return;
       if(r.kind==='join'&&cpMembers.length<4&&!cpMembers.some(x=>x.uid===r.uid)){
-        const p=r.payload||{};cpMembers.push({uid:r.uid,name:r.name,path:p.path||'kiem',root:p.root||'loi',realm:p.realm||'',power:p.power||500});
-        joined=true;
-        if(cpF.on)cpAddFloat('🤝 '+r.name+' đã tham chiến!',0,2.2,'#7ef7d4',1);
-        else toast('🤝 Đạo hữu '+r.name+' vừa gia nhập Thế Giới #'+cpRoom+'!');
+        const p=r.payload||{};cpMembers.push({uid:r.uid,name:r.name,path:p.path||'kiem',root:p.root||'loi',realm:p.realm||'',power:p.power||500,host:false,ready:false});
+        lobbyChg=true;
+        if(cpF.on){cpF.dmgBy[r.uid]=cpF.dmgBy[r.uid]||0;cpAddFloat('🤝 '+r.name+' vừa tham chiến!',0,2.2,'#7ef7d4',1)}
+        else toast('🤝 Người chơi '+r.name+' vừa gia nhập Phòng #'+cpRoom+' ('+cpMembers.length+'/4)!');
+      }else if(r.kind==='close'){
+        toast('❌ Chủ phòng đã đóng Phòng Co-op #'+cpRoom+'.');
+        cpRoom='';cpIsHost=false;cpMembers=[cpMeMember()];cpF.on=false;
+        if(cpPoll){clearInterval(cpPoll);cpPoll=0}
+        cpSetTab('lobby');cpRefreshRooms();return;
+      }else if(r.kind==='signal'&&r.payload){
+        if(r.payload.act==='leave'){
+          cpMembers=cpMembers.filter(x=>x.uid!==r.uid);lobbyChg=true;
+          toast('🚪 '+r.name+' đã rời Phòng #'+cpRoom+'.');
+        }else if(r.payload.act==='ready'){
+          const mm=cpMembers.find(x=>x.uid===r.uid);if(mm){mm.ready=!!r.payload.ready;lobbyChg=true}
+        }else if(r.payload.act==='start'&&!cpF.on&&cpMatched()){
+          toast('⚔ '+r.name+' đã khởi chiến — cả đội tiến vào Sân Đấu 4P!');
+          cpStartBattle(true,r.payload.boss,r.payload.bMax);
+        }else if(cpF.on&&r.payload.txt){
+          cpAddFloat(r.name+': '+r.payload.txt,-1.4,2.2,'#ffe082',0);
+        }
       }else if(cpF.on&&r.kind==='hit'&&r.payload&&r.payload.dmg){
-        cpApplyDamage(r.payload.dmg,r.name,1,false);
+        const sIdx=Math.max(0,cpMembers.findIndex(x=>x.uid===r.uid));
+        cpF.lastHitAt[r.uid]=Date.now();
+        cpApplyDamage(r.payload.dmg,r.name,sIdx,false,r.uid);
       }else if(cpF.on&&r.kind==='break'){
-        cpApplyBreak(r.payload&&r.payload.n||1,r.name,1,false);
-      }else if(cpF.on&&r.kind==='signal'&&r.payload&&r.payload.txt){
-        cpAddFloat(r.name+': '+r.payload.txt,-1.4,2.2,'#ffe082',0);
+        const sIdx=Math.max(0,cpMembers.findIndex(x=>x.uid===r.uid));
+        cpF.lastHitAt[r.uid]=Date.now();
+        cpApplyBreak(r.payload&&r.payload.n||1,r.name,sIdx,false,r.uid);
       }
     });
-    if(joined&&cpTab==='lobby')cpDrawLobby();
+    if(lobbyChg&&cpTab==='lobby'){cpDrawLobby();cpDrawPlayers()}
   }catch(e){}
 }
-function cpApplyDamage(dmg,who,slotIdx,isLocal){
+function cpApplyDamage(dmg,who,slotIdx,isLocal,uid){
   if(!cpF.on||cpF.win)return;
   cpF.bHp=Math.max(0,cpF.bHp-dmg);cpF.lunges[slotIdx%4]=0.4;cpF.shake=Math.max(cpF.shake,0.28);
+  const kUid=uid||(isLocal?sbMeId():(cpMembers[slotIdx]&&cpMembers[slotIdx].uid)||'p'+slotIdx);
+  if(cpF.dmgBy)cpF.dmgBy[kUid]=(cpF.dmgBy[kUid]||0)+dmg;
   const py=-0.8+(slotIdx%4)*0.55;
-  cpF.projs.push({t:0,d:0.3,ox:-1.7,oy:1.05,oz:py,tx:1.7,ty:1.2,tz:0,col:isLocal?'#6de0ff':'#ffe082',w:3});
-  cpAddFloat(who+' -'+twFmt(dmg),1.55,1.95+(slotIdx%2)*0.25,isLocal?'#8be8ff':'#ffe082',isLocal);
+  cpF.projs.push({t:0,d:0.3,ox:-1.7,oy:1.05,oz:py,tx:1.7,ty:1.2,tz:0,col:isLocal?'#6de0ff':'#7ef7d4',w:3.2});
+  cpAddFloat(who+' -'+twFmt(dmg),1.55,1.95+(slotIdx%2)*0.25,isLocal?'#8be8ff':'#9ef5cf',isLocal);
   if(cpF.bHp<=0)cpOnWin();
   cpUpdateArenaHud();
 }
-function cpApplyBreak(n,who,slotIdx,isLocal){
+function cpApplyBreak(n,who,slotIdx,isLocal,uid){
   if(!cpF.on||cpF.win)return;
   cpF.lunges[slotIdx%4]=0.5;cpF.shake=0.5;
   cpF.waves.push({t:0,max:0.55,x:-1.6,z:0,col:'#ffe082',rMax:4.2});
-  const syn=cpSynergy(),ps=twStats();
+  const syn=cpSynergy(),ps=twStats(),kUid=uid||(isLocal?sbMeId():(cpMembers[slotIdx]&&cpMembers[slotIdx].uid)||'p'+slotIdx);
+  let dealt=0;
   if(cpF.sh>0){
     cpF.sh=Math.max(0,cpF.sh-n);
     if(cpF.sh===0){
-      cpF.stun=4.0;const burst=Math.round(ps.atk*4.2*syn.dmgM);cpF.bHp=Math.max(0,cpF.bHp-burst);
+      cpF.stun=4.0;dealt=Math.round(ps.atk*4.2*syn.dmgM);cpF.bHp=Math.max(0,cpF.bHp-dealt);
       bdAchAdd('cp_brk',1);twSfx('bolt');
-      cpAddFloat('🔥 HỢP KÍCH PHÁ GIÁP! -'+twFmt(burst),1.2,2.45,'#ffe082',1);
+      cpAddFloat('🔥 HỢP KÍCH PHÁ GIÁP! -'+twFmt(dealt),1.2,2.45,'#ffe082',1);
     }else{
-      const dmg=Math.round(ps.atk*2.0*syn.dmgM);cpF.bHp=Math.max(0,cpF.bHp-dmg);
-      twSfx('body');cpAddFloat('🔥 '+who+' phá '+n+' khiên! -'+twFmt(dmg),1.4,2.2,'#ffd27a',1);
+      dealt=Math.round(ps.atk*2.0*syn.dmgM);cpF.bHp=Math.max(0,cpF.bHp-dealt);
+      twSfx('body');cpAddFloat('🔥 '+who+' phá '+n+' khiên! -'+twFmt(dealt),1.4,2.2,'#ffd27a',1);
     }
   }else{
-    const dmg=Math.round(ps.atk*2.8*syn.dmgM*(cpF.stun>0?2.5:1));cpF.bHp=Math.max(0,cpF.bHp-dmg);
-    twSfx('body');cpAddFloat('🔥 KIM THÂN -'+twFmt(dmg),1.45,2.2,'#ffe082',1);
+    dealt=Math.round(ps.atk*2.8*syn.dmgM*(cpF.stun>0?2.5:1));cpF.bHp=Math.max(0,cpF.bHp-dealt);
+    twSfx('body');cpAddFloat('🔥 KIM THÂN -'+twFmt(dealt),1.45,2.2,'#ffe082',1);
   }
+  if(cpF.dmgBy)cpF.dmgBy[kUid]=(cpF.dmgBy[kUid]||0)+dealt;
   if(cpF.bHp<=0)cpOnWin();
   cpUpdateArenaHud();
 }
@@ -6519,7 +6764,7 @@ async function cpOnWin(){
   const rareHtml=rare.tags.length?'<br><b style="color:#ffe082">'+rare.tags.join(' · ')+'</b>':'';
   const ov=$('cpOvl');ov.hidden=false;
   ov.innerHTML='<h3 style="font-size:15.5px">🏆 Hạ Gục '+bObj.n+'!</h3><p><span style="color:#ffe7a8">'+(isGold?'🌟 Lượt Hoàng Kim':'⚔ Lượt Thường (1/3 tỉ lệ hiếm)')+' · Còn '+rem+'/3 hôm nay · 🥚 '+(W.petPity||0)+'/'+TW_PITY_MAX+'</span><br><b style="color:var(--gold)">+'+twFmt(stGain)+' 💎</b> · +1,2% LK<br>'+gearHtml+rareHtml+'</p><div style="display:flex;gap:8px;margin-top:4px"><button type="button" class="yes" id="cpAgainB">⚔ Đánh tiếp</button><button type="button" id="cpBackB">🌐 Về Sảnh</button></div>';
-  $('cpAgainB').onclick=cpStartBattle;$('cpBackB').onclick=()=>cpSetTab('lobby');
+  $('cpAgainB').onclick=()=>cpStartBattle(false);$('cpBackB').onclick=()=>cpSetTab('lobby');
 }
 function cpDraw3D(dt){
   const cv=$('cpCv');if(!cv)return;
@@ -6610,16 +6855,25 @@ function cpLoop(now){
   cpF.projs=cpF.projs.filter(p=>(p.t+=dt)<p.d);
   cpF.waves=cpF.waves.filter(w=>(w.t+=dt)<w.max);
   cpF.floats=cpF.floats.filter(f=>(f.life-=dt)>0);
-  // Teammates / Avatars auto-attack every 1.1s
+  // Player basic auto-attack every 1.25s + gentle assist for idle real teammates (>2.5s since last live hit)
   if(cpF.on&&!cpF.win){
     cpF.autoT+=dt;
-    if(cpF.autoT>=1.1){
-      cpF.autoT=0;const syn=cpSynergy();
-      const idx=Math.floor(Math.random()*cpMembers.length),m=cpMembers[idx];
-      if(m){
-        const mult=cpF.stun>0?2.5:1;
-        const dmg=Math.round((m.power*0.24)*syn.dmgM*mult);
-        cpApplyDamage(dmg,m.name,idx,m.uid===sbMeId());
+    if(cpF.autoT>=1.25){
+      cpF.autoT=0;const syn=cpSynergy(),meId=sbMeId(),nowMs=Date.now();
+      const myIdx=Math.max(0,cpMembers.findIndex(m=>m.uid===meId));
+      const myM=cpMembers[myIdx];
+      const mult=cpF.stun>0?2.5:1;
+      if(myM){
+        const dmg=Math.round((myM.power*0.24)*syn.dmgM*mult);
+        cpApplyDamage(dmg,myM.name,myIdx,true,myM.uid);
+        cpPostEv('hit',{dmg});
+      }
+      const idleMate=cpMembers.find((m,i)=>m.uid!==meId&&nowMs-(cpF.lastHitAt[m.uid]||0)>2800);
+      if(idleMate){
+        const idx=cpMembers.indexOf(idleMate);
+        cpF.lastHitAt[idleMate.uid]=nowMs;
+        const dmg=Math.round((idleMate.power*0.16)*syn.dmgM*mult);
+        cpApplyDamage(dmg,idleMate.name,idx,false,idleMate.uid);
       }
     }
     cpUpdateArenaHud();
@@ -6648,13 +6902,17 @@ function cpDrawAch(){
   });
 }
 
-$('cpB').addEventListener('click',()=>{$('cpM').hidden=false;$('cpM').firstElementChild.scrollTop=0;cpSetTab('lobby');cpRefreshRooms()});
-$('cpX').addEventListener('click',()=>{$('cpM').hidden=true;if(cpRaf){cancelAnimationFrame(cpRaf);cpRaf=0}if(cpPoll){clearInterval(cpPoll);cpPoll=0}});
+$('cpB').addEventListener('click',()=>{$('cpM').hidden=false;$('cpM').firstElementChild.scrollTop=0;cpSetTab('lobby');cpRefreshRooms();cpLoadPlayers(false);cpPollInvites();if(!cpPoll&&sbMode)cpPoll=setInterval(cpSyncEvents,1500)});
+$('cpX').addEventListener('click',()=>{$('cpM').hidden=true;if(cpRaf){cancelAnimationFrame(cpRaf);cpRaf=0}if(cpPoll&&!cpRoom){clearInterval(cpPoll);cpPoll=0}});
 $('cpTabs').addEventListener('click',e=>{const b=e.target.closest('[data-cptab]');if(b)cpSetTab(b.dataset.cptab)});
 $('cpOpenB').addEventListener('click',cpOpenWorld);
-$('cpGoB').addEventListener('click',cpStartBattle);
+$('cpGoB').addEventListener('click',()=>cpStartBattle(false));
+if($('cpReadyB'))$('cpReadyB').addEventListener('click',cpToggleReady);
+if($('cpQuitRoomB'))$('cpQuitRoomB').addEventListener('click',cpLeaveRoom);
+if($('cpPlSearch'))$('cpPlSearch').addEventListener('input',cpDrawPlayers);
+if($('cpPlRefB'))$('cpPlRefB').addEventListener('click',()=>cpLoadPlayers(true));
 $('cpLeaveB').addEventListener('click',()=>cpSetTab('lobby'));
-$('cpRefB').addEventListener('click',cpRefreshRooms);
+$('cpRefB').addEventListener('click',()=>{cpRefreshRooms();cpPollInvites()});
 $('cpJoinCodeB').addEventListener('click',()=>cpJoinRoom($('cpJoinCode').value,null));
 $('cpInvB').addEventListener('click',async()=>{
   if(!S.name){nmOpen('Đặt đạo hiệu trước khi mời lên Chat Thế Giới.');return}
@@ -6668,10 +6926,11 @@ $('cpInvB').addEventListener('click',async()=>{
     toast('📨 Đã gửi lời mời Thế Giới #'+cpRoom+' lên 🌐 Chat Thế Giới!');
   }catch(e){toast('⚠️ Chưa gửi được lời mời (giới hạn 2 giây/tin hoặc lỗi mạng), thử lại nhé!')}
 });
+const cpMySlot=()=>Math.max(0,cpMembers.findIndex(m=>m.uid===sbMeId()));
 $('cpSkQi').addEventListener('click',()=>{
   if(!cpF.on||cpF.qiCd>0)return;cpF.qiCd=2.2;
   const syn=cpSynergy(),ps=twStats(),sm=typeof chSkillMult==='function'?chSkillMult(0):1,dmg=Math.round(ps.atk*2.5*sm*syn.dmgM*(cpF.stun>0?2.5:1));
-  twSfx('qi');cpApplyDamage(dmg,S.name||'Bạn',0,true);cpPostEv('hit',{dmg});
+  twSfx('qi');cpApplyDamage(dmg,S.name||'Bạn',cpMySlot(),true,sbMeId());cpPostEv('hit',{dmg});
 });
 if($('cpSkFire'))$('cpSkFire').addEventListener('click',()=>{
   if(!cpF.on||(cpF.fireCd||0)>0)return;cpF.fireCd=4.5;
@@ -6681,12 +6940,12 @@ if($('cpSkFire'))$('cpSkFire').addEventListener('click',()=>{
   for(let i=0;i<Math.min(4,cpMembers.length);i++){cpF.lunges[i]=1;cpF.projs.push({t:0,d:0.36+i*0.05,ox:pos[i][0],oy:1.15,oz:pos[i][1],tx:1.75,ty:1.2,tz:0,col:'#ff8b3d',w:5.5})}
   cpF.waves.push({t:0,max:0.65,x:1.75,z:0,col:'#ff8b3d',rMax:3.6});
   cpAddFloat('🔥 THIÊN HỎA HỢP KÍCH! -'+twFmt(dmg),1.5,2.4,'#ffae5c',1);
-  cpApplyDamage(dmg,S.name||'Bạn',0,true);cpPostEv('hit',{dmg});
+  cpApplyDamage(dmg,S.name||'Bạn',cpMySlot(),true,sbMeId());cpPostEv('hit',{dmg});
 });
 $('cpSkBrk').addEventListener('click',()=>{
   if(!cpF.on||cpF.brkCd>0)return;cpF.brkCd=3.5;
   const brkN=bdOf().path==='the'?2:1;
-  cpApplyBreak(brkN,S.name||'Bạn',0,true);cpPostEv('break',{n:brkN});
+  cpApplyBreak(brkN,S.name||'Bạn',cpMySlot(),true,sbMeId());cpPostEv('break',{n:brkN});
 });
 if($('cpSkUlt'))$('cpSkUlt').addEventListener('click',()=>{
   if(!cpF.on||(cpF.ultCd||0)>0)return;cpF.ultCd=8.0;
@@ -6701,7 +6960,7 @@ if($('cpSkUlt'))$('cpSkUlt').addEventListener('click',()=>{
   }
   cpF.waves.push({t:0,max:0.8,x:1.75,z:0,col:col,rMax:4.8});
   cpAddFloat((cu?(cu.ic+' '+cu.name.toUpperCase()):'🌟 ĐẠI TRẬN HỢP KÍCH')+'! -'+twFmt(dmg),1.2,2.6,col,1);
-  cpApplyDamage(dmg,S.name||'Bạn',0,true);cpPostEv('hit',{dmg});
+  cpApplyDamage(dmg,S.name||'Bạn',cpMySlot(),true,sbMeId());cpPostEv('hit',{dmg});
 });
 $('cpPaneArena').addEventListener('click',e=>{const b=e.target.closest('[data-cpsig]');if(!b)return;const txt=b.dataset.cpsig;cpAddFloat((S.name||'Bạn')+': '+txt,-1.5,2.25,'#ffe082',0);cpPostEv('signal',{txt})});
 
@@ -9846,21 +10105,14 @@ function dpVisitDraw(){
 }
 if($('dpVisRefB'))$('dpVisRefB').addEventListener('click',()=>dpVisitLoad(true));
 
-// 2. CO-OP 4P GHÉP NHANH (TỰ TÌM PHÒNG ĐANG MỞ HOẶC MỞ PHÒNG MỚI)
+// 2. CO-OP 4P GHÉP NHANH (TỰ TÌM PHÒNG NGƯỜI CHƠI THẬT ĐANG MỞ HOẶC MỞ PHÒNG MỚI)
 if($('cpQuickB'))$('cpQuickB').addEventListener('click',async()=>{
   if(!S.name){nmOpen('Đặt đạo hiệu trước khi ghép đội Co-op 4P.');return}
   if(sbMode){
     try{
-      const rows=await sbReq('tstd_coop?select=id,room_code,kind,uid,name,payload,created_at&order=id.desc&limit=120');
-      const rooms=new Map();
-      (Array.isArray(rows)?rows:[]).slice().reverse().forEach(r=>{
-        if(r.room_code==='GUILD'||r.room_code==='CAVE')return;
-        if(r.kind==='open')rooms.set(r.room_code,{code:r.room_code,host:r.name,boss:(r.payload&&r.payload.boss)||0,members:[{uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'kiem',root:(r.payload&&r.payload.root)||'loi',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500}],ts:Date.parse(r.created_at)||0});
-        else if(r.kind==='join'&&rooms.has(r.room_code)){const rm=rooms.get(r.room_code);if(rm.members.length<4&&!rm.members.some(x=>x.uid===r.uid))rm.members.push({uid:r.uid,name:r.name,path:(r.payload&&r.payload.path)||'the',root:(r.payload&&r.payload.root)||'tho',realm:(r.payload&&r.payload.realm)||'',power:(r.payload&&r.payload.power)||500})}
-        else if(r.kind==='close')rooms.delete(r.room_code);
-      });
+      const rows=await sbReq('tstd_coop?select=id,room_code,kind,uid,name,payload,created_at&order=id.desc&limit=160');
       const me=sbMeId();
-      const cand=[...rooms.values()].filter(rm=>Date.now()-rm.ts<3600000*4&&rm.members.length<4&&!rm.members.some(m=>m.uid===me)).pop();
+      const cand=cpBuildRoomsFromRows(rows).find(rm=>rm.members.length<4&&!rm.members.some(m=>m.uid===me));
       if(cand){await cpJoinRoom(cand.code,cand);return}
     }catch(e){}
   }
