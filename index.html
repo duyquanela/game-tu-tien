@@ -2321,7 +2321,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     </div>
     <div class="pvpStatPills">
       <span class="pvpPill jade" id="pvpTickP">🎫 3/3 lượt</span>
-      <button type="button" class="yes" id="pvpBuyB" style="min-height:24px;padding:2px 9px;font-size:10.5px;border-radius:99px;font-weight:700">+ Mua lượt (80 💎)</button>
+      <button type="button" class="yes" id="pvpBuyB" style="min-height:24px;padding:2px 9px;font-size:10.5px;border-radius:99px;font-weight:700">+ Mua lượt (220 💎)</button>
       <button type="button" id="pvpTopB" style="min-height:24px;padding:2px 8px;font-size:10.5px;border-radius:99px;border-color:rgba(255,214,102,.6);color:#ffe49c">🏆 Thưởng Top</button>
       <span class="pvpPill" id="pvpHonP">🏅 0 Công Huân</span>
     </div>
@@ -7514,7 +7514,7 @@ function pvpOf(){
   return P;
 }
 function pvpBuyTurn(){
-  const P=pvpOf(),W=twOf(),maxB=pvpMaxBuy(),rem=Math.max(0,maxB-P.buyCnt),cost=80;
+  const P=pvpOf(),W=twOf(),maxB=pvpMaxBuy(),rem=Math.max(0,maxB-P.buyCnt),cost=220;
   if(rem<=0){toast('Hôm nay đã mua hết '+maxB+' lượt (VIP 0: 3 lượt, mỗi cấp VIP +1 lượt/ngày)!');return false}
   if(W.stones<cost){toast('Cần '+cost+' 💎 Tinh Thạch để mua thêm 1 lượt Lôi Đài!');return false}
   W.stones-=cost;P.buyCnt++;P.left++;
@@ -7610,8 +7610,8 @@ function pvpDraw(){
   const maxB=pvpMaxBuy(),remB=Math.max(0,maxB-(P.buyCnt||0));
   if($('pvpTickP'))$('pvpTickP').textContent='🎫 '+P.left+'/'+maxT+' lượt';
   if($('pvpBuyB')){
-    $('pvpBuyB').disabled=remB<=0||twOf().stones<80;
-    $('pvpBuyB').textContent=remB<=0?('Hết lượt mua ('+maxB+'/'+maxB+')'):('+ Mua lượt 80💎 ('+remB+'/'+maxB+')');
+    $('pvpBuyB').disabled=remB<=0||twOf().stones<220;
+    $('pvpBuyB').textContent=remB<=0?('Hết lượt mua ('+maxB+'/'+maxB+')'):('+ Mua lượt 220💎 ('+remB+'/'+maxB+')');
   }
   if($('pvpHonP'))$('pvpHonP').textContent='🏅 '+twFmt(P.hon)+' Công Huân';
   // Match list
@@ -8815,30 +8815,30 @@ if($('guildEditF'))$('guildEditF').addEventListener('submit',e=>{
   save();render();guildDraw();
 });
 
-// ── CỬA HÀNG SHOP THƯƠNG HỘI (Cân bằng kinh tế chống lạm phát · 3 Tab) ──
+// ── CỬA HÀNG SHOP THƯƠNG HỘI (Định giá cao khan hiếm · Giữ giá trị đồ & chống mua dễ) ──
 const SHOP_DATA={
   stone:[
-    {id:'s_pill',n:'💊 Đan Dược Tam Phẩm',d:'Dùng tăng nhanh Linh Khí tu luyện.',cur:'st',cost:80,lim:3,fn:()=>{tcPill(3);return'+1 Đan Tam Phẩm'}},
-    {id:'s_frag',n:'📜 Tàn Trang Bí Tịch (×2)',d:'Ghép mở Bí Tịch & Thần Thông Tàng Kinh Các.',cur:'st',cost:65,lim:4,fn:()=>{tcFrag();tcFrag();return'+2 Tàn Trang'}},
-    {id:'s_prot',n:'🔰 Hộ Thạch Cường Hóa',d:'Bảo vệ cấp cường hóa +11 không tụt.',cur:'st',cost:110,lim:3,fn:()=>{twOf().prot++;return'+1 🔰 Hộ Thạch'}},
-    {id:'s_tcl',n:'☸ Thiên Cơ Lệnh (×1)',d:'Quay Thiên Cơ Bàn săn Bảo Vật vĩnh viễn.',cur:'st',cost:135,lim:2,fn:()=>{const T=tcOf();if(T.l<99)T.l++;return'+1 ☸ Thiên Cơ Lệnh'}},
-    {id:'s_fire',n:'🔥 Tinh Hoa Thần Hỏa (+90)',d:'Đột phá Hệ Thần Tu song hành (+5% Công/HP/bậc).',cur:'st',cost:120,lim:3,fn:()=>{twOf().godFire=(twOf().godFire||0)+90;return'+90 🔥 Thần Hỏa'}},
-    {id:'s_gear',n:'⚔ Rương Trang Bị Phẩm Cao',d:'Mở ngay 1 Trang Bị theo tầng hiện tại (có cơ hội Vượt Phẩm!).',cur:'st',cost:175,lim:2,fn:()=>{const W=twOf(),it=twMakeGear(Math.floor(Math.random()*4),Math.max(5,W.best||S.s+1),0,true);W.bag.unshift(it);if(W.bag.length>40)W.bag.length=40;return'⚔ '+it.name}},
-    {id:'s_pvp',n:'🎫 Mua Lượt Lôi Đài 1v1 (+1)',d:'Đạo Hạnh 0 mua 3 lượt/ngày, mỗi bậc Đạo Hạnh +1 lượt/ngày (đồng bộ trực tiếp với Lôi Đài)!',cur:'st',cost:80,lim:3,pvpBuy:true,fn:()=>{pvpOf().left++;return'+1 🎫 Lượt Lôi Đài 1v1'}},
-    {id:'s_pet',n:'🥚 Mảnh Trứng Linh Thú (+2)',d:'Cộng +2 điểm Cơ Duyên 0/15 (chạm 15 chắc chắn nổ Linh Thú).',cur:'st',cost:210,lim:2,fn:()=>{const W=twOf();W.petPity=Math.min(TW_PITY_MAX-1,(W.petPity||0)+2);return'+2 Cơ Duyên Linh Thú'}}
+    {id:'s_pill',n:'💊 Đan Dược Tam Phẩm',d:'Linh đan quý giúp tăng nhanh Linh Khí tu luyện.',cur:'st',cost:350,lim:2,fn:()=>{tcPill(3);return'+1 Đan Tam Phẩm'}},
+    {id:'s_frag',n:'📜 Tàn Trang Bí Tịch (×2)',d:'Ghép mở Bí Tịch & Thần Thông Tàng Kinh Các.',cur:'st',cost:280,lim:2,fn:()=>{tcFrag();tcFrag();return'+2 Tàn Trang'}},
+    {id:'s_prot',n:'🔰 Hộ Thạch Cường Hóa',d:'Bảo vệ cấp cường hóa +11 trở lên không tụt.',cur:'st',cost:550,lim:2,fn:()=>{twOf().prot++;return'+1 🔰 Hộ Thạch'}},
+    {id:'s_tcl',n:'☸ Thiên Cơ Lệnh (×1)',d:'Lệnh bài quý hiếm quay Thiên Cơ Bàn săn Bảo Vật.',cur:'st',cost:680,lim:1,fn:()=>{const T=tcOf();if(T.l<99)T.l++;return'+1 ☸ Thiên Cơ Lệnh'}},
+    {id:'s_fire',n:'🔥 Tinh Hoa Thần Hỏa (+80)',d:'Đột phá Hệ Thần Tu song hành (+5% Công/HP/bậc).',cur:'st',cost:480,lim:2,fn:()=>{twOf().godFire=(twOf().godFire||0)+80;return'+80 🔥 Thần Hỏa'}},
+    {id:'s_gear',n:'⚔ Rương Trang Bị Phẩm Cao',d:'Mở ngay 1 Trang Bị theo tầng hiện tại (có cơ hội Vượt Phẩm!).',cur:'st',cost:850,lim:1,fn:()=>{const W=twOf(),it=twMakeGear(Math.floor(Math.random()*4),Math.max(5,W.best||S.s+1),0,true);W.bag.unshift(it);if(W.bag.length>40)W.bag.length=40;return'⚔ '+it.name}},
+    {id:'s_pvp',n:'🎫 Mua Lượt Lôi Đài 1v1 (+1)',d:'Đạo Hạnh 0 mua 3 lượt/ngày, mỗi bậc Đạo Hạnh +1 lượt/ngày (đồng bộ trực tiếp với Lôi Đài)!',cur:'st',cost:220,lim:3,pvpBuy:true,fn:()=>{pvpOf().left++;return'+1 🎫 Lượt Lôi Đài 1v1'}},
+    {id:'s_pet',n:'🥚 Mảnh Trứng Linh Thú (+2)',d:'Cộng +2 điểm Cơ Duyên 0/15 (chạm 15 chắc chắn nổ Linh Thú).',cur:'st',cost:1200,lim:1,fn:()=>{const W=twOf();W.petPity=Math.min(TW_PITY_MAX-1,(W.petPity||0)+2);return'+2 Cơ Duyên Linh Thú'}}
   ],
   guild:[
-    {id:'g_st',n:'💎 Rương Tinh Thạch (+160 💎)',d:'Rương bổng lộc Bang Hội dành cho đệ tử.',cur:'gp',cost:60,lim:2,fn:()=>{twOf().stones+=160;return'+160 💎 Tinh Thạch'}},
-    {id:'g_prot',n:'🔰 Hộ Thạch Tông Môn (×1)',d:'Bảo vệ cường hóa trang bị cấp cao không bị tụt.',cur:'gp',cost:70,lim:2,fn:()=>{twOf().prot++;return'+1 🔰 Hộ Thạch'}},
-    {id:'g_fire',n:'🔥 Thần Hỏa Tế Đàn (+120 🔥)',d:'Thần Hỏa tinh thuần của Tông Môn.',cur:'gp',cost:65,lim:2,fn:()=>{twOf().godFire=(twOf().godFire||0)+120;return'+120 🔥 Thần Hỏa'}},
-    {id:'g_tcl',n:'☸ Thiên Cơ Lệnh (×1)',d:'Lệnh bài quay Thiên Cơ Bàn săn Bảo Vật.',cur:'gp',cost:95,lim:2,fn:()=>{const T=tcOf();if(T.l<99)T.l++;return'+1 ☸ Thiên Cơ Lệnh'}},
-    {id:'g_tcf',n:'☸ Thiên Cơ Phù (Quay Hiếm x10)',d:'Phù hiếm quay x10 chắc chắn có Bảo Vật tại Thiên Cơ Bàn!',cur:'gp',cost:320,lim:1,fn:()=>{const T=tcOf();if(T.f<99)T.f++;return'+1 ☸ Thiên Cơ Phù'}},
-    {id:'g_book',n:'📖 Bí Tịch Thất Truyền',d:'Ngộ ngay 1 Bí Tịch mới (hoặc +2 Thiên Cơ Lệnh nếu đã đủ).',cur:'gp',cost:240,lim:1,fn:()=>{const mC=stg(S.s).m,un=BOOKS.map((b,i)=>i).filter(i=>!(S.books||[]).includes(i)&&BOOKS[i].m<=mC+2);if(un.length){const bi=un[Math.floor(Math.random()*un.length)];applyItem(BOOKS[bi],1);learn(bi,1);return'📖 '+BOOKS[bi].n}const T=tcOf();T.l=Math.min(99,(T.l||0)+2);return'+2 ☸ Thiên Cơ Lệnh'}}
+    {id:'g_st',n:'💎 Rương Tinh Thạch (+150 💎)',d:'Rương bổng lộc Bang Hội dành cho đệ tử.',cur:'gp',cost:150,lim:1,fn:()=>{twOf().stones+=150;return'+150 💎 Tinh Thạch'}},
+    {id:'g_prot',n:'🔰 Hộ Thạch Tông Môn (×1)',d:'Bảo vệ cường hóa trang bị cấp cao không bị tụt.',cur:'gp',cost:180,lim:1,fn:()=>{twOf().prot++;return'+1 🔰 Hộ Thạch'}},
+    {id:'g_fire',n:'🔥 Thần Hỏa Tế Đàn (+100 🔥)',d:'Thần Hỏa tinh thuần của Tông Môn.',cur:'gp',cost:160,lim:1,fn:()=>{twOf().godFire=(twOf().godFire||0)+100;return'+100 🔥 Thần Hỏa'}},
+    {id:'g_tcl',n:'☸ Thiên Cơ Lệnh (×1)',d:'Lệnh bài quay Thiên Cơ Bàn săn Bảo Vật.',cur:'gp',cost:240,lim:1,fn:()=>{const T=tcOf();if(T.l<99)T.l++;return'+1 ☸ Thiên Cơ Lệnh'}},
+    {id:'g_tcf',n:'☸ Thiên Cơ Phù (Quay Hiếm x10)',d:'Phù cực hiếm quay x10 chắc chắn có Bảo Vật (tích cống hiến nhiều ngày)!',cur:'gp',cost:950,lim:1,fn:()=>{const T=tcOf();if(T.f<99)T.f++;return'+1 ☸ Thiên Cơ Phù'}},
+    {id:'g_book',n:'📖 Bí Tịch Thất Truyền',d:'Ngộ ngay 1 Bí Tịch mới (hoặc +2 Thiên Cơ Lệnh nếu đã đủ).',cur:'gp',cost:750,lim:1,fn:()=>{const mC=stg(S.s).m,un=BOOKS.map((b,i)=>i).filter(i=>!(S.books||[]).includes(i)&&BOOKS[i].m<=mC+2);if(un.length){const bi=un[Math.floor(Math.random()*un.length)];applyItem(BOOKS[bi],1);learn(bi,1);return'📖 '+BOOKS[bi].n}const T=tcOf();T.l=Math.min(99,(T.l||0)+2);return'+2 ☸ Thiên Cơ Lệnh'}}
   ],
   deal:[
-    {id:'d_free',n:'🎁 Quà Thương Hội Hằng Ngày',d:'Nhận miễn phí mỗi ngày +60 💎 · +25 🔥 Thần Hỏa · +1 Đan Dược!',cur:'st',cost:0,lim:1,fn:()=>{const W=twOf();W.stones+=60;W.godFire=(W.godFire||0)+25;tcPill(1);return'+60 💎 · +25 🔥 · +1 Đan'}},
-    {id:'d_afk4',n:'⚡ Gói Tu Nhanh AFK 4 Giờ',d:'Nhận ngay toàn bộ tài nguyên, EXP, Đan & Tàn Trang của 4 giờ treo máy!',cur:'st',cost:180,lim:1,fn:()=>{const W=twOf(),d=afkCalc(240);W.stones+=d.stones;twGainBodyExp(d.exp);for(let i=0;i<d.pills;i++)tcPill(1);for(let i=0;i<d.frags;i++)tcFrag();return'+'+twFmt(d.stones)+' 💎 · +'+twFmt(d.exp)+' EXP'}},
-    {id:'d_brk',n:'🌟 Gói Đột Phá Tiết Kiệm (-35%)',d:'Combo +2 🔰 Hộ Thạch · +1 ☸ Thiên Cơ Lệnh · +120 🔥 Thần Hỏa!',cur:'st',cost:290,lim:1,fn:()=>{const W=twOf(),T=tcOf();W.prot+=2;T.l=Math.min(99,(T.l||0)+1);W.godFire=(W.godFire||0)+120;return'+2 🔰 · +1 ☸ · +120 🔥'}}
+    {id:'d_free',n:'🎁 Quà Thương Hội Hằng Ngày',d:'Chút lễ mọn khích lệ mỗi ngày: +25 💎 · +1 Đan Nhất Phẩm.',cur:'st',cost:0,lim:1,fn:()=>{const W=twOf();W.stones+=25;tcPill(1);return'+25 💎 · +1 Đan'}},
+    {id:'d_afk4',n:'⚡ Lệnh Tu Nhanh Kinh Nghiệm (4g EXP)',d:'Tiêu Tinh Thạch đổi ngay EXP + 1 Đan + 1 Tàn Trang của 4 giờ tu luyện (không hoàn 💎)!',cur:'st',cost:950,lim:1,fn:()=>{const d=afkCalc(240);twGainBodyExp(d.exp);tcPill(1);tcFrag();return'+'+twFmt(d.exp)+' EXP · +1 Đan · +1 Tàn Trang'}},
+    {id:'d_brk',n:'🌟 Rương Đột Phá Cao Cấp (-15%)',d:'Combo +2 🔰 Hộ Thạch · +1 ☸ Thiên Cơ Lệnh · +100 🔥 Thần Hỏa!',cur:'st',cost:1450,lim:1,fn:()=>{const W=twOf(),T=tcOf();W.prot+=2;T.l=Math.min(99,(T.l||0)+1);W.godFire=(W.godFire||0)+100;return'+2 🔰 · +1 ☸ · +100 🔥'}}
   ]
 };
 function shopOf(){
