@@ -221,6 +221,15 @@ footer button{margin:0;border-radius:6px;border-color:rgba(240,207,125,.45);back
 .chL{list-style:none;margin:0;padding:6px 8px;height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:rgba(12,9,20,.45);border:1px solid rgba(240,207,125,.18);border-radius:6px;scroll-behavior:smooth}
 .chL li{font-size:13.5px;line-height:1.4;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.03);overflow-wrap:anywhere}
 .chL li.me{background:rgba(240,207,125,.08);border-left:2px solid var(--gold)}
+.chL li.sysI{background:linear-gradient(90deg,rgba(240,207,125,.12),rgba(112,232,255,.06));border-left:2.5px solid #ffd875;padding:5px 9px}
+.chL li.sysI .who{color:#ffe49c;font-size:11.5px}
+.chL li.sysI .x{color:#f3ebff;font-size:12.5px}
+.chFrStrip{display:flex;gap:6px;flex-wrap:wrap;padding:6px 7px;margin-bottom:5px;border-radius:9px;background:rgba(126,242,194,.08);border:1px solid rgba(126,242,194,.32)}
+.chFrChip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;min-height:26px;border-radius:99px;background:rgba(20,38,44,.9);border:1px solid rgba(126,242,194,.55);color:#c8ffea;font-size:11.5px;font-weight:700;cursor:pointer}
+.chFrChip:hover{border-color:#ffe074;color:#ffe69e}
+.peerCard{max-width:340px!important;width:90vw;text-align:center}
+.peerActs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 6px}
+.peerActs button{min-height:36px;font-size:12px;font-weight:700}
 .chL .who{color:var(--gold);font-weight:600}.chL .rl{color:var(--dim);font-size:11.5px}.chL time{color:var(--dim);font-size:11px;float:right;margin-left:8px}
 .chL .x{display:block;color:var(--ink)}.chL .em{color:var(--dim);text-align:center;background:none;font-style:italic}
 .chF{display:flex;gap:8px}.chF input{flex:1;font:inherit;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid rgba(240,207,125,.35);background:#0b0910;color:var(--ink);min-height:40px}
@@ -1477,7 +1486,20 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 
 </section>
 </main>
-<section class="chatW" aria-label="Chat Thế Giới"><div class="gift orn" id="chat"><div class="row fhd"><span class="lbl">🌐 Chat Thế Giới <i class="chInfo" tabindex="0" title="Kênh Chat Thế Giới văn minh, có lọc từ cấm và chế độ An Toàn cho mọi lứa tuổi. Bấm vào tên đạo hữu để nhắn riêng mã hóa đầu-cuối." aria-label="Thông tin Chat Thế Giới">ⓘ</i></span><span class="chTabs"><button type="button" class="chT on" id="chTR" aria-pressed="true">🌐 Thế Giới</button><button type="button" class="chT" id="chTP" aria-pressed="false">🔒 Nhắn riêng</button><button type="button" class="chSafeB" id="chSafeB" title="Bật Chế Độ An Toàn: chỉ hiện Sticker chúc nhau &amp; chặn tin riêng từ người lạ (tốt cho trẻ em / thích yên tĩnh)">🛡️ An toàn</button></span><button class="fold" data-fold="chat"></button><button type="button" class="chatCloseB" id="chatCloseB" aria-label="Đóng Chat Thế Giới">✕</button></div><ul class="chL" id="chL" aria-live="polite" aria-label="Tin nhắn Chat Thế Giới"></ul><p class="lbl" id="chS" role="status"></p><div class="stS" id="stS" hidden aria-label="Gợi ý sticker"></div><div class="stP" id="stP" hidden aria-label="Bảng sticker"></div><form class="chF" id="chF"><input id="chI" maxlength="200" placeholder="Nhắn lên Chat Thế Giới (văn minh, có lọc từ)…" autocomplete="off" disabled aria-label="Nội dung tin nhắn"><button type="button" class="stB" id="stB" disabled aria-label="Mở bảng sticker" aria-expanded="false" title="Sticker tu tiên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button id="chB" disabled>Gửi</button></form></div></section>
+<section class="chatW" aria-label="Chat Thế Giới"><div class="gift orn" id="chat"><div class="row fhd"><span class="lbl">🌐 Truyền Âm <span id="chOnl" style="font-size:10.5px;color:#8cf7bd;font-weight:700"></span> <i class="chInfo" tabindex="0" title="Thế Giới: mọi người online cùng chat · Riêng Tư: tán gẫu 1-1 &amp; danh sách Bạn Bè · Hệ Thống: thông báo lên cấp, đột phá, nhận quà. Bấm vào tên đạo hữu để Kết Bạn hoặc Nhắn Riêng!" aria-label="Thông tin Chat">ⓘ</i></span><span class="chTabs"><button type="button" class="chT on" id="chTR" aria-pressed="true">🌐 Thế Giới</button><button type="button" class="chT" id="chTP" aria-pressed="false">🔒 Riêng Tư</button><button type="button" class="chT" id="chTS" aria-pressed="false">📢 Hệ Thống</button><button type="button" class="chSafeB" id="chSafeB" title="Bật Chế Độ An Toàn: chỉ hiện Sticker &amp; chặn tin người lạ">🛡️</button></span><button class="fold" data-fold="chat"></button><button type="button" class="chatCloseB" id="chatCloseB" aria-label="Đóng Chat">✕</button></div><ul class="chL" id="chL" aria-live="polite" aria-label="Tin nhắn Truyền Âm"></ul><p class="lbl" id="chS" role="status"></p><div class="stS" id="stS" hidden aria-label="Gợi ý sticker"></div><div class="stP" id="stP" hidden aria-label="Bảng sticker"></div><form class="chF" id="chF"><input id="chI" maxlength="200" placeholder="Nhắn lên Kênh Thế Giới (mọi người online cùng chat)…" autocomplete="off" disabled aria-label="Nội dung tin nhắn"><button type="button" class="stB" id="stB" disabled aria-label="Mở bảng sticker" aria-expanded="false" title="Sticker tu tiên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button id="chB" disabled>Gửi</button></form></div></section>
+<div class="modal" id="peerPop" hidden><div role="dialog" aria-modal="true" aria-labelledby="peerH" class="peerCard">
+  <button type="button" class="mClose" data-close="peerX" aria-label="Đóng">✕</button>
+  <h2 id="peerH" style="margin:2px 0 4px;font-size:17px">Đạo Hữu</h2>
+  <p class="lbl" id="peerSub" style="margin:0 0 8px">Cảnh giới</p>
+  <div class="peerActs">
+    <button type="button" class="yes" id="peerFrB">🤝 Kết Bạn</button>
+    <button type="button" class="yes" id="peerPmB" style="background:linear-gradient(135deg,#2a6ba8,#1a4472);color:#e6f6ff;border-color:#7ce8ff">💬 Nhắn Riêng</button>
+  </div>
+  <div style="display:flex;gap:6px;justify-content:center;margin-top:6px">
+    <button type="button" id="peerBlkB" style="min-height:30px;font-size:11.5px;color:#ff9bb0;border-color:rgba(255,112,138,.4)">🚫 Chặn</button>
+    <button type="button" id="peerX" style="min-height:30px;font-size:11.5px">Đóng</button>
+  </div>
+</div></div>
 <footer><span class="ftx">Tự bế quan · <span id="cloudS">🛡️ Bảo mật Auth JWT + Server Anti-Cheat</span></span><button id="rkB" title="Bảng Xếp Hạng Thiên Kiêu">🏆 Xếp hạng</button><button id="sfxB" title="Bật / Tắt âm thanh tu tiên">🔊</button><button id="bakB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></svg>Sao lưu</button><button id="reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Tu lại từ đầu</button></footer>
 <nav id="mobDock" aria-label="Điều hướng nhanh">
   <button type="button" class="dkB on" id="dkHomeB"><span class="ic2">🧘</span><span>Tu Luyện</span></button>
@@ -2971,6 +2993,7 @@ function absorb(){if(frozen())return;const c=cost(S.s),earlyM=S.s<5?6:S.s<10?3.5
   if(S.qi>=c-1e-9&&S.auto&&!isMajor())advance()}
 function advance(silent){S.qi=0;S.s++;setTimeout(meetLu,400);
   try{const W=twOf();const bSt=25+S.s*6,bEx=45+S.s*18;W.stones=(W.stones||0)+bSt;if(typeof twGainBodyExp==='function')twGainBodyExp(bEx)}catch(e){}
+  if(typeof chSysPush==='function')chSysPush('✨ Đột phá cảnh giới lên '+stg(S.s).n+' (+'+(25+S.s*6)+' 💎 · +'+(45+S.s*18)+' EXP)',false);
   if(!silent){burst(1);log('Tiến vào '+stg(S.s).n);toast('✨ Thăng tầng '+stg(S.s).n+' (+'+(25+S.s*6)+' 💎 · +'+(45+S.s*18)+' EXP)!')}}
 let brkBusy=false;
 async function tryBreak(){const c=cost(S.s);if(brkBusy||S.qi<c-1e-9||frozen())return;
@@ -2990,7 +3013,7 @@ async function tryBreak(){const c=cost(S.s);if(brkBusy||S.qi<c-1e-9||frozen())re
     (S.tr||[]).filter(t=>trDef(t.k).u==='brk').forEach(t=>trEnd(t.k));
     if(kiep)lightning();
     if(win){S.fails=0;if(p<=.25)S.prime.hh=S.prime.hh||1;advance(true);burst(kiep?3:2);const t=(kiep?'Vượt qua Cửu Thiên Lôi Kiếp, bước vào ':'Đột phá thành công: ')+stg(S.s).n+(daoBonus?' (Đạo Tâm +15%)':'');log(t);toast(t);
-      if(typeof chSend==='function'&&sbMode&&chMe)chSend('⚡ Chúc mừng '+(S.name||'Đạo hữu')+' vượt Lôi Kiếp đột phá thành công lên '+stg(S.s).n+'!',false);
+      if(typeof chSysPush==='function')chSysPush('⚡ Chúc mừng '+(S.name||'Đạo hữu')+' vượt Lôi Kiếp đột phá thành công lên '+stg(S.s).n+'!',true);
       const sk=skGain(stg(S.s).m);if(sk>=0){const u='Lĩnh ngộ thần thông: '+SK[sk][0]+' ('+fxTxt(skFx(sk))+')';log(u);setTimeout(()=>toast(u),2600)}}
     else{tickDay();S.fails++;shake=14;S.frozenAt=NOW();S.frozenUntil=NOW()+REST_MS;
       // Nhân văn cho mọi lứa tuổi: KHÔNG thu hồi quà đăng nhập, KHÔNG thu hồi 0,1% linh khí, KHÔNG tụt kỳ!
@@ -3738,8 +3761,13 @@ async function pkAesFor(k){const id=k.x+k.y;if(pkAes.has(id))return pkAes.get(id
   const a=await crypto.subtle.deriveKey({name:'ECDH',public:pub},pkPriv,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);pkAes.set(id,a);return a}
 const pmKey=(s,m)=>s+':'+m.t+':'+String(m.c||'').slice(0,12);
 // open every private message of mine that is not opened yet; null marks one that cannot be opened (a key changed)
-async function pmDecryptAll(){if(!pkPriv||!chMe)return;const jobs=[];
+async function pmDecryptAll(){if(!chMe)return;const jobs=[];
   const go=(s,peer,m)=>{if(!m||typeof m.t!=='number'||typeof m.c!=='string')return;const key=pmKey(s,m);if(pmDec.has(key))return;
+    if(m.iv==='plain'){
+      try{pmDec.set(key,new TextDecoder().decode(unb64(m.c)).slice(0,CH_MAX))}catch(e){pmDec.set(key,String(m.c).slice(0,CH_MAX))}
+      return;
+    }
+    if(!pkPriv)return;
     jobs.push((async()=>{let out=null;try{const o=pkOf(peer);
       if(o&&typeof m.iv==='string'&&m.c.length<4000&&(s===chMe?m.kx===pkTag(o)&&m.mx===pkTag(pkPub):m.mx===pkTag(o)&&m.kx===pkTag(pkPub))){
         const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(m.iv)},await pkAesFor(o),unb64(m.c));out=new TextDecoder().decode(pt).slice(0,CH_MAX)}}catch(e){}
@@ -3886,17 +3914,76 @@ function chSyncSafeBtn(){
   const b=$('chSafeB');
   if(b){b.classList.toggle('on',chIsSafeMode());b.textContent=chIsSafeMode()?'🛡️ An toàn: BẬT':'🛡️ An toàn'}
 }
+// ── HỆ THỐNG BẠN BÈ · TIN NHẮN HỆ THỐNG · THẺ ĐẠO HỮU ──
+let chSysLocal=[],peerCur=null;
+function chFriendsOf(){
+  if(!S.friends||typeof S.friends!=='object')S.friends={};
+  return S.friends;
+}
+function chIsFriend(uid){return !!(uid&&chFriendsOf()[uid])}
+function chToggleFriend(uid,name,realm){
+  if(!uid||uid===chMe)return false;
+  const fr=chFriendsOf();
+  if(fr[uid]){delete fr[uid];save();toast('💔 Đã hủy kết bạn với '+(name||chName(uid)));return false}
+  fr[uid]={n:(name||chName(uid)||'Đạo hữu').slice(0,20),r:(realm||'').slice(0,32),t:Date.now()};
+  save();twSfx('enh_ok');toast('🤝 Đã kết bạn với '+fr[uid].n+'! Vào tab 🔒 Riêng Tư để tán gẫu bất cứ lúc nào!');
+  return true;
+}
+function chSysPush(text,broadcastGlobal){
+  const msg=String(text||'').trim().slice(0,180);if(!msg)return;
+  chSysLocal.push({t:Date.now(),x:msg,self:true});
+  if(chSysLocal.length>60)chSysLocal=chSysLocal.slice(-60);
+  if(chView==='sys')chDraw();
+  if(broadcastGlobal&&sbMode&&chMe&&S.name){
+    sbReq('tstd_chat',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid:chMe,name:S.name,realm:stg(S.s).n,msg:'[[sys]] '+msg,pub:pkPub||null})}).catch(()=>{});
+  }
+}
+const chIsSysMsg=x=>/^\[\[sys\]\]/i.test(String(x||''));
+function peerOpen(uid,name,realm){
+  if(!uid||uid===chMe)return;
+  const nm=(name||chName(uid)||'Đạo hữu').trim();
+  const rl=realm||(chDocs[uid]&&chDocs[uid].r)||'Đạo hữu Tiên Giới';
+  peerCur={uid,name:nm,realm:rl};
+  const isF=chIsFriend(uid);
+  if($('peerH'))$('peerH').textContent=(isF?'💚 ':'👤 ')+nm;
+  if($('peerSub'))$('peerSub').textContent=rl+(isF?' · Đã kết bạn':' · Bấm Kết Bạn hoặc Nhắn Riêng');
+  if($('peerFrB')){$('peerFrB').textContent=isF?'💔 Hủy Kết Bạn':'🤝 Kết Bạn';$('peerFrB').className=isF?'':'yes'}
+  $('peerPop').hidden=false;
+}
+if($('peerX'))$('peerX').addEventListener('click',()=>{$('peerPop').hidden=true});
+if($('peerFrB'))$('peerFrB').addEventListener('click',()=>{
+  if(!peerCur)return;
+  chToggleFriend(peerCur.uid,peerCur.name,peerCur.realm);
+  peerOpen(peerCur.uid,peerCur.name,peerCur.realm);
+  chDraw();
+});
+if($('peerPmB'))$('peerPmB').addEventListener('click',()=>{
+  if(!peerCur)return;
+  const uid=peerCur.uid,nm=peerCur.name;
+  if(!pmDocs[uid])pmDocs[uid]={u:uid,n:nm,k:pkOf(uid)||null,m:[]};
+  else if(!pmDocs[uid].n)pmDocs[uid].n=nm;
+  $('peerPop').hidden=true;
+  if($('rkM'))$('rkM').hidden=true;
+  document.body.classList.add('chatPop');
+  chGo(uid);
+});
+if($('peerBlkB'))$('peerBlkB').addEventListener('click',()=>{
+  if(!peerCur)return;
+  if(!chBlockedSet().includes(peerCur.uid)){chBlockedSet().push(peerCur.uid);uiSave();chDraw();toast('🚫 Đã chặn tin nhắn từ '+peerCur.name+'.')}
+  $('peerPop').hidden=true;
+});
 function chItem(m,col,rl){const li=document.createElement('li');if(m.id===chMe)li.className='me';
   const tm=document.createElement('time');tm.textContent=chTime(m.t);li.append(tm);
   if(!sbMode&&(m.id===chMe||chOwner)){const d=document.createElement('button');d.type='button';d.className='chDel';d.textContent='✕';d.dataset.col=col;d.dataset.id=m.id;d.dataset.t=m.t;d.title=m.id===chMe?'Xóa tin của mình':'Xóa tin này (chủ game)';d.setAttribute('aria-label','Xóa tin nhắn');li.append(d)}
-  let w;if(col==='chat'&&m.id!==chMe&&chMe&&!chIsSafeMode()){w=document.createElement('button');w.type='button';w.className='who whoB';w.dataset.peer=m.id;w.title='Nhắn riêng cho '+chName(m.id)}else{w=document.createElement('span');w.className='who'}
-  w.textContent=m.id===chMe?(S.name||chName(m.id)):chName(m.id);li.append(w);
+  let w;const isF=m.id!==chMe&&chIsFriend(m.id);
+  if(col==='chat'&&m.id!==chMe&&chMe){w=document.createElement('button');w.type='button';w.className='who whoB';w.dataset.peer=m.id;w.dataset.pnm=chName(m.id);w.dataset.prl=rl||'';w.title='Bấm để Kết Bạn hoặc Nhắn Riêng với '+chName(m.id)}else{w=document.createElement('span');w.className='who'}
+  w.textContent=(isF?'💚 ':'')+(m.id===chMe?(S.name||chName(m.id)):chName(m.id));li.append(w);
   if(rl){const r=document.createElement('span');r.className='rl';r.textContent=' · '+rl;li.append(r)}
   const st=stOf(m.x);if(st)li.append(stChip(st));else{const x=document.createElement('span');x.className='x';x.textContent=safeCleanChat(m.x);li.append(x)}
   if(m.id!==chMe&&col==='chat'){
+    const frB=document.createElement('button');frB.type='button';frB.className='chAct chFrBtn';frB.textContent=isF?'💚':'🤝';frB.dataset.peer=m.id;frB.dataset.pnm=chName(m.id);frB.dataset.prl=rl||'';frB.title=isF?'Đã là bạn bè (bấm xem)':'Kết bạn nhanh với '+chName(m.id);
     const rp=document.createElement('button');rp.type='button';rp.className='chAct chRep';rp.textContent='⚑';rp.dataset.mid=m.id+':'+m.t;rp.title='Ẩn & báo cáo tin nhắn không phù hợp';
-    const bl=document.createElement('button');bl.type='button';bl.className='chAct chBlk';bl.textContent='🚫';bl.dataset.peer=m.id;bl.title='Chặn tin nhắn từ '+chName(m.id);
-    li.append(rp,bl);
+    li.append(frB,rp);
   }
   return li}
 const chEmpty=(L,t)=>{const li=document.createElement('li');li.className='em';li.textContent=t;L.append(li)};
@@ -3904,39 +3991,83 @@ function chDraw(){const th=pmThreads(),L=$('chL'),end=L.scrollHeight-L.scrollTop
   chSyncSafeBtn();
   const blk=chBlockedSet(),rep=chReportedSet(),safe=chIsSafeMode();
   const unread=safe?0:Object.keys(th).filter(p=>!blk.includes(p)).reduce((s,p)=>s+pmUnread(th,p),0);
-  $('chTR').classList.toggle('on',chView==='room');$('chTP').classList.toggle('on',chView!=='room');
-  $('chTR').setAttribute('aria-pressed',chView==='room');$('chTP').setAttribute('aria-pressed',chView!=='room');
-  $('chTP').textContent='Tin riêng'+(unread?' ('+unread+')':'');$('chTP').classList.toggle('new',!!unread);
-  $('chF').hidden=chView==='list'||(safe&&chView!=='room');L.textContent='';
-  if(chView==='room'){$('chI').placeholder=safe?'Chế độ An Toàn đang bật: hãy dùng nút Sticker 😊…':'Nhắn lên Chat Thế Giới (văn minh, có lọc từ)…';const all=[];
+  const isPm=chView!=='room'&&chView!=='sys';
+  $('chTR').classList.toggle('on',chView==='room');$('chTP').classList.toggle('on',isPm);
+  if($('chTS')){$('chTS').classList.toggle('on',chView==='sys');$('chTS').setAttribute('aria-pressed',chView==='sys')}
+  $('chTR').setAttribute('aria-pressed',chView==='room');$('chTP').setAttribute('aria-pressed',isPm);
+  const frCnt=Object.keys(chFriendsOf()).length;
+  $('chTP').textContent='🔒 Riêng Tư'+(unread?' ('+unread+')':frCnt?(' · '+frCnt):'');$('chTP').classList.toggle('new',!!unread);
+  // Live online count in World Chat header
+  const onlCnt=Math.max(1,Object.keys(chDocs).filter(u=>!blk.includes(u)).length);
+  if($('chOnl'))$('chOnl').textContent='· 🟢 '+onlCnt+' online';
+  $('chF').hidden=chView==='list'||chView==='sys'||(safe&&isPm);L.textContent='';
+  if(chView==='room'){
+    $('chI').placeholder=safe?'Chế độ An Toàn đang bật: dùng nút Sticker 😊…':'Nhắn lên Kênh Thế Giới (mọi người online cùng chat)…';
+    const all=[];
     Object.entries(chDocs).forEach(([id,v])=>{if(!v||!Array.isArray(v.m)||blk.includes(id))return;const r=typeof v.r==='string'?v.r.slice(0,40):'';
-      v.m.forEach(m=>{if(!okMsg(m))return;if(rep.includes(id+':'+m.t))return;if(safe&&id!==chMe&&!stOf(m.x)&&!/^(🌟|🏆|⚡|🎉)/.test(m.x))return;all.push({id,r,t:m.t,x:m.x.slice(0,CH_MAX)})})});
+      v.m.forEach(m=>{if(!okMsg(m)||chIsSysMsg(m.x))return;if(rep.includes(id+':'+m.t))return;if(safe&&id!==chMe&&!stOf(m.x))return;all.push({id,r,t:m.t,x:m.x.slice(0,CH_MAX)})})});
     all.sort((a,b)=>a.t-b.t);const list=all.slice(-CH_SHOW);
-    if(!list.length)chEmpty(L,safe?'🛡️ Chế Độ An Toàn đang bật: chỉ hiển thị Sticker & thông báo hệ thống.':'Chưa có ai truyền âm. Hãy là người đầu tiên chào các đạo hữu.');
-    list.forEach(m=>L.append(chItem(m,'chat',m.r)))}
-  else if(safe){chEmpty(L,'🛡️ Chế Độ An Toàn đang bật: tin nhắn riêng từ người lạ đã được tắt để bảo vệ trải nghiệm gia đình & học sinh.')}
-  else if(chView==='list'){const ps=Object.keys(th).filter(p=>!blk.includes(p)).sort((a,b)=>th[b][th[b].length-1].t-th[a][th[a].length-1].t);
-    if(!ps.length)chEmpty(L,'Chưa có tin riêng. Bấm vào tên một đạo hữu trong Phòng chung để nhắn riêng.');
+    if(!list.length)chEmpty(L,safe?'🛡️ Chế Độ An Toàn đang bật: chỉ hiển thị Sticker.':'Kênh Thế Giới chưa có tin nhắn — hãy gửi lời chào mọi người đang online nhé!');
+    list.forEach(m=>L.append(chItem(m,'chat',m.r)));
+  }else if(chView==='sys'){
+    const sysAll=[];
+    chSysLocal.forEach(m=>sysAll.push({t:m.t,x:m.x,src:'Hệ Thống'}));
+    Object.entries(chDocs).forEach(([id,v])=>{if(!v||!Array.isArray(v.m))return;
+      v.m.forEach(m=>{if(okMsg(m)&&chIsSysMsg(m.x))sysAll.push({t:m.t,x:m.x.replace(/^\[\[sys\]\]\s*/i,''),src:'Toàn Server'})})});
+    sysAll.sort((a,b)=>a.t-b.t);
+    const list=sysAll.slice(-50);
+    if(!list.length)chEmpty(L,'📢 Thông báo lên cấp, đột phá, nhận quà AFK, Lì Xì & Bang Chiến sẽ hiện gọn tại đây!');
+    list.forEach(m=>{
+      const li=document.createElement('li');li.className='sysI';
+      const tm=document.createElement('time');tm.textContent=chTime(m.t);
+      const w=document.createElement('span');w.className='who';w.textContent='📢 '+m.src;
+      const x=document.createElement('span');x.className='x';x.textContent=m.x;
+      li.append(tm,w,x);L.append(li);
+    });
+  }else if(safe){chEmpty(L,'🛡️ Chế Độ An Toàn đang bật: tin nhắn riêng đang tạm khóa.')}
+  else if(chView==='list'){
+    // Friends Strip right at top of Private Chat!
+    const frs=Object.entries(chFriendsOf()).filter(([u])=>!blk.includes(u));
+    if(frs.length){
+      const fli=document.createElement('li');fli.style.cssText='background:none;padding:0';
+      const strip=document.createElement('div');strip.className='chFrStrip';
+      const lbl=document.createElement('span');lbl.style.cssText='width:100%;font-size:11px;color:#9ef5cf;font-weight:700';lbl.textContent='💚 Bạn Bè ('+frs.length+') — bấm để nhắn riêng:';
+      strip.append(lbl);
+      frs.forEach(([uid,info])=>{
+        const b=document.createElement('button');b.type='button';b.className='chFrChip pmP';b.dataset.peer=uid;
+        b.textContent='💬 '+(info.n||chName(uid));
+        strip.append(b);
+      });
+      fli.append(strip);L.append(fli);
+    }
+    const ps=Object.keys(th).filter(p=>!blk.includes(p)).sort((a,b)=>th[b][th[b].length-1].t-th[a][th[a].length-1].t);
+    if(!ps.length&&!frs.length)chEmpty(L,'Chưa có cuộc trò chuyện riêng. Bấm vào tên đạo hữu trong 🌐 Thế Giới hoặc 🏆 BXH để Kết Bạn & Nhắn Riêng!');
     ps.forEach(p=>{const a=th[p],last=a[a.length-1],n=pmUnread(th,p),li=document.createElement('li'),b=document.createElement('button');
-      b.type='button';b.className='pmP';b.dataset.peer=p;const nm=document.createElement('b');nm.textContent=chName(p);const tm=document.createElement('time');tm.textContent=chTime(last.t);
+      b.type='button';b.className='pmP';b.dataset.peer=p;const nm=document.createElement('b');nm.textContent=(chIsFriend(p)?'💚 ':'')+chName(p);const tm=document.createElement('time');tm.textContent=chTime(last.t);
       const pv=document.createElement('span');pv.className='x';pv.textContent=(last.id===chMe?'Bạn: ':'')+stTxt(last.x);b.append(tm,nm);
       if(n){const c=document.createElement('span');c.className='pmN';c.textContent=n;b.append(c)}b.append(pv);li.append(b);L.append(li)})}
   else{const p=chView,a=th[p]||[];$('chI').placeholder='Nhắn riêng cho '+chName(p)+'…';
-    const hd=document.createElement('li');hd.className='pmH';const bk=document.createElement('button');bk.type='button';bk.className='pmBack';bk.textContent='‹ Tin riêng';
-    const t=document.createElement('span');t.textContent='Nhắn riêng với '+chName(p);const lk=document.createElement('small');lk.className='pmLk';lk.textContent='🔒 mã hóa đầu-cuối';hd.append(bk,t,lk);L.append(hd);
-    if(!a.length)chEmpty(L,'Chưa có tin nào. Gửi lời chào đầu tiên cho '+chName(p)+'.');
+    const hd=document.createElement('li');hd.className='pmH';const bk=document.createElement('button');bk.type='button';bk.className='pmBack';bk.textContent='‹ Riêng Tư';
+    const t=document.createElement('span');t.textContent=(chIsFriend(p)?'💚 ':'')+chName(p);
+    const fb=document.createElement('button');fb.type='button';fb.className='pmBack chFrBtn';fb.dataset.peer=p;fb.dataset.pnm=chName(p);fb.style.marginLeft='auto';fb.textContent=chIsFriend(p)?'✓ Bạn bè':'🤝 Kết bạn';
+    hd.append(bk,t,fb);L.append(hd);
+    if(!a.length)chEmpty(L,'Bắt đầu cuộc tán gẫu riêng với '+chName(p)+'!');
     a.forEach(m=>L.append(chItem(m,'pm','')));
     const lt=a.filter(m=>m.id===p).reduce((s,m)=>Math.max(s,m.t),0);if(lt>(pmRead()[p]||0)){pmRead()[p]=lt;uiSave();setTimeout(chDraw,0)}}
   if(end||chView!=='room')L.scrollTop=L.scrollHeight}
-function chGo(v){chView=v;chDraw();const L=$('chL');L.scrollTop=L.scrollHeight;if(v!=='list'&&!$('chI').disabled)$('chI').focus({preventScroll:true})}
+function chGo(v){chView=v;chDraw();const L=$('chL');L.scrollTop=L.scrollHeight;if(v!=='list'&&v!=='sys'&&!$('chI').disabled)$('chI').focus({preventScroll:true})}
 $('chTR').addEventListener('click',()=>chGo('room'));$('chTP').addEventListener('click',()=>chGo('list'));
+if($('chTS'))$('chTS').addEventListener('click',()=>chGo('sys'));
 if($('chSafeB'))$('chSafeB').addEventListener('click',()=>{UI.safeChat=!UI.safeChat;uiSave();chDraw();toast(UI.safeChat?'🛡️ Đã bật Chế Độ An Toàn Chat (chỉ Sticker & tắt tin lạ).':'Đã tắt Chế Độ An Toàn Chat.')});
 $('chL').addEventListener('click',async e=>{
   const repB=e.target.closest('.chRep');
   if(repB){const mid=repB.dataset.mid;if(mid&&!chReportedSet().includes(mid)){chReportedSet().push(mid);uiSave();chDraw();toast('⚑ Đã ẩn & ghi nhận báo cáo tin nhắn không phù hợp.')}return}
-  const blkB=e.target.closest('.chBlk');
-  if(blkB){const peer=blkB.dataset.peer;if(peer&&!chBlockedSet().includes(peer)){chBlockedSet().push(peer);uiSave();chDraw();toast('🚫 Đã chặn toàn bộ tin nhắn từ '+chName(peer)+'.')}return}
-  const pp=e.target.closest('.whoB,.pmP');if(pp){chGo(pp.dataset.peer);return}
+  const frB=e.target.closest('.chFrBtn');
+  if(frB){peerOpen(frB.dataset.peer,frB.dataset.pnm,frB.dataset.prl);return}
+  const whoB=e.target.closest('.whoB');
+  if(whoB){peerOpen(whoB.dataset.peer,whoB.dataset.pnm,whoB.dataset.prl);return}
+  const pmB=e.target.closest('.pmP');
+  if(pmB){chGo(pmB.dataset.peer);return}
   if(e.target.closest('.pmBack')){chGo('list');return}
   const b=e.target.closest('.chDel');if(!b||chBusy||!chDb)return;
   if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Xóa?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='✕'}},3000);return}
@@ -3945,22 +4076,25 @@ $('chL').addEventListener('click',async e=>{
   try{await chDb.doc(col+'/'+id).set(Object.assign({},v,{m:v.m.filter(m=>!(m&&m.t===t))}));chStat('')}
   catch(err){chStat('Xóa không được, thử lại sau.')}
   chBusy=false});
-async function chSend(x,fromInput){x=String(x).trim().slice(0,CH_MAX);if(!x||chBusy||(!chDb&&!sbMode)||!chMe||chView==='list')return;
-  if(!S.name){nmOpen('Đặt đạo hiệu trước khi truyền âm.');return}
+async function chSend(x,fromInput){x=String(x).trim().slice(0,CH_MAX);if(!x||chBusy||(!chDb&&!sbMode)||!chMe||chView==='list'||chView==='sys')return;
+  if(!S.name){nmOpen('Đặt đạo hiệu trước khi chat.');return}
   if(chIsSafeMode()&&!stOf(x)){chStat('🛡️ Chế độ An Toàn đang bật — hãy gửi Sticker 😊 hoặc tắt Chế độ An Toàn.');return}
-  if(!stOf(x)&&safeHasBadWord(x)){chStat('🛡️ Vui lòng dùng lời lẽ văn minh, lịch sự phù hợp mọi lứa tuổi!');return}
-  if(Date.now()-chLast<2500){chStat('Chậm một chút rồi gửi tiếp.');return}
-  if(chView!=='room'&&!pkPriv){chStat('Trình duyệt này không mã hóa được nên chưa gửi được tin riêng.');return}
-  if(chView!=='room'&&!pkOf(chView)){chStat(chName(chView)+' chưa có khóa mã hóa — nhắn Phòng chung trước nhé.');return}
+  if(!stOf(x)&&safeHasBadWord(x)){chStat('🛡️ Vui lòng dùng lời lẽ văn minh, lịch sự!');return}
+  if(Date.now()-chLast<1500){chStat('Chậm một chút rồi gửi tiếp.');return}
   chBusy=true;$('chB').disabled=true;const room=chView==='room',docs=room?chDocs:pmDocs,mine=docs[chMe]&&Array.isArray(docs[chMe].m)?docs[chMe].m:[];
   try{
     if(sbMode){
       if(room){
         await sbReq('tstd_chat',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({uid:chMe,name:S.name,realm:stg(S.s).n,msg:x,pub:pkPub||null})});
       }else{
-        const o=pkOf(chView);if(!pkPriv||!o)throw 0;
-        const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await pkAesFor(o),new TextEncoder().encode(x));
-        await sbReq('tstd_pm',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({sender_id:chMe,sender_name:S.name,sender_pub:pkPub,to_id:chView,iv:b64(iv),cipher:b64(c),kx:pkTag(o),mx:pkTag(pkPub)})});
+        const o=pkOf(chView);
+        if(pkPriv&&o){
+          const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await pkAesFor(o),new TextEncoder().encode(x));
+          await sbReq('tstd_pm',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({sender_id:chMe,sender_name:S.name,sender_pub:pkPub,to_id:chView,iv:b64(iv),cipher:b64(c),kx:pkTag(o),mx:pkTag(pkPub)})});
+        }else{
+          const raw=b64(new TextEncoder().encode(x));
+          await sbReq('tstd_pm',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({sender_id:chMe,sender_name:S.name,sender_pub:pkPub||null,to_id:chView,iv:'plain',cipher:raw,kx:'plain',mx:'plain'})});
+        }
       }
       await sbSync(false);
     }else if(room){
@@ -4310,8 +4444,10 @@ function twGainBodyExp(amt){
       twSfx('bolt');twB.bolt=1.1;twB.shake=Math.max(twB.shake,0.45);
       twAddFloat('⚡ LỘT XÁC LV.'+curLv+'!',-1.5,2.4,'#ffe082',1);
       toast('⚡ Thăng +'+ups+' Cấp (Lv.'+curLv+' · '+twBodyName(W.bodyLv)+'): '+rwStr+'!');
+      if(typeof chSysPush==='function')chSysPush('⚡ Lột xác thăng cấp Lv.'+curLv+' ('+twBodyName(W.bodyLv)+') · '+rwStr,false);
     }else{
       twAddFloat('⬆ LV.'+curLv+' (+'+twFmt(totSt)+'💎)',-1.5,2.1,'#ffd27a',0);
+      if(typeof chSysPush==='function')chSysPush('📈 Thăng +'+ups+' Cấp (Lv.'+curLv+') · '+rwStr,false);
       if(ups>=2||!twB.active)toast('📈 Thăng +'+ups+' Cấp (Lv.'+curLv+'): '+rwStr+'!');
     }
   }
@@ -5647,6 +5783,10 @@ async function rkDraw(silent){
     const med=idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':'#'+(idx+1);
     li.innerHTML='<span class="rkNum">'+med+'</span><div class="rkInfo"><b></b><small></small></div><div class="rkVal"><b></b><small></small></div>';
     li.querySelector('.rkInfo b').textContent=r.name+(r.uid===me||r.isMe?(rkTab==='guild'?' (Bang bạn)':' (Bạn)'):'');
+    if(rkTab!=='guild'&&r.uid&&r.uid!==me&&!r.isBot&&!r.isMe){
+      li.style.cursor='pointer';li.title='Bấm để Kết Bạn hoặc Nhắn Riêng với '+r.name;
+      li.addEventListener('click',()=>{if(typeof peerOpen==='function')peerOpen(r.uid,r.name,r.realm)});
+    }
     li.querySelector('.rkInfo small').textContent=r.realm+(r.body_lv?(' · Luyện Thể Lv.'+r.body_lv):'');
     if(rkTab==='pvp'){
       li.querySelector('.rkVal b').textContent='⚔ '+twFmt(r.elo)+' ELO';
@@ -7043,6 +7183,7 @@ function afkClaim(isFast){
   if(gGot)parts.push('+'+gGot+' Trang Bị');
   if(d.prots)parts.push('+'+d.prots+' 🔰');
   toast((isFast?'⚡ Tu Nhanh 2 Giờ: ':'🎁 Nhận Quà AFK: ')+parts.join(' · ')+bookGot);
+  if(typeof chSysPush==='function')chSysPush((isFast?'⚡ Tu Nhanh 2g: ':'🎁 Nhận Rương AFK: ')+parts.join(' · ')+bookGot,false);
   save();render();twUpdateUi();
 }
 $('afkClaimB').addEventListener('click',()=>afkClaim(false));
@@ -7482,6 +7623,7 @@ async function gcRedeem(){
   }
   inp.value='';st.textContent=msg;
   twSfx('chest');burst(3);toast(msg);
+  if(typeof chSysPush==='function')chSysPush(msg,false);
   save();render();gcDraw();
 }
 $('hudGiftB').addEventListener('click',()=>{$('gcM').hidden=false;$('gcSt').textContent='';gcDraw();$('gcI').focus({preventScroll:true})});
@@ -8251,24 +8393,26 @@ function rokSync(){
   [['rokDotPinTw',twCnt],['rokDotPinPvp',P.left],['rokDotPvp',P.left],['rokDotPinDp',dpCnt],['rokDotDp',dpCnt],['rokDotPinCp',cpCnt],['rokDotCp',cpCnt],['rokDotRk',rkRdy],['rokDotLv',lvRdy]].forEach(([id,v])=>{
     const el=$(id);if(el){el.hidden=!v;if(v)el.textContent=v}
   });
-  // Live 2-line Truyền Âm preview at bottom-left (cleanly formatted: [HH:MM] Name: Message)
-  const cl=$('chL'),rl=$('rokChatLines');
-  if(cl&&rl){
-    const items=Array.from(cl.querySelectorAll('li')).slice(-2);
-    if(items.length){
+  // Live 2-line World Chat preview at bottom-left (ALWAYS real human World Chat from chDocs, never hijacked by PM/System!)
+  const rl=$('rokChatLines');
+  if(rl&&typeof chDocs!=='undefined'){
+    const blk=typeof chBlockedSet==='function'?chBlockedSet():[];
+    const wAll=[];
+    Object.entries(chDocs).forEach(([id,v])=>{
+      if(!v||!Array.isArray(v.m)||blk.includes(id))return;
+      const nm=(v.n||'Đạo hữu').split('·')[0].trim();
+      v.m.forEach(m=>{if(okMsg(m)&&!chIsSysMsg(m.x))wAll.push({t:m.t,nm,x:stTxt(safeCleanChat(m.x))})});
+    });
+    wAll.sort((a,b)=>a.t-b.t);
+    const last2=wAll.slice(-2);
+    if(last2.length){
       rl.textContent='';
-      items.forEach(li=>{
+      last2.forEach(it=>{
         const sp=document.createElement('span');
-        const tmEl=li.querySelector('time'),nmEl=li.querySelector('.who'),txEl=li.querySelector('.x');
-        if(nmEl&&txEl){
-          const hhmm=((tmEl&&tmEl.textContent)||'').trim().split(/\s+/)[0]||'';
-          const shortNm=(nmEl.textContent||'').split('·')[0].trim();
-          const msg=(txEl.textContent||'').replace(/\s+/g,' ').trim().slice(0,52);
-          if(hhmm){const t=document.createElement('i');t.style.cssText='font-style:normal;color:#9d92b8;margin-right:4px';t.textContent=hhmm;sp.append(t)}
-          const b=document.createElement('b');b.textContent=shortNm+': ';sp.append(b,document.createTextNode(msg));
-        }else{
-          sp.textContent=(li.textContent||'').replace(/\s+/g,' ').trim().slice(0,72);
-        }
+        const d=new Date(it.t),hhmm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+        const t=document.createElement('i');t.style.cssText='font-style:normal;color:#9d92b8;margin-right:4px';t.textContent=hhmm;
+        const b=document.createElement('b');b.textContent=it.nm+': ';
+        sp.append(t,b,document.createTextNode(it.x.slice(0,52)));
         rl.append(sp);
       });
     }
@@ -8615,6 +8759,7 @@ if($('lvHubClaimAllB'))$('lvHubClaimAllB').addEventListener('click',()=>{
   items.forEach(it=>{try{it.claim()}catch(e){}});
   twSfx('chest');burst(3);
   toast('✨ Đã thu hoạch gọn '+items.length+' nguồn thưởng trong 1 chạm!');
+  if(typeof chSysPush==='function')chSysPush('🎁 Thu hoạch gọn '+items.length+' nguồn thưởng (Trung Tâm Nhận Nhanh)!',false);
   save();render();lvDraw();
 });
 $('lvGoHunt').addEventListener('click',()=>{$('lvM').hidden=true;huntOpen()});
@@ -8732,7 +8877,7 @@ async function guildSyncCloud(force){
   guildCloudPushSig=sig;
   try{
     await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({
-      room_code:'GUILD',kind:'guild',uid:sbMeId(),name:G.name.slice(0,24),
+      room_code:'GUILD',kind:'signal',uid:sbMeId(),name:G.name.slice(0,24),
       payload:{ic:G.ic||'⚔',lv:G.lv||1,mem:G.mem||1,bio:(G.bio||'Tông môn tiên giới').slice(0,60),leader:(S.name||'Đạo hữu').slice(0,20),realm:stg(S.s).n,power:myPow}
     })});
   }catch(e){}
@@ -8742,7 +8887,7 @@ async function guildFetchCloud(force){
   if(!force&&Date.now()-guildCloudFetchAt<12000&&guildCloudCache.length)return guildCloudCache;
   guildCloudFetchAt=Date.now();
   try{
-    const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.GUILD&kind=eq.guild&order=id.desc&limit=150');
+    const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.GUILD&kind=eq.signal&order=id.desc&limit=150');
     const norm=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     const byName=new Map();
     (Array.isArray(rows)?rows:[]).forEach(r=>{
@@ -9094,7 +9239,7 @@ if($('skForgeSaveB'))$('skForgeSaveB').addEventListener('click',()=>{
   W.customUlt={name:nm,ic:skForgeSelIc,col:skForgeSelCol,traits:skForgeSelT.slice(0,2)};
   twSfx('chest');burst(2);
   toast('⚡ Đã khai sáng Tuyệt Học Trấn Phái: '+skForgeSelIc+' '+nm+'!');
-  if(typeof chSend==='function'&&sbMode&&chMe)chSend('⚡ Đạo hữu '+(S.name||'Tu Sĩ')+' vừa khai sáng Tuyệt Học Trấn Phái: 【'+skForgeSelIc+' '+nm+'】!',false);
+  if(typeof chSysPush==='function')chSysPush('⚡ Đạo hữu '+(S.name||'Tu Sĩ')+' vừa khai sáng Tuyệt Học Trấn Phái: 【'+skForgeSelIc+' '+nm+'】!',true);
   save();render();if(typeof chSyncArenaSkillLabels==='function')chSyncArenaSkillLabels();skForgeDraw();
 });
 
@@ -9152,7 +9297,7 @@ if($('aiLixiB'))$('aiLixiB').addEventListener('click',()=>{
   twSfx('chest');burst(2);
   const msg='🧧 Bắt trúng Mưa Lì Xì ('+W.lixiCnt+'/5): +'+st+' 💎 · +'+fi+' 🔥 · +'+twFmt(ex)+' EXP!';
   toast(msg);
-  if(typeof chSend==='function'&&sbMode&&chMe)chSend('🧧 MC Mặc Ngọc phát Lì Xì: '+(S.name||'Đạo hữu')+' bắt trúng +'+st+' 💎 & +'+fi+' 🔥!',false);
+  if(typeof chSysPush==='function')chSysPush('🧧 MC Mặc Ngọc phát Lì Xì: '+(S.name||'Đạo hữu')+' bắt trúng +'+st+' 💎 & +'+fi+' 🔥!',true);
   save();render();aiEventDraw();
 });
 if($('aiLkStartB'))$('aiLkStartB').addEventListener('click',()=>{$('aiM').hidden=true;lkLaunch(false,null)});
@@ -9485,7 +9630,7 @@ function guildWarDraw(){
         if(w.prog[v.id]>=v.need){
           w.own[v.id]=1;twSfx('chest');burst(3);
           toast('👑 BANG CHIẾN ĐẠI THẮNG! '+G.ic+' '+G.name+' đã chiếm lĩnh '+v.ic+' '+v.n+'!');
-          if(typeof chSend==='function'&&sbMode&&chMe)chSend('⚔️ Bang Hội '+G.ic+' '+G.name+' vừa công phá thành công '+v.ic+' '+v.n+'!',false);
+          if(typeof chSysPush==='function')chSysPush('⚔️ Bang Hội '+G.ic+' '+G.name+' vừa công phá thành công '+v.ic+' '+v.n+'!',true);
         }else{
           twSfx('enh_ok');toast('⚔ Công phá '+v.n+' +'+twFmt(hit)+' · Nhận +50 🏅 & +55 💎!');
         }
