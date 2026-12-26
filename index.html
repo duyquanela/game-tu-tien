@@ -52,7 +52,7 @@ h2{margin:4px 0 0;font-size:20px;color:var(--gold)}
 #log time{color:var(--dim);margin-right:6px}
 #toast{position:fixed;left:50%;top:52px;transform:translateX(-50%);background:rgba(14,10,26,.94);color:#ffe8a3;border:1.5px solid #f0cf7d;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:700;max-width:min(88vw,460px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:25;box-shadow:0 6px 22px rgba(0,0,0,.72)}
 #toast.on{opacity:1}
-.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:6}
+.modal{position:fixed;inset:0;background:#000b;display:flex;justify-content:center;align-items:flex-start;padding:clamp(10px,4.5vh,40px) 14px 14px;z-index:20!important;overflow:hidden;overscroll-behavior:none}
 .modal[hidden]{display:none}
 .modal>div{background:var(--pan);border:1px solid var(--gold);border-radius:18px;padding:24px;max-width:420px;text-align:center;max-height:94vh;overflow:auto}
 .modal h2{font-size:28px;margin:0 0 8px}
@@ -1161,7 +1161,8 @@ body.landForce .pvpD{padding:10px 12px!important}
 body.landForce .pvpCvW{max-height:175px!important;margin-bottom:5px!important}
 body.landForce .pvpSk{min-height:40px!important;padding:3px 4px!important}
 /* ── GIAO DIỆN TOÀN CẢNH TIÊN GIỚI CỐ ĐỊNH 1 MÀN HÌNH (CHUẨN GAME MOBILE RISE OF KINGDOMS × TIÊN HIỆP — ĐỒNG NHẤT PC & ĐIỆN THOẠI) ── */
-html,body{height:100%!important;overflow:hidden!important;margin:0!important;padding:0!important}
+html{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;margin:0!important;padding:0!important}
+body{height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:manipulation;margin:0!important;padding:0!important}
 body.rokMode>header,body.rokMode>main,body.rokMode>footer,body.rokMode>#mobDock,body.rokMode>.landBar,body.rokMode>#bgArt{display:none!important}
 body.rokMode.calm>#rokWorld,body.rokMode.calm>#rokHud{display:none!important}
 body.rokMode.calm>main{display:block!important}
@@ -1194,7 +1195,8 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokPin{position:absolute;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;min-height:28px;border-radius:99px;background:linear-gradient(180deg,rgba(24,18,40,.88),rgba(12,9,24,.94));border:1.5px solid rgba(240,207,125,.75);color:#fff0c4;font-size:clamp(10px,1.05vw,12.5px);font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.62),0 0 12px rgba(240,207,125,.28);cursor:pointer;white-space:nowrap;transition:transform .16s,box-shadow .16s}
 .rokPin:hover{transform:translate(-50%,-54%) scale(1.06);box-shadow:0 6px 22px rgba(240,207,125,.55)}
 .rokPin.pvp{border-color:#ff7e96;background:linear-gradient(180deg,rgba(78,20,38,.9),rgba(32,10,18,.95));color:#ffd8e0}
-.rokPin.afk{border-color:#ffd866;background:linear-gradient(180deg,rgba(120,76,18,.92),rgba(48,28,8,.95));color:#fff0b3;animation:afkBob 2.6s ease-in-out infinite}
+@keyframes pinGlow{50%{box-shadow:0 4px 18px rgba(0,0,0,.65),0 0 24px rgba(255,216,102,.85)}}
+.rokPin.afk{border-color:#ffd866;background:linear-gradient(180deg,rgba(120,76,18,.92),rgba(48,28,8,.95));color:#fff0b3;animation:pinGlow 2.4s ease-in-out infinite}
 .rokPin .rokDot{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
 .rokPin .rokDot[hidden]{display:none}
 /* Floating Game HUD Edges (Top-Left · Top-Right · Mid-Left Tracker · Bottom-Left Chat+Orb · Bottom-Right Medallions) */
@@ -1219,7 +1221,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 /* TOP-RIGHT: Resource Bar + Event Icons */
 .rokTR{position:absolute;top:8px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .rokResRow{display:flex;align-items:center;gap:5px}
-.rokRes{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 9px;border-radius:99px;background:rgba(12,10,24,.86);border:1px solid rgba(240,207,125,.45);color:#f3ecff;font-size:clamp(10.5px,1.05vw,12.5px);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.rokRes{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 9px;border-radius:99px;background:rgba(12,10,24,.86);border:1px solid rgba(240,207,125,.45);color:#f3ecff;font-size:clamp(10.5px,1.05vw,12.5px);font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .rokRes.gold{border-color:#ffd56b;color:#ffe699;background:linear-gradient(135deg,rgba(122,74,18,.9),rgba(48,26,10,.92))}
 .rokRes.ico{padding:2px 7px;position:relative}
 .rokRes .rokDot{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
@@ -1227,7 +1229,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokEvRow{display:flex;align-items:center;gap:6px}
 .rokEv{position:relative;width:clamp(34px,3.8vw,44px);height:clamp(34px,3.8vw,44px);min-height:0;padding:0;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(32,24,54,.88),rgba(14,10,28,.92));border:1.5px solid rgba(240,207,125,.55);color:#ffe8aa;font-size:clamp(14px,1.6vw,18px);box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .rokEv small{font-size:8px;line-height:1;color:#e6dcf8;margin-top:1px;font-weight:700}
-.rokEv.glow{border-color:#ffe074;box-shadow:0 0 14px rgba(255,212,92,.65);animation:tlPop 2s ease-in-out infinite}
+.rokEv.glow{border-color:#ffe074;box-shadow:0 0 14px rgba(255,212,92,.65);animation:pinGlow 2.2s ease-in-out infinite}
 .rokEv .rokDot{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .rokEv .rokDot[hidden]{display:none}
 /* MID-LEFT: Ultra-Slim Collapsible Cultivation & AFK Tracker (non-blocking, clear of island landmarks!) */
@@ -1462,7 +1464,7 @@ body.landForce.landTyping .modal>div{width:min(520px,94vw)!important;max-width:9
       <div class="rokSubBox">
         <div class="rokSubTop"><span>⚡ Tiên Lộ</span><small id="rokTlV">0 / 100đ</small></div>
         <div class="rokBar"><i id="rokTlBar"></i></div>
-        <button type="button" id="rokTlBtn" style="min-height:22px;padding:1px 6px;font-size:10px;font-weight:700;border-radius:6px" hidden>🎁 Nhận Rương Mốc</button>
+        <button type="button" id="rokTlBtn" style="min-height:22px;padding:1px 6px;font-size:10px;font-weight:700;border-radius:6px" disabled>Tiến độ mốc 25đ</button>
       </div>
     </div>
     <button type="button" class="rokFoldB" id="rokFoldB" title="Thu gọn / Mở bảng Tu Luyện">◀</button>
@@ -2393,7 +2395,7 @@ const SHOW_MAX=5,FAV_STEP=10,DUO_QI=.0001;
 const shownIdx=()=>{const on=luOn();return(S.lus||[]).map((L,i)=>i).filter(i=>i<on&&S.lus[i].show)};
 const luCap=()=>S.s<LU_AT?0:1+stg(S.s).m;              // how many đạo lữ the current realm allows
 const luOn=()=>Math.min((S.lus||[]).length,luCap());   // after a restart, the ones beyond the realm wait to be met again
-const luNextAt=()=>{const n=S.lus.length;return n===0?'vượt qua Luyện Khí tầng 1/13':'bước vào '+realmName(n)};
+const luNextAt=()=>{const n=S.lus.length;return n===0?'vượt qua Luyện Khí tầng 1/10':'bước vào '+realmName(n)};
 const giftTxt=g=>g.k==='fruit'?'Linh quả, +0,05% linh khí':g.k==='inc'?'Phá chướng hương, +5% lần đột phá đại cảnh giới kế tiếp':g.k==='word'?Q(g.w):g.k==='full'?'Linh quả (hương đã đủ 3 nén), +0,05% linh khí':'quà đã bị thu lại';
 // the ten đạo lữ, in the order they appear, each with her own painting: default name and title (danh hiệu).
 // Liên Hoa and Liệp Cung (9th and 10th) belong to the 100% group: met with full thiện cảm, a heart, and their own words.
@@ -2784,7 +2786,7 @@ function tickDay(){const cur=dayStart(NOW());if(!S.day){S.day=cur;S.checked=fals
 // the 7:00 notice: shown once per game day while the day is not yet logged in and not frozen
 function loginPop(){if(S.checked||frozen()||S.popDay===S.day||!$('meet').hidden||!$('cfm').hidden)return;
   S.popDay=S.day;$('popT').textContent='Đã sang ngày mới (7:00 sáng). Bấm Đăng nhập để nhận 0,1% linh khí, tàn trang, 1 Thiên cơ lệnh và quà đạo lữ hôm nay. Không bấm thì hôm nay không nhận được.'+tcFull();
-  $('pop').hidden=false;$('popY').focus();save()}
+  $('pop').hidden=false;$('popY').focus({preventScroll:true});save()}
 // saves from before the 7:00 day: move the day and every mark tied to it onto the 7:00 that starts it
 function alignDay(){if(!S.day||S.day===dayStart(S.day))return;const o=S.day,n=dayStart(o);S.day=n;
   ['frozenDay','gday','tmDay','tmDropDay','popDay'].forEach(k=>{if(S[k]===o)S[k]=n});['rw','qiGot','task'].forEach(k=>{if(S[k]&&S[k].day===o)S[k].day=n});
@@ -2990,7 +2992,7 @@ function render(){const c=cost(S.s),full=S.qi>=c-1e-9,maj=isMajor(),st=stg(S.s),
 
 $('brk').addEventListener('click',tryBreak);
 $('auto').addEventListener('change',e=>{S.auto=e.target.checked;if(S.auto&&S.qi>=cost(S.s)-1e-9&&!isMajor())advance();render();save()});
-$('reset').addEventListener('click',()=>{$('cfm').hidden=false;$('cfmN').focus()});
+$('reset').addEventListener('click',()=>{$('cfm').hidden=false;$('cfmN').focus({preventScroll:true})});
 $('cfmN').addEventListener('click',()=>{$('cfm').hidden=true});
 $('chk').addEventListener('click',checkIn);
 $('popY').addEventListener('click',checkIn);
@@ -3654,7 +3656,7 @@ function chDraw(){const th=pmThreads(),L=$('chL'),end=L.scrollHeight-L.scrollTop
     a.forEach(m=>L.append(chItem(m,'pm','')));
     const lt=a.filter(m=>m.id===p).reduce((s,m)=>Math.max(s,m.t),0);if(lt>(pmRead()[p]||0)){pmRead()[p]=lt;uiSave();setTimeout(chDraw,0)}}
   if(end||chView!=='room')L.scrollTop=L.scrollHeight}
-function chGo(v){chView=v;chDraw();const L=$('chL');L.scrollTop=L.scrollHeight;if(v!=='list'&&!$('chI').disabled)$('chI').focus()}
+function chGo(v){chView=v;chDraw();const L=$('chL');L.scrollTop=L.scrollHeight;if(v!=='list'&&!$('chI').disabled)$('chI').focus({preventScroll:true})}
 $('chTR').addEventListener('click',()=>chGo('room'));$('chTP').addEventListener('click',()=>chGo('list'));
 // clicks inside the list: a name in the room opens a private conversation, a row in Tin riêng opens it, ‹ goes back,
 // ✕ deletes (own messages; the owner any). The first ✕ click arms ("Xóa?"), the second deletes.
@@ -3691,7 +3693,7 @@ async function chSend(x,fromInput){x=String(x).trim().slice(0,CH_MAX);if(!x||chB
     }
     if(fromInput){$('chI').value='';stSuggest()}chLast=Date.now();chStat('');const L=$('chL');L.scrollTop=L.scrollHeight}
   catch(err){chStat('Gửi không được, kiểm tra mạng rồi thử lại nhé.')}
-  chBusy=false;$('chB').disabled=false;$('chI').focus()}
+  chBusy=false;$('chB').disabled=false;$('chI').focus({preventScroll:true})}
 $('chF').addEventListener('submit',e=>{e.preventDefault();chSend($('chI').value,true)});
 // sticker tu tiên: a message whose whole text is [[st:<id>]] shows as a small card with a stroke icon. The 😊 button opens
 // the full set; typing a matching word (chúc, đột phá, treo, bế quan, cảm ơn, linh khí…) shows a strip of suggestions.
@@ -3714,7 +3716,7 @@ $('stB').addEventListener('click',()=>{const p=$('stP');p.hidden=!p.hidden;$('st
 $('chat').addEventListener('click',e=>{const b=e.target.closest('.stOpt');if(!b)return;const fromStrip=!!b.closest('#stS');
   chSend('[[st:'+b.dataset.st+']]',fromStrip);$('stP').hidden=true;$('stB').setAttribute('aria-expanded','false')});
 // đạo hiệu: the character's own name, chosen by the player; shown on the name plate over the scene and in Truyền âm
-function nmOpen(msg){$('nmI').value=S.name||'';$('nmS').textContent=msg||'';$('nmM').hidden=false;$('nmI').focus();$('nmI').select()}
+function nmOpen(msg){$('nmI').value=S.name||'';$('nmS').textContent=msg||'';$('nmM').hidden=false;$('nmI').focus({preventScroll:true});$('nmI').select()}
 $('hn').addEventListener('click',()=>nmOpen());$('nmX').addEventListener('click',()=>{$('nmM').hidden=true});
 async function nmSave(){const n=$('nmI').value.replace(/[<>"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,NM_MAX);
   if(n.length<2){$('nmS').textContent='Đạo hiệu cần từ 2 đến 16 ký tự (không chứa ký tự đặc biệt < >).';return}
@@ -5033,7 +5035,7 @@ async function aiSend(txt){
   if(!reply)reply=aiPersDef().pre+aiLocalReply(txt);
   aiAddBond(2);save();
   hist.push({r:'ai',t:reply});aiHistSave(hist);aiRender();
-  aiBusy=false;$('aiSendB').disabled=false;$('aiI').focus();
+  aiBusy=false;$('aiSendB').disabled=false;$('aiI').focus({preventScroll:true});
 }
 
 function aiOpen(){
@@ -7128,7 +7130,7 @@ async function gcRedeem(){
   twSfx('chest');burst(3);toast(msg);
   save();render();gcDraw();
 }
-$('hudGiftB').addEventListener('click',()=>{$('gcM').hidden=false;$('gcSt').textContent='';gcDraw();$('gcI').focus()});
+$('hudGiftB').addEventListener('click',()=>{$('gcM').hidden=false;$('gcSt').textContent='';gcDraw();$('gcI').focus({preventScroll:true})});
 $('gcX').addEventListener('click',()=>{$('gcM').hidden=true});
 $('gcF').addEventListener('submit',e=>{e.preventDefault();gcRedeem()});
 
@@ -7843,9 +7845,12 @@ function rokSync(){
   if($('rokTlV'))$('rokTlV').textContent=sc+' / 100đ';
   if($('rokTlBar'))$('rokTlBar').style.width=sc+'%';
   const rdyCh=TL_CHESTS.find(ch=>!tl.cl[ch.pt]&&sc>=ch.pt);
+  const nxtCh=TL_CHESTS.find(ch=>!tl.cl[ch.pt]);
   if($('rokTlBtn')){
-    $('rokTlBtn').hidden=!rdyCh;
-    if(rdyCh){$('rokTlBtn').textContent='🎁 Nhận Rương Tiên Lộ '+rdyCh.n;$('rokTlBtn').className='yes'}
+    $('rokTlBtn').hidden=false;
+    if(rdyCh){$('rokTlBtn').disabled=false;$('rokTlBtn').textContent='🎁 Nhận Rương '+rdyCh.n;$('rokTlBtn').className='yes'}
+    else if(nxtCh){$('rokTlBtn').disabled=true;$('rokTlBtn').textContent='Mốc kế: '+nxtCh.n;$('rokTlBtn').className=''}
+    else{$('rokTlBtn').disabled=true;$('rokTlBtn').textContent='✓ Đã nhận 4/4 rương';$('rokTlBtn').className=''}
   }
   // Badges on Map Pins & Bottom-Right Medallions
   const dpCnt=typeof dpReadyCount==='function'?dpReadyCount():0;
@@ -8438,6 +8443,8 @@ $('rokMorePop').addEventListener('click',e=>{
   $('rokMorePop').hidden=true;
   const tgt=$(bt.dataset.rokclick);if(tgt)tgt.click();
 });
+// Lock root viewport strictly to (0,0) so claiming rewards NEVER shifts the screen on iOS/Android/PC!
+window.addEventListener('scroll',()=>{if(window.scrollX||window.scrollY)window.scrollTo(0,0)},{passive:true});
 setInterval(()=>{if(typeof rokSync==='function')rokSync()},1500);
 start();chInit();setTimeout(()=>{hfSync();twLoadSouls();rokSync()},1800);
 }
