@@ -10278,7 +10278,7 @@ async function guildLoadCandidates(force){
   // 3) Live server players from tstd_ranks
   if(sbMode){
     try{
-      const rows=await sbReq('tstd_rank?select=uid,name,realm,power&order=updated_at.desc&limit=40');
+      const rows=await sbReq('tstd_rank?select=uid,name,realm,power&order=id.desc&limit=40');
       (Array.isArray(rows)?rows:[]).forEach(r=>{
         if(!r||!r.uid||r.uid===me)return;
         const prev=map.get(r.uid);
