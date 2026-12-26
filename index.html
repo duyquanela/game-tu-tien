@@ -3830,8 +3830,9 @@ function cpBookSchool(i){
   const s=(b.n+' '+b.d).toLowerCase();
   if(b.m>=9)return CP_SCHOOLS[4];
   if(/kiếm|trận|quang|độn|trảm|phong/.test(s))return CP_SCHOOLS[1];
+  if(b.m<=3&&/thanh tâm|tử hà|tụ linh|tụ khí|dưỡng|trường sinh|triều nguyên|thái hòa|bắc đẩu|trúc cơ|dẫn khí/.test(s))return CP_SCHOOLS[0];
   if(/thể|cương|cốt|thiết|bất diệt|huyết|lôi|thân|sát/.test(s))return CP_SCHOOLS[2];
-  if(/thần|hồn|anh|đan|đồng|hư|tượng|diễn|phân thân/.test(s))return CP_SCHOOLS[3];
+  if(/thần|hồn|anh|đan|đồng|hư|tượng|diễn|phân thân|minh kính/.test(s))return CP_SCHOOLS[3];
   return CP_SCHOOLS[0];
 }
 function cpBookOf(){
