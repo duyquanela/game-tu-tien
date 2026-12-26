@@ -782,6 +782,25 @@ body.landForce .liveHb{left:50%;top:17%}body.landForce .liveHbOrb{width:44px;hei
 .merItem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:linear-gradient(135deg,rgba(24,52,58,.55),rgba(14,12,28,.92));border:1px solid rgba(126,247,212,.4)}
 .merItem.sold{opacity:.58;border-color:rgba(255,255,255,.14)}
 .merDisc{display:inline-block;padding:1px 6px;border-radius:99px;background:rgba(255,82,110,.22);border:1px solid #ff7e96;color:#ffb8c6;font-size:10px;font-weight:800;margin-left:4px}
+/* ── CÔNG PHÁP CHỦ TU & CỘNG HƯỞNG 5 DÒNG (TÀNG KINH CÁC 2.0) ── */
+.cpHeroCard{padding:10px;border-radius:12px;background:linear-gradient(135deg,rgba(56,34,94,.72),rgba(14,10,28,.95));border:1.5px solid rgba(240,207,125,.6);margin:6px 0 8px}
+.cpHeroTop{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cpHeroTop b{font-size:14px;color:#ffe69c}
+.cpLvBar{height:7px;border-radius:99px;background:rgba(8,6,18,.9);border:1px solid rgba(240,207,125,.35);overflow:hidden;margin:5px 0}
+.cpLvBar i{display:block;height:100%;background:linear-gradient(90deg,#6de0ff,#ffe074);transition:width .25s}
+.cpActRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
+.cpActRow button{min-height:32px;padding:3px 8px;font-size:11px;font-weight:700}
+.cpSchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
+@media (max-width:480px){.cpSchGrid{grid-template-columns:1fr}.cpActRow{grid-template-columns:1fr}}
+.cpSch{padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);font-size:11px;line-height:1.38}
+.cpSch.on{border-color:rgba(126,247,212,.52);background:linear-gradient(135deg,rgba(20,66,58,.32),rgba(14,12,28,.9))}
+.cpSchTop{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px}
+.cpSchTop b{font-size:12px;color:#ffe69c}
+.cpBuyRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cpBuyRow button{flex:1;min-width:130px;min-height:32px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.rokMoreGrid button{position:relative}
+.rokMoreGrid button .rokDot{position:absolute;top:2px;right:4px;min-width:14px;height:14px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:8.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.rokMoreGrid button .rokDot[hidden]{display:none!important}
 @keyframes skyFall{0%{transform:translate(0,0) rotate(-32deg);opacity:0}12%{opacity:.95}80%{opacity:.85}100%{transform:translate(-260px,220px) rotate(-32deg);opacity:0}}
 .skyStreak{position:absolute;width:90px;height:2px;border-radius:99px;background:linear-gradient(90deg,rgba(255,244,195,1),rgba(255,210,110,0));box-shadow:0 0 8px #ffe494;animation:skyFall 3.2s linear infinite}
 .aucGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:7px 0}
@@ -2166,6 +2185,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
   </div>
   <div class="pvpList" id="guildRecL"></div>
 </div>
+<div id="guildInInvBox"></div>
 <div id="guildMainV" hidden>
   <div class="pvpMeCard">
     <div class="pvpMeInfo">
@@ -2219,8 +2239,19 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     <div class="skGrid" id="guildTechG"></div>
   </div>
   <div id="guildPaneMem" hidden>
+    <div class="khSec" style="margin-top:2px"><span>👥 Thành Viên Bang Hội (Kết Bạn · Quản Lý)</span></div>
     <div class="pvpLog" id="guildMemL"></div>
-    <button type="button" id="guildLeaveB" style="margin-top:8px;min-height:30px;font-size:11.5px;border-color:rgba(255,112,138,.45);color:#ff9bb0">Rời Bang Hội</button>
+    <div class="dpBox" id="guildInvBox" style="margin-top:8px;border-color:rgba(126,247,212,.45)">
+      <div class="dpBoxTop"><b>📨 Mời Đạo Hữu Gia Nhập Bang Hội</b><button type="button" id="guildInvRefB" style="min-height:24px;padding:1px 8px;font-size:10.5px">🔄 Tải online</button></div>
+      <div style="display:flex;gap:5px;margin:5px 0">
+        <input id="guildInvSearchI" maxlength="24" placeholder="🔍 Nhập tên đạo hữu muốn tìm / mời…" autocomplete="off" style="margin:0;flex:1;text-align:left;padding:5px 8px;font-size:11.5px">
+        <button type="button" class="yes" id="guildInvQuickB" style="margin:0;min-height:30px;padding:2px 10px;font-size:11px;font-weight:700;flex:none">📨 Mời Nhanh</button>
+      </div>
+      <div class="pvpLog" id="guildInvList" style="max-height:175px;overflow-y:auto"></div>
+    </div>
+    <div class="khSec" style="margin-top:8px"><span>🚫 Danh Sách Đen Bang Hội</span><span class="lbl" id="guildBlCnt">0 người bị chặn</span></div>
+    <div class="pvpLog" id="guildBlL"></div>
+    <button type="button" id="guildLeaveB" style="margin-top:10px;min-height:30px;font-size:11.5px;border-color:rgba(255,112,138,.45);color:#ff9bb0">Rời Bang Hội</button>
   </div>
   <div id="guildPaneEdit" hidden>
     <div class="dpBox">
@@ -2297,7 +2328,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
     <button type="button" id="rokLkGoB">⚡<span>Lôi Kiếp</span></button>
     <button type="button" data-rokclick="dlB">🧭<span>Đạo Lộ</span></button>
     <button type="button" data-rokclick="hfB">⚡<span>Hộ Pháp</span></button>
-    <button type="button" data-rokclick="tkcB">📚<span>Tàng Kinh</span></button>
+    <button type="button" data-rokclick="tkcB">📚<span>Tàng Kinh</span><b class="rokDot" id="rokMoreTkcDot" hidden>!</b></button>
     <button type="button" data-rokclick="bagB">💊<span>Túi Đan</span></button>
     <button type="button" data-rokclick="tmB">😈<span>Tâm Ma</span></button>
     <button type="button" data-rokclick="tcbB">☸<span>Thiên Cơ</span></button>
@@ -2329,7 +2360,7 @@ body.bigFont .lbl,body.bigFont small{font-size:13px!important}
 <div class="modal" id="meet" hidden><div role="dialog" aria-modal="true" aria-labelledby="meetH"><h2 id="meetH">Đạo lữ xuất hiện</h2><div class="face" id="meetF"></div><p class="meetT" id="meetT"></p><div class="meetG" id="meetG" role="group" aria-label="Chọn hình tượng"></div><p id="meetP"></p><label class="lbl" for="meetI">Tên đạo lữ</label><input id="meetI" maxlength="24"><button class="yes" id="meetY">Kết làm đạo lữ</button></div></div>
 <div class="modal" id="nmM" hidden><div role="dialog" aria-modal="true" aria-labelledby="nmH"><h2 id="nmH">Đạo hiệu nhân vật</h2><p class="lbl">Tên này hiện trên khung nhân vật và trong ô Truyền âm, thay cho tên tài khoản. Từ 2 đến 16 ký tự.</p><input id="nmI" maxlength="16" autocomplete="off" aria-label="Đạo hiệu"><p class="lbl" id="nmS" role="status"></p><button class="yes" id="nmY">Lưu</button><button id="nmX">Thôi</button></div></div>
 <div class="modal" id="ttM" hidden><div role="dialog" aria-modal="true" aria-labelledby="ttH" class="pvpD"><button type="button" class="mClose" data-close="ttX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="ttH">💕 Hệ Thống Đạo Lữ &amp; Thiện Cảm <span class="twTag" id="ttS">Đã kết duyên 0/84</span></h2></div><div class="twTabs" id="ttTabs" role="tablist" style="grid-template-columns:repeat(2,1fr)"><button type="button" class="on" data-tttab="fav" role="tab">💕 Vun Đắp Thiện Cảm</button><button type="button" data-tttab="dex" role="tab">📖 Đồ Giám Đạo Lữ</button></div><div id="ttPaneFav"><div id="luFavHub"></div><div class="khSec"><span>💞 Đạo Lữ Đã Kết Duyên</span><span class="lbl" id="luShownTag">Hiện tối đa 5 vị</span></div><div class="pvpList" id="luMyList" style="margin-bottom:8px"></div><button type="button" class="luTierTogB" id="luTierTog"><span>👑 Bảng 6 Cấp Bậc Thiện Cảm (0% → 100%)</span><span id="luTierArr">Xem chi tiết ▾</span></button><div class="luTierGrid" id="luTierList" hidden></div></div><div id="ttPaneDex" hidden><h3 class="ttSub" id="allSub" hidden>Đạo lữ đã kết duyên</h3><div class="allG" id="allG"></div><h3 class="ttSub">Tam Thập Đại Đạo Lữ</h3><div class="ttG" id="ttG"></div><h3 class="ttSub">Nhị Thập Tân Đạo Lữ</h3><div class="ttG" id="ttG2"></div><h3 class="ttSub">Tứ Cảnh Tiên Duyên</h3><div class="ttG" id="ttG3"></div><h3 class="ttSub">Tam Thập Tiên Cơ</h3><div class="ttG" id="ttG4"></div></div><div style="text-align:center;margin-top:8px"><button id="ttX" type="button">Đóng</button></div></div></div>
-<div class="modal" id="tkc" hidden><div role="dialog" aria-modal="true" aria-labelledby="tkcH"><button type="button" class="mClose" data-close="tkcX" aria-label="Đóng">✕</button><h2 id="tkcH">Tàng Kinh Các</h2><div class="tkT" id="tkcT" role="tablist"><button data-tab="b" role="tab">Bí tịch</button><button data-tab="s" role="tab">Thần thông</button></div><p class="lbl" id="tkcS"></p><div class="tkF" id="tkcF" role="group" aria-label="Lọc danh sách"></div><div class="tkG" id="tkcG" role="group" aria-label="Bí tịch"></div><div class="tkD" id="tkcD"></div><button id="tkcX">Đóng</button></div></div>
+<div class="modal" id="tkc" hidden><div role="dialog" aria-modal="true" aria-labelledby="tkcH" class="pvpD"><button type="button" class="mClose" data-close="tkcX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="tkcH">📚 Tàng Kinh Các · Công Pháp <span class="twTag" id="tkcFragTag">📜 0 Tàn Trang</span></h2></div><div class="twTabs" id="tkcT" role="tablist" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="on" data-tab="c" role="tab">📖 Chủ Tu</button><button type="button" data-tab="b" role="tab">📚 Bí Tịch</button><button type="button" data-tab="s" role="tab">⚡ Thần Thông</button></div><p class="lbl" id="tkcS" style="margin:4px 0"></p><div id="tkcPaneCp"></div><div id="tkcPaneLib" hidden><div class="tkF" id="tkcF" role="group" aria-label="Lọc danh sách"></div><div class="tkG" id="tkcG" role="group" aria-label="Bí tịch"></div><div class="tkD" id="tkcD"></div></div><div style="text-align:center;margin-top:8px"><button id="tkcX" type="button">Đóng</button></div></div></div>
 <div class="modal" id="dpM" hidden><div role="dialog" aria-modal="true" aria-labelledby="dpH" class="dpD"><button type="button" class="mClose" data-close="dpX" aria-label="Đóng">✕</button><div class="twHead"><h2 id="dpH">🏠 Động Phủ Toàn Năng <span class="twTag" id="dpHeadTag">Mắt Linh Mạch</span></h2></div>
 <div class="twTabs" id="dpTabs" role="tablist">
   <button type="button" class="on" data-dptab="build" role="tab">🏛 Công Trình</button>
@@ -2914,7 +2945,7 @@ const cost=s=>30*1.55**s;
 const isMajor=()=>stg(S.s+1).m!==stg(S.s).m;
 const BASE=[0,.85,.7,.6,.5,.45,.4,.35,.3];
 const chance=()=>{const m=stg(S.s+1).m;return Math.min(.95,(m<BASE.length?BASE[m]:Math.max(.15,.3-.01*(m-8)))+S.fails*.10+luInc()*.05+tvB()+(S.fMaj||0)*.01+(m>=KIEP?tcB()+(S.fKiep||0)*.01:0)
-  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0)+dpL('tt')*.005+(typeof bdFx==='function'?bdFx().brk:0)+(typeof aiFx==='function'?aiFx().brk:0)+(typeof chMetaFx==='function'?chMetaFx().brk:0)+(typeof twTowerFx==='function'?twTowerFx().brk:0)+(typeof karmaFx==='function'?karmaFx().brk:0)+(typeof luFavFx==='function'?luFavFx().brk:0))};   // +10% Chúc Phúc Đạo Tâm mỗi lần xịt + trận pháp, bảo vật, tĩnh thất, đạo lộ, thiên thời, quẻ, trùng sinh, Tháp Ấn Đạo Vận, Tâm Cảnh, Thiện Cảm Đạo Lữ
+  +(trOn('pc')?.03:0)+(trOn('ct')?.03:0)+(m>=KIEP?(trOn('hk')?.05:0)+(trOn('ct')?.03:0):0)+bvFx().brk+(m>=KIEP?bvFx().kiep:0)+dpL('tt')*.005+(typeof bdFx==='function'?bdFx().brk:0)+(typeof aiFx==='function'?aiFx().brk:0)+(typeof chMetaFx==='function'?chMetaFx().brk:0)+(typeof twTowerFx==='function'?twTowerFx().brk:0)+(typeof karmaFx==='function'?karmaFx().brk:0)+(typeof luFavFx==='function'?luFavFx().brk:0)+(typeof cpBookFx==='function'?cpBookFx().brk:0))};   // +10% Chúc Phúc Đạo Tâm mỗi lần xịt + trận pháp, bảo vật, tĩnh thất, đạo lộ, thiên thời, quẻ, trùng sinh, Tháp Ấn Đạo Vận, Tâm Cảnh, Thiện Cảm Đạo Lữ, Công Pháp Chủ Tu
 // tàn trang: each confirmed login gives one page; 5 pages make a Tàn Quyển, either +1% to major breakthroughs (Phá Cảnh)
 // or +1% to heavenly tribulations (Độ Kiếp). Every 7th day of an unbroken login streak gives a whole bí tịch, or
 // +1 Phá chướng hương when no bí tịch is left, or +0,15% linh khí when the incense is already 3/3.
@@ -2983,8 +3014,27 @@ const BOOKS=[{n:'Thanh Tâm Quyết',tv:5,m:0,d:'Tâm pháp nhập môn, gột t
  {n:'Chư Thiên Vạn Giới Đồ',tv:32,m:26,d:'Bản đồ chư thiên vạn giới, một bước đi khắp các cõi'},
  {n:'Bất Hủ Đạo Cốt Kinh',tc:34,m:29,d:'Xương đạo bất hủ, năm tháng không mài mòn'},
  {n:'Vĩnh Hằng Đạo Tâm Quyết',tv:30,tc:16,daily:.0001,m:33,d:'Giữ đạo tâm vĩnh hằng qua mọi luân hồi'},
- {n:'Nguyên Thủy Chân Kinh',tv:40,tc:20,daily:.0002,m:38,d:'Chân kinh nguyên thủy, cội nguồn của mọi đạo'}];
-const BOOK_PRICE=.5;   // exchanging a bí tịch in Tàng Kinh Các costs 50% of the current stage's linh khí
+ {n:'Nguyên Thủy Chân Kinh',tv:40,tc:20,daily:.0002,m:38,d:'Chân kinh nguyên thủy, cội nguồn của mọi đạo'},
+ // 18 bí tịch bổ sung cân bằng đủ >= 10 cuốn cho cả 5 Dòng Công Pháp (7 Nhập Môn · 7 Kiếm Đạo · 4 Thần Thức → tổng 76 cuốn!)
+ {n:'Dưỡng Khí Tĩnh Tâm Lục',tv:4,daily:.0001,m:0,d:'Điều hòa hơi thở, nuôi dưỡng linh mạch thanh tịnh mỗi sớm mai'},
+ {n:'Thanh Mộc Trường Sinh Quyết',tv:6,tc:3,m:0,d:'Lấy sinh cơ cỏ cây làm gốc, tuổi thọ miên trường vững chãi'},
+ {n:'Ngũ Khí Triều Nguyên Kinh',tv:7,m:1,d:'Hội tụ ngũ khí về đan điền, khai mở đạo cơ tinh thuần'},
+ {n:'Tụ Linh Thập Nhị Trọng',tv:8,daily:.0001,m:1,d:'Mười hai tầng tụ khí liên hoàn, linh lực tràn đầy kinh mạch'},
+ {n:'Thái Hòa Đạo Kinh',tv:9,tc:4,m:2,d:'Âm dương điều hòa, đạo tâm thanh sáng không vướng tạp niệm'},
+ {n:'Bắc Đẩu Dẫn Tinh Pháp',tv:11,daily:.0001,m:2,d:'Dẫn ánh sao Bắc Đẩu tưới mát linh mạch trong đêm tĩnh'},
+ {n:'Cửu Châu Tụ Khí Đồ',tv:12,tc:5,m:3,d:'Đồ phổ tụ linh cửu châu, dẫn mạch trời đất nhập tâm'},
+ {n:'Ngự Kiếm Sơ Giải',tv:5,m:0,d:'Nhập môn ngự kiếm phi hành, kiếm tùy ý động linh hoạt'},
+ {n:'Thanh Liên Kiếm Điển',tv:7,m:1,d:'Kiếm khí nở như hoa sen xanh, thanh thoát mà sắc bén'},
+ {n:'Bát Quái Kỳ Môn Trận',tv:8,tc:4,m:2,d:'Bày trận bát quái biến hóa khôn lường, công thủ toàn diện'},
+ {n:'Thất Tinh Phi Kiếm Quyết',tv:10,m:3,d:'Bảy đạo phi kiếm nối thành sao Bắc Đẩu xuyên phá phòng ngự'},
+ {n:'Cửu Cung Tru Tiên Trận',tv:13,m:4,d:'Cửu cung hợp trận, kiếm quang trảm ma chấn động bát phương'},
+ {n:'Huyền Thiên Kiếm Ý Lục',tv:14,m:5,d:'Rèn kiếm ý đạt cảnh giới vô chiêu thắng hữu chiêu'},
+ {n:'Vô Ảnh Kiếm Độn Thuật',tv:12,tc:6,m:6,d:'Hóa kiếm quang độn đi không dấu vết, chớp mắt ngàn dặm'},
+ {n:'Minh Kính Chỉ Thủy Quyết',tv:7,m:1,d:'Tâm như mặt gương tĩnh lặng, soi rõ mọi huyễn cảnh'},
+ {n:'Cửu U Luyện Hồn Kinh',tv:11,m:3,d:'Tôi luyện thần hồn trong u minh, linh thức kiên cố bất diệt'},
+ {n:'Thiên Cơ Quán Tâm Lục',tv:14,m:5,d:'Dùng thần thức suy diễn thiên cơ, nhìn thấu nhân quả'},
+ {n:'Thái Hư Thần Niệm Điển',tv:16,m:7,d:'Một niệm trải khắp thái hư, thần thức trấn áp vạn yêu'}];
+const BOOK_PRICE=.15,BOOK_FRAG_COST=4;   // đổi bí tịch bằng 15% linh khí HOẶC 4 📜 Tàn Trang Công Pháp!
 // động phủ: three buildings raised with linh khí (20% of the stage + 10% per level already built), 9 levels each, never taken back.
 const DP=[{k:'tl',n:'Tụ Linh Trận',d:'Trận pháp tụ linh khí quanh động phủ',fx:l=>'mỗi lần đăng nhập thêm '+pc(.0001*l)+' linh khí'},
  {k:'dp',n:'Đan Phòng',d:'Phòng luyện đan, lửa đan giữ ấm ngày đêm',fx:l=>(3*l)+'% cơ hội đan dược đăng nhập được nhân đôi, luyện đan '+(50+5*l)+'% ra 2 viên'},
@@ -3043,7 +3093,13 @@ const SK=[['Dẫn Lực Thuật',1,'v','Dùng linh lực kéo vật từ xa về
  ['Liệt Giới Hỏa Tán',14,'v','Chiếc dù lửa đốt cháy cả một giới'],['Hồn Biến Đạo',14,'v','Hồn phách biến hóa theo đạo'],['Huyễn Mộng Đạo',14,'v','Đạo của mộng, kéo người vào cõi mơ'],
  ['Vô Thượng Cổ Đạo',15,'v','Cổ đạo không gì cao hơn'],['Nguyệt Lưu Quang',15,'v','Ánh trăng trôi, chém không dấu vết'],['Vĩnh Dạ',15,'v','Đêm dài không tàn'],
  ['Thủy Tổ Nhất Chỉ',16,'v','Một chỉ của bậc thủy tổ'],['Cửu Cực Tiên Đạo',16,'c','Tiên đạo đi tới chín cực'],
- ['Nhất Bộ Đăng Thiên',17,'c','Một bước lên trời']];
+ ['Nhất Bộ Đăng Thiên',17,'c','Một bước lên trời'],
+ // 5 thần thông Tiên Đạo bổ sung (tổng tròn 60 Thần Thông!)
+ ['Hồng Mông Kiếm Ý',10,'v','Ngưng tụ kiếm ý từ khí hồng mông, nhất kiếm khai thiên'],
+ ['Tinh Hà Hộ Thể Quang',11,'c','Kéo dải ngân hà quấn quanh thân, vạn kiếp khó thương'],
+ ['Luân Hồi Thiên Nhãn',13,'v','Mở thiên nhãn nhìn thấu quá khứ vị lai và sơ hở kẻ địch'],
+ ['Thái Cổ Long Tượng Ấn',15,'c','Chưởng ấn mang sức mạnh thái cổ long tượng trấn sơn hà'],
+ ['Vạn Đạo Quy Nhất Pháp',18,'v','Hợp vạn đạo làm một niệm, siêu thoát nhân quả luân hồi']];
 const skFx=i=>{const[,m,t]=SK[i],v=1+Math.floor(m/4);return t==='v'?{tv:v}:{tc:v}};
 function skGain(m){const own=S.sk=S.sk||[],pool=SK.map((s,i)=>i).filter(i=>!own.includes(i)&&SK[i][1]<=m);
   if(!pool.length)return -1;const i=pool[Math.floor(Math.random()*pool.length)];own.push(i);applyItem(skFx(i),1);return i}const PILLS=[{n:'Tụ Khí Đan',qi:.0005},{n:'Thiên Linh Quả',qi:.001},{n:'Bồi Nguyên Đan',tv:2},{n:'Huyền Sâm Quả',tv:1},{n:'Luyện Cốt Đan',tc:2},{n:'Long Huyết Quả',tc:1},
@@ -3470,7 +3526,7 @@ function healFreeze(){
   twSfx('enh_ok');toast('💊 Đã dùng '+HEAL_COST+' 💎 hóa giải Tĩnh Dưỡng! Có thể tiếp tục tu luyện & đột phá ngay.');
   render();save();
 }
-function absorb(){if(frozen())return;const c=cost(S.s),earlyM=S.s<5?6:S.s<10?3.5:S.s<13?2:1,twQ=typeof twTowerFx==='function'?(1+twTowerFx().qiSpd):1,skyQ=typeof skyEvFx==='function'?(1+skyEvFx().qiSpd):1,kQ=typeof karmaFx==='function'?(1+karmaFx().qiSpd):1,rQ=typeof rfFx==='function'?(1+rfFx().qiSpd):1,luQ=typeof luFavFx==='function'?(1+luFavFx().qiSpd):1,qm=earlyM*(typeof chMetaFx==='function'?chMetaFx().qiSpdM:1)*(typeof gcExpMult==='function'?gcExpMult():1)*twQ*skyQ*kQ*rQ*luQ;S.qi=Math.min(c,S.qi+c*STEP*qm);
+function absorb(){if(frozen())return;const c=cost(S.s),earlyM=S.s<5?6:S.s<10?3.5:S.s<13?2:1,twQ=typeof twTowerFx==='function'?(1+twTowerFx().qiSpd):1,skyQ=typeof skyEvFx==='function'?(1+skyEvFx().qiSpd):1,kQ=typeof karmaFx==='function'?(1+karmaFx().qiSpd):1,rQ=typeof rfFx==='function'?(1+rfFx().qiSpd):1,luQ=typeof luFavFx==='function'?(1+luFavFx().qiSpd):1,cpQ=typeof cpBookFx==='function'?(1+cpBookFx().qiSpd):1,qm=earlyM*(typeof chMetaFx==='function'?chMetaFx().qiSpdM:1)*(typeof gcExpMult==='function'?gcExpMult():1)*twQ*skyQ*kQ*rQ*luQ*cpQ;S.qi=Math.min(c,S.qi+c*STEP*qm);
   if(S.qi>=c-1e-9&&S.auto&&!isMajor())advance()}
 function advance(silent){S.qi=0;S.s++;setTimeout(meetLu,400);
   try{const W=twOf();const bSt=25+S.s*6,bEx=45+S.s*18;W.stones=(W.stones||0)+bSt;if(typeof twGainBodyExp==='function')twGainBodyExp(bEx)}catch(e){}
@@ -3754,11 +3810,152 @@ $('slu').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 document.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b)toggleShow(+b.dataset.show)});
 $('luAll').addEventListener('click',()=>ttOpen());
 $('allX').addEventListener('click',()=>{$('allM').hidden=true});
-// Tàng Kinh Các: every bí tịch, learned ones in colour, the rest grey; a bí tịch whose realm is reached can be exchanged for linh khí
-let tkSel=0,tkSig='',tkTab='b',skSel=0;
+// Tàng Kinh Các 2.0: Công Pháp Chủ Tu (Tầng 1→9 Đại Viên Mãn) + 5 Dòng Cộng Hưởng + Học bằng Tàn Trang / 15% Linh Khí
+let tkSel=0,tkSig='',tkTab='c',skSel=0;
 const bookOk=i=>BOOKS[i].m<=stg(S.s).m;
-// quick filters over the grid (Tất cả / Chưa học / Đổi được for bí tịch; Tất cả / Đã lĩnh ngộ / Chờ cơ duyên for thần thông).
-// The filter only hides tiles; if the open item is filtered out, the first visible one opens instead.
+const CP_SCHOOLS=[
+  {id:'nhap',ic:'🌱',n:'Tâm Pháp Nhập Môn',perk5:'Tốc độ AFK +10%',perk9:'Tốc độ AFK +20% · Đột phá +1%',
+   tiers:[{n:3,t:'+5% Linh Khí',qi:.05},{n:6,t:'+12% LK · +8% AFK',qi:.12,afk:.08},{n:10,t:'+20% LK · +15% AFK · +1,5% ĐP',qi:.20,afk:.15,brk:.015}]},
+  {id:'kiem',ic:'⚔️',n:'Kiếm Đạo & Trận Pháp',perk5:'Bạo kích +5% · Công +6%',perk9:'Bạo kích +10% · Công +14%',
+   tiers:[{n:3,t:'+6% Công · +3% Bạo',atk:.06,crit:3},{n:6,t:'+14% Công · +6% Bạo',atk:.14,crit:6},{n:10,t:'+24% Công · +10% Bạo · +1% ĐP',atk:.24,crit:10,brk:.01}]},
+  {id:'the',ic:'🛡️',n:'Luyện Thể & Kim Thân',perk5:'HP +12% · Công +4%',perk9:'HP +24% · Công +10%',
+   tiers:[{n:3,t:'+8% HP',hp:.08},{n:6,t:'+18% HP · +8% Công',hp:.18,atk:.08},{n:10,t:'+30% HP · +15% Công · +1,5% ĐP',hp:.30,atk:.15,brk:.015}]},
+  {id:'than',ic:'👁️',n:'Thần Thức & Đạo Tâm',perk5:'Đột phá +1,5% · LK +8%',perk9:'Đột phá +3% · LK +16%',
+   tiers:[{n:3,t:'+1% ĐP · +6% LK',brk:.01,qi:.06},{n:6,t:'+2,5% ĐP · +12% LK',brk:.025,qi:.12},{n:10,t:'+4% ĐP · +20% LK · +10% Công/HP',brk:.04,qi:.20,atk:.10,hp:.10}]},
+  {id:'tien',ic:'👑',n:'Tiên Kinh & Hồng Mông',perk5:'Công/HP +10% · ĐP +1,5%',perk9:'Công/HP +22% · ĐP +3%',
+   tiers:[{n:3,t:'+10% Công/HP · +10% LK',atk:.10,hp:.10,qi:.10},{n:6,t:'+20% Công/HP · +18% LK · +2% ĐP',atk:.20,hp:.20,qi:.18,brk:.02},{n:10,t:'+35% Công/HP · +28% LK · +3,5% ĐP',atk:.35,hp:.35,qi:.28,brk:.035}]}
+];
+function cpBookSchool(i){
+  const b=BOOKS[i];if(!b)return CP_SCHOOLS[0];
+  const s=(b.n+' '+b.d).toLowerCase();
+  if(b.m>=9)return CP_SCHOOLS[4];
+  if(/kiếm|trận|quang|độn|trảm|phong/.test(s))return CP_SCHOOLS[1];
+  if(/thể|cương|cốt|thiết|bất diệt|huyết|lôi|thân|sát/.test(s))return CP_SCHOOLS[2];
+  if(/thần|hồn|anh|đan|đồng|hư|tượng|diễn|phân thân/.test(s))return CP_SCHOOLS[3];
+  return CP_SCHOOLS[0];
+}
+function cpBookOf(){
+  const W=typeof twOf==='function'?twOf():null;
+  if(!W)return{main:-1,lvs:{},frags:0};
+  if(!W.cp||typeof W.cp!=='object')W.cp={main:-1,lvs:{}};
+  if(!W.cp.lvs||typeof W.cp.lvs!=='object')W.cp.lvs={};
+  if(typeof W.cpFrags!=='number'||!isFinite(W.cpFrags))W.cpFrags=Math.max(0,S.frag||0);
+  const B=S.books||[];
+  if(B.length&&(W.cp.main<0||!B.includes(W.cp.main))){
+    W.cp.main=B.slice().sort((a,b)=>(BOOKS[b].m-BOOKS[a].m)||(b-a))[0];
+  }
+  if(!B.length)W.cp.main=-1;
+  return{cp:W.cp,W};
+}
+function cpStageLabel(lv){return lv>=9?'Đại Viên Mãn':lv>=7?'Đại Thành':lv>=5?'Tiểu Thành':lv>=3?'Thuần Thục':'Nhập Môn'}
+function cpUpCosts(lv){return{frags:2+Math.floor(lv/2),stones:180+lv*140}}
+function cpBookFx(){
+  const out={qiSpd:0,atkM:0,hpM:0,crit:0,brk:0,afkM:0,mainIdx:-1,mainLv:0,counts:{nhap:0,kiem:0,the:0,than:0,tien:0}};
+  if(!S||typeof S!=='object')return out;
+  const B=S.books||[];
+  B.forEach(i=>{const sc=cpBookSchool(i);out.counts[sc.id]=(out.counts[sc.id]||0)+1});
+  // 5-School Set Bonuses
+  CP_SCHOOLS.forEach(sc=>{
+    const cnt=out.counts[sc.id]||0;
+    let best=null;sc.tiers.forEach(t=>{if(cnt>=t.n)best=t});
+    if(best){
+      out.qiSpd+=best.qi||0;out.atkM+=best.atk||0;out.hpM+=best.hp||0;
+      out.crit+=best.crit||0;out.brk+=best.brk||0;out.afkM+=best.afk||0;
+    }
+  });
+  // Active Công Pháp Chủ Tu (Lv.1 → Lv.9)
+  const st=cpBookOf();
+  if(st.cp&&st.cp.main>=0&&B.includes(st.cp.main)){
+    const idx=st.cp.main,lv=Math.max(1,Math.min(9,st.cp.lvs[idx]||1)),sc=cpBookSchool(idx);
+    out.mainIdx=idx;out.mainLv=lv;
+    out.qiSpd+=lv*0.03;out.atkM+=lv*0.04;out.hpM+=lv*0.04;
+    if(lv>=5){
+      if(sc.id==='nhap'){out.afkM+=lv>=9?0.20:0.10;if(lv>=9)out.brk+=0.01}
+      else if(sc.id==='kiem'){out.crit+=lv>=9?10:5;out.atkM+=lv>=9?0.14:0.06}
+      else if(sc.id==='the'){out.hpM+=lv>=9?0.24:0.12;out.atkM+=lv>=9?0.10:0.04}
+      else if(sc.id==='than'){out.brk+=lv>=9?0.03:0.015;out.qiSpd+=lv>=9?0.16:0.08}
+      else if(sc.id==='tien'){out.atkM+=lv>=9?0.22:0.10;out.hpM+=lv>=9?0.22:0.10;out.brk+=lv>=9?0.03:0.015}
+    }
+  }
+  return out;
+}
+function cpCanActCount(){
+  const st=cpBookOf();if(!st.W)return 0;
+  const B=S.books||[],fr=st.W.cpFrags||0;
+  let n=0;
+  if(fr>=BOOK_FRAG_COST&&BOOKS.some((_,i)=>!B.includes(i)&&bookOk(i)))n++;
+  if(st.cp.main>=0){
+    const lv=Math.max(1,st.cp.lvs[st.cp.main]||1);
+    if(lv<9&&fr>=cpUpCosts(lv).frags)n++;
+  }
+  return n;
+}
+function cpDrawMain(){
+  const pane=$('tkcPaneCp');if(!pane)return;
+  const st=cpBookOf(),B=S.books||[],fx=cpBookFx(),W=st.W,fr=W?(W.cpFrags||0):0;
+  $('tkcS').textContent='Đã lĩnh hội '+B.length+'/'+BOOKS.length+' Bí Tịch · Hiệu quả tổng: +'+Math.round(fx.qiSpd*100)+'% LK · +'+Math.round(fx.atkM*100)+'% Công · +'+Math.round(fx.hpM*100)+'% HP'+(fx.brk?(' · +'+(fx.brk*100).toFixed(1).replace('.',',')+'% ĐP'):'');
+  pane.textContent='';
+  const hero=document.createElement('div');hero.className='cpHeroCard';
+  if(fx.mainIdx<0){
+    hero.innerHTML='<div class="cpHeroTop"><b>📖 Chưa Chọn Công Pháp Chủ Tu</b><span class="qChapTag">Tầng 0/9</span></div><p class="lbl" style="margin:4px 0 8px">Hãy sang tab <b>📚 Bí Tịch</b> để lĩnh hội cuốn Công Pháp đầu tiên (chỉ tốn <b>'+BOOK_FRAG_COST+' 📜 Tàn Trang</b> hoặc <b>'+pc(BOOK_PRICE)+' Linh Khí</b>) rồi vận hành làm Công Pháp Chủ Tu!</p><button type="button" class="yes" id="cpGoLibB" style="width:100%;min-height:34px;font-weight:700">📚 Sang Kho Bí Tịch Lĩnh Hội Ngay</button>';
+    pane.append(hero);
+    if($('cpGoLibB'))$('cpGoLibB').onclick=()=>{tkTab='b';tkcDraw(1)};
+  }else{
+    const bk=BOOKS[fx.mainIdx],lv=fx.mainLv,sc=cpBookSchool(fx.mainIdx),cs=cpUpCosts(lv);
+    hero.innerHTML='<div class="cpHeroTop"><b>📖 Chủ Tu: '+esc(bk.n)+'</b><span class="qChapTag" style="color:#ffe28a;border-color:rgba(255,214,102,.55)">Tầng '+lv+'/9 · '+cpStageLabel(lv)+'</span></div>'
+      +'<div class="lbl" style="color:#d8cff0">'+sc.ic+' <b>'+sc.n+'</b> · “'+esc(bk.d)+'”</div>'
+      +'<div class="cpLvBar"><i style="width:'+Math.round(lv/9*100)+'%"></i></div>'
+      +'<div class="lbl" style="color:#aef8d2">✦ Đang cộng: <b>+'+(lv*3)+'% Tốc Độ Linh Khí · +'+(lv*4)+'% Công/HP</b>'
+      +(lv>=9?(' · <b style="color:#ffe28a">✨ Đại Viên Mãn: '+sc.perk9+'</b>'):lv>=5?(' · <b style="color:#ffe28a">✨ Tiểu Thành: '+sc.perk5+'</b>'):(' · <span style="color:#cfd8e6">Tầng 5 mở: '+sc.perk5+'</span>'))+'</div>';
+    const act=document.createElement('div');act.className='cpActRow';
+    if(lv<9){
+      const b1=document.createElement('button');b1.type='button';b1.className=fr>=cs.frags?'yes':'';b1.disabled=fr<cs.frags;
+      b1.textContent='📜 Đột Phá Tầng '+(lv+1)+' ('+cs.frags+' Tàn Trang)';
+      b1.onclick=()=>{
+        if(W.cpFrags<cs.frags)return;
+        W.cpFrags-=cs.frags;st.cp.lvs[fx.mainIdx]=lv+1;
+        twSfx(lv+1===5||lv+1===9?'bolt':'enh_ok');burst(lv+1===9?3:1);
+        toast('📖 Công Pháp '+bk.n+' đột phá Tầng '+(lv+1)+' ('+cpStageLabel(lv+1)+')!');
+        save();render();tkcDraw(1);
+      };
+      const b2=document.createElement('button');b2.type='button';b2.className=W.stones>=cs.stones?'yes':'';b2.disabled=W.stones<cs.stones;
+      b2.textContent='💎 Đột Phá Tầng '+(lv+1)+' ('+twFmt(cs.stones)+' 💎)';
+      b2.onclick=()=>{
+        if(W.stones<cs.stones)return;
+        W.stones-=cs.stones;st.cp.lvs[fx.mainIdx]=lv+1;
+        twSfx(lv+1===5||lv+1===9?'bolt':'enh_ok');burst(lv+1===9?3:1);
+        toast('📖 Công Pháp '+bk.n+' đột phá Tầng '+(lv+1)+' ('+cpStageLabel(lv+1)+')!');
+        save();render();tkcDraw(1);
+      };
+      act.append(b1,b2);
+    }else{
+      const bm=document.createElement('button');bm.type='button';bm.disabled=true;bm.style.gridColumn='1/-1';bm.textContent='✨ Đã Đạt Tầng 9 Đại Viên Mãn! (Chọn cuốn khác trong tab 📚 Bí Tịch để đổi Chủ Tu)';
+      act.append(bm);
+    }
+    hero.append(act);
+    if(B.length>1){
+      const sw=document.createElement('button');sw.type='button';sw.style.cssText='width:100%;margin-top:6px;min-height:28px;font-size:11px';
+      sw.textContent='🔄 Đổi Công Pháp Chủ Tu (đang có '+B.length+' bí tịch đã học)';
+      sw.onclick=()=>{tkTab='b';tkF.b='o';tkcDraw(1)};
+      hero.append(sw);
+    }
+    pane.append(hero);
+  }
+  const sec=document.createElement('div');sec.className='khSec';
+  sec.innerHTML='<span>✨ Cộng Hưởng 5 Dòng Công Pháp (Tự Kích Hoạt Khi Đủ 3 / 6 / 10 Cuốn)</span>';
+  pane.append(sec);
+  const sg=document.createElement('div');sg.className='cpSchGrid';
+  CP_SCHOOLS.forEach(sc=>{
+    const cnt=fx.counts[sc.id]||0,tot=BOOKS.filter((_,i)=>cpBookSchool(i).id===sc.id).length;
+    const actT=sc.tiers.filter(t=>cnt>=t.n).pop();
+    const d=document.createElement('div');d.className='cpSch'+(actT?' on':'');
+    d.innerHTML='<div class="cpSchTop"><b>'+sc.ic+' '+sc.n+'</b><span class="qChapTag">'+cnt+'/'+tot+'</span></div>'
+      +sc.tiers.map(t=>'<div style="color:'+(cnt>=t.n?'#9ef5cf':'#8e86a8')+'">'+(cnt>=t.n?'✓ ':'○ ')+'<b>'+t.n+' cuốn:</b> '+t.t+'</div>').join('');
+    sg.append(d);
+  });
+  pane.append(sg);
+}
+// quick filters over the grid (Tất cả / Đã học / Chưa học / Đổi được for bí tịch; Tất cả / Đã lĩnh ngộ / Chờ cơ duyên for thần thông).
 const tkF={b:'a',s:'a'};
 function tkFilter(tab,opts,all){const f=$('tkcF');if(!opts.some(o=>o[0]===tkF[tab]))tkF[tab]='a';
   f.textContent='';opts.forEach(([k,t,test])=>{const n=all.filter(test).length,b=document.createElement('button');b.type='button';b.dataset.tf=k;
@@ -3778,27 +3975,48 @@ function skDraw(){const K=S.sk||[],m=stg(S.s).m;
   P(s[3]+'.',s[0]);P(fxTxt(skFx(skSel))+'.','Tác dụng:');
   P('cơ duyên: mỗi lần đột phá đại cảnh giới thành công sẽ lĩnh ngộ ngẫu nhiên 1 thần thông chưa có; thần thông này có thể xuất hiện từ khi bước vào '+realmName(s[1])+'. Không đổi bằng linh khí được.','Cách nhận:');
   P(own?'đã lĩnh ngộ, hiệu quả vĩnh viễn (làm lại khi Tu lại từ đầu).':s[1]<=m?'đã tới cảnh giới, chờ cơ duyên ở lần đột phá đại cảnh giới kế tiếp.':'chưa tới cảnh giới.','Trạng thái:')}
-function tkcDraw(force){const B=S.books||[],c=cost(S.s),price=c*BOOK_PRICE,fz=frozen();
-  const sig=JSON.stringify([B,S.sk,stg(S.s).m,S.qi>=price,fz,tkSel,tkTab,skSel,tkF]);if(!force&&sig===tkSig)return;tkSig=sig;
+function tkcDraw(force){const B=S.books||[],c=cost(S.s),price=c*BOOK_PRICE,fz=frozen(),st=cpBookOf(),fr=st.W?(st.W.cpFrags||0):0;
+  if($('tkcFragTag'))$('tkcFragTag').textContent='📜 '+fr+' Tàn Trang';
+  const sig=JSON.stringify([B,S.sk,stg(S.s).m,S.qi>=price,fr,st.cp?st.cp.main:-1,st.cp?st.cp.lvs:{},fz,tkSel,tkTab,skSel,tkF]);if(!force&&sig===tkSig)return;tkSig=sig;
   $('tkcT').querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tkTab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if($('tkcPaneCp'))$('tkcPaneCp').hidden=tkTab!=='c';
+  if($('tkcPaneLib'))$('tkcPaneLib').hidden=tkTab==='c';
+  if(tkTab==='c')return cpDrawMain();
   if(tkTab==='s')return skDraw();
-  $('tkcS').textContent='Đã học '+B.length+'/'+BOOKS.length+' bí tịch';
-  const vis=tkFilter('b',[['a','Tất cả',()=>true],['n','Chưa học',i=>!B.includes(i)&&bookOk(i)],['e','Đổi được',i=>!B.includes(i)&&bookOk(i)&&!fz&&S.qi>=price]],BOOKS.map((_,i)=>i));
+  $('tkcS').textContent='Đã học '+B.length+'/'+BOOKS.length+' bí tịch · Có '+fr+' 📜 Tàn Trang (4 Tàn Trang = 1 Bí Tịch mới!)';
+  const vis=tkFilter('b',[['a','Tất cả',()=>true],['o','Đã học',i=>B.includes(i)],['n','Chưa học',i=>!B.includes(i)&&bookOk(i)],['e','Học được',i=>!B.includes(i)&&bookOk(i)&&(fr>=BOOK_FRAG_COST||(!fz&&S.qi>=price))]],BOOKS.map((_,i)=>i));
   if(vis.length&&!vis.includes(tkSel))tkSel=vis[0];
-  const g=$('tkcG');g.textContent='';if(!vis.length)tkEmpty(g,tkF.b==='n'?'Đã học hết bí tịch của các cảnh giới đã tới.':fz?'Đang bị treo máy, chưa đổi được bí tịch nào.':'Chưa đủ linh khí để đổi bí tịch nào ('+pc(BOOK_PRICE)+' mỗi cuốn).');
-  BOOKS.forEach((b,i)=>{if(!vis.includes(i))return;const e=document.createElement('button');const own=B.includes(i);
+  const g=$('tkcG');g.textContent='';if(!vis.length)tkEmpty(g,tkF.b==='o'?'Chưa lĩnh hội bí tịch nào.':tkF.b==='n'?'Đã học hết bí tịch của các cảnh giới đã tới.':'Chưa đủ 4 📜 Tàn Trang hoặc '+pc(BOOK_PRICE)+' linh khí để học bí tịch mới.');
+  BOOKS.forEach((b,i)=>{if(!vis.includes(i))return;const e=document.createElement('button');const own=B.includes(i),sc=cpBookSchool(i),isMain=st.cp&&st.cp.main===i;
     e.className=(own?'':'no')+(i===tkSel?' sel':'');e.dataset.bk=i;e.setAttribute('aria-pressed',i===tkSel);
-    const nm=document.createElement('span');nm.textContent=b.n;const sm=document.createElement('small');sm.textContent=own?'Đã học':bookOk(i)?'Chưa học':'Mở ở '+realmName(b.m);e.append(nm,sm);g.append(e)});
-  const b=BOOKS[tkSel],own=B.includes(tkSel),ok=bookOk(tkSel),d=$('tkcD');d.textContent='';
+    const nm=document.createElement('span');nm.textContent=(isMain?'⭐ ':'')+sc.ic+' '+b.n;
+    const sm=document.createElement('small');sm.textContent=isMain?('Chủ Tu T'+(st.cp.lvs[i]||1)):own?('Đã học · T'+(st.cp.lvs[i]||1)):bookOk(i)?'Chưa học':'Mở ở '+realmName(b.m);e.append(nm,sm);g.append(e)});
+  const b=BOOKS[tkSel],own=B.includes(tkSel),ok=bookOk(tkSel),sc=cpBookSchool(tkSel),d=$('tkcD');d.textContent='';
   const P=(t,h)=>{const p=document.createElement('p');if(h){const x=document.createElement('b');x.textContent=h;p.append(x,' ')}p.append(t);d.append(p)};
-  P(b.d+'.',b.n);P(fxTxt(b)+'.','Tác dụng:');
-  P(ok?'cơ duyên khi đăng nhập đều đặn mỗi ngày, bí cảnh (hiếm), hoặc đổi tại đây bằng '+pc(BOOK_PRICE)+' linh khí của cảnh giới hiện tại.':'mở khi bước vào '+realmName(b.m)+'; sau đó nhận theo cơ duyên đăng nhập, bí cảnh, hoặc đổi tại đây.','Cách nhận:');
-  if(!own){const x=document.createElement('button');x.className='yes';x.id='tkcY';x.textContent='Đổi · '+pc(BOOK_PRICE)+' linh khí';
-    x.disabled=!ok||fz||S.qi<price;x.title=!ok?'Chưa tới cảnh giới':fz?'Đang bị treo máy':S.qi<price?'Chưa đủ linh khí':'';d.append(x);
-    if(x.disabled){const n=document.createElement('p');n.className='lbl';n.textContent=!ok?'Chưa tới '+realmName(b.m)+'.':fz?'Đang bị treo máy, ngày mới (7:00 sáng) sẽ mở lại.':'Cần '+pc(BOOK_PRICE)+' linh khí, hiện có '+pc(S.qi/c)+'.';d.append(n)}}
-  else P('đã lĩnh hội, hiệu quả vĩnh viễn (làm lại khi Tu lại từ đầu).','Trạng thái:')}
+  P(b.d+'.',sc.ic+' '+b.n+' ('+sc.n+')');P(fxTxt(b)+'.','Tác dụng gốc:');
+  P(ok?'đổi trực tiếp bằng '+BOOK_FRAG_COST+' 📜 Tàn Trang (không tốn Linh Khí), hoặc '+pc(BOOK_PRICE)+' linh khí cảnh giới hiện tại, hoặc nhặt từ Rương AFK / Điểm danh.':'mở khi bước vào '+realmName(b.m)+'.','Cách nhận:');
+  if(!own){
+    const row=document.createElement('div');row.className='cpBuyRow';
+    const bf=document.createElement('button');bf.type='button';bf.className=(ok&&fr>=BOOK_FRAG_COST)?'yes':'';bf.id='tkcYF';
+    bf.textContent='📜 Lĩnh Hội · '+BOOK_FRAG_COST+' Tàn Trang';bf.disabled=!ok||fr<BOOK_FRAG_COST;
+    const bq=document.createElement('button');bq.type='button';bq.className=(ok&&!fz&&S.qi>=price)?'yes':'';bq.id='tkcY';
+    bq.textContent='✨ Đổi · '+pc(BOOK_PRICE)+' Linh Khí';bq.disabled=!ok||fz||S.qi<price;
+    row.append(bf,bq);d.append(row);
+    if(!ok){const n=document.createElement('p');n.className='lbl';n.textContent='Cần đạt '+realmName(b.m)+' để mở khóa bí tịch này.';d.append(n)}
+  }else{
+    const isMain=st.cp&&st.cp.main===tkSel,lv=st.cp?(st.cp.lvs[tkSel]||1):1;
+    P('đã lĩnh hội (Tầng '+lv+'/9 · '+cpStageLabel(lv)+'), hiệu quả vĩnh viễn.','Trạng thái:');
+    const bm=document.createElement('button');bm.type='button';bm.id='tkcSetMain';bm.className=isMain?'':'yes';bm.disabled=isMain;
+    bm.style.cssText='margin-top:4px;min-height:32px;padding:3px 12px;font-size:11.5px;font-weight:700';
+    bm.textContent=isMain?'✓ Đang là Công Pháp Chủ Tu':'📖 Chọn làm Công Pháp Chủ Tu';
+    d.append(bm);
+  }}
 function tkcBuy(){const i=tkSel,c=cost(S.s);if((S.books||[]).includes(i)||!bookOk(i)||frozen()||S.qi<c*BOOK_PRICE)return;
-  S.qi-=c*BOOK_PRICE;applyItem(BOOKS[i],1);learn(i,1);toast('Tàng Kinh Các: lĩnh hội '+BOOKS[i].n+' ('+fxTxt(BOOKS[i])+')');burst(1);render();save();tkcDraw(1)}
+  S.qi-=c*BOOK_PRICE;applyItem(BOOKS[i],1);learn(i,1);const st=cpBookOf();if(st.cp&&st.cp.main<0)st.cp.main=i;
+  toast('📚 Lĩnh hội '+BOOKS[i].n+' ('+fxTxt(BOOKS[i])+')!');twSfx('chest');burst(1);render();save();tkcDraw(1)}
+function tkcBuyFrag(){const i=tkSel,st=cpBookOf();if(!st.W||(S.books||[]).includes(i)||!bookOk(i)||(st.W.cpFrags||0)<BOOK_FRAG_COST)return;
+  st.W.cpFrags-=BOOK_FRAG_COST;applyItem(BOOKS[i],1);learn(i,1);if(st.cp&&st.cp.main<0)st.cp.main=i;
+  toast('📜 Dùng '+BOOK_FRAG_COST+' Tàn Trang lĩnh hội '+BOOKS[i].n+'!');twSfx('chest');burst(1);render();save();tkcDraw(1)}
 $('tkcB').addEventListener('click',()=>{$('tkc').hidden=false;tkcDraw(1);$('tkcX').focus({preventScroll:true})});
 $('tkcX').addEventListener('click',()=>{$('tkc').hidden=true});
 $('tkcG').addEventListener('click',e=>{const b=e.target.closest('[data-bk]'),k=e.target.closest('[data-sk]');if(b)tkSel=+b.dataset.bk;else if(k)skSel=+k.dataset.sk;else return;tkcDraw(1);if(b)tskHit('tkc')});   // the task needs a bí tịch actually opened
@@ -3811,7 +4029,16 @@ $('calmB').addEventListener('click',e=>{e.stopPropagation();calmSet(!document.bo
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('calm')&&![...document.querySelectorAll('.modal')].some(m=>!m.hidden))calmSet(false)});
 calmSet(!!UI.calm);
 $('tkcF').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b)return;tkF[tkTab]=b.dataset.tf;tkcDraw(1)});
-$('tkcD').addEventListener('click',e=>{if(e.target.id==='tkcY')tkcBuy()});
+$('tkcD').addEventListener('click',e=>{
+  if(e.target.id==='tkcY')tkcBuy();
+  else if(e.target.id==='tkcYF')tkcBuyFrag();
+  else if(e.target.id==='tkcSetMain'){
+    const st=cpBookOf();if(st.cp&&(S.books||[]).includes(tkSel)){
+      st.cp.main=tkSel;twSfx('enh_ok');toast('📖 Đã vận hành '+BOOKS[tkSel].n+' làm Công Pháp Chủ Tu!');
+      save();render();tkcDraw(1);
+    }
+  }
+});
 // ── Động phủ
 let dpSig='';
 // ── Trận pháp (inside Động phủ)
@@ -3922,8 +4149,8 @@ const TC_RT=[{k:'qi',v:.0006,w:22},{k:'p',g:1,w:25},{k:'frag',w:20},{k:'p',g:2,w
 function tcPill(g){const gg=Math.max(0,Math.min(2,(g|0))),i=TC_GRP[Math.floor(Math.random()*3)][gg]??0,p=phDrop();bagPut(i,p,1);return{ic:'p',n:pillName(i,p).replace(' · ','<br>'),t:pillName(i,p)+' vào Túi đan'}}
 function tcQi(v){const c=cost(S.s);if(S.qi>=c-1e-9){const p=phDrop();bagPut(0,p,1);return{ic:'p',n:pillName(0,p).replace(' · ','<br>'),t:'thanh linh khí đã đầy → '+pillName(0,p)+' vào Túi đan'}}
   addQi(v);return{ic:'qi',n:'+'+pc(v).replace(/0%$/,'%'),t:'+'+pc(v)+' linh khí'}}
-function tcFrag(){S.frag=(S.frag||0)+1;if(S.frag>=fragNeed()){const a=Math.random()<.5?'maj':'kiep';S.frag=0;S.fragNeed=0;S[a==='maj'?'fMaj':'fKiep']=(S[a==='maj'?'fMaj':'fKiep']||0)+1;return{ic:'frag',n:'Tàn trang',t:'tàn trang, ghép thành '+TQ[a]}}
-  return{ic:'frag',n:'Tàn trang',t:'1 tàn trang ('+S.frag+'/?)'}}
+function tcFrag(){S.frag=(S.frag||0)+1;try{const W=typeof twOf==='function'?twOf():null;if(W)W.cpFrags=(W.cpFrags||0)+1}catch(_){}if(S.frag>=fragNeed()){const a=Math.random()<.5?'maj':'kiep';S.frag=0;S.fragNeed=0;S[a==='maj'?'fMaj':'fKiep']=(S[a==='maj'?'fMaj':'fKiep']||0)+1;return{ic:'frag',n:'Tàn trang',t:'tàn trang (+1 📜 Công Pháp), ghép thành '+TQ[a]}}
+  return{ic:'frag',n:'Tàn trang',t:'1 tàn trang (+1 📜 Công Pháp)'}}
 function tcBv(forceNew){const T=tcOf(),U=BV.map((b,i)=>i).filter(tcOpen);
   if(!U.length){const r=tcPill(2);r.t='chưa mở bảo vật nào → '+r.t;return r}
   const un=U.filter(i=>!(T.it[i]>0));let id;
@@ -4917,10 +5144,11 @@ function twStats(){
   const bf=typeof bdFx==='function'?bdFx():{atkM:1,hpM:1,crit:0,qiB:0,shStart:0,spdM:1,skM:1,dot:0,eAtkM:1,selfBurn:0,hitHeal:0,pet:0};
   const pf=twPetFx(),af=typeof aiFx==='function'?aiFx():{atkM:1,cd:0},cf=typeof chMetaFx==='function'?chMetaFx():{atkM:1,hpM:1,crit:0};
   const vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
+  const cpB=typeof cpBookFx==='function'?cpBookFx():{atkM:0,hpM:0,crit:0};
   // Cộng gộp hệ số phụ trợ thay vì nhân chồng 7 tầng (chống lạm phát lực chiến)
-  const totAtkM=realmM*(1+Math.max(0,(bf.atkM-1)+(pf.atkM-1)+((af.atkM||1)-1)+(cf.atkM-1)+vB+gB));
-  const totHpM=realmM*(1+Math.max(0,(bf.hpM-1)+(pf.hpM-1)+(cf.hpM-1)+vB+gB));
-  atk*=totAtkM;hp*=totHpM;crit+=bf.crit+pf.crit+(cf.crit||0);qiBonus+=bf.qiB+pf.qiB;
+  const totAtkM=realmM*(1+Math.max(0,(bf.atkM-1)+(pf.atkM-1)+((af.atkM||1)-1)+(cf.atkM-1)+vB+gB+(cpB.atkM||0)));
+  const totHpM=realmM*(1+Math.max(0,(bf.hpM-1)+(pf.hpM-1)+(cf.hpM-1)+vB+gB+(cpB.hpM||0)));
+  atk*=totAtkM;hp*=totHpM;crit+=bf.crit+pf.crit+(cf.crit||0)+(cpB.crit||0);qiBonus+=bf.qiB+pf.qiB;
   const rf=typeof rfFx==='function'?rfFx():{critDmg:0,leech:0};
   let critDmg=1.65+pf.cd+(af.cd||0)+(rf.critDmg||0);
   if(W.buff==='crit'){crit+=25;critDmg+=0.2}
@@ -8013,7 +8241,8 @@ function afkCalc(forceMins){
   const f=Math.max(1,W.best||1),m=stg(S.s).m,am=Math.min(2.6,cf.afkM||1),xm=typeof gcExpMult==='function'?gcExpMult():1;
   // Polynomial diminishing-return curve (KHÔNG dùng hàm mũ gây nổ 100K/giờ ở tầng cao!) + Đạo Hạnh + Tháp Ấn Đạo Vận
   const twStM=typeof twTowerFx==='function'?(1+twTowerFx().afkSt):1;
-  const stHr=Math.round((85+f*16+m*22+Math.sqrt(f)*32)*Math.min(1.8,pf.stM||1)*am*twStM*vAfkM);
+  const cpAfkM=typeof cpBookFx==='function'?(1+(cpBookFx().afkM||0)):1;
+  const stHr=Math.round((85+f*16+m*22+Math.sqrt(f)*32)*Math.min(1.8,pf.stM||1)*am*twStM*vAfkM*cpAfkM);
   const needNow=twBodyNeed(W.bodyLv||1);
   const rawExHr=Math.round((135+f*34+m*36)*Math.min(1.6,af.expM||1)*Math.min(2.2,am)*vAfkM*xm);
   const exHr=Math.round(Math.min(needNow*0.24*xm,Math.max(rawExHr,needNow*0.11*Math.min(1.5,am)*xm)));
@@ -9355,8 +9584,11 @@ function rokSync(){
   if($('rokPetV'))$('rokPetV').textContent=petCnt+'/5';
   if($('rokMorePetV'))$('rokMorePetV').textContent='Linh Thú '+petCnt+'/5';
   const holCnt=typeof gcUnclaimedHolidayCount==='function'?gcUnclaimedHolidayCount():0;
+  const tkcCnt=typeof cpCanActCount==='function'?cpCanActCount():0;
   if($('rokMoreGiftDot')){$('rokMoreGiftDot').hidden=!holCnt;if(holCnt)$('rokMoreGiftDot').textContent=holCnt}
-  if($('rokMoreDot')){$('rokMoreDot').hidden=!holCnt;if(holCnt)$('rokMoreDot').textContent=holCnt}
+  if($('rokMoreTkcDot')){$('rokMoreTkcDot').hidden=!tkcCnt;if(tkcCnt)$('rokMoreTkcDot').textContent=tkcCnt}
+  const moreTot=holCnt+tkcCnt;
+  if($('rokMoreDot')){$('rokMoreDot').hidden=!moreTot;if(moreTot)$('rokMoreDot').textContent=moreTot}
   if($('rokMoreSfxB')&&$('rokSfxB'))$('rokMoreSfxB').textContent=($('rokSfxB').textContent||'🔊')+' Âm';
   const needDaily=$('chk')&&!$('chk').disabled;
   if($('rokDotDaily'))$('rokDotDaily').hidden=!needDaily;
@@ -9873,6 +10105,7 @@ function guildOf(){
   const G=W.guild;
   if(!G.tech)G.tech={atk:0,afk:0,fire:0,hp:0,brk:0,st:0,skdmg:0,supreme:0};
   if(!G.bossMap||typeof G.bossMap!=='object')G.bossMap={};
+  if(!G.bl||typeof G.bl!=='object')G.bl={};
   if(G.day!==day){G.day=day;G.freeDon=0;G.stDon=0;G.bossDone=0;G.bossMap={}}
   else if(G.bossDone&&!G.bossMap.gb1){G.bossMap.gb1=1}
   return G;
@@ -9992,6 +10225,91 @@ async function guildSyncCloud(force){
     })});
   }catch(e){}
 }
+let guildIncomingInvs=[],guildInvCandCache=[],guildInvCandAt=0,guildInvDismiss={};
+function guildIsBlacklisted(uid,name){
+  const bl=guildOf().bl||{};
+  if(uid&&bl[uid])return true;
+  const nk=String(name||'').trim().toLowerCase();
+  if(nk&&Object.values(bl).some(x=>String(x&&x.n||'').trim().toLowerCase()===nk))return true;
+  return false;
+}
+function guildBlacklistAdd(uid,name,realm){
+  const key=uid||('nm_'+String(name||'').trim().toLowerCase());
+  if(!key||key===sbMeId())return;
+  const G=guildOf();G.bl[key]={n:(name||'Đạo hữu').slice(0,22),r:(realm||'').slice(0,30),t:Date.now()};
+  save();twSfx('enh_ok');toast('🚫 Đã đưa '+(name||'Đạo hữu')+' vào Danh Sách Đen Bang Hội!');
+  guildDraw();
+}
+function guildBlacklistRemove(key){
+  const G=guildOf();if(!G.bl[key])return;
+  const nm=G.bl[key].n||'Đạo hữu';delete G.bl[key];
+  save();twSfx('enh_ok');toast('✓ Đã gỡ '+nm+' khỏi Danh Sách Đen Bang Hội!');
+  guildDraw();
+}
+async function guildSendInvite(toUid,toName){
+  const G=guildOf();if(!G.name){toast('Bạn cần vào hoặc lập Bang Hội trước khi mời đạo hữu!');return}
+  if(guildIsBlacklisted(toUid,toName)){toast('🚫 Đạo hữu này đang nằm trong Danh Sách Đen — hãy gỡ chặn trước nếu muốn mời!');return}
+  const cleanN=String(toName||'Đạo hữu').trim().slice(0,22);
+  toast('📨 Đã gửi lời mời gia nhập '+G.ic+' '+G.name+' tới '+cleanN+'!');
+  twSfx('enh_ok');
+  if(sbMode&&!secTampered){
+    try{
+      await sbReq('tstd_coop',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({
+        room_code:'GUILD',kind:'signal',uid:sbMeId(),name:G.name.slice(0,24),
+        payload:{act:'invite',toUid:toUid||'',toName:cleanN,fromName:(S.name||'Đạo hữu').slice(0,20),ic:G.ic||'⚔',lv:G.lv||1,ts:Date.now()}
+      })});
+    }catch(_){}
+  }
+}
+async function guildLoadCandidates(force){
+  if(!force&&Date.now()-guildInvCandAt<15000&&guildInvCandCache.length)return guildInvCandCache;
+  guildInvCandAt=Date.now();
+  const me=sbMeId(),map=new Map();
+  // 1) Friends
+  if(typeof chFriendsOf==='function'){
+    Object.entries(chFriendsOf()).forEach(([u,v])=>{if(u&&u!==me)map.set(u,{uid:u,n:v.n||'Đạo hữu',r:v.r||'Bạn bè',p:0,src:'Bạn bè'})});
+  }
+  // 2) Online chat peers
+  if(typeof chDocs==='object'&&chDocs){
+    Object.values(chDocs).forEach(d=>{if(d&&d.u&&d.u!==me&&!map.has(d.u))map.set(d.u,{uid:d.u,n:d.n||'Đạo hữu',r:d.r||'Online',p:0,src:'Truyền Âm'})});
+  }
+  // 3) Live server players from tstd_ranks
+  if(sbMode){
+    try{
+      const rows=await sbReq('tstd_ranks?select=uid,name,realm,power&order=updated_at.desc&limit=40');
+      (Array.isArray(rows)?rows:[]).forEach(r=>{
+        if(!r||!r.uid||r.uid===me)return;
+        const prev=map.get(r.uid);
+        map.set(r.uid,{uid:r.uid,n:r.name||(prev&&prev.n)||'Đạo hữu',r:r.realm||(prev&&prev.r)||'Tu sĩ',p:r.power|0,src:prev?prev.src:'Online'});
+      });
+    }catch(_){}
+  }
+  guildInvCandCache=[...map.values()];
+  return guildInvCandCache;
+}
+function guildDrawInvBox(){
+  const bx=$('guildInInvBox');if(!bx)return;
+  const G=guildOf(),norm=s=>String(s||'').trim().toLowerCase();
+  const list=guildIncomingInvs.filter(inv=>inv&&!guildInvDismiss[inv.id]&&norm(inv.guild)!==norm(G.name)&&!guildIsBlacklisted(inv.fromUid,inv.fromName));
+  bx.textContent='';
+  if(!list.length)return;
+  list.slice(0,3).forEach(inv=>{
+    const d=document.createElement('div');d.className='dpBox';d.style.cssText='border-color:#7ef7d4;background:linear-gradient(135deg,rgba(20,76,62,.35),rgba(14,12,28,.92));margin-bottom:7px;padding:7px 9px';
+    d.innerHTML='<div class="dpBoxTop"><b>📨 Lời Mời Gia Nhập: '+esc(inv.ic)+' '+esc(inv.guild)+' · Lv.'+inv.lv+'</b><span class="lbl">Từ '+esc(inv.fromName)+'</span></div>';
+    const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;margin-top:5px';
+    const bOk=document.createElement('button');bOk.type='button';bOk.className='yes';bOk.style.cssText='flex:1;min-height:28px;font-size:11px;font-weight:700';
+    bOk.textContent='✓ Đồng Ý Vào Bang';
+    bOk.onclick=()=>{
+      const g=guildOf();g.name=inv.guild;g.ic=inv.ic||'⚔';g.lv=Math.max(1,inv.lv|0||1);g.pts+=40;
+      guildInvDismiss[inv.id]=1;twSfx('chest');toast('🏛️ Đã gia nhập '+g.ic+' '+g.name+' theo lời mời của '+inv.fromName+'! (+40 🏅)');
+      save();render();guildSyncCloud(true).then(()=>guildFetchCloud(true)).then(()=>guildDraw());guildDraw();
+    };
+    const bNo=document.createElement('button');bNo.type='button';bNo.style.cssText='min-height:28px;padding:2px 10px;font-size:11px';
+    bNo.textContent='✕ Từ chối';
+    bNo.onclick=()=>{guildInvDismiss[inv.id]=1;guildDrawInvBox()};
+    row.append(bOk,bNo);d.append(row);bx.append(d);
+  });
+}
 async function guildFetchCloud(force){
   if(!sbMode)return guildCloudCache;
   if(!force&&Date.now()-guildCloudFetchAt<12000&&guildCloudCache.length)return guildCloudCache;
@@ -9999,10 +10317,19 @@ async function guildFetchCloud(force){
   try{
     const rows=await sbReq('tstd_coop?select=id,uid,name,payload,created_at&room_code=eq.GUILD&kind=eq.signal&order=id.desc&limit=150');
     const norm=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    const byName=new Map();
+    const byName=new Map(),invs=[],me=sbMeId(),meN=norm(S.name||'');
     (Array.isArray(rows)?rows:[]).forEach(r=>{
       if(!r||!r.name)return;
-      const k=norm(r.name),p=r.payload||{};
+      const p=r.payload||{};
+      if(p.act==='invite'){
+        const toMatch=(p.toUid&&p.toUid===me)||(meN&&p.toName&&norm(p.toName)===meN);
+        const fresh=!p.ts||(Date.now()-Number(p.ts)<86400000);
+        if(toMatch&&fresh&&r.uid!==me&&!invs.some(x=>norm(x.guild)===norm(r.name))){
+          invs.push({id:r.id,guild:String(r.name).trim(),ic:p.ic||'⚔',lv:p.lv||1,fromUid:r.uid,fromName:p.fromName||'Đạo hữu'});
+        }
+        return;
+      }
+      const k=norm(r.name);
       if(!byName.has(k)){
         byName.set(k,{n:String(r.name).trim(),ic:p.ic||'⚔',lv:Math.max(1,p.lv|0||1),mem:Math.max(1,p.mem|0||1),d:p.bio||'Bang hội người chơi toàn server',leader:p.leader||'Đạo hữu',power:p.power|0||0,uids:new Set([r.uid]),members:[{uid:r.uid,n:p.leader||'Đạo hữu',r:p.realm||'',p:p.power|0||0}],isPlayer:true});
       }else{
@@ -10017,6 +10344,8 @@ async function guildFetchCloud(force){
       }
     });
     guildCloudCache=[...byName.values()];
+    guildIncomingInvs=invs;
+    guildDrawInvBox();
   }catch(e){}
   return guildCloudCache;
 }
@@ -10088,23 +10417,86 @@ function guildDraw(){
     });
   }
   if(guildTab==='mem'){
+    guildDrawInvBox();
     const ml=$('guildMemL');ml.textContent='';
     const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     const cGuild=guildCloudCache.find(x=>norm(x.n)===norm(G.name));
-    const list=[{n:(S.name||'Bạn')+' (Bạn)',r:stg(S.s).n,p:twStats().power,me:1}];
+    const list=[{uid:sbMeId(),n:(S.name||'Bạn')+' (Bạn)',rawN:S.name||'Bạn',r:stg(S.s).n,p:twStats().power,me:1}];
+    const memUids=new Set([sbMeId()]);
     if(cGuild&&Array.isArray(cGuild.members)){
-      cGuild.members.forEach(m=>{if(m.uid!==sbMeId())list.push({n:m.n+' (Online)',r:m.r||'Đạo hữu',p:m.p||1000})});
+      cGuild.members.forEach(m=>{
+        if(m.uid&&m.uid!==sbMeId()&&!guildIsBlacklisted(m.uid,m.n)){
+          memUids.add(m.uid);
+          list.push({uid:m.uid,n:m.n+' (Online)',rawN:m.n,r:m.r||'Đạo hữu',p:m.p||1000});
+        }
+      });
     }
     if(list.length<4){
-      [{n:'Hàn Lập',r:'Kim Đan Trung kỳ',p:Math.round(twStats().power*1.15)},
-       {n:'Nam Cung Uyển',r:'Trúc Cơ Viên mãn',p:Math.round(twStats().power*0.98)},
-       {n:'Lệ Phi Vũ',r:'Luyện Khí tầng 9',p:Math.round(twStats().power*0.85)}].forEach(x=>list.push(x));
+      [{uid:'npc_hl',n:'Hàn Lập',rawN:'Hàn Lập',r:'Kim Đan Trung kỳ',p:Math.round(twStats().power*1.15)},
+       {uid:'npc_ncu',n:'Nam Cung Uyển',rawN:'Nam Cung Uyển',r:'Trúc Cơ Viên mãn',p:Math.round(twStats().power*0.98)},
+       {uid:'npc_lpv',n:'Lệ Phi Vũ',rawN:'Lệ Phi Vũ',r:'Luyện Khí tầng 9',p:Math.round(twStats().power*0.85)}].forEach(x=>{
+        if(!guildIsBlacklisted(x.uid,x.rawN))list.push(x);
+      });
     }
     list.forEach(x=>{
-      const r=document.createElement('div');r.className='pvpLogI'+(x.me?' win':'');
-      r.innerHTML='<span><b>'+esc(x.n)+'</b> · <small>'+esc(x.r)+'</small></span><span style="color:#ffe28a;font-weight:700">⚔ '+twFmt(x.p)+'</span>';
+      const r=document.createElement('div');r.className='pvpLogI'+(x.me?' win':'');r.style.flexWrap='wrap';
+      r.innerHTML='<span style="min-width:0;flex:1"><b>'+esc(x.n)+'</b> · <small>'+esc(x.r)+'</small> <span style="color:#ffe28a;font-weight:700">⚔ '+twFmt(x.p)+'</span></span>';
+      if(!x.me){
+        const acts=document.createElement('span');acts.style.cssText='display:inline-flex;gap:4px;flex:none';
+        const isF=typeof chIsFriend==='function'&&chIsFriend(x.uid);
+        const bf=document.createElement('button');bf.type='button';bf.className=isF?'':'yes';bf.style.cssText='min-height:24px;padding:1px 7px;font-size:10.5px;font-weight:700';
+        bf.textContent=isF?'✓ Bạn':'🤝 Kết bạn';
+        bf.onclick=()=>{if(typeof chToggleFriend==='function')chToggleFriend(x.uid,x.rawN,x.r);guildDraw()};
+        const bb=document.createElement('button');bb.type='button';bb.style.cssText='min-height:24px;padding:1px 7px;font-size:10.5px;border-color:rgba(255,112,138,.5);color:#ff9bb0';
+        bb.textContent='🚫 Chặn';
+        bb.onclick=()=>guildBlacklistAdd(x.uid,x.rawN,x.r);
+        acts.append(bf,bb);r.append(acts);
+      }
       ml.append(r);
     });
+    // Invite candidates list (online players + friends not yet in guild & not blacklisted)
+    const il=$('guildInvList');
+    if(il){
+      const q=norm($('guildInvSearchI')?$('guildInvSearchI').value:'').trim();
+      const cands=guildInvCandCache.filter(c=>c&&!memUids.has(c.uid)&&!guildIsBlacklisted(c.uid,c.n)&&(!q||norm(c.n).includes(q)||norm(c.r).includes(q)));
+      il.textContent='';
+      if(!cands.length){
+        il.innerHTML='<p class="lbl" style="text-align:center;margin:4px 0">'+(guildInvCandCache.length?'Không tìm thấy đạo hữu khớp từ khóa — bạn có thể gõ tên rồi bấm <b>📨 Mời Nhanh</b>!':'Bấm <b>🔄 Tải online</b> để hiện danh sách đạo hữu trên server.')+'</p>';
+      }else{
+        cands.slice(0,20).forEach(c=>{
+          const r=document.createElement('div');r.className='pvpLogI';r.style.flexWrap='wrap';
+          r.innerHTML='<span style="min-width:0;flex:1"><b>'+esc(c.n)+'</b> · <small>'+esc(c.r)+(c.p?(' · ⚔ '+twFmt(c.p)):'')+'</small></span>';
+          const acts=document.createElement('span');acts.style.cssText='display:inline-flex;gap:4px;flex:none';
+          const isF=typeof chIsFriend==='function'&&chIsFriend(c.uid);
+          const bf=document.createElement('button');bf.type='button';bf.style.cssText='min-height:24px;padding:1px 6px;font-size:10px';
+          bf.textContent=isF?'✓ Bạn':'🤝';bf.title=isF?'Đã kết bạn':'Kết bạn';
+          bf.onclick=()=>{if(typeof chToggleFriend==='function')chToggleFriend(c.uid,c.n,c.r);guildDraw()};
+          const bi=document.createElement('button');bi.type='button';bi.className='yes';bi.style.cssText='min-height:24px;padding:1px 7px;font-size:10.5px;font-weight:700';
+          bi.textContent='📨 Mời';
+          bi.onclick=()=>guildSendInvite(c.uid,c.n);
+          const bb=document.createElement('button');bb.type='button';bb.style.cssText='min-height:24px;padding:1px 6px;font-size:10px;border-color:rgba(255,112,138,.45);color:#ff9bb0';
+          bb.textContent='🚫';bb.title='Đưa vào Danh Sách Đen Bang Hội';
+          bb.onclick=()=>guildBlacklistAdd(c.uid,c.n,c.r);
+          acts.append(bf,bi,bb);r.append(acts);il.append(r);
+        });
+      }
+    }
+    // Blacklist display
+    const blBox=$('guildBlL'),blArr=Object.entries(G.bl||{});
+    if($('guildBlCnt'))$('guildBlCnt').textContent=blArr.length+' người bị chặn';
+    if(blBox){
+      blBox.textContent='';
+      if(!blArr.length){blBox.innerHTML='<p class="lbl" style="margin:2px 0">Danh sách đen đang trống.</p>'}
+      else{
+        blArr.forEach(([k,v])=>{
+          const r=document.createElement('div');r.className='pvpLogI';
+          r.innerHTML='<span><b style="color:#ff9bb0">🚫 '+esc((v&&v.n)||'Đạo hữu')+'</b>'+(v&&v.r?(' · <small>'+esc(v.r)+'</small>'):'')+'</span>';
+          const bu=document.createElement('button');bu.type='button';bu.style.cssText='min-height:24px;padding:1px 8px;font-size:10.5px';
+          bu.textContent='✓ Gỡ chặn';bu.onclick=()=>guildBlacklistRemove(k);
+          r.append(bu);blBox.append(r);
+        });
+      }
+    }
   }
   if(guildTab==='war'&&typeof guildWarDraw==='function')guildWarDraw();
   if(guildTab==='edit'){
@@ -10115,12 +10507,22 @@ function guildDraw(){
   }
 }
 function guildOpen(){
-  $('guildM').hidden=false;guildDraw();
+  $('guildM').hidden=false;guildDraw();guildDrawInvBox();
   guildSyncCloud(false);
-  guildFetchCloud(true).then(()=>{if(!$('guildM').hidden)guildDraw()});
+  guildFetchCloud(true).then(()=>{if(!$('guildM').hidden){guildDrawInvBox();guildDraw()}});
+  guildLoadCandidates(false).then(()=>{if(!$('guildM').hidden&&guildTab==='mem')guildDraw()});
   guildChatFetch();
   if(!guildChatPoll)guildChatPoll=setInterval(()=>{if(!$('guildM').hidden&&guildTab==='chat')guildChatFetch()},3500);
 }
+if($('guildInvSearchI'))$('guildInvSearchI').addEventListener('input',()=>{if(guildTab==='mem')guildDraw()});
+if($('guildInvRefB'))$('guildInvRefB').addEventListener('click',()=>{guildLoadCandidates(true).then(()=>{guildDraw();toast('🔄 Đã làm mới danh sách đạo hữu online!')})});
+if($('guildInvQuickB'))$('guildInvQuickB').addEventListener('click',()=>{
+  const nm=String($('guildInvSearchI')?$('guildInvSearchI').value:'').trim();
+  if(nm.length<2){toast('Hãy nhập tên đạo hữu cần mời vào Bang Hội!');return}
+  const hit=guildInvCandCache.find(c=>String(c.n||'').toLowerCase()===nm.toLowerCase());
+  guildSendInvite(hit?hit.uid:'',hit?hit.n:nm);
+  if($('guildInvSearchI'))$('guildInvSearchI').value='';
+});
 if($('rokGuildMoreB'))$('rokGuildMoreB').addEventListener('click',()=>{$('rokMorePop').hidden=true;guildOpen()});
 if($('rokGuildB'))$('rokGuildB').addEventListener('click',guildOpen);
 $('rokPinGuild').addEventListener('click',guildOpen);
