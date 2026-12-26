@@ -3397,13 +3397,13 @@ $('trGo').addEventListener('click',()=>{$('dpM').hidden=false;if(typeof dpSetTab
 $('trL').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(b&&!b.disabled)trAct(b.dataset.tr,b.dataset.k)});
 // ── Luyện đan · Túi đan (inside Động phủ)
 let ldSig='';
-const ldFull=i=>PILLS[i].qi&&S.qi>=cost(S.s)-1e-9;   // a full bar would waste a linh khí pill
+const ldFull=i=>!!(PILLS[i]&&PILLS[i].qi)&&S.qi>=cost(S.s)-1e-9;   // a full bar would waste a linh khí pill
 const LD_ORD=[0,1,6,3,2,7,5,4,8,9,10];   // bag order: linh khí, tu vi, thể chất lines, then Tẩy Tủy, Nguyên Khí; higher phẩm first
 function ldDraw(force){const b=bagOf(),fz=frozen(),sig=JSON.stringify([b,fz,PILLS.map((p,i)=>!!ldFull(i)),dpL('dp'),S.nk]);if(!force&&sig===ldSig)return;ldSig=sig;
   $('ldS').textContent='Đan dược đăng nhập vào đây, dùng lúc nào cũng được. Phẩm đan (Nhất → Cửu) theo cảnh giới đã tới: phẩm càng cao càng mạnh. Luyện '+LD_N+' viên cùng loại, cùng phẩm thành 1 viên loại trên (mạnh gấp đôi, giữ phẩm); 3 Tẩy Tủy Đan thành 1 Nguyên Khí Đan. Mỗi lò có '+Math.round(ldTwo()*100)+'% ra 2 viên (Đan Phòng mỗi cấp +5%): từng lò có thể xui, luyện nhiều thì trung bình không lỗ.'+((S.nk||0)?' Nguyên khí hộ thể đang có: '+S.nk+'/'+NK_MAX+'.':'');
   const L=$('ldL');L.textContent='';
-  const ks=Object.keys(b).filter(k=>b[k]>0).sort((x,y)=>{const[a,p]=bagSplit(x),[c,q]=bagSplit(y);return LD_ORD.indexOf(a)-LD_ORD.indexOf(c)||q-p});
-  ks.forEach(k=>{const n=b[k],[i,ph]=bagSplit(k),P=PILLS[i],e=document.createElement('div'),nm=document.createElement('b'),t=document.createElement('span');
+  const ks=Object.keys(b).filter(k=>{if(!(b[k]>0))return false;const[i]=bagSplit(k);return !!PILLS[i]}).sort((x,y)=>{const[a,p]=bagSplit(x),[c,q]=bagSplit(y);return LD_ORD.indexOf(a)-LD_ORD.indexOf(c)||q-p});
+  ks.forEach(k=>{const n=b[k],[i,ph]=bagSplit(k),P=PILLS[i];if(!P)return;const e=document.createElement('div'),nm=document.createElement('b'),t=document.createElement('span');
     nm.textContent=pillName(i,ph)+' ×'+n;t.className='lbl';t.textContent=fxTxt(pillFx(i,ph))+(LD_UP[i]!=null?' · luyện ra '+PILLS[LD_UP[i]].n:'');e.append(nm,t);
     const B=(txt,a,dis,ti)=>{const x=document.createElement('button');x.type='button';x.textContent=txt;x.dataset.ld=a;x.dataset.k=k;x.disabled=!!dis;if(ti)x.title=ti;e.append(x)};
     const q=fz&&P.qi?'Đang bị treo máy, không hấp thu linh khí':ldFull(i)?'Linh khí đã đầy, đột phá trước rồi dùng':'';
@@ -9845,7 +9845,7 @@ if($('cpQuickB'))$('cpQuickB').addEventListener('click',async()=>{
 let ffaB=null,ffaRaf=0;
 function ffaDrawIdle(){
   const P=pvpOf();
-  if($('ffaTurnT'))$('ffaTurnT').textContent='🎫 Lượt Đấu Trường: '+P.left+'/'+pvpMaxFree()+' (hoặc Đấu Thử miễn phí)';
+  if($('ffaTurnT'))$('ffaTurnT').textContent='🎫 Lượt Đấu Trường: '+P.left+'/'+(typeof vipInfo==='function'&&vipInfo().lv>=5?4:3)+' (hoặc Đấu Thử miễn phí)';
   if($('ffaStartB'))$('ffaStartB').disabled=P.left<=0||(ffaB&&!ffaB.over);
   if(!ffaB){
     const cards=$('ffaCards');
