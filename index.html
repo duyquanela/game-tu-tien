@@ -1295,6 +1295,9 @@ body.landForce #rokMorePop{bottom:62px!important}
 body.landForce.rokMode.chatPop .chatW{inset:42px 10px 58px!important}
 /* Enforce exact 100dvh x 100vw rotated viewport AFTER html,body{height:100%} so landForce NEVER expands to 844x844 */
 body.landForce{position:fixed!important;top:0!important;left:100vw!important;width:100dvh!important;height:100vw!important;min-height:0!important;max-height:100vw!important;transform-origin:0 0!important;transform:rotate(90deg)!important;overflow:hidden!important}
+/* Higher specificity AFTER body.landForce so focusing an input on iPhone genuinely unrotates 100% upright! */
+body.landForce.landTyping{position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;transform:none!important}
+body.landForce.landTyping .modal>div{width:min(520px,94vw)!important;max-width:94vw!important;max-height:86dvh!important}
 </style></head><body class="rokMode">
 <div id="bgArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bgMoon" cx="78%" cy="16%" r="36%"><stop offset="0%" stop-color="#ffe7a8" stop-opacity=".22"/><stop offset="40%" stop-color="#8b6cd6" stop-opacity=".1"/><stop offset="100%" stop-color="#0c0916" stop-opacity="0"/></radialGradient><linearGradient id="bgM1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c214a" stop-opacity=".55"/><stop offset="100%" stop-color="#0c0916" stop-opacity=".95"/></linearGradient><linearGradient id="bgM2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2a38" stop-opacity=".6"/><stop offset="100%" stop-color="#0a0714" stop-opacity=".98"/></linearGradient></defs><rect width="1600" height="900" fill="url(#bgMoon)"/><circle cx="1260" cy="145" r="52" fill="#fff2c8" opacity=".14"/><circle cx="1260" cy="145" r="78" fill="none" stroke="#f0cf7d" stroke-opacity=".14" stroke-dasharray="6 10"/><path d="M0 640 Q180 490 360 580 T760 540 T1180 480 T1600 590 L1600 900 L0 900 Z" fill="url(#bgM1)"/><path d="M0 730 Q240 600 480 680 T980 620 T1400 660 L1600 620 L1600 900 L0 900 Z" fill="url(#bgM2)"/><g fill="#f0cf7d" opacity=".18"><path d="M1175 480 l25 -34 l25 34 z M1182 456 l18 -24 l18 24 z M1196 420 h8 v20 h-8 z"/></g><g fill="#ffe8b0" opacity=".28"><circle cx="180" cy="120" r="1.8"/><circle cx="420" cy="80" r="1.4"/><circle cx="690" cy="160" r="2"/><circle cx="940" cy="95" r="1.5"/><circle cx="1430" cy="210" r="1.8"/><circle cx="290" cy="280" r="1.3"/><circle cx="1090" cy="250" r="1.6"/></g></svg></div>
 <header><div class="ttlW"><h1 id="ttl">Trường Sinh Tu Đạo</h1><span id="ttlSub">Cảnh giới không giới hạn</span></div><div class="hr"><div class="hudBar" id="hudBar"><button type="button" class="hudP pwr" id="hudPwr" title="Lực chiến hiện tại — bấm mở Thông Thiên Tháp 3D">⚔ <b id="hudPwrV">0</b></button><button type="button" class="hudP st" id="hudSt" title="Tinh Thạch — bấm mở Kho Tài Nguyên">💎 <b id="hudStV">0</b></button><button type="button" class="hudP pet" id="hudPet" title="Linh Thú 3D — bấm mở Linh Thú Thất">🐾 <b id="hudPetV">0/5</b></button><button type="button" class="hudP rb" id="hudChar" title="Nhân Vật · Thú Cưỡi · Luân Hồi Trùng Sinh">🐎 <b id="hudCharV">Hóa Thân · Kiếp 0</b></button><button type="button" class="hudP" id="hudPvpB" title="Đấu Trường Solo 1 vs 1 — Tiên Giới Luận Kiếm Đài" style="border-color:rgba(255,118,142,.68);color:#ffb3c1">⚔ <b>1v1</b></button><button type="button" class="hudP" id="hudGiftB" title="Nhập Giftcode nhận quà" style="border-color:rgba(255,190,92,.65);color:#ffe49c">🎁 <b>Code</b></button><button type="button" class="hudP landMiniB" id="hudRkB" title="Bảng Xếp Hạng">🏆</button><button type="button" class="hudP landMiniB" id="hudBakB" title="Sao lưu Đám Mây">☁</button><button type="button" class="hudP landMiniB" id="landExitB" title="Đổi Dọc / Ngang">📱</button></div><div class="badges" id="badges" aria-label="Ấn Prime"></div></div></header>
@@ -5282,9 +5285,10 @@ function rkClaimBoard(board,silent){
   if(!silent){twSfx('chest');burst(2);toast('🏆 Nhận Thưởng '+tr.lbl+' ('+(board==='pvp'?'Lôi Đài 1v1':board==='floor'?'Tháp 3D':'Bí Cảnh 4P')+'): '+tr.t);save();render();rkDrawRewardBox()}
   return true;
 }
-async function rkDraw(){
+let rkLiveTimer=0,rkLastSig='';
+async function rkDraw(silent){
   const ul=$('rkList'),st=$('rkSt');
-  st.textContent='Đang tải Bảng Xếp Hạng Thiên Kiêu…';ul.textContent='';
+  if(!silent&&!rkRowsCache.length){st.textContent='Đang tải Bảng Xếp Hạng Thiên Kiêu…';ul.textContent=''}
   try{
     const rows=await sbReq('tstd_rank?select=id,uid,name,realm,stage,best_floor,body_lv,power,created_at&order=id.desc&limit=300');
     rkRowsCache=Array.isArray(rows)?rows:[];
@@ -5292,9 +5296,11 @@ async function rkDraw(){
   // Compute player's current rank on all 3 reward boards
   ['pvp','floor','coop'].forEach(k=>{rkMyRanks[k]=rkBuildBoard(k,rkRowsCache).myRank});
   const built=rkBuildBoard(rkTab,rkRowsCache),list=built.list,top=list.slice(0,20),me=sbMeId();
+  const nowStr=new Date().toLocaleTimeString('vi-VN',{hour12:false});
   st.textContent=rkTab==='guild'
-    ?('Tổng '+list.length+' Bang Hội ghi danh'+(built.myRank?(' · Bang của bạn: Hạng #'+built.myRank):' · Hãy gia nhập hoặc lập Bang để tranh Top!'))
-    :('Tổng '+list.length+' đạo hữu ghi danh · Hạng của bạn: #'+built.myRank+' (reset thưởng Top lúc 7:00 sáng VN)');
+    ?('🟢 Trực tiếp ('+nowStr+') · '+list.length+' Bang Hội'+(built.myRank?(' · Bang bạn: #'+built.myRank):''))
+    :('🟢 Trực tiếp ('+nowStr+') · '+list.length+' đạo hữu · Hạng của bạn: #'+built.myRank+' (tự cập nhật mỗi 5s)');
+  const frag=document.createDocumentFragment();
   top.forEach((r,idx)=>{
     const li=document.createElement('li');li.className='rkRow'+(r.uid===me||r.isMe?' me':'');
     const med=idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':'#'+(idx+1);
@@ -5323,20 +5329,34 @@ async function rkDraw(){
       li.querySelector('.rkVal b').textContent=r.realm;
       li.querySelector('.rkVal small').textContent='🗼 Tầng '+r.best_floor;
     }
-    ul.append(li);
+    frag.append(li);
   });
+  ul.textContent='';ul.append(frag);
   rkDrawRewardBox();
 }
+function rkStopLive(){if(rkLiveTimer){clearInterval(rkLiveTimer);rkLiveTimer=0}}
 async function rkOpenTab(tab){
   if(tab)rkTab=tab;
   $('rkTabs').querySelectorAll('[data-rktab]').forEach(x=>x.classList.toggle('on',x.dataset.rktab===rkTab));
   $('rkM').hidden=false;$('rkM').firstElementChild.scrollTop=0;
-  await rkPush(false);await rkDraw();
+  await rkPush(false);await rkDraw(false);
+  rkStopLive();
+  rkLiveTimer=setInterval(async()=>{
+    if($('rkM').hidden){rkStopLive();return}
+    await rkPush(false);await rkDraw(true);
+  },5000);
 }
+// Background real-time auto-push whenever player's Power / Level / Floor / Stage changes (every 20s)
+setInterval(()=>{
+  if(!sbMode||!S||!S.name)return;
+  const W=twOf(),ps=twStats(),vB=typeof vipInfo==='function'?vipInfo().powB:0,gB=typeof godInfo==='function'?godInfo().b:0;
+  const sig=[S.name,S.s|0,W.best|0,W.bodyLv|0,Math.round(ps.power*(1+vB+gB))].join('|');
+  if(sig!==rkLastSig){rkLastSig=sig;rkPush(false)}
+},20000);
 rkTab='pvp';
 $('rkB').addEventListener('click',()=>rkOpenTab(rkTab||'pvp'));
-$('rkX').addEventListener('click',()=>{$('rkM').hidden=true});
-$('rkSync').addEventListener('click',async()=>{await rkPush(true);await rkDraw();toast('Đã cập nhật thứ hạng của bạn!')});
+$('rkX').addEventListener('click',()=>{$('rkM').hidden=true;rkStopLive()});
+$('rkSync').addEventListener('click',async()=>{await rkPush(true);await rkDraw(false);toast('🟢 Đã đồng bộ Bảng Xếp Hạng thời gian thực!')});
 $('rkClaimB').addEventListener('click',()=>rkClaimBoard(rkTab,false));
 $('rkClaimAllB').addEventListener('click',()=>{
   let cnt=0;
