@@ -862,7 +862,7 @@ body.calm .heroMount{visibility:hidden}
 .chMt{background:#ffffff07;border:1px solid #ffffff1c;border-radius:12px;padding:8px;display:flex;gap:9px;align-items:center;text-align:left}
 .chMt.on{border-color:var(--gold);background:rgba(240,207,125,.1);box-shadow:0 0 12px rgba(240,207,125,.25)}
 .chMt.lock img{filter:grayscale(.8) brightness(.55)}
-.chMt img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid rgba(240,207,125,.45);flex:none}
+.chMt img{width:76px;height:76px;border-radius:10px;object-fit:contain;padding:3px;background:radial-gradient(circle at 50% 45%,rgba(92,168,255,.24),rgba(14,10,28,.96));border:1px solid rgba(240,207,125,.5);flex:none}
 .chMtI{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
 .chMtI b{font-size:12.5px;color:var(--gold)}.chMtI small{font-size:10.5px;color:var(--dim);line-height:1.28}
 .chMtActs{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
@@ -1181,23 +1181,31 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 #rokWorld{position:fixed;inset:0;z-index:1;overflow:hidden;background:#0a0916;user-select:none}
 .rokBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;filter:saturate(1.08) contrast(1.03)}
 .rokVig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 48%,transparent 48%,rgba(7,5,16,.55) 100%),linear-gradient(180deg,rgba(8,6,18,.48) 0%,transparent 16%,transparent 78%,rgba(8,6,18,.68) 100%);pointer-events:none}
-/* Center Meditating Hero + Rotating Bagua + Spirit Pet on Jade Plaza */
-.rokCenter{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
+/* Synchronized Map Layer matching exact cover projection of tien-gioi-bg.jpg (1280x720) */
+.rokMapLayer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+/* Center Meditating / Riding Hero + Rotating Bagua + Spirit Pet on Jade Plaza */
+.rokCenter{position:absolute;left:50%;top:50.5%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
 .rokBagua{position:absolute;width:170px;height:170px;top:52%;left:50%;transform:translate(-50%,-50%) scaleY(.52);border-radius:50%;border:2px dashed rgba(245,214,133,.65);box-shadow:0 0 28px rgba(245,214,133,.38),inset 0 0 22px rgba(126,242,200,.28);animation:rokSpin 22s linear infinite}
 @keyframes rokSpin{to{transform:translate(-50%,-50%) scaleY(.52) rotate(360deg)}}
-.rokHeroImg{width:clamp(74px,10.5vw,122px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(158,230,198,.45));animation:rokFloat 3.6s ease-in-out infinite;position:relative;z-index:2;pointer-events:auto;cursor:pointer}
+.rokHeroImg{width:clamp(74px,10.5vw,122px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(158,230,198,.45));animation:rokFloat 3.6s ease-in-out infinite;position:relative;z-index:2;pointer-events:auto;cursor:pointer;transition:width .2s ease}
+.rokHeroImg.mounted{width:clamp(108px,14.5vw,176px);margin-top:-14px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.78)) drop-shadow(0 0 18px rgba(255,218,120,.55))}
 @keyframes rokFloat{50%{transform:translateY(-6px)}}
 .rokPetOrb{position:absolute;right:-30px;top:6px;font-size:clamp(20px,2.4vw,28px);filter:drop-shadow(0 0 10px rgba(255,218,120,.85));animation:rokFloat 2.6s ease-in-out infinite reverse;pointer-events:auto;cursor:pointer}
 .rokHeroTag{margin-top:-6px;padding:2px 10px;border-radius:99px;background:rgba(10,8,20,.82);border:1px solid rgba(240,207,125,.65);color:#ffe8a3;font-size:clamp(10px,1.1vw,12.5px);font-weight:700;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.6);pointer-events:auto;cursor:pointer}
 .rokMtChip{margin-top:3px;display:inline-flex;align-items:center;gap:4px;padding:1px 8px 1px 3px;border-radius:99px;background:rgba(16,24,42,.85);border:1px solid rgba(109,224,255,.55);color:#b8f2ff;font-size:clamp(9px,1vw,11px);font-weight:600;pointer-events:auto;cursor:pointer}
 .rokMtChip img{width:16px;height:16px;border-radius:50%;object-fit:cover;border:1px solid #f0cf7d}
-/* Interactive Building Pins directly on the Sanctuary Island */
-.rokPin{position:absolute;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;min-height:28px;border-radius:99px;background:linear-gradient(180deg,rgba(24,18,40,.88),rgba(12,9,24,.94));border:1.5px solid rgba(240,207,125,.75);color:#fff0c4;font-size:clamp(10px,1.05vw,12.5px);font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.62),0 0 12px rgba(240,207,125,.28);cursor:pointer;white-space:nowrap;transition:transform .16s,box-shadow .16s}
-.rokPin:hover{transform:translate(-50%,-54%) scale(1.06);box-shadow:0 6px 22px rgba(240,207,125,.55)}
-.rokPin.pvp{border-color:#ff7e96;background:linear-gradient(180deg,rgba(78,20,38,.9),rgba(32,10,18,.95));color:#ffd8e0}
+/* Interactive Building Nameplates Anchored Directly Onto Painted Island Landmarks */
+.rokPin{position:absolute;transform:translate(-50%,-100%);z-index:3;pointer-events:auto;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;min-height:24px;border-radius:8px;background:linear-gradient(180deg,rgba(26,18,44,.92),rgba(12,9,24,.96));border:1.5px solid rgba(240,207,125,.82);color:#fff2cc;font-size:clamp(9.5px,1vw,12px);font-weight:700;letter-spacing:.01em;box-shadow:0 4px 14px rgba(0,0,0,.7),0 0 10px rgba(240,207,125,.26);cursor:pointer;white-space:nowrap;transition:transform .16s,box-shadow .16s}
+.rokPin::after{content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid rgba(240,207,125,.9);filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.rokPin:hover{transform:translate(-50%,-108%) scale(1.06);box-shadow:0 6px 22px rgba(240,207,125,.55)}
+.rokPin.pvp{border-color:#ff7e96;background:linear-gradient(180deg,rgba(82,20,40,.92),rgba(32,10,18,.96));color:#ffdfe6}
+.rokPin.pvp::after{border-top-color:#ff7e96}
+.rokPin.guild{border-color:#7ce8ff;background:linear-gradient(180deg,rgba(18,48,74,.92),rgba(10,22,38,.96));color:#d2f8ff}
+.rokPin.guild::after{border-top-color:#7ce8ff}
 @keyframes pinGlow{50%{box-shadow:0 4px 18px rgba(0,0,0,.65),0 0 24px rgba(255,216,102,.85)}}
-.rokPin.afk{border-color:#ffd866;background:linear-gradient(180deg,rgba(120,76,18,.92),rgba(48,28,8,.95));color:#fff0b3;animation:pinGlow 2.4s ease-in-out infinite}
-.rokPin .rokDot{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
+.rokPin.afk{border-color:#ffd866;background:linear-gradient(180deg,rgba(124,78,18,.94),rgba(48,28,8,.96));color:#fff2be;animation:pinGlow 2.4s ease-in-out infinite}
+.rokPin.afk::after{border-top-color:#ffd866}
+.rokPin .rokDot{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
 .rokPin .rokDot[hidden]{display:none}
 /* Floating Game HUD Edges (Top-Left · Top-Right · Mid-Left Tracker · Bottom-Left Chat+Orb · Bottom-Right Medallions) */
 #rokHud{position:fixed;inset:0;z-index:10;pointer-events:none}
@@ -1287,6 +1295,9 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
   .rokChatBar{min-height:36px!important;padding:4px 7px!important}
   #rokMorePop{bottom:62px!important}
   body.rokMode.chatPop .chatW{inset:42px 10px 58px!important}
+  .rokHeroImg{width:clamp(64px,8.8vw,86px)!important}
+  .rokHeroImg.mounted{width:clamp(88px,12.5vw,122px)!important;margin-top:-8px!important}
+  .rokPin{padding:2px 7px!important;min-height:20px!important;font-size:9.5px!important}
 }
 body.landForce .rokML{top:56px!important}
 body.landForce .rokTrackCard{padding:4px 6px!important;gap:3px!important;width:154px!important}
@@ -1295,6 +1306,9 @@ body.landForce .rokSubBtns button{min-height:19px!important;font-size:9px!import
 body.landForce .rokChatBar{min-height:36px!important;padding:4px 7px!important}
 body.landForce #rokMorePop{bottom:62px!important}
 body.landForce.rokMode.chatPop .chatW{inset:42px 10px 58px!important}
+body.landForce .rokHeroImg{width:clamp(64px,8.8vw,86px)!important}
+body.landForce .rokHeroImg.mounted{width:clamp(88px,12.5vw,122px)!important;margin-top:-8px!important}
+body.landForce .rokPin{padding:2px 7px!important;min-height:20px!important;font-size:9.5px!important}
 /* Enforce exact 100dvh x 100vw rotated viewport AFTER html,body{height:100%} so landForce NEVER expands to 844x844 */
 body.landForce{position:fixed!important;top:0!important;left:100vw!important;width:100dvh!important;height:100vw!important;min-height:0!important;max-height:100vw!important;transform-origin:0 0!important;transform:rotate(90deg)!important;overflow:hidden!important}
 /* Higher specificity AFTER body.landForce so focusing an input on iPhone genuinely unrotates 100% upright! */
@@ -1395,22 +1409,25 @@ body.landForce.landTyping .modal>div{width:min(520px,94vw)!important;max-width:9
 <div id="rokWorld" aria-label="Toàn cảnh Tiên Giới Động Phủ">
   <img class="rokBg" src="tien-gioi-bg.jpg" alt="Tiên Giới Động Phủ">
   <div class="rokVig"></div>
-  <!-- Tu Sĩ Ngồi Thiền Trên Đài Ngọc Trung Tâm -->
-  <div class="rokCenter">
-    <div class="rokBagua"></div>
-    <img class="rokHeroImg" id="rokHeroSpr" src="thap-tu-si.png" alt="Tu Sĩ" title="Bấm đổi Đạo hiệu / Hóa thân">
-    <span class="rokPetOrb" id="rokPetOrb" title="Linh Thú 3D" hidden>🐉</span>
-    <span class="rokHeroTag" id="rokHeroTag">Tu Sĩ · Luyện Khí tầng 1</span>
-    <span class="rokMtChip" id="rokMtChip" title="Đổi Thú Cưỡi &amp; Trùng Sinh"><img id="rokMtImg" src="cuoi-kiem.jpg" alt="" hidden><span id="rokMtTxt">🐎 Chọn Thú Cưỡi</span></span>
+  <!-- Lớp Đồng Bộ Khớp Tọa Độ 100% Với Tranh Đảo Tiên (PC & Mobile) -->
+  <div class="rokMapLayer" id="rokMapLayer">
+    <!-- Tu Sĩ Ngồi Thiền / Cưỡi Thú Trên Đài Ngọc Trung Tâm -->
+    <div class="rokCenter">
+      <div class="rokBagua"></div>
+      <img class="rokHeroImg" id="rokHeroSpr" src="thap-tu-si.png" alt="Tu Sĩ" title="Bấm đổi Đạo hiệu / Hóa thân / Thú cưỡi">
+      <span class="rokPetOrb" id="rokPetOrb" title="Linh Thú 3D" hidden>🐉</span>
+      <span class="rokHeroTag" id="rokHeroTag">Tu Sĩ · Luyện Khí tầng 1</span>
+      <span class="rokMtChip" id="rokMtChip" title="Đổi Thú Cưỡi &amp; Trùng Sinh"><img id="rokMtImg" src="cuoi-kiem.jpg" alt="" hidden><span id="rokMtTxt">🐎 Chọn Thú Cưỡi</span></span>
+    </div>
+    <!-- 7 Biển Tên Công Trình Neo Khớp Chính Xác Vào Kiến Trúc Trên Đảo Tiên -->
+    <button type="button" class="rokPin" id="rokPinTw" style="left:31%;top:35%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
+    <button type="button" class="rokPin pvp" id="rokPinPvp" style="left:70%;top:33%">⚔ Lôi Đài 1v1<b class="rokDot" id="rokDotPinPvp">3</b></button>
+    <button type="button" class="rokPin" id="rokPinDp" style="left:23.5%;top:58.5%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
+    <button type="button" class="rokPin guild" id="rokPinGuild" style="left:81.5%;top:51.5%">🏛 Bang Hội</button>
+    <button type="button" class="rokPin" id="rokPinCp" style="left:71.8%;top:64%">🤝 Bí Cảnh 4P<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
+    <button type="button" class="rokPin pvp" id="rokPinHunt" style="left:37%;top:72%">👹 Đánh Quái</button>
+    <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:79%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
   </div>
-  <!-- 7 Công Trình Tương Tác Trực Tiếp Trên Đảo Tiên -->
-  <button type="button" class="rokPin" id="rokPinTw" style="left:35%;top:20%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
-  <button type="button" class="rokPin pvp" id="rokPinPvp" style="left:72%;top:24%">⚔ Lôi Đài 1v1<b class="rokDot" id="rokDotPinPvp">3</b></button>
-  <button type="button" class="rokPin" id="rokPinDp" style="left:33%;top:64%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
-  <button type="button" class="rokPin" id="rokPinCp" style="left:78%;top:53%">🤝 Bí Cảnh 4P<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
-  <button type="button" class="rokPin pvp" id="rokPinHunt" style="left:65%;top:67%">👹 Đánh Quái</button>
-  <button type="button" class="rokPin" id="rokPinGuild" style="left:60%;top:37%;border-color:#7ce8ff;color:#c9f6ff">🏛 Bang Hội</button>
-  <button type="button" class="rokPin afk" id="rokPinAfk" style="left:49%;top:78%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
 </div>
 <div id="rokHud" aria-label="Bảng điều khiển Tiên Giới">
   <!-- Góc Trên Trái: Avatar · Lực Chiến · Level · Cấp VIP · Cảnh Giới · Hệ Thần Tu -->
@@ -3961,12 +3978,25 @@ function twBtn(){
   b.classList.toggle('has',has>0);n.hidden=!has;if(has)n.textContent=has;
 }
 
-// ── 3D Tower Combat & Visual State + Painted Transparent Sprites
-const TW_IMG={};
+// ── 3D Tower Combat & Visual State + Painted Transparent Sprites (+ Riding Mount Sprites!)
+const TW_IMG={},TW_RIDE={};
 [['hero','thap-tu-si.png'],['boss','thap-boss.png'],['mob','thap-quai.png'],['chest','thap-ruong.png']].forEach(([k,src])=>{
   const im=new Image();im.decoding='async';im.src=src;TW_IMG[k]=im;
 });
+[['kiem','nv-cuoi-kiem.png'],['holo','nv-cuoi-ho-lo.png'],['kylan','nv-cuoi-ky-lan.png'],['thanhlong','nv-cuoi-thanh-long.png']].forEach(([k,src])=>{
+  const im=new Image();im.decoding='async';im.src=src;TW_RIDE[k]=im;
+});
 const twImgOk=k=>TW_IMG[k]&&TW_IMG[k].complete&&TW_IMG[k].naturalWidth>0;
+function twHeroSpr(){
+  try{
+    const m=typeof chMetaOf==='function'?chMetaOf():null;
+    if(m&&m.mount&&m.mounts&&m.mounts[m.mount]>0){
+      const r=TW_RIDE[m.mount];
+      if(r&&r.complete&&r.naturalWidth>0)return r;
+    }
+  }catch(e){}
+  return twImgOk('hero')?TW_IMG.hero:null;
+}
 let twTab='fight',twRaf=0,twLastT=0;
 let twB={active:false,mon:null,pMax:100,pHp:100,pSh:0,mHp:100,mMax:100,qi:40,fire:50,rage:35,ult:30,pSwing:0,mSwing:0,bossCh:0,bossStun:0,daoCd:10,daoBuff:0,daoVis:0,pLunge:0,mLunge:0,shake:0,bolt:0,t:0,projs:[],waves:[],floats:[],sparks:[],chestOpen:0,chestOpened:false,waitNext:0,ended:false,needBuff:false};
 
@@ -4478,11 +4508,13 @@ function twDraw3D(dt){
     for(let i=0;i<=24;i++){const a=i*Math.PI*2/24;const p=proj(px+Math.cos(a)*0.82,0.04,Math.sin(a)*0.62);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
     ctx.strokeStyle=auraCol;ctx.lineWidth=2.2;ctx.stroke();
 
-    if(twImgOk('hero')){
-      const pAnc=proj(px,py,0),sz=pAnc.sc*2.65,breath=1+Math.sin(t*3.2)*0.015;
+    const hSpr=twHeroSpr();
+    if(hSpr){
+      const isMt=hSpr!==TW_IMG.hero;
+      const pAnc=proj(px,py,0),sz=pAnc.sc*(isMt?3.05:2.65),breath=1+Math.sin(t*3.2)*0.015;
       ctx.save();ctx.translate(pAnc.x,pAnc.y);ctx.rotate(twB.pLunge*0.18);ctx.scale(1,breath);
-      ctx.shadowColor=auraCol;ctx.shadowBlur=14;
-      ctx.drawImage(TW_IMG.hero,-sz*0.48,-sz*0.92,sz,sz);ctx.restore();
+      ctx.shadowColor=isMt?'#ffd875':auraCol;ctx.shadowBlur=14;
+      ctx.drawImage(hSpr,-sz*0.5,-sz*0.92,sz,sz);ctx.restore();
     }else{
       const pBotL=proj(px-0.36,py,0.18),pBotR=proj(px+0.36,py,-0.18),pMidL=proj(px-0.24,py+1.15,0.12),pMidR=proj(px+0.24,py+1.15,-0.12);
       poly([pBotL,pBotR,pMidR,pMidL],'#e6eefc',auraCol,1.4);
@@ -5994,10 +6026,12 @@ function cpDraw3D(dt){
     const rt=BD_ROOTS.find(x=>x.id===m.root)||BD_ROOTS[0],ft=proj(px,0.03,bz);
     ctx.fillStyle='rgba(0,0,0,.42)';ctx.beginPath();ctx.ellipse(ft.x,ft.y,ft.sc*0.46,ft.sc*0.13,0,0,7);ctx.fill();
     ctx.strokeStyle=rt.col;ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(ft.x,ft.y,ft.sc*0.52,ft.sc*0.15,0,0,7);ctx.stroke();
-    if(twImgOk('hero')){
-      const anc=proj(px,py,bz),sz=anc.sc*1.92;
-      ctx.save();ctx.translate(anc.x,anc.y);ctx.shadowColor=rt.col;ctx.shadowBlur=12;
-      ctx.drawImage(TW_IMG.hero,-sz*0.48,-sz*0.92,sz,sz);ctx.restore();
+    const cpSpr=i===0?twHeroSpr():(twImgOk('hero')?TW_IMG.hero:null);
+    if(cpSpr){
+      const isMt=i===0&&cpSpr!==TW_IMG.hero;
+      const anc=proj(px,py,bz),sz=anc.sc*(isMt?2.22:1.92);
+      ctx.save();ctx.translate(anc.x,anc.y);ctx.shadowColor=isMt?'#ffd875':rt.col;ctx.shadowBlur=12;
+      ctx.drawImage(cpSpr,-sz*0.5,-sz*0.92,sz,sz);ctx.restore();
     }
     const nm=proj(px,py+nmY[i],bz),lbl=m.name.length>11?m.name.slice(0,10)+'…':m.name;
     ctx.font='700 9.5px system-ui,sans-serif';ctx.textAlign='center';
@@ -6726,10 +6760,10 @@ const CH_SKINS=[
   {id:'tiende',n:'👑 Hỗn Độn Tiên Đế',img:'nv-tien-de.jpg',d:'Công/HP +18% · Quà AFK +15% · Đột phá +2%.',cond:'Trùng Sinh Kiếp 1 hoặc Tầng 30 Tháp (hoặc 900 💎)',cost:900,atk:.18,hp:.18,afk:.15,brk:.02}
 ];
 const CH_MOUNTS=[
-  {id:'kiem',n:'⚔ Ngự Kiếm Cửu Tiêu',img:'cuoi-kiem.jpg',cost:120,atk:.08,hp:0,afk:.10,crit:0,brk:0,luck:0,sAfk:.03,sAtk:.02,sHp:0,d:'AFK +10% · Công +8% (+3% AFK / bậc)'},
-  {id:'holo',n:'🍶 Tử Kim Bảo Hồ Lô',img:'cuoi-ho-lo.jpg',cost:380,atk:0,hp:.12,afk:.18,crit:0,brk:0,luck:.03,sAfk:.04,sAtk:0,sHp:.03,d:'AFK +18% · HP +12% · Vận may +3%'},
-  {id:'kylan',n:'🦌 Hỏa Kỳ Lân Thần Thú',img:'cuoi-ky-lan.jpg',cost:950,atk:.18,hp:.18,afk:.26,crit:5,brk:0,luck:0,sAfk:.05,sAtk:.04,sHp:.04,d:'AFK +26% · Công/HP +18% · Bạo +5%'},
-  {id:'thanhlong',n:'🐉 Cửu Thiên Thanh Long',img:'cuoi-thanh-long.jpg',cost:2200,atk:.25,hp:.25,afk:.40,crit:4,brk:.015,luck:.04,sAfk:.06,sAtk:.05,sHp:.05,d:'AFK +40% · Công/HP +25% · Đột phá +1,5%'}
+  {id:'kiem',n:'⚔ Ngự Kiếm Cửu Tiêu',img:'cuoi-kiem.jpg',ride:'nv-cuoi-kiem.png',cost:120,atk:.08,hp:0,afk:.10,crit:0,brk:0,luck:0,sAfk:.03,sAtk:.02,sHp:0,d:'AFK +10% · Công +8% (+3% AFK / bậc)'},
+  {id:'holo',n:'🍶 Tử Kim Bảo Hồ Lô',img:'cuoi-ho-lo.jpg',ride:'nv-cuoi-ho-lo.png',cost:380,atk:0,hp:.12,afk:.18,crit:0,brk:0,luck:.03,sAfk:.04,sAtk:0,sHp:.03,d:'AFK +18% · HP +12% · Vận may +3%'},
+  {id:'kylan',n:'🦌 Hỏa Kỳ Lân Thần Thú',img:'cuoi-ky-lan.jpg',ride:'nv-cuoi-ky-lan.png',cost:950,atk:.18,hp:.18,afk:.26,crit:5,brk:0,luck:0,sAfk:.05,sAtk:.04,sHp:.04,d:'AFK +26% · Công/HP +18% · Bạo +5%'},
+  {id:'thanhlong',n:'🐉 Cửu Thiên Thanh Long',img:'cuoi-thanh-long.jpg',ride:'nv-cuoi-thanh-long.png',cost:2200,atk:.25,hp:.25,afk:.40,crit:4,brk:.015,luck:.04,sAfk:.06,sAtk:.05,sHp:.05,d:'AFK +40% · Công/HP +25% · Đột phá +1,5%'}
 ];
 const RB_TALS=[
   {k:'qi',ic:'🌀',n:'Thiên Đạo Hấp Khí',d:'+10% tốc độ hấp thu Linh Khí mỗi cấp (tối đa +100%)'},
@@ -6964,12 +6998,12 @@ function chModalDraw(){
     CH_MOUNTS.forEach(mt=>{
       const lv=m.mounts[mt.id]||0,act=lv>0&&m.mount===mt.id,upCost=Math.round(mt.cost*0.55*Math.pow(1.38,Math.max(0,lv-1)));
       const d=document.createElement('div');d.className='chMt'+(act?' on':lv?'':' lock');
-      d.innerHTML='<img src="'+mt.img+'" alt="'+mt.n+'"><div class="chMtI"><b>'+mt.n+(lv?' · Bậc '+lv+'/10':'')+'</b><small>'+mt.d+'</small><div class="chMtActs"></div></div>';
+      d.innerHTML='<img src="'+(mt.ride||mt.img)+'" alt="'+mt.n+'"><div class="chMtI"><b>'+mt.n+(lv?' · Bậc '+lv+'/10':'')+'</b><small>'+mt.d+'</small><div class="chMtActs"></div></div>';
       const acts=d.querySelector('.chMtActs');
       if(!lv){
         const b=document.createElement('button');b.type='button';b.className=W.stones>=mt.cost?'yes':'';b.disabled=W.stones<mt.cost;
         b.textContent='Thuần hóa · '+twFmt(mt.cost)+' 💎';
-        b.onclick=()=>{if(W.stones<mt.cost)return;W.stones-=mt.cost;m.mounts[mt.id]=1;m.mount=mt.id;twSfx('chest');save();render();chModalDraw();toast('🐎 Thuần hóa thành công '+mt.n+'!')};
+        b.onclick=()=>{if(W.stones<mt.cost)return;W.stones-=mt.cost;m.mounts[mt.id]=1;m.mount=mt.id;twSfx('chest');save();render();chModalDraw();toast('🐎 Thuần hóa thành công '+mt.n+' — nhân vật đã cưỡi lên Đài Tiên!')};
         acts.append(b);
       }else{
         if(!act){
@@ -6978,6 +7012,9 @@ function chModalDraw(){
           acts.append(b1);
         }else{
           const b1=document.createElement('button');b1.type='button';b1.disabled=true;b1.textContent='✓ Đang cưỡi';acts.append(b1);
+          const bOff=document.createElement('button');bOff.type='button';bOff.textContent='Xuống thú';
+          bOff.onclick=()=>{m.mount='';twSfx('enh_ok');save();render();chModalDraw();toast('🧘 Đã xuống thú, trở về dáng đứng Tu Sĩ.')};
+          acts.append(bOff);
         }
         if(lv<10){
           const b2=document.createElement('button');b2.type='button';b2.className=W.stones>=upCost?'yes':'';b2.disabled=W.stones<upCost;
@@ -7522,14 +7559,15 @@ function pvpDrawCanvas(b,now){
       g.strokeStyle='rgba(112,232,255,.85)';g.lineWidth=2.5;
       g.beginPath();g.arc(0,-34,46,0,Math.PI*2);g.stroke();
     }
-    // Draw cultivator sprite (reusing preloaded TW_IMG.hero = thap-tu-si.png when available)
-    const spr=typeof TW_IMG!=='undefined'&&TW_IMG.hero&&TW_IMG.hero.complete&&TW_IMG.hero.naturalWidth?TW_IMG.hero:null;
+    // Draw cultivator sprite (uses mounted riding sprite when equipped!)
+    const spr=isMe?(typeof twHeroSpr==='function'?twHeroSpr():null):(typeof TW_IMG!=='undefined'&&TW_IMG.hero&&TW_IMG.hero.complete&&TW_IMG.hero.naturalWidth?TW_IMG.hero:null);
+    const isMt=isMe&&spr&&typeof TW_IMG!=='undefined'&&spr!==TW_IMG.hero;
     const bob=Math.sin(now*0.005+(isMe?0:2))*3;
     g.save();g.translate(0,bob);
     if(flip)g.scale(-1,1);
     if(flash>0)g.filter='brightness(2.2)';
     if(spr){
-      const shH=Math.min(132,h*0.56),shW=shH*(spr.naturalWidth/spr.naturalHeight);
+      const shH=Math.min(isMt?150:132,h*(isMt?0.63:0.56)),shW=shH*(spr.naturalWidth/spr.naturalHeight);
       if(!isMe)g.filter=(flash>0?'brightness(2.2) ':'')+'hue-rotate(155deg) saturate(1.25)';
       g.drawImage(spr,-shW/2,-shH+14,shW,shH);
     }else{
@@ -7783,14 +7821,37 @@ function vipOpen(){
   if($('vipPerks'))$('vipPerks').innerHTML='• 🎁 Sản lượng Rương Treo Máy AFK: <b style="color:#ffe28a">+'+Math.round(v.afkB*100)+'%</b><br>• ⚔ Toàn bộ Công & HP (Tháp 3D · Đấu 1v1 · Co-op): <b style="color:#9ef5cf">+'+Math.round(v.powB*100)+'%</b><br>• 🎫 Lượt Solo 1v1 miễn phí: <b style="color:#a8ecff">'+(v.lv>=5?4:3)+' lượt/ngày</b> (VIP 5+ lên 4 lượt)<br>• 🎟 Hạn mức <b>Mua Thêm Lượt Lôi Đài</b>: <b style="color:#ffe28a">'+(3+v.lv)+' lượt/ngày</b> (VIP 0: 3 lượt · mỗi cấp VIP +1 lượt!)';
   $('vipM').hidden=false;
 }
+// ── ĐỒNG BỘ LỚP CÔNG TRÌNH KHỚP CHÍNH XÁC TỶ LỆ 16:9 CỦA TRANH TIÊN GIỚI (PC & MOBILE) ──
+let _rokFitKey='';
+function rokFitMap(){
+  const w=$('rokWorld'),lay=$('rokMapLayer');if(!w||!lay)return;
+  const cw=w.clientWidth,ch=w.clientHeight;if(!cw||!ch)return;
+  const key=cw+'x'+ch;if(key===_rokFitKey)return;_rokFitKey=key;
+  const ir=1280/720,cr=cw/ch;
+  let rw,rh,rx,ry;
+  if(cr>ir){rw=cw;rh=cw/ir;rx=0;ry=(ch-rh)*0.46}
+  else{rh=ch;rw=ch*ir;rx=(cw-rw)*0.5;ry=0}
+  lay.style.left=rx.toFixed(1)+'px';lay.style.top=ry.toFixed(1)+'px';
+  lay.style.width=rw.toFixed(1)+'px';lay.style.height=rh.toFixed(1)+'px';
+}
+window.addEventListener('resize',()=>{_rokFitKey='';rokFitMap()});
+window.addEventListener('orientationchange',()=>{_rokFitKey='';setTimeout(rokFitMap,80)});
 // ── ĐỒNG BỘ HUD TOÀN CẢNH TIÊN GIỚI (RISE OF KINGDOMS × TIÊN HIỆP — PC & MOBILE) ──
 function rokSync(){
+  rokFitMap();
   const W=twOf(),st=twStats(),m=chMetaOf(),pf=twPetFx(),P=pvpOf(),d=afkCalc(),v=vipInfo();
   const sk=CH_SKINS.find(x=>x.id===m.skin&&m.skins[x.id])||CH_SKINS[0];
   const mt=CH_MOUNTS.find(x=>x.id===m.mount&&m.mounts[x.id]>0);
   const sInfo=stg(S.s);
   const qpTxt=$('qp')?$('qp').textContent:'0,00%';
   const pct=Math.max(0,Math.min(100,parseFloat(String(qpTxt).replace(',','.'))||0));
+  // Center Hero Sprite: transform into Cultivator Riding Mount whenever a mount is equipped!
+  const hSprEl=$('rokHeroSpr');
+  if(hSprEl){
+    const wantSrc=(mt&&mt.ride)?mt.ride:'thap-tu-si.png';
+    if(hSprEl.getAttribute('src')!==wantSrc)hSprEl.setAttribute('src',wantSrc);
+    hSprEl.classList.toggle('mounted',!!(mt&&mt.ride));
+  }
   // Top-left Avatar, Power, Level, VIP, Hệ Thần Tu, Realm, Name, x2 EXP, Sky
   const gInfo=typeof godInfo==='function'?godInfo():{n:'Phàm Thai',b:0};
   if($('rokAvImg')&&$('rokAvImg').getAttribute('src')!==sk.img)$('rokAvImg').src=sk.img;
@@ -8004,12 +8065,13 @@ function huntDraw3D(b,now){
   g.strokeStyle='rgba(255,220,130,.36)';g.lineWidth=1.5;g.setLineDash([8,8]);
   g.beginPath();g.arc(0,0,rx*0.62,0,Math.PI*2);g.stroke();g.setLineDash([]);g.restore();
   const lx=W*0.26+Math.sin(b.me.lung*Math.PI)*W*0.12,rxP=W*0.74-Math.sin((b.mob.lung||0)*Math.PI)*W*0.1,fy=py-ry*0.15;
-  // Hero sprite (HD TW_IMG.hero)
-  const hs=typeof TW_IMG!=='undefined'&&TW_IMG.hero&&TW_IMG.hero.complete&&TW_IMG.hero.naturalWidth?TW_IMG.hero:null;
+  // Hero sprite (HD mounted riding sprite when equipped, else thap-tu-si.png)
+  const hs=typeof twHeroSpr==='function'?twHeroSpr():null;
+  const isMt=hs&&typeof TW_IMG!=='undefined'&&hs!==TW_IMG.hero;
   g.save();g.translate(lx,fy+Math.sin(now*0.005)*3);
   if(b.me.sh>0){g.strokeStyle='rgba(112,232,255,.85)';g.lineWidth=2.4;g.beginPath();g.arc(0,-38,48,0,Math.PI*2);g.stroke()}
   if(b.me.flash>0)g.filter='brightness(2.2)';
-  if(hs){const shH=Math.min(134,H*0.56),shW=shH*(hs.naturalWidth/hs.naturalHeight);g.shadowColor='#7ef2d4';g.shadowBlur=12;g.drawImage(hs,-shW/2,-shH+14,shW,shH)}
+  if(hs){const shH=Math.min(isMt?152:134,H*(isMt?0.63:0.56)),shW=shH*(hs.naturalWidth/hs.naturalHeight);g.shadowColor=isMt?'#ffd875':'#7ef2d4';g.shadowBlur=12;g.drawImage(hs,-shW/2,-shH+14,shW,shH)}
   g.restore();
   // Active Spirit Pet
   const pf=twPetFx();
