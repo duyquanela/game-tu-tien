@@ -1187,8 +1187,8 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokCenter{position:absolute;left:50%;top:50.5%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
 .rokBagua{position:absolute;width:170px;height:170px;top:52%;left:50%;transform:translate(-50%,-50%) scaleY(.52);border-radius:50%;border:2px dashed rgba(245,214,133,.65);box-shadow:0 0 28px rgba(245,214,133,.38),inset 0 0 22px rgba(126,242,200,.28);animation:rokSpin 22s linear infinite}
 @keyframes rokSpin{to{transform:translate(-50%,-50%) scaleY(.52) rotate(360deg)}}
-.rokHeroImg{width:clamp(74px,10.5vw,122px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(158,230,198,.45));animation:rokFloat 3.6s ease-in-out infinite;position:relative;z-index:2;pointer-events:auto;cursor:pointer;transition:width .2s ease}
-.rokHeroImg.mounted{width:clamp(108px,14.5vw,176px);margin-top:-14px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.78)) drop-shadow(0 0 18px rgba(255,218,120,.55))}
+.rokHeroImg{width:clamp(92px,11.8vw,152px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(158,230,198,.45));animation:rokFloat 3.6s ease-in-out infinite;position:relative;z-index:2;pointer-events:auto;cursor:pointer;transition:width .2s ease}
+.rokHeroImg.mounted{width:clamp(124px,16vw,206px);margin-top:-16px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.78)) drop-shadow(0 0 18px rgba(255,218,120,.55))}
 @keyframes rokFloat{50%{transform:translateY(-6px)}}
 .rokPetOrb{position:absolute;right:-30px;top:6px;font-size:clamp(20px,2.4vw,28px);filter:drop-shadow(0 0 10px rgba(255,218,120,.85));animation:rokFloat 2.6s ease-in-out infinite reverse;pointer-events:auto;cursor:pointer}
 .rokHeroTag{margin-top:-6px;padding:2px 10px;border-radius:99px;background:rgba(10,8,20,.82);border:1px solid rgba(240,207,125,.65);color:#ffe8a3;font-size:clamp(10px,1.1vw,12.5px);font-weight:700;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.6);pointer-events:auto;cursor:pointer}
@@ -1205,7 +1205,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 @keyframes pinGlow{50%{box-shadow:0 4px 18px rgba(0,0,0,.65),0 0 24px rgba(255,216,102,.85)}}
 .rokPin.afk{border-color:#ffd866;background:linear-gradient(180deg,rgba(124,78,18,.94),rgba(48,28,8,.96));color:#fff2be;animation:pinGlow 2.4s ease-in-out infinite}
 .rokPin.afk::after{border-top-color:#ffd866}
-.rokPin .rokDot{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
+.rokPin .rokDot{position:absolute;top:-8px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #140e22}
 .rokPin .rokDot[hidden]{display:none}
 /* Floating Game HUD Edges (Top-Left · Top-Right · Mid-Left Tracker · Bottom-Left Chat+Orb · Bottom-Right Medallions) */
 #rokHud{position:fixed;inset:0;z-index:10;pointer-events:none}
@@ -1216,7 +1216,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokAv img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block}
 .rokAv span{position:absolute;bottom:0;left:0;right:0;background:rgba(10,8,20,.84);color:#ffe49c;font-size:9px;font-weight:700;text-align:center;line-height:1.3}
 .rokIdBox{display:flex;flex-direction:column;gap:3px}
-.rokPowBar{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;background:linear-gradient(90deg,rgba(14,18,34,.92),rgba(14,18,34,.62));border:1px solid rgba(240,207,125,.5);box-shadow:0 3px 10px rgba(0,0,0,.48)}
+.rokPowBar{align-self:flex-start;width:fit-content;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;background:linear-gradient(90deg,rgba(14,18,34,.92),rgba(14,18,34,.68));border:1px solid rgba(240,207,125,.5);box-shadow:0 3px 10px rgba(0,0,0,.48)}
 .rokPowBar b{font-size:clamp(12px,1.35vw,15.5px);color:#ffe38f;letter-spacing:.02em;display:inline-flex;align-items:center;gap:3px}
 .rokPowBar small{font-size:clamp(10px,1vw,12px);color:#dce8ff;font-weight:600}
 .rokLvP{padding:1px 6px;border-radius:6px;background:linear-gradient(135deg,#2a785e,#164538);border:1px solid #7ef2c2;color:#d6ffec;font-size:clamp(9.5px,.95vw,11px);font-weight:800}
@@ -1228,13 +1228,13 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokTag.sky{border-color:rgba(109,224,255,.5);color:#b4f0ff}
 /* TOP-RIGHT: Resource Bar + Event Icons */
 .rokTR{position:absolute;top:8px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.rokResRow{display:flex;align-items:center;gap:5px}
+.rokResRow{display:flex;align-items:center;gap:7px}
 .rokRes{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 9px;border-radius:99px;background:rgba(12,10,24,.86);border:1px solid rgba(240,207,125,.45);color:#f3ecff;font-size:clamp(10.5px,1.05vw,12.5px);font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .rokRes.gold{border-color:#ffd56b;color:#ffe699;background:linear-gradient(135deg,rgba(122,74,18,.9),rgba(48,26,10,.92))}
 .rokRes.ico{padding:2px 7px;position:relative}
 .rokRes .rokDot{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:#ff3b5c;color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .rokRes .rokDot[hidden],.rokLvP .rokDot[hidden]{display:none!important}
-.rokEvRow{display:flex;align-items:center;gap:6px}
+.rokEvRow{display:flex;align-items:center;gap:8px}
 .rokEv{position:relative;width:clamp(34px,3.8vw,44px);height:clamp(34px,3.8vw,44px);min-height:0;padding:0;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(32,24,54,.88),rgba(14,10,28,.92));border:1.5px solid rgba(240,207,125,.55);color:#ffe8aa;font-size:clamp(14px,1.6vw,18px);box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .rokEv small{font-size:8px;line-height:1;color:#e6dcf8;margin-top:1px;font-weight:700}
 .rokEv.glow{border-color:#ffe074;box-shadow:0 0 14px rgba(255,212,92,.65);animation:pinGlow 2.2s ease-in-out infinite}
@@ -1262,7 +1262,7 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
 .rokBigCol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
 .rokMiniOrb{width:clamp(32px,3.6vw,40px);height:clamp(32px,3.6vw,40px);min-height:0;padding:0;border-radius:50%;background:linear-gradient(180deg,#2a6ba8,#16385e);border:2px solid #8be2ff;color:#fff;font-size:15px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.55)}
 .rokBigOrb{position:relative;width:clamp(54px,6.4vw,70px);height:clamp(54px,6.4vw,70px);min-height:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffeaa3,#d68b24 62%,#6e3a0a);border:2.5px solid #fff0be;color:#1a1004;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(20px,2.3vw,26px);font-weight:800;box-shadow:0 4px 20px rgba(240,185,68,.55)}
-.rokBigOrb small{font-size:clamp(8.5px,.85vw,10px);line-height:1;font-weight:800}
+.rokBigOrb small{font-size:clamp(8.5px,.88vw,10.5px);line-height:1;font-weight:900;color:#221002;text-shadow:0 1px 0 rgba(255,246,204,.75)}
 .rokChatBar{width:clamp(190px,26vw,340px);padding:5px 9px;border-radius:10px;background:rgba(10,8,20,.74);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(5px);cursor:pointer;display:flex;align-items:center;gap:7px;min-height:42px;text-align:left}
 .rokChatBar:hover{border-color:rgba(240,207,125,.55)}
 .rokChatIco{font-size:16px;flex:none}
@@ -1295,9 +1295,10 @@ body.rokMode.chatPop .chL{flex:1 1 auto!important;max-height:none!important;min-
   .rokChatBar{min-height:36px!important;padding:4px 7px!important}
   #rokMorePop{bottom:62px!important}
   body.rokMode.chatPop .chatW{inset:42px 10px 58px!important}
-  .rokHeroImg{width:clamp(64px,8.8vw,86px)!important}
-  .rokHeroImg.mounted{width:clamp(88px,12.5vw,122px)!important;margin-top:-8px!important}
+  .rokHeroImg{width:clamp(66px,9vw,88px)!important}
+  .rokHeroImg.mounted{width:clamp(92px,13vw,128px)!important;margin-top:-10px!important}
   .rokPin{padding:2px 7px!important;min-height:20px!important;font-size:9.5px!important}
+  #rokPinDp{left:27.2%!important;top:60%!important}
 }
 body.landForce .rokML{top:56px!important}
 body.landForce .rokTrackCard{padding:4px 6px!important;gap:3px!important;width:154px!important}
@@ -1306,9 +1307,10 @@ body.landForce .rokSubBtns button{min-height:19px!important;font-size:9px!import
 body.landForce .rokChatBar{min-height:36px!important;padding:4px 7px!important}
 body.landForce #rokMorePop{bottom:62px!important}
 body.landForce.rokMode.chatPop .chatW{inset:42px 10px 58px!important}
-body.landForce .rokHeroImg{width:clamp(64px,8.8vw,86px)!important}
-body.landForce .rokHeroImg.mounted{width:clamp(88px,12.5vw,122px)!important;margin-top:-8px!important}
+body.landForce .rokHeroImg{width:clamp(66px,9vw,88px)!important}
+body.landForce .rokHeroImg.mounted{width:clamp(92px,13vw,128px)!important;margin-top:-10px!important}
 body.landForce .rokPin{padding:2px 7px!important;min-height:20px!important;font-size:9.5px!important}
+body.landForce #rokPinDp{left:27.2%!important;top:60%!important}
 /* Enforce exact 100dvh x 100vw rotated viewport AFTER html,body{height:100%} so landForce NEVER expands to 844x844 */
 body.landForce{position:fixed!important;top:0!important;left:100vw!important;width:100dvh!important;height:100vw!important;min-height:0!important;max-height:100vw!important;transform-origin:0 0!important;transform:rotate(90deg)!important;overflow:hidden!important}
 /* Higher specificity AFTER body.landForce so focusing an input on iPhone genuinely unrotates 100% upright! */
@@ -1420,13 +1422,13 @@ body.landForce.landTyping .modal>div{width:min(520px,94vw)!important;max-width:9
       <span class="rokMtChip" id="rokMtChip" title="Đổi Thú Cưỡi &amp; Trùng Sinh"><img id="rokMtImg" src="cuoi-kiem.jpg" alt="" hidden><span id="rokMtTxt">🐎 Chọn Thú Cưỡi</span></span>
     </div>
     <!-- 7 Biển Tên Công Trình Neo Khớp Chính Xác Vào Kiến Trúc Trên Đảo Tiên -->
-    <button type="button" class="rokPin" id="rokPinTw" style="left:31%;top:35%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
-    <button type="button" class="rokPin pvp" id="rokPinPvp" style="left:70%;top:33%">⚔ Lôi Đài 1v1<b class="rokDot" id="rokDotPinPvp">3</b></button>
-    <button type="button" class="rokPin" id="rokPinDp" style="left:27.2%;top:60%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
-    <button type="button" class="rokPin guild" id="rokPinGuild" style="left:81.5%;top:51.5%">🏛 Bang Hội</button>
-    <button type="button" class="rokPin" id="rokPinCp" style="left:71.8%;top:64%">🤝 Bí Cảnh 4P<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
-    <button type="button" class="rokPin pvp" id="rokPinHunt" style="left:38.5%;top:70%">👹 Đánh Quái</button>
-    <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:79%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
+    <button type="button" class="rokPin" id="rokPinTw" style="left:31.2%;top:32.5%">🗼 Tháp 3D<b class="rokDot" id="rokDotPinTw" hidden>0</b></button>
+    <button type="button" class="rokPin pvp" id="rokPinPvp" style="left:70%;top:28.5%">⚔ Lôi Đài 1v1<b class="rokDot" id="rokDotPinPvp">3</b></button>
+    <button type="button" class="rokPin" id="rokPinDp" style="left:20.5%;top:53.5%">🌿 Động Phủ<b class="rokDot" id="rokDotPinDp" hidden>0</b></button>
+    <button type="button" class="rokPin guild" id="rokPinGuild" style="left:81%;top:49%">🏛 Bang Hội</button>
+    <button type="button" class="rokPin" id="rokPinCp" style="left:71.8%;top:60.5%">🤝 Bí Cảnh 4P<b class="rokDot" id="rokDotPinCp" hidden>0</b></button>
+    <button type="button" class="rokPin pvp" id="rokPinHunt" style="left:38%;top:71.5%">👹 Đánh Quái</button>
+    <button type="button" class="rokPin afk" id="rokPinAfk" style="left:50%;top:78%">🎁 <span id="rokAfkPinT">Rương AFK</span></button>
   </div>
 </div>
 <div id="rokHud" aria-label="Bảng điều khiển Tiên Giới">
@@ -6780,8 +6782,8 @@ function chMetaOf(){
   if(!m.mounts)m.mounts={};
   if(!m.rb)m.rb={cnt:0,pts:0,tal:{qi:0,pow:0,afk:0,brk:0}};
   if(!m.rb.tal)m.rb.tal={qi:0,pow:0,afk:0,brk:0};
-  // Auto-unlock skins by progression milestones (4 starter heroes open at Luyện Khí tầng 5!)
-  if(S.s>=4){m.skins.kiemton=1;m.skins.viemde=1;m.skins.huyenbang=1}
+  // Auto-unlock skins + complimentary starter Flying Sword mount at Luyện Khí tầng 5!
+  if(S.s>=4){m.skins.kiemton=1;m.skins.viemde=1;m.skins.huyenbang=1;if(!m.mounts.kiem){m.mounts.kiem=1;if(!m.mount&&!m.mountOff)m.mount='kiem'}}
   if((W.best||0)>=10||stg(S.s).m>=1)m.skins.maton=1;
   if(stg(S.s).m>=1)m.skins.phatto=1;
   if(stg(S.s).m>=2)m.skins.thanhlong=1;
@@ -7008,12 +7010,12 @@ function chModalDraw(){
       }else{
         if(!act){
           const b1=document.createElement('button');b1.type='button';b1.className='yes';b1.textContent='🐎 Cưỡi ngay';
-          b1.onclick=()=>{m.mount=mt.id;twSfx('enh_ok');save();render();chModalDraw();toast('🐎 Đang cưỡi '+mt.n+'!')};
+          b1.onclick=()=>{m.mount=mt.id;m.mountOff=0;twSfx('enh_ok');save();render();chModalDraw();toast('🐎 Đang cưỡi '+mt.n+'!')};
           acts.append(b1);
         }else{
           const b1=document.createElement('button');b1.type='button';b1.disabled=true;b1.textContent='✓ Đang cưỡi';acts.append(b1);
           const bOff=document.createElement('button');bOff.type='button';bOff.textContent='Xuống thú';
-          bOff.onclick=()=>{m.mount='';twSfx('enh_ok');save();render();chModalDraw();toast('🧘 Đã xuống thú, trở về dáng đứng Tu Sĩ.')};
+          bOff.onclick=()=>{m.mount='';m.mountOff=1;twSfx('enh_ok');save();render();chModalDraw();toast('🧘 Đã xuống thú, trở về dáng đứng Tu Sĩ.')};
           acts.append(bOff);
         }
         if(lv<10){
@@ -7922,7 +7924,7 @@ function rokSync(){
   [['rokDotPinTw',twCnt],['rokDotPinPvp',P.left],['rokDotPvp',P.left],['rokDotPinDp',dpCnt],['rokDotDp',dpCnt],['rokDotPinCp',cpCnt],['rokDotCp',cpCnt],['rokDotRk',rkRdy],['rokDotLv',lvRdy]].forEach(([id,v])=>{
     const el=$(id);if(el){el.hidden=!v;if(v)el.textContent=v}
   });
-  // Live 2-line Truyền Âm preview at bottom-left
+  // Live 2-line Truyền Âm preview at bottom-left (cleanly formatted: [HH:MM] Name: Message)
   const cl=$('chL'),rl=$('rokChatLines');
   if(cl&&rl){
     const items=Array.from(cl.querySelectorAll('li')).slice(-2);
@@ -7930,7 +7932,16 @@ function rokSync(){
       rl.textContent='';
       items.forEach(li=>{
         const sp=document.createElement('span');
-        sp.textContent=(li.textContent||'').replace(/\s+/g,' ').trim().slice(0,72);
+        const tmEl=li.querySelector('time'),nmEl=li.querySelector('b'),txEl=li.querySelector('p');
+        if(nmEl&&txEl){
+          const hhmm=((tmEl&&tmEl.textContent)||'').trim().split(/\s+/)[0]||'';
+          const shortNm=(nmEl.textContent||'').split('·')[0].trim();
+          const msg=(txEl.textContent||'').replace(/\s+/g,' ').trim().slice(0,52);
+          if(hhmm){const t=document.createElement('i');t.style.cssText='font-style:normal;color:#9d92b8;margin-right:4px';t.textContent=hhmm;sp.append(t)}
+          const b=document.createElement('b');b.textContent=shortNm+': ';sp.append(b,document.createTextNode(msg));
+        }else{
+          sp.textContent=(li.textContent||'').replace(/\s+/g,' ').trim().slice(0,72);
+        }
         rl.append(sp);
       });
     }
